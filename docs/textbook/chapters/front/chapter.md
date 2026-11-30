@@ -216,6 +216,10 @@ XXXX-T-01
 5.3. キーワード検索機能の実装
 :::
 
+::: {#contents-ch05-section-4 .contents-entry target="05:ch05-54-title"}
+5.4. 詳細検索機能の実装
+:::
+
 ::::
 
 :::: {#page-5 .source-page}

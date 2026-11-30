@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="224" viewBox="0 0 352 224" font-family="Meiryo, sans-serif" fill="#18364e">
+  <title>商品番号を送り、1件の商品情報を返す</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker>
+  </defs>
+  <text x="6" y="19" font-size="14" font-weight="bold">商品番号を送る</text>
+  <text x="200" y="37" font-family="Courier New" font-size="12">GET /api/products/<tspan fill="#125984" font-weight="bold">101</tspan></text>
+  <rect x="6" y="45" width="98" height="58" rx="4" fill="#edf5fb" stroke="#96afbe"/>
+  <rect x="128" y="45" width="100" height="58" rx="4" fill="#edf5fb" stroke="#96afbe"/>
+  <rect x="252" y="45" width="94" height="58" rx="4" fill="#fff4e5" stroke="#96afbe"/>
+  <g text-anchor="middle">
+    <g font-size="14.5" font-weight="bold"><text x="55" y="65">商品カード</text><text x="178" y="65">React</text><text x="299" y="65">Express</text></g>
+    <rect x="35" y="74" width="40" height="22" rx="3" fill="#185f91"/>
+    <text x="55" y="90" fill="white" font-size="12">詳細</text>
+    <text x="178" y="82" font-size="11">商品詳細画面</text><text x="178" y="97" font-size="10.5" fill="#125984">商品番号101</text>
+    <text x="299" y="88" font-size="11">商品番号を受信</text>
+  </g>
+  <g fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M107 75h17"/><path d="M231 75h17"/><path d="M299 106v42"/>
+  </g>
+  <text x="6" y="138" font-size="14" font-weight="bold">商品情報を返す</text>
+  <rect x="6" y="153" width="98" height="65" rx="4" fill="#edf5fb" stroke="#96afbe"/>
+  <rect x="128" y="153" width="100" height="65" rx="4" fill="#fff4e5" stroke="#96afbe"/>
+  <rect x="252" y="153" width="94" height="65" rx="4" fill="#eaf5ef" stroke="#96afbe"/>
+  <g text-anchor="middle">
+    <g font-size="15" font-weight="bold"><text x="55" y="175">React</text><text x="178" y="175">Express</text><text x="299" y="175">SQLite</text></g>
+    <text x="55" y="198" font-size="11">ノートの詳細表示</text>
+    <text x="178" y="198" font-size="10.7">JSONオブジェクト</text>
+    <text x="299" y="192" font-size="10.5" fill="#125984">商品番号101</text><text x="299" y="209" font-size="12" font-weight="bold">1件</text>
+  </g>
+  <g fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)"><path d="M249 185h-17"/><path d="M125 185h-17"/></g>
+</svg>

@@ -1392,3 +1392,435 @@ REST API側でres.json(rows)によって返された検索結果は、React側�
 <!-- CODE id="ch05-53-react-result" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="24-24" type="TSX" highlight="none" reason="既習のstate更新の1行全体が確認対象。" -->
 
 <!-- CODE id="ch05-53-effect" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="32-34" type="TSX" highlights="制作メタデータ参照" -->
+
+:::: {#page-6 .source-page}
+
+::: {#ch05-54-title .heading}
+5.4. 詳細検索機能の実装
+:::
+
+::: {#ch05-54-slide .slide layout="illustration"}
+詳細検索機能の実装
+
+![詳細検索機能の実装](assets/detail-overview.svg)
+:::
+
+::: {#ch05-54-heading-01 .heading level="minor"}
+**詳細検索機能を実装するには**
+:::
+
+::: {#ch05-54-par-01 .paragraph}
+5.2と5.3では、複数件の検索結果を商品一覧に表示しました。今回は、商品カードの［詳細］をクリックすると、選択した商品の情報をデータベースから取得し、商品詳細画面に表示するようにします。
+:::
+
+::: {#ch05-54-par-02 .paragraph}
+例えば、商品番号101のノートの［詳細］をクリックすると、ノートの画像、商品名、商品番号、単価が表示されます。
+:::
+
+![商品一覧から商品詳細画面へ移動する（画面イメージ）](assets/detail-screen-mock.png){#ch05-54-figure-screen}
+
+::: {#ch05-54-figure-screen-caption .paragraph}
+商品一覧から商品詳細画面へ移動する（画面イメージ）
+:::
+
+::: {#ch05-54-heading-02 .heading level="minor"}
+**【サンプル】詳細検索機能を実装する**
+:::
+
+::: {#ch05-54-par-03 .paragraph}
+［詳細］をクリックしてから商品情報が画面に表示されるまでの処理を、実行される順番に沿って確認しましょう。
+:::
+
+::: {#ch05-54-step-01 .step keep-next="2"}
+**① 商品カードの［詳細］をクリックする（React）**
+:::
+
+::: {#ch05-54-par-04 .paragraph}
+`ch05-basic/src/samples/sample5_4/components/ProductCard.tsx` を確認してください。
+:::
+
+::: {#ch05-54-card-link .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/components/ProductCard.tsx" start-line="26"}
+```tsx
+          <Link to={`/sample-5-4/products/${id}`}
+                className="btn btn-primary">
+            詳細
+          </Link>
+```
+:::
+
+::: {#ch05-54-par-05 .paragraph}
+26行目のLinkでは、商品番号をURLのパスに指定しています。ノートの場合は、`/sample-5-4/products/101` に移動します。この仕組みは3.5節で学習した方法と同じです。
+:::
+
+::: {#ch05-54-par-06 .paragraph}
+`routes/AppRoutes.tsx` では、次のルートに対応する商品詳細画面を表示します。
+:::
+
+::: {#ch05-54-route .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/routes/AppRoutes.tsx" start-line="16"}
+```tsx
+        <Route path="products/:id" element={<ProductDetailPage />} />
+```
+:::
+
+::: {#ch05-54-par-07 .paragraph}
+※ `/sample-5-4` は本研修のサンプルを区別するための画面用のパスです。通常構成の画面は `/products/101` となります。
+:::
+
+::: {#ch05-54-step-02 .step keep-next="2"}
+**② URLから商品番号を取得し、詳細検索の処理を呼び出す（React）**
+:::
+
+::: {#ch05-54-par-08 .paragraph}
+ここからは `ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx` を確認してください。
+:::
+
+::: {#ch05-54-useparams .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="13"}
+```tsx
+  const { id } = useParams()
+```
+:::
+
+::: {#ch05-54-par-09 .paragraph}
+13行目のuseParams()で、画面のURLの `:id` に対応する値を取得します。この場合、idには文字列の「101」が入ります。
+:::
+
+::: {#ch05-54-effect .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="29"}
+```tsx
+  useEffect(() => {
+    if (id !== undefined) {
+      loadProduct(id)
+    }
+  }, [id])
+```
+:::
+
+::: {#ch05-54-par-10 .paragraph}
+31行目で、取得したidを引数としてloadProduct()を呼び出します。useEffectの依存配列にはidを指定します。商品詳細画面が表示されたときや、同じ画面で商品番号が変わったときに、検索処理を実行するためです。idを取得できない場合は検索しません。
+:::
+
+::: {#ch05-54-step-03 .step keep-next="2"}
+**③ 商品番号をREST APIへ送信する（React）**
+:::
+
+::: {#ch05-54-par-11 .paragraph}
+次に、loadProduct()の中でREST APIを呼び出す部分を確認します。
+:::
+
+::: {#ch05-54-request .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="17"}
+```tsx
+  async function loadProduct(productId: string) {
+    setProduct(null)
+    setErrorMessage('')
+    try {
+      const response = await axios.get<Product>(`/api/products/${productId}`)
+```
+:::
+
+::: {#ch05-54-par-12 .paragraph}
+関数の引数productIdには、先ほど取得した「101」が渡されています。21行目では、APIのURLに商品番号を指定してGETリクエストを送信します。
+:::
+
+::: {#ch05-54-par-13 .paragraph}
+商品番号のように、取得対象を特定する値をURLのパスに指定する方法を **パスパラメータ** と呼びます。第3章で画面の切り替えに使用したパスパラメータと同じ考え方です。
+:::
+
+::: {#ch05-54-table-01 .table column-widths="38 62"}
+| 検索内容 | リクエスト |
+|---|---|
+| 全件検索（5.2） | `GET /api/products` |
+| キーワード検索（5.3） | `GET /api/products?keyword=ル` |
+| 詳細検索（5.4） | `GET /api/products/101` |
+:::
+
+::: {#ch05-54-par-14 .paragraph}
+5.3では同じ商品一覧の絞り込み条件をクエリパラメータで指定しました。今回は商品1件を特定するため、商品番号をパスに指定します。
+:::
+
+::: {#ch05-54-par-15 .paragraph}
+**画面を表示するURLと、データを取得するAPIのURLは別です。** Reactの画面用URLから取得した商品番号を、APIのURLに指定しています。5.4のAPIのURLには節番号を付けません。
+:::
+
+::: {#ch05-54-par-16 .paragraph}
+なお、詳細検索の結果は商品1件のオブジェクトなので、axios.get()の型引数は `Product[]` ではなく `Product` にします。
+:::
+
+::: {#ch05-54-par-17 .paragraph}
+ここから処理はREST API側へ移ります。React側の22行目以降については、検索結果が返された後で確認します。
+:::
+
+::: {#ch05-54-step-04 .step keep-next="2"}
+**④ パスパラメータを受け取る（REST API）**
+:::
+
+::: {#ch05-54-par-18 .paragraph}
+ここからは `ch05-api/server5_4.cjs` を確認してください。全件検索・キーワード検索の処理は5.3と同じです。詳細検索では、URLのパスが異なるため、新たにapp.get()を定義します。
+:::
+
+::: {#ch05-54-api-receive .code code-label="JavaScript" filename="ch05-api/server5_4.cjs" start-line="25"}
+```javascript
+app.get('/api/products/:id', (req, res) => {
+  try {
+    const id = req.params.id
+```
+:::
+
+::: {#ch05-54-par-19 .paragraph}
+25行目では、`/api/products/:id` に対するGETリクエストを受け付けます。`:id` は商品番号によって値が変わる部分です。Expressでは **req.params.パラメータ名** の形式で、パスパラメータの値を取得できます。
+:::
+
+::: {#ch05-54-par-20 .paragraph}
+`GET /api/products/101` を受け付けると、27行目のreq.params.idから文字列の「101」を取得できます。ReactのuseParams()とExpressのreq.paramsは、それぞれのURLから値を取得する別の仕組みです。
+:::
+
+![画面のURLから取得した商品番号をAPIへ渡す流れ](assets/detail-path.svg){#ch05-54-figure-path}
+
+::: {#ch05-54-figure-path-caption .paragraph}
+画面のURLから取得した商品番号をAPIへ渡す流れ
+:::
+
+::: {#ch05-54-step-05 .step keep-next="1"}
+**⑤ 商品番号で1件のデータを検索する（REST API）**
+:::
+
+::: {#ch05-54-api-query .code code-label="JavaScript" filename="ch05-api/server5_4.cjs" start-line="28"}
+```javascript
+    const sql = 'SELECT * FROM products WHERE id = ?'
+    const row = db.prepare(sql).get(id)
+```
+:::
+
+::: {#ch05-54-par-21 .paragraph}
+28行目では、商品番号が一致する商品を検索するSELECT文を定義しています。29行目のget()の引数にidを指定すると、プレースホルダー `?` に商品番号の値が設定されます。
+:::
+
+::: {#ch05-54-par-22 .paragraph}
+例えば、商品番号101の場合は、idが101に一致するノートの情報を取得します。5.3と同様に、検索条件をSQL文へ直接連結するのではなく、プレースホルダーを使用します。
+:::
+
+::: {#ch05-54-par-23 .paragraph}
+ここで、**all()ではなくget()を使用していること** に注目してください。get()は、検索結果の先頭の1行をJavaScriptオブジェクトとして返します。該当するデータがなければundefinedを返します。今回の検索条件は主キーであるidなので、該当する商品は最大1件です。
+:::
+
+::: {#ch05-54-table-02 .table column-widths="23 37 40"}
+| 比較項目 | 全件・キーワード検索 | 詳細検索 |
+|---|---|---|
+| 取得メソッド | all() | get() |
+| 想定する検索結果 | 0件以上 | 0件または1件 |
+| 戻り値 | オブジェクトの配列（0件は空配列） | 1件のオブジェクト（0件はundefined） |
+:::
+
+::: {#ch05-54-par-24 .paragraph}
+**複数件取得する可能性がある検索はall()、商品番号で特定の1件を取得する検索はget()** を使い分けます。今回取得した1件のオブジェクトは、定数rowに格納します。
+:::
+
+::: {#ch05-54-step-06 .step keep-next="1"}
+**⑥ 検索結果をReact側に返す（REST API）**
+:::
+
+::: {#ch05-54-api-return .code code-label="JavaScript" filename="ch05-api/server5_4.cjs" start-line="30"}
+```javascript
+    if (row === undefined) {
+      res.status(404).json({ message: '商品が見つかりません。' })
+      return
+    }
+    res.json(row)
+```
+:::
+
+::: {#ch05-54-par-25 .paragraph}
+商品が存在する場合は、34行目のres.json(row)で、1件の商品情報をJSON形式で返します。商品が存在しない場合は、検索結果がundefinedになるので、HTTPステータスコード404とメッセージを返し、returnでこの処理を終了します。
+:::
+
+::: {#ch05-54-par-26 .paragraph}
+5.2・5.3では配列を返しましたが、詳細検索では商品1件のオブジェクトを返します。例えば、商品番号101の成功レスポンスは次のようになります。
+:::
+
+::: {#ch05-54-json-example .code code-label="JSONの記述例" example="true"}
+```json
+{
+  "id": 101,
+  "name": "ノート",
+  "price": 250,
+  "imagePath": "/images/products/notebook.svg"
+}
+```
+:::
+
+::: {#ch05-54-step-07 .step keep-next="2"}
+**⑦ 受け取った商品情報を画面に表示する（React）**
+:::
+
+::: {#ch05-54-par-27 .paragraph}
+ここで、最初にAPIを呼び出した `ProductDetailPage.tsx` に戻ります。
+:::
+
+::: {#ch05-54-state .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="14"}
+```tsx
+  const [product, setProduct] = useState<Product | null>(null)
+```
+:::
+
+::: {#ch05-54-par-28 .paragraph}
+14行目では、商品1件の情報を管理するstateを定義しています。`Product | null` は、Product型の商品情報またはnullを格納できることを表します。まだ商品情報を取得していない段階ではnullを設定します。
+:::
+
+::: {#ch05-54-result .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="22"}
+```tsx
+      setProduct(response.data)
+```
+:::
+
+::: {#ch05-54-par-29 .paragraph}
+REST API側でres.json(row)によって返された商品情報は、React側でresponse.dataから取得できます。22行目のsetProduct()でstateを更新します。5.2・5.3のように複数件の配列を管理するのではなく、1件の商品情報を管理します。
+:::
+
+::: {#ch05-54-display .code code-label="TSX" filename="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" start-line="41"}
+```tsx
+      {product !== null && (
+        <div className="card mb-3" style={{ maxWidth: '420px' }}>
+          <img src={product.imagePath} alt={product.name}
+            className="card-img-top p-3"
+            style={{ height: '220px', objectFit: 'contain' }} />
+          <div className="card-body">
+            <h2 className="h5 card-title">{product.name}</h2>
+            <p className="card-text">商品番号：{product.id}</p>
+            <p className="card-text">単価：{product.price}円</p>
+          </div>
+        </div>
+      )}
+```
+:::
+
+::: {#ch05-54-par-30 .paragraph}
+41行目では、productがnullではない場合にだけ商品情報を表示しています。商品情報が取得できると、商品名・商品番号・単価・画像が表示されます。取得前や取得に失敗した場合は商品カードを表示しません。取得に失敗したときのエラー表示は5.2と同じです。
+:::
+
+::: {#ch05-54-step-08 .step keep-next="2"}
+**サンプルの動作確認**
+:::
+
+::: {#ch05-54-par-31 .paragraph}
+起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch05-api` の `dev:5.4` を起動してください。Reactは `ch05-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch05-54-par-32 .paragraph}
+［5.4 詳細検索機能の実装］の［商品一覧］を開き、ノートの［詳細］をクリックしてください。商品番号101、商品名「ノート」、単価250円と商品画像が表示されることを確認します。［商品一覧へ戻る］で一覧へ戻ります。
+:::
+
+::: {#ch05-54-heading-03 .heading level="minor"}
+**【確認演習】詳細検索機能を実装する**
+:::
+
+::: {#ch05-54-par-33 .paragraph}
+講義サンプルと同じ詳細検索機能を実装します。以下の順番で対象ファイルを開き、番号付きコメントの指示に従ってください。商品一覧・キーワード検索はあらかじめ完成しています。
+:::
+
+::: {#ch05-54-exercise-step-01 .step keep-next="2"}
+**1．商品詳細画面へ移動する（React）**
+:::
+
+::: {#ch05-54-par-34 .paragraph}
+`ch05-basic-q/src/exercises/q5_4/components/ProductCard.tsx`
+:::
+
+::: {#ch05-54-par-35 .paragraph}
+➀：［詳細］のLinkに、商品番号が指定されていることを確認してください。
+:::
+
+::: {#ch05-54-exercise-step-02 .step keep-next="2"}
+**2．商品番号を取得し、APIを呼び出す（React）**
+:::
+
+::: {#ch05-54-par-36 .paragraph}
+`ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx`
+:::
+
+::: {#ch05-54-par-37 .paragraph}
+➁・➂：useParams()での商品番号の取得と、useEffectからloadProduct()を呼び出す処理を確認してください。➃：loadProduct()内のaxios.get()のURLを修正してください。
+:::
+
+::: {#ch05-54-exercise-step-03 .step keep-next="2"}
+**3．商品番号を受け取り、詳細検索の結果を返す（REST API）**
+:::
+
+::: {#ch05-54-par-38 .paragraph}
+`ch05-api-q/server5_4.cjs`
+:::
+
+::: {#ch05-54-par-39 .paragraph}
+`app.get('/api/products/:id', ...)` の処理を確認してください。➄～➆：パスパラメータの取得、SQL文、1件取得の処理を実装してください。➇：検索結果の返却と、存在しない場合の処理を確認してください。
+:::
+
+::: {#ch05-54-exercise-step-04 .step keep-next="2"}
+**4．検索結果を受け取り、画面を更新する（React）**
+:::
+
+::: {#ch05-54-par-40 .paragraph}
+再び `ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx` を開いてください。
+:::
+
+::: {#ch05-54-par-41 .paragraph}
+➈：loadProduct()内で取得した商品情報をstateに設定する処理を実装してください。➉：productがnullではない場合に商品情報を表示する部分を確認してください。
+:::
+
+::: {#ch05-54-exercise-step-05 .step keep-next="2"}
+**動作確認**
+:::
+
+::: {#ch05-54-par-42 .paragraph}
+起動中のREST APIを停止し、`ch05-api-q` の `dev:5.4` を起動してください。Reactは `ch05-basic-q` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch05-54-par-43 .paragraph keep-next="1"}
+［5.4 詳細検索機能の実装］の［商品一覧］を開き、各商品の［詳細］をクリックしたとき、選択した商品情報が表示されることを確認してください。
+:::
+
+::: {#ch05-54-table-03 .table column-widths="41 59"}
+| 操作 | 確認する表示 |
+|---|---|
+| ノートの［詳細］ | 商品番号101、ノート、250円、画像 |
+| ボールペンの［詳細］ | 商品番号102、ボールペン、120円、画像 |
+| ［商品一覧へ戻る］ | 商品一覧に戻る |
+:::
+
+::: {#ch05-54-par-44 .paragraph}
+さらに、ブラウザーで詳細画面のURLの末尾を存在しない商品番号（例：999）に変更した場合に、商品情報が表示されずエラーメッセージが表示されることを確認してください。
+:::
+
+::: {#ch05-54-points .section-points}
+この節のポイント
+
+● URLのパスに商品番号を指定し、REST API側ではreq.paramsからその値を取得できる。
+
+● 複数件の検索にはall()、特定の1件を取得する検索にはget()を使用する。
+
+● get()は該当するデータがない場合にundefinedを返す。存在しない商品はHTTP 404を返す。
+
+● 商品1件のJSONオブジェクトをresponse.dataから取得し、stateを更新して詳細画面に表示する。
+:::
+
+::::
+
+<!-- CODE id="ch05-54-card-link" path="ch05-basic/src/samples/sample5_4/components/ProductCard.tsx" lines="26-29" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-route" path="ch05-basic/src/samples/sample5_4/routes/AppRoutes.tsx" lines="16-16" type="TSX" highlight="none" reason="既習のルート定義1行全体が確認対象。" -->
+
+<!-- CODE id="ch05-54-useparams" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="13-13" type="TSX" highlight="none" reason="3.5で学習済みの1行全体が確認対象。" -->
+
+<!-- CODE id="ch05-54-effect" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="29-33" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-request" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="17-21" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-api-receive" path="ch05-api/server5_4.cjs" lines="25-27" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-api-query" path="ch05-api/server5_4.cjs" lines="28-29" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-api-return" path="ch05-api/server5_4.cjs" lines="30-34" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-54-json-example" type="JSONの記述例" example="true" highlight="none" reason="成功レスポンスの例全体が説明対象。実ファイルのコードではない。" -->
+
+<!-- CODE id="ch05-54-state" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="14-14" type="TSX" highlight="none" reason="新規学習対象であるstate定義1行全体を掲載するため赤枠不要。" -->
+
+<!-- CODE id="ch05-54-result" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="22-22" type="TSX" highlight="none" reason="既習のstate更新の1行全体が確認対象。" -->
+
+<!-- CODE id="ch05-54-display" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="41-52" type="TSX" highlights="制作メタデータ参照" -->

@@ -133,5 +133,91 @@
       "text": "loadProducts('')",
       "line": 33
     }
+  ],
+  "ch05-54-card-link": [
+    {
+      "text": "to={`/sample-5-4/products/${id}`}",
+      "line": 26
+    }
+  ],
+  "ch05-54-effect": [
+    {
+      "text": "loadProduct(id)",
+      "line": 31
+    },
+    {
+      "text": "[id]",
+      "line": 33
+    }
+  ],
+  "ch05-54-request": [
+    {
+      "text": "productId: string",
+      "line": 17
+    },
+    {
+      "text": "`/api/products/${productId}`",
+      "line": 21
+    },
+    {
+      "text": "axios.get<Product>",
+      "line": 21
+    }
+  ],
+  "ch05-54-api-receive": [
+    {
+      "text": "/api/products/:id",
+      "line": 25
+    },
+    {
+      "text": "req.params.id",
+      "line": 27
+    }
+  ],
+  "ch05-54-api-query": [
+    {
+      "text": "WHERE id = ?",
+      "line": 28
+    },
+    {
+      "text": ".get(id)",
+      "line": 29
+    }
+  ],
+  "ch05-54-api-return": [
+    {
+      "text": "row === undefined",
+      "line": 30
+    },
+    {
+      "text": "res.status(404)",
+      "line": 31
+    },
+    {
+      "text": "res.json(row)",
+      "line": 34
+    }
+  ],
+  "ch05-54-display": [
+    {
+      "text": "product !== null",
+      "line": 41
+    },
+    {
+      "text": "src={product.imagePath}",
+      "line": 43
+    },
+    {
+      "text": "{product.name}</h2>",
+      "line": 47
+    },
+    {
+      "text": "{product.id}",
+      "line": 48
+    },
+    {
+      "text": "{product.price}",
+      "line": 49
+    }
   ]
 }

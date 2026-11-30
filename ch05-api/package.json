@@ -6,7 +6,8 @@
     "start": "node server.cjs",
     "dev": "nodemon --ext cjs server.cjs",
     "dev:5.2": "nodemon --ext cjs server5_2.cjs",
-    "dev:5.3": "nodemon --ext cjs server5_3.cjs"
+    "dev:5.3": "nodemon --ext cjs server5_3.cjs",
+    "dev:5.4": "nodemon --ext cjs server5_4.cjs"
   },
   "dependencies": {
     "express": "5.3.0"

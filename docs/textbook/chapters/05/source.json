@@ -2,7 +2,7 @@
   "title": "第5章 REST API連携による検索機能の実装",
   "chapter": 5,
   "first_page": 1,
-  "last_page": 5,
+  "last_page": 6,
   "cover_mode": "classic",
   "cover_wrap_goals": true,
   "illustrations": {
@@ -216,6 +216,18 @@
       "width": 400,
       "max_height": 340,
       "file_path": "ch05-api/server5_3.cjs"
+    },
+    "ch05-54-figure-screen": {
+      "caption_id": "ch05-54-figure-screen-caption",
+      "width": 403,
+      "max_height": 590,
+      "file_path": "/sample-5-4/products/101"
+    },
+    "ch05-54-figure-path": {
+      "caption_id": "ch05-54-figure-path-caption",
+      "width": 402,
+      "max_height": 374,
+      "file_path": "ch05-api/server5_4.cjs"
     }
   }
 }

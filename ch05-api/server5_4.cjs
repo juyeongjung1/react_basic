@@ -1,0 +1,44 @@
+const express = require('express')
+const { DatabaseSync } = require('node:sqlite')
+
+const app = express()
+const db = new DatabaseSync('./db/products.db')
+
+app.get('/api/products', (req, res) => {
+  try {
+    const keyword = req.query.keyword || ''
+    let rows
+    if (keyword === '') {
+      const sql = 'SELECT * FROM products ORDER BY id'
+      rows = db.prepare(sql).all()
+    } else {
+      const sql = 'SELECT * FROM products WHERE name LIKE ? ORDER BY id'
+      rows = db.prepare(sql).all('%' + keyword + '%')
+    }
+    res.json(rows)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: 'データベースの処理に失敗しました。' })
+  }
+})
+
+app.get('/api/products/:id', (req, res) => {
+  try {
+    const id = req.params.id
+    const sql = 'SELECT * FROM products WHERE id = ?'
+    const row = db.prepare(sql).get(id)
+    if (row === undefined) {
+      res.status(404).json({ message: '商品が見つかりません。' })
+      return
+    }
+    res.json(row)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: 'データベースの処理に失敗しました。' })
+  }
+})
+
+app.listen(3000, '127.0.0.1', (error) => {
+  if (error) throw error
+  console.log('REST API: http://127.0.0.1:3000')
+})
