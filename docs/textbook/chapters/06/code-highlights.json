@@ -80,5 +80,137 @@
       "text": "response.data.id",
       "line": 31
     }
+  ],
+  "ch06-62-detail-link": [
+    {
+      "text": "/edit",
+      "line": 50
+    },
+    {
+      "text": "${product.id}",
+      "line": 50
+    }
+  ],
+  "ch06-62-effect": [
+    {
+      "text": "loadProduct(id)",
+      "line": 40
+    },
+    {
+      "text": "[id]",
+      "line": 42
+    }
+  ],
+  "ch06-62-prefill": [
+    {
+      "text": "response.data",
+      "line": 27
+    },
+    {
+      "text": "setName(product.name)",
+      "line": 28
+    },
+    {
+      "text": "String(product.price)",
+      "line": 29
+    },
+    {
+      "text": "setImagePath(product.imagePath)",
+      "line": 30
+    }
+  ],
+  "ch06-62-field": [
+    {
+      "text": "value={name}",
+      "line": 85
+    }
+  ],
+  "ch06-62-submit-form": [
+    {
+      "text": "onSubmit={handleUpdate}",
+      "line": 81
+    }
+  ],
+  "ch06-62-submit-button": [
+    {
+      "text": "type=\"submit\"",
+      "line": 109
+    }
+  ],
+  "ch06-62-updated-data": [
+    {
+      "text": "Number(price)",
+      "line": 51
+    }
+  ],
+  "ch06-62-put": [
+    {
+      "text": "axios.put",
+      "line": 62
+    },
+    {
+      "text": "${id}",
+      "line": 62
+    },
+    {
+      "text": "updatedProduct",
+      "line": 62
+    }
+  ],
+  "ch06-62-receive": [
+    {
+      "text": "app.put",
+      "line": 64
+    },
+    {
+      "text": "/api/products/:id",
+      "line": 64
+    },
+    {
+      "text": "req.params.id",
+      "line": 66
+    },
+    {
+      "text": "req.body?.name",
+      "line": 67
+    },
+    {
+      "text": "req.body?.price",
+      "line": 68
+    },
+    {
+      "text": "req.body?.imagePath",
+      "line": 69
+    }
+  ],
+  "ch06-62-update": [
+    {
+      "text": "WHERE id = ?",
+      "line": 78
+    },
+    {
+      "text": ".run(name, price, imagePath, id)",
+      "line": 79
+    }
+  ],
+  "ch06-62-return": [
+    {
+      "text": "result.changes === 0",
+      "line": 80
+    },
+    {
+      "text": "res.status(404)",
+      "line": 81
+    },
+    {
+      "text": "res.status(204).end()",
+      "line": 84
+    }
+  ],
+  "ch06-62-navigate": [
+    {
+      "text": "${id}",
+      "line": 64
+    }
   ]
 }

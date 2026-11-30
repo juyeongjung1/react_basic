@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev:6.1": "nodemon --ext cjs server6_1.cjs"
+    "dev:6.1": "nodemon --ext cjs server6_1.cjs",
+    "dev:6.2": "nodemon --ext cjs server6_2.cjs"
   },
   "dependencies": {
     "express": "5.3.0"

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="224" viewBox="0 0 352 224" font-family="Meiryo, sans-serif" fill="#18364e">
+  <title>編集フォームの初期表示と変更内容の保存</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker>
+  </defs>
+  <g font-size="15" font-weight="bold">
+    <text x="5" y="18">① 既存データの取得</text>
+    <text x="5" y="131">② 変更内容の保存</text>
+  </g>
+  <g font-family="Courier New" font-size="13" font-weight="bold" fill="#125984">
+    <text x="180" y="39">GET /api/products/101</text>
+    <text x="180" y="152">PUT /api/products/101</text>
+  </g>
+  <g stroke="#9bb2c0">
+    <rect x="4" y="46" width="99" height="57" rx="4" fill="#edf5fb"/>
+    <rect x="125" y="46" width="99" height="57" rx="4" fill="#edf5fb"/>
+    <rect x="246" y="46" width="102" height="57" rx="4" fill="#eaf5ef"/>
+    <rect x="246" y="159" width="102" height="57" rx="4" fill="#edf5fb"/>
+    <rect x="125" y="159" width="99" height="57" rx="4" fill="#fff4e5"/>
+    <rect x="4" y="159" width="99" height="57" rx="4" fill="#eaf5ef"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="14" font-weight="bold">
+      <text x="53.5" y="69">商品詳細</text><text x="174.5" y="69">編集画面</text><text x="297" y="69">フォーム</text>
+      <text x="297" y="182">フォーム</text><text x="174.5" y="182" font-family="Courier New">UPDATE</text><text x="53.5" y="175">商品詳細</text>
+    </g>
+    <g font-size="11.4">
+      <text x="53.5" y="90">［編集］を押す</text><text x="174.5" y="90">詳細検索を実行</text><text x="297" y="90">ノート・250円</text>
+      <text x="297" y="203">［保存］を押す</text><text x="174.5" y="203">101番を更新</text><text x="53.5" y="193">大学ノート</text><text x="53.5" y="209">300円</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#49738d" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M105 75h17"/><path d="M226 75h17"/>
+    <path d="M244 188h-17"/><path d="M123 188h-17"/>
+  </g>
+</svg>

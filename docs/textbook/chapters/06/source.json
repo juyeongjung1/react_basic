@@ -2,7 +2,7 @@
   "title": "第6章 REST API連携による登録・更新・削除機能の実装",
   "chapter": 6,
   "first_page": 1,
-  "last_page": 3,
+  "last_page": 4,
   "cover_mode": "classic",
   "cover_wrap_goals": true,
   "illustrations": {
@@ -23,6 +23,18 @@
       "width": 403,
       "max_height": 310,
       "file_path": "ch06-api/server6_1.cjs"
+    },
+    "ch06-62-figure-screen": {
+      "caption_id": "ch06-62-figure-screen-caption",
+      "width": 403,
+      "max_height": 500,
+      "file_path": "/sample-6-2/products/101/edit → /sample-6-2/products/101"
+    },
+    "ch06-62-figure-request": {
+      "caption_id": "ch06-62-figure-request-caption",
+      "width": 403,
+      "max_height": 335,
+      "file_path": "ch06-api/server6_2.cjs"
     }
   }
 }

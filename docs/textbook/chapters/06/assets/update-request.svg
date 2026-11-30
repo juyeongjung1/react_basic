@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="220" viewBox="0 0 402 220" font-family="Meiryo, sans-serif" fill="#18364e">
+  <title>PUTのURLから商品番号を、JSONボディから変更する3項目を受け取る</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker>
+  </defs>
+  <g font-size="14" font-weight="bold">
+    <text x="9" y="18">React で送信</text><text x="242" y="18">Express で受信</text>
+  </g>
+  <text x="220" y="17" text-anchor="middle" font-family="Courier New" font-size="11" font-weight="bold" fill="#49738d">HTTP</text>
+  <path d="M220 24V217" stroke="#a5b4be" stroke-dasharray="3 4"/>
+  <g stroke="#99b5c9" fill="#edf5fb">
+    <rect x="1" y="27" width="200" height="47" rx="4"/><rect x="239" y="27" width="162" height="47" rx="4"/>
+  </g>
+  <text x="10" y="44" font-size="12" font-weight="bold">URLのパス</text>
+  <text x="248" y="44" font-size="12" font-weight="bold">更新対象の商品番号</text>
+  <g font-family="Courier New" font-size="13" fill="#125984">
+    <text x="10" y="64">PUT /api/products/101</text>
+    <text x="248" y="64" font-size="11.5">req.params.id = '101'</text>
+  </g>
+  <g stroke="#c6292e" stroke-width="1" fill="none">
+    <rect x="150" y="50" width="25" height="18"/><rect x="357.5" y="50" width="36.8" height="18"/>
+  </g>
+  <g stroke="#adc4b5" fill="#f2f7f3">
+    <rect x="1" y="82" width="200" height="135" rx="4"/><rect x="239" y="82" width="162" height="135" rx="4"/>
+  </g>
+  <g font-size="12" font-weight="bold">
+    <text x="10" y="100">updatedProduct</text><text x="248" y="100">JSONのリクエストボディ</text>
+  </g>
+  <g stroke="#c3d2ca" fill="none"><path d="M2 108h198M240 108h160M2 139h198M240 139h160M2 169h198M240 169h160"/></g>
+  <g font-family="Courier New" font-size="12.2">
+    <g fill="#125984"><text x="10" y="129">name:</text><text x="52" y="129" font-family="Meiryo, sans-serif">大学ノート</text><text x="248" y="129">req.body?.name</text></g>
+    <g fill="#745016"><text x="10" y="159">price: 300</text><text x="248" y="159">req.body?.price</text></g>
+    <g fill="#326349"><text x="10" y="188">imagePath:</text><text x="10" y="207" font-family="Meiryo" font-size="11.7">/images/products/notebook.svg</text><text x="248" y="199">req.body?.imagePath</text></g>
+  </g>
+  <g fill="none" stroke="#49738d" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M204 58h31"/><path d="M204 125h31"/><path d="M204 155h31"/><path d="M204 195h31"/>
+  </g>
+</svg>

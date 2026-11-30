@@ -565,3 +565,583 @@ REST APIが返したJSONのidの値を、response.data.idから取得します�
 <!-- CODE id="ch06-61-json-response" example="true" type="JSONの記述例" highlight="none" reason="登録成功レスポンスの例全体が説明対象。実ファイルではない。" -->
 
 <!-- CODE id="ch06-61-navigate" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="31-32" type="TSX" highlights="制作メタデータ参照" -->
+
+:::: {#page-4 .source-page}
+
+::: {#ch06-62-title .heading}
+6.2. 更新機能の実装
+:::
+
+::: {#ch06-62-slide .slide layout="illustration"}
+更新機能の実装
+
+![更新機能の実装](assets/update-overview.svg)
+:::
+
+::: {#ch06-62-heading-01 .heading level="minor"}
+**更新機能の全体像**
+:::
+
+::: {#ch06-62-par-01 .paragraph}
+前節では、フォームに入力された商品情報をデータベースに登録しました。今回は、既に登録されている商品を編集し、変更した内容をデータベースに保存します。
+:::
+
+::: {#ch06-62-par-02 .paragraph}
+更新機能は、次の2つの処理で構成されます。
+:::
+
+::: {#ch06-62-table-01 .table column-widths="54 46"}
+| 処理 | 利用する仕組み |
+|---|---|
+| ① 更新前の商品情報を編集フォームに表示する。 | 5.4の詳細検索API（GET） |
+| ② 変更後の商品情報をデータベースに保存する。 | 6.1の登録処理を応用した更新API（PUT） |
+:::
+
+::: {#ch06-62-par-03 .paragraph}
+空のフォームを表示する登録機能とは異なり、更新機能では、現在保存されている商品情報を取得し、入力欄の初期値として設定する必要があります。
+:::
+
+::: {#ch06-62-heading-02 .heading level="minor"}
+**【サンプル】更新機能を実装する**
+:::
+
+::: {#ch06-62-par-04 .paragraph}
+今回のサンプルでは、商品詳細画面から編集画面へ移動し、商品番号101の「ノート」を「大学ノート」、単価を250円から300円に変更します。
+:::
+
+![商品編集画面の初期表示と更新後の商品詳細（画面イメージ）](assets/update-screen.png){#ch06-62-figure-screen}
+
+::: {#ch06-62-figure-screen-caption .paragraph}
+商品編集画面の初期表示と更新後の商品詳細（画面イメージ）
+:::
+
+::: {#ch06-62-heading-03 .heading level="minor" keep-next="2"}
+**【前半】既存の商品情報を編集フォームに表示する**
+:::
+
+::: {#ch06-62-step-01 .step keep-next="2"}
+**① 商品詳細画面から編集画面に移動する（React）**
+:::
+
+::: {#ch06-62-par-05 .paragraph}
+`ch06-basic/src/samples/sample6_2/pages/ProductDetailPage.tsx` では、商品情報を取得できた場合に［編集］のLinkを表示しています。
+:::
+
+::: {#ch06-62-detail-link .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductDetailPage.tsx" start-line="50"}
+```tsx
+            <Link to={`/sample-6-2/products/${product.id}/edit`}
+              className="btn btn-primary">
+              編集
+            </Link>
+```
+:::
+
+::: {#ch06-62-par-06 .paragraph}
+［編集］をクリックすると、商品番号を含む編集画面のURLへ移動します。商品番号101の場合、通常のアプリケーションでは `/products/101/edit` に相当します。本研修の画面URLは `/sample-6-2/products/101/edit` です。
+:::
+
+::: {#ch06-62-par-07 .paragraph}
+次のルートを追加して、編集画面のProductEditPageを表示できるようにしています。
+:::
+
+::: {#ch06-62-route .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/routes/AppRoutes.tsx" start-line="18"}
+```tsx
+        <Route path="products/:id/edit" element={<ProductEditPage />} />
+```
+:::
+
+::: {#ch06-62-step-02 .step keep-next="2"}
+**② 編集対象の商品情報を取得する（React）**
+:::
+
+::: {#ch06-62-par-08 .paragraph}
+`ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx` に移ります。
+:::
+
+::: {#ch06-62-useparams .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="14"}
+```tsx
+  const { id } = useParams()
+```
+:::
+
+::: {#ch06-62-effect .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="38"}
+```tsx
+  useEffect(() => {
+    if (id !== undefined) {
+      loadProduct(id)
+    }
+  }, [id])
+```
+:::
+
+::: {#ch06-62-par-09 .paragraph}
+5.4と同じように、useParams()でURLから商品番号を取得し、useEffect()からloadProduct()を呼び出します。
+:::
+
+::: {#ch06-62-get .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="26"}
+```tsx
+      const response = await axios.get<Product>(`/api/products/${productId}`)
+```
+:::
+
+::: {#ch06-62-par-10 .paragraph}
+商品番号101の場合、`GET /api/products/101` が送信されます。
+:::
+
+::: {#ch06-62-step-03 .step keep-next="1"}
+**③ 詳細検索APIから商品情報を返す（REST API）**
+:::
+
+::: {#ch06-62-par-11 .paragraph}
+`ch06-api/server6_2.cjs` の `app.get('/api/products/:id', ...)` が呼び出されます。5.4で実装した詳細検索APIをそのまま使用します。req.params.idで商品番号を取得し、get()で1件を検索して、res.json(row)で返す処理です。今回、新しい検索APIを作る必要はありません。
+:::
+
+::: {#ch06-62-step-04 .step keep-next="1"}
+**④ 取得した商品情報を入力欄に設定する（React）**
+:::
+
+::: {#ch06-62-par-12 .paragraph}
+再びProductEditPage.tsxのloadProduct()に戻ります。
+:::
+
+::: {#ch06-62-prefill .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="27"}
+```tsx
+      const product = response.data
+      setName(product.name)
+      setPrice(String(product.price))
+      setImagePath(product.imagePath)
+      setLoaded(true)
+```
+:::
+
+::: {#ch06-62-par-13 .paragraph}
+詳細検索で取得した商品情報はresponse.dataに入ります。今回は表示用のstateに商品オブジェクトを格納するのではなく、**各入力欄に対応するstateを更新します。**
+:::
+
+::: {#ch06-62-table-02 .table column-widths="43 57"}
+| 取得した商品情報 | stateに設定する値 |
+|---|---|
+| product.name | 'ノート' |
+| product.price | '250'（文字列に変換） |
+| product.imagePath | '/images/products/notebook.svg' |
+:::
+
+::: {#ch06-62-par-14 .paragraph}
+6.1と同じく、フォームの単価を管理するpriceは文字列のstateです。そのため、APIから取得した数値の単価をString()で文字列に変換して設定します。
+:::
+
+::: {#ch06-62-field .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="84"}
+```tsx
+              <input id="name" type="text" className="form-control"
+                value={name} onChange={(e) => setName(e.target.value)} required />
+```
+:::
+
+::: {#ch06-62-par-15 .paragraph}
+入力欄のvalue属性にはstateを指定しているため、setName()などで取得した値を設定するだけで、フォームに現在の商品情報が表示されます。単価、商品画像も同じ仕組みです。
+:::
+
+::: {#ch06-62-par-16 .paragraph}
+※ データが取得できてから編集できるよう、loadedというstateでフォームの表示を制御しています。商品情報の取得に失敗した場合はエラーメッセージを表示し、編集フォームは表示しません。
+:::
+
+::: {#ch06-62-heading-04 .heading level="minor" keep-next="2"}
+**【後半】変更内容を保存する**
+:::
+
+::: {#ch06-62-step-05 .step keep-next="1"}
+**⑤ 保存ボタンのクリックで更新処理を呼び出す（React）**
+:::
+
+::: {#ch06-62-par-17 .paragraph}
+入力欄の商品名を「大学ノート」、単価を「300」に変更します。フォームの入力内容は、6.1と同じvalue属性・onChangeによってstateと連動しています。
+:::
+
+::: {#ch06-62-submit-form .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="80"}
+```tsx
+          <form className="card p-4" style={{ maxWidth: '520px' }}
+            onSubmit={handleUpdate}>
+```
+:::
+
+::: {#ch06-62-submit-button .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="109"}
+```tsx
+              <button type="submit" className="btn btn-primary">保存</button>
+```
+:::
+
+::: {#ch06-62-par-18 .paragraph}
+［保存］ボタンをクリックすると、フォームのonSubmitに指定したhandleUpdate()が実行されます。event.preventDefault()でフォーム送信時の標準動作を抑止する点も6.1と同じです。
+:::
+
+::: {#ch06-62-step-06 .step keep-next="1"}
+**⑥ 変更後の商品情報をREST APIへ送信する（React）**
+:::
+
+::: {#ch06-62-par-19 .paragraph}
+handleUpdate()では、変更された入力値をupdatedProductというオブジェクトにまとめます。
+:::
+
+::: {#ch06-62-updated-data .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="49"}
+```tsx
+    const updatedProduct = {
+      name: name,
+      price: Number(price),
+      imagePath: imagePath
+    }
+```
+:::
+
+::: {#ch06-62-par-20 .paragraph}
+入力チェックを行った後、次のように更新用のAPIを呼び出します。
+:::
+
+::: {#ch06-62-put .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="62"}
+```tsx
+      await axios.put(`/api/products/${id}`, updatedProduct)
+```
+:::
+
+::: {#ch06-62-par-21 .paragraph}
+登録にはaxios.post()を使用しましたが、更新には **axios.put()** を使用します。
+:::
+
+::: {#ch06-62-par-22 .paragraph}
+更新する場合は、**どの商品を更新するのか** と **どのような内容に更新するのか** の2つの情報を送る必要があります。
+:::
+
+::: {#ch06-62-table-03 .table column-widths="56 44"}
+| 送信内容 | 指定する場所 |
+|---|---|
+| 更新対象の商品番号（101） | 第1引数：URLのパス |
+| 変更後の商品名・単価・商品画像のパス | 第2引数：updatedProduct |
+:::
+
+::: {#ch06-62-par-23 .paragraph}
+今回、送信されるリクエストは次のとおりです。
+:::
+
+::: {#ch06-62-par-24 .paragraph keep-next="1"}
+`PUT /api/products/101`
+:::
+
+::: {#ch06-62-json-request .code code-label="JSONの記述例" example="true"}
+```json
+{
+  "name": "大学ノート",
+  "price": 300,
+  "imagePath": "/images/products/notebook.svg"
+}
+```
+:::
+
+::: {#ch06-62-par-25 .paragraph}
+商品番号はURLのパスで指定し、変更後の商品情報はリクエストボディで送信します。
+:::
+
+::: {#ch06-62-step-07 .step keep-next="2"}
+**⑦ 更新対象と変更内容を受け取る（REST API）**
+:::
+
+::: {#ch06-62-par-26 .paragraph}
+`ch06-api/server6_2.cjs` に移ります。5.4までの検索用APIと6.1の登録用APIに加え、次の更新用APIを追加しています。
+:::
+
+::: {#ch06-62-receive .code code-label="JavaScript" filename="ch06-api/server6_2.cjs" start-line="64"}
+```javascript
+app.put('/api/products/:id', (req, res) => {
+  try {
+    const id = req.params.id
+    const name = req.body?.name
+    const price = req.body?.price
+    const imagePath = req.body?.imagePath
+```
+:::
+
+::: {#ch06-62-par-27 .paragraph}
+Expressではapp.put()を使用してPUTリクエストを受け付けます。詳細検索APIとURLのパスは同じですが、HTTPメソッドが異なるため、別の処理として定義できます。
+:::
+
+![更新対象の商品番号と変更後のデータの受け渡し](assets/update-request.svg){#ch06-62-figure-request}
+
+::: {#ch06-62-figure-request-caption .paragraph}
+更新対象の商品番号と変更後のデータの受け渡し
+:::
+
+::: {#ch06-62-table-04 .table column-widths="32 31 37"}
+| 取得するデータ | 記述 | 今回の値 |
+|---|---|---|
+| 更新対象の商品番号 | req.params.id | '101' |
+| 変更後の商品名 | req.body?.name | '大学ノート' |
+| 変更後の単価 | req.body?.price | 300 |
+| 変更後の商品画像 | req.body?.imagePath | ノートの画像パス |
+:::
+
+::: {#ch06-62-par-28 .paragraph}
+このように、更新処理では、5.4で学習したreq.paramsと6.1で学習したreq.bodyを組み合わせて使用します。JSONの解析設定やサーバー側の入力チェックは登録処理と同じ考え方です。
+:::
+
+::: {#ch06-62-step-08 .step keep-next="1"}
+**⑧ UPDATE文を実行して商品情報を更新する（REST API）**
+:::
+
+::: {#ch06-62-update .code code-label="JavaScript" filename="ch06-api/server6_2.cjs" start-line="78"}
+```javascript
+    const sql = 'UPDATE products SET name = ?, price = ?, imagePath = ? WHERE id = ?'
+    const result = db.prepare(sql).run(name, price, imagePath, id)
+```
+:::
+
+::: {#ch06-62-par-29 .paragraph}
+UPDATE文では、SET句に更新する列と値を指定し、WHERE句に更新対象を指定します。
+:::
+
+::: {#ch06-62-par-30 .paragraph}
+**WHERE句を指定し忘れると、すべての商品が更新される可能性があります。** 今回はWHERE id = ?で商品番号が一致する行だけを更新します。
+:::
+
+::: {#ch06-62-par-31 .paragraph}
+プレースホルダーの順番に合わせて、run()の引数に値を指定します。今回は登録処理の3つの値に加えて、最後に更新対象の商品番号を指定します。
+:::
+
+::: {#ch06-62-table-05 .table column-widths="12 30 24 34"}
+| 順番 | UPDATE文の指定 | run()の引数 | 今回の値 |
+|---|---|---|---|
+| 1 | name = ? | name | '大学ノート' |
+| 2 | price = ? | price | 300 |
+| 3 | imagePath = ? | imagePath | ノートの画像パス |
+| 4 | WHERE id = ? | id | '101' |
+:::
+
+::: {#ch06-62-par-32 .paragraph}
+更新もデータを変更する処理であるため、6.1と同じrun()を使用します。
+:::
+
+::: {#ch06-62-step-09 .step keep-next="1"}
+**⑨ 更新結果をReact側へ返す（REST API）**
+:::
+
+::: {#ch06-62-return .code code-label="JavaScript" filename="ch06-api/server6_2.cjs" start-line="80"}
+```javascript
+    if (result.changes === 0) {
+      res.status(404).json({ message: '商品が見つかりません。' })
+      return
+    }
+    res.status(204).end()
+```
+:::
+
+::: {#ch06-62-par-33 .paragraph}
+登録時はresult.lastInsertRowidで自動採番された商品番号を取得しました。更新時は既存の商品番号を使用するため、新しく採番する必要はありません。
+:::
+
+::: {#ch06-62-par-34 .paragraph}
+run()の戻り値のchangesから、UPDATE文の実行によって更新された行数を確認できます。0件の場合は更新対象の商品が存在しないため、HTTP 404を返します。
+:::
+
+::: {#ch06-62-par-35 .paragraph}
+6.1では自動採番された商品番号をReact側で使用するため、レスポンスボディにidを指定しました。今回はReact側が更新対象の商品番号を既に持っているため、その番号を改めて返す必要はありません。
+:::
+
+::: {#ch06-62-par-36 .paragraph}
+**更新に成功した場合は、res.status(204).end()で、処理が成功したことだけを返します。** HTTP 204（No Content）は、処理に成功したことと、レスポンスボディがないことを示します。end()でレスポンスを終了します。
+:::
+
+::: {#ch06-62-step-10 .step keep-next="1"}
+**⑩ 更新完了後に商品詳細画面へ移動する（React）**
+:::
+
+::: {#ch06-62-par-37 .paragraph}
+再びProductEditPage.tsxのhandleUpdate()に戻ります。PUTリクエストが成功すると、次の処理が実行されます。
+:::
+
+::: {#ch06-62-navigate .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="63"}
+```tsx
+      alert('商品情報を更新しました。')
+      navigate(`/sample-6-2/products/${id}`)
+```
+:::
+
+::: {#ch06-62-par-38 .paragraph}
+更新処理が成功すると、awaitの後続の処理が実行されます。今回はレスポンスボディを使用しないため、axios.put()の戻り値を変数に格納する必要はありません。更新完了のメッセージを表示した後、useParams()で取得済みのidを使用して、その商品の詳細画面へ移動します。
+:::
+
+::: {#ch06-62-par-39 .paragraph}
+詳細画面では、5.4と同じ詳細検索が実行されるため、データベースに保存された変更後の商品情報が表示されます。更新に失敗した場合は編集画面のままエラーメッセージを表示します。
+:::
+
+::: {#ch06-62-step-11 .step keep-next="1"}
+**サンプルの動作確認**
+:::
+
+::: {#ch06-62-par-40 .paragraph}
+起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch06-api` の `dev:6.2` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch06-62-par-41 .paragraph}
+［6.2 更新機能の実装］の［商品一覧］から商品番号101の詳細を開き、［編集］をクリックしてください。編集画面に現在の商品情報が表示されることを確認し、商品名を「大学ノート」、単価を300円に変更して［保存］をクリックします。詳細画面に変更後の商品情報が表示され、商品番号が101のままであることを確認してください。
+:::
+
+::: {#ch06-62-par-42 .paragraph}
+※ 既に登録・更新したデータがある場合、初期表示の内容は異なります。今回の操作で既存の登録済みデータを初期化する必要はありません。
+:::
+
+::: {#ch06-62-heading-05 .heading level="minor"}
+**【確認演習】更新機能を実装する**
+:::
+
+::: {#ch06-62-par-43 .paragraph}
+講義サンプルと同様に、商品情報を取得して編集フォームに表示し、変更内容を保存する機能を実装します。検索機能と登録機能はあらかじめ完成しています。以下の順番で対象ファイルを開き、番号付きコメントの指示に従ってください。
+:::
+
+::: {#ch06-62-step-12 .step keep-next="3"}
+**【前半】既存の商品情報を表示する**
+:::
+
+::: {#ch06-62-exercise-01 .step level="detail" keep-next="2"}
+**1．編集画面へ移動する（React）**
+:::
+
+::: {#ch06-62-par-44 .paragraph}
+`ch06-basic-q/src/exercises/q6_2/pages/ProductDetailPage.tsx`
+:::
+
+::: {#ch06-62-par-45 .paragraph}
+➀ ［編集］のLinkに、表示中の商品の商品番号を指定していることを確認してください。
+:::
+
+::: {#ch06-62-exercise-02 .step level="detail" keep-next="2"}
+**2．既存の商品情報を取得し、入力欄に設定する（React）**
+:::
+
+::: {#ch06-62-par-46 .paragraph}
+`ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx`
+:::
+
+::: {#ch06-62-par-47 .paragraph}
+➁ useParams()・useEffect()・loadProduct()によって詳細検索APIを呼び出す処理を確認してください。詳細検索APIは既に実装済みのため、変更する必要はありません。
+:::
+
+::: {#ch06-62-par-48 .paragraph}
+➂ loadProduct()内で、取得した商品情報を商品名・単価・商品画像の3つのstateに設定してください。単価は文字列に変換してください。
+:::
+
+::: {#ch06-62-step-13 .step keep-next="3"}
+**【後半】変更内容を保存する**
+:::
+
+::: {#ch06-62-exercise-03 .step level="detail" keep-next="2"}
+**3．変更内容を送信する（React）**
+:::
+
+::: {#ch06-62-par-49 .paragraph}
+引き続き `ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx` を使用します。
+:::
+
+::: {#ch06-62-par-50 .paragraph}
+➃ フォームのonSubmitでhandleUpdate()が呼び出されることを確認してください。
+:::
+
+::: {#ch06-62-par-51 .paragraph}
+➄ handleUpdate()内のaxios.put()のURLと第2引数を修正し、更新対象の商品番号と変更後の商品情報を送信してください。
+:::
+
+::: {#ch06-62-exercise-04 .step level="detail" keep-next="3"}
+**4．更新処理を実装する（REST API）**
+:::
+
+::: {#ch06-62-par-52 .paragraph}
+`ch06-api-q/server6_2.cjs`
+:::
+
+::: {#ch06-62-par-53 .paragraph}
+`app.put('/api/products/:id', ...)` の処理を編集します。
+:::
+
+::: {#ch06-62-par-54 .paragraph}
+➅ パスパラメータから商品番号を、リクエストボディから変更後の商品情報を取得してください。
+:::
+
+::: {#ch06-62-par-55 .paragraph}
+➆ 商品番号で更新対象を限定するUPDATE文を、プレースホルダーを使用して指定してください。
+:::
+
+::: {#ch06-62-par-56 .paragraph}
+➇ run()に4つの値を、プレースホルダーの順番に合わせて指定してください。
+:::
+
+::: {#ch06-62-par-57 .paragraph}
+➈ 更新件数が0件の場合の処理と、成功時にHTTP 204を返す処理を確認してください。
+:::
+
+::: {#ch06-62-exercise-05 .step level="detail" keep-next="2"}
+**5．更新後の画面遷移を実装する（React）**
+:::
+
+::: {#ch06-62-par-58 .paragraph}
+再び `ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx` を開いてください。
+:::
+
+::: {#ch06-62-par-59 .paragraph}
+➉ handleUpdate()内で、取得済みの商品番号idを使用して、更新した商品の詳細画面へ移動する処理を実装してください。
+:::
+
+::: {#ch06-62-step-14 .step keep-next="1"}
+**動作確認**
+:::
+
+::: {#ch06-62-par-60 .paragraph}
+編集したファイルを保存してください。起動中のREST APIを停止し、`ch06-api-q` の `dev:6.2` を起動してください。Reactは `ch06-basic-q` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch06-62-par-61 .paragraph}
+［6.2 更新機能の実装］の［商品一覧］から商品番号101の詳細を開き、講義サンプルと同じ操作で更新してください。編集画面に現在の商品情報が表示され、更新後の詳細画面に商品番号101・大学ノート・300円・ノート画像が表示されれば演習完了です。［商品一覧へ戻る］をクリックして、一覧にも変更内容が反映されることを確認してください。
+:::
+
+::: {#ch06-62-points .section-points}
+この節のポイント
+
+● 更新画面では、詳細検索APIから取得した商品情報を入力用stateに設定する。
+
+● axios.put()のURLで更新対象を指定し、第2引数に変更後のデータを指定する。
+
+● REST API側ではreq.paramsから更新対象、req.bodyから変更後のデータを取得する。
+
+● UPDATE文のWHERE句で更新対象を限定し、プレースホルダーの順番に合わせてrun()に値を渡す。
+
+● 更新成功時に追加で返す情報がなければHTTP 204を返し、React側は取得済みの商品番号を使用して詳細画面へ移動する。
+:::
+
+::::
+
+<!-- CODE id="ch06-62-detail-link" path="ch06-basic/src/samples/sample6_2/pages/ProductDetailPage.tsx" lines="50-53" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-route" path="ch06-basic/src/samples/sample6_2/routes/AppRoutes.tsx" lines="18-18" type="TSX" highlight="none" reason="3章で学習済みのルート定義1行全体が確認対象。" -->
+
+<!-- CODE id="ch06-62-useparams" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="14-14" type="TSX" highlight="none" reason="5.4で学習済みの1行全体を確認する。" -->
+
+<!-- CODE id="ch06-62-effect" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="38-42" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-get" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="26-26" type="TSX" highlight="none" reason="既習の詳細検索API呼び出し1行全体が確認対象。" -->
+
+<!-- CODE id="ch06-62-prefill" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="27-31" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-field" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="84-85" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-submit-form" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="80-81" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-submit-button" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="109-109" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-updated-data" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="49-53" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-put" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="62-62" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-json-request" example="true" type="JSONの記述例" highlight="none" reason="送信するJSON全体の例。" -->
+
+<!-- CODE id="ch06-62-receive" path="ch06-api/server6_2.cjs" lines="64-69" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-update" path="ch06-api/server6_2.cjs" lines="78-79" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-return" path="ch06-api/server6_2.cjs" lines="80-84" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-62-navigate" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="63-64" type="TSX" highlights="制作メタデータ参照" -->

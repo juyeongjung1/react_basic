@@ -236,6 +236,10 @@ XXXX-T-01
 6.1. 登録機能の実装
 :::
 
+::: {#contents-ch06-section-2 .contents-entry target="06:ch06-62-title"}
+6.2. 更新機能の実装
+:::
+
 ::::
 
 :::: {#page-5 .source-page}
