@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Meiryo, sans-serif" fill="#18364e" width="402" height="248" viewBox="0 0 402 248">
+  <title>AxiosのparamsとExpressのreq.queryの対応</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker></defs>
+  <rect x="1" y="1" width="400" height="72" rx="4" fill="#edf5fb" stroke="#a4b9c8"/>
+  <text x="14" y="21" font-size="14" font-weight="bold">React</text>
+  <text x="387" y="20" text-anchor="end" font-size="11">ProductListPage.tsx　22行目</text>
+  <text x="15" y="45" font-family="Courier New" font-size="14.2">params: { <tspan fill="#125984" font-weight="bold">keyword</tspan>: searchKeyword }</text>
+  <text x="16" y="64" font-size="11">searchKeywordの値は「ル」</text>
+  <path d="M201 75v16" fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1" y="94" width="400" height="50" rx="4" fill="#fff9f0" stroke="#c5b389"/>
+  <text x="14" y="112" font-size="12.5" font-weight="bold">HTTPリクエスト</text>
+  <text x="15" y="135" font-family="Courier New, Meiryo" font-size="14.2">GET /api/products?<tspan fill="#125984" font-weight="bold">keyword</tspan>=ル</text>
+  <path d="M201 146v16" fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="1" y="165" width="400" height="80" rx="4" fill="#eaf5ef" stroke="#a4beb0"/>
+  <text x="14" y="187" font-size="14" font-weight="bold">Express</text>
+  <text x="387" y="186" text-anchor="end" font-size="11">server5_3.cjs　9行目</text>
+  <text x="15" y="211" font-family="Courier New" font-size="15">req.query.<tspan fill="#125984" font-weight="bold">keyword</tspan></text>
+  <text x="16" y="233" font-size="11.5">同じ名前で値「ル」を取得</text>
+</svg>

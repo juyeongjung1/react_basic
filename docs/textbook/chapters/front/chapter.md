@@ -212,6 +212,10 @@ XXXX-T-01
 5.2. 全件検索機能の実装
 :::
 
+::: {#contents-ch05-section-3 .contents-entry target="05:ch05-53-title"}
+5.3. キーワード検索機能の実装
+:::
+
 ::::
 
 :::: {#page-5 .source-page}

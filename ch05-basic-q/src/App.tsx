@@ -1,7 +1,9 @@
 import { Navigate, NavLink, Route, Routes } from 'react-router'
 import Q5_2 from './components/Q5_2'
+import Q5_3 from './components/Q5_3'
 
 const samplePath = '/sample-5-2'
+const samplePath53 = '/sample-5-3'
 
 export default function App() {
   return (
@@ -14,11 +16,17 @@ export default function App() {
               5.2 全件検索機能の実装
             </NavLink>
           </li>
+          <li className="nav-item">
+            <NavLink to={samplePath53} className="nav-link">
+              5.3 キーワード検索機能の実装
+            </NavLink>
+          </li>
         </ul>
       </nav>
       <Routes>
         <Route path="/" element={<Navigate to={samplePath} replace />} />
         <Route path={samplePath + '/*'} element={<Q5_2 />} />
+        <Route path={samplePath53 + '/*'} element={<Q5_3 />} />
       </Routes>
     </>
   )

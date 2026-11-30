@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Meiryo, sans-serif" fill="#18364e" width="352" height="224" viewBox="0 0 352 224">
+  <title>キーワード検索のリクエストと検索結果</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker></defs>
+  <text x="6" y="18" font-size="14" font-weight="bold">検索条件を送信する</text>
+  <rect x="6" y="27" width="134" height="57" rx="4" fill="#edf5fb" stroke="#96afbe"/>
+  <text x="73" y="46" text-anchor="middle" font-size="15" font-weight="bold">React</text>
+  <rect x="21" y="53" width="46" height="22" fill="white" stroke="#cf3030" stroke-width="1.15"/>
+  <text x="30" y="69" font-size="12">ル</text>
+  <rect x="75" y="53" width="49" height="22" rx="3" fill="#185f91"/>
+  <text x="99.5" y="69" text-anchor="middle" font-size="12" fill="white">検索</text>
+  <path d="M147 55H206" fill="none" stroke="#49738d" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="213" y="27" width="133" height="57" rx="4" fill="#fff4e5" stroke="#96afbe"/>
+  <g text-anchor="middle"><text x="279.5" y="49" font-size="15" font-weight="bold">Express</text><text x="279.5" y="69" font-size="11.5">検索API</text></g>
+  <text x="176" y="102" text-anchor="middle" font-family="Courier New, Meiryo" font-size="12.5" font-weight="bold">GET /api/products?<tspan fill="#125984">keyword=ル</tspan></text>
+  <path d="M6 114H346" stroke="#cdd9e1"/>
+  <text x="6" y="134" font-size="14" font-weight="bold">検索結果を返す</text>
+  <g stroke="#96afbe"><rect x="6" y="146" width="101" height="70" rx="4" fill="#eaf5ef"/><rect x="127" y="146" width="77" height="70" rx="4" fill="#fff4e5"/><rect x="225" y="146" width="121" height="70" rx="4" fill="#edf5fb"/></g>
+  <g text-anchor="middle"><g font-size="15" font-weight="bold"><text x="56.5" y="166">SQLite</text><text x="165.5" y="166">Express</text><text x="285.5" y="166">React</text></g>
+  <g font-size="10.9"><text x="56.5" y="187">商品名に「ル」を</text><text x="56.5" y="202">含む商品</text><text x="165.5" y="193">JSON配列</text><text x="285.5" y="186">ボールペン・ファイル</text><text x="285.5" y="203" font-weight="bold">2件</text></g></g>
+  <rect x="228" y="171" width="115" height="38" fill="none" stroke="#cf3030" stroke-width="1.15"/>
+  <g fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)"><path d="M109 181h14"/><path d="M207 181h14"/></g>
+</svg>
