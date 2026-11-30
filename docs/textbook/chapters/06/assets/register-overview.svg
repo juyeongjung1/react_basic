@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="224" viewBox="0 0 352 224" font-family="Meiryo, sans-serif" fill="#18364e">
+  <title>商品登録のリクエストと登録結果の流れ</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker></defs>
+  <text x="6" y="20" font-size="15" font-weight="bold">登録データを送る</text>
+  <text x="120" y="43" font-family="Courier New" font-size="12.5" font-weight="bold" fill="#125984">POST /api/products</text>
+  <g stroke="#9bb2c0">
+    <rect x="5" y="51" width="103" height="58" rx="4" fill="#edf5fb"/>
+    <rect x="130" y="51" width="91" height="58" rx="4" fill="#fff4e5"/>
+    <rect x="247" y="51" width="99" height="58" rx="4" fill="#eaf5ef"/>
+    <rect x="5" y="150" width="103" height="67" rx="4" fill="#edf5fb"/>
+    <rect x="130" y="150" width="91" height="67" rx="4" fill="#fff4e5"/>
+    <rect x="247" y="150" width="99" height="67" rx="4" fill="#eaf5ef"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-weight="bold" font-size="15"><text x="56.5" y="70">React</text><text x="175.5" y="75">Express</text><text x="296.5" y="75">SQLite</text>
+      <text x="56.5" y="175">React</text><text x="175.5" y="175">Express</text><text x="296.5" y="175">SQLite</text></g>
+    <g font-size="11.5"><text x="56.5" y="88">商品名・単価</text><text x="56.5" y="103">商品画像</text><text x="175.5" y="95">データを受信</text>
+      <text x="296.5" y="95" font-family="Courier New" font-size="13" font-weight="bold">INSERT</text>
+      <text x="56.5" y="199">登録完了・一覧へ</text><text x="175.5" y="199">201・商品番号</text>
+      <text x="296.5" y="193">商品番号を</text><text x="296.5" y="210">自動採番</text></g>
+  </g>
+  <text x="6" y="137" font-size="15" font-weight="bold">登録結果を返す</text>
+  <g fill="none" stroke="#49738d" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M111 81h15"/><path d="M224 81h19"/><path d="M297 112v33"/><path d="M244 184h-19"/><path d="M127 184h-15"/>
+  </g>
+</svg>

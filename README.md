@@ -6,7 +6,7 @@
 
 ## 正式教材PDFを Markdown から組版する
 
-[表紙・前付の原稿](docs/textbook/chapters/front/chapter.md)、[第1章の原稿](docs/textbook/chapters/01/chapter.md)、[第2章の原稿](docs/textbook/chapters/02/chapter.md)、[第3章の原稿](docs/textbook/chapters/03/chapter.md)、[第4章の原稿](docs/textbook/chapters/04/chapter.md)、[第5章の原稿](docs/textbook/chapters/05/chapter.md) を合冊します。下記の「見本を生成する」と同じ環境を用意し、次のコマンドで `output/pdf/textbook/textbook/flow.pdf` を生成します。
+[表紙・前付の原稿](docs/textbook/chapters/front/chapter.md)、[第1章の原稿](docs/textbook/chapters/01/chapter.md)、[第2章の原稿](docs/textbook/chapters/02/chapter.md)、[第3章の原稿](docs/textbook/chapters/03/chapter.md)、[第4章の原稿](docs/textbook/chapters/04/chapter.md)、[第5章の原稿](docs/textbook/chapters/05/chapter.md)、[第6章の原稿](docs/textbook/chapters/06/chapter.md) を合冊します。下記の「見本を生成する」と同じ環境を用意し、次のコマンドで `output/pdf/textbook/textbook/flow.pdf` を生成します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection textbook --mode flow
@@ -33,6 +33,8 @@
 5.3のキーワード検索では、起動中のAPIを停止し、講義用は `ch05-api`、確認演習は `ch05-api-q` のNPMスクリプトから `dev:5.3` を起動します。対応するReactプロジェクト（`ch05-basic` または `ch05-basic-q`）で［5.3 キーワード検索機能の実装］の［商品一覧］を開いてください。
 
 5.4の詳細検索では、起動中のAPIを停止し、講義用は `ch05-api`、確認演習は `ch05-api-q` のNPMスクリプトから `dev:5.4` を起動します。対応するReactプロジェクト（`ch05-basic` または `ch05-basic-q`）で［5.4 詳細検索機能の実装］の［商品一覧］を開き、商品の［詳細］をクリックしてください。
+
+第6章の登録機能では、講義用に [ch06-api](ch06-api) と [ch06-basic](ch06-basic)、確認演習に [ch06-api-q](ch06-api-q) と [ch06-basic-q](ch06-basic-q) を使用します。Node.js 24系を使用し、各フォルダーで初回のみ `npm install` を実行してください。起動中のAPIを停止し、対象のAPIで `npm run dev:6.1`、対応するReactプロジェクトで `npm run dev` を実行します。APIはポート3000で1つずつ起動します。第6章の講義用・演習用には、商品101〜106の6件を収めた独立したDBがあり、登録した商品は使用中のプロジェクトのDBに保存されます。第5章のDBも独立しています。
 
 2.5以降の確認演習も、2.4の `onClick` と同様に、その節で学ぶ属性や式を受講者が一式記述する難易度を基本とします。画面構成や学習対象外の処理は実装済みとし、編集箇所は直前の番号付きコメントで示します。「➀ 確認」「➁ 実装」のように区別し、使う値や操作を「～してください」の形で示します。配布時点で起動できる形にします。教材には、対象ファイルを開いて番号付きコメントに沿って進める手順と、動作確認の方法を記載します。
 

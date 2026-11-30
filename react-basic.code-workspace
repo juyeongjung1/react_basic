@@ -35,6 +35,18 @@
 		},
 		{
 			"path": "ch05-basic-q"
+		},
+		{
+			"path": "ch06-api"
+		},
+		{
+			"path": "ch06-basic"
+		},
+		{
+			"path": "ch06-api-q"
+		},
+		{
+			"path": "ch06-basic-q"
 		}
 	],
 	"settings": {

@@ -224,6 +224,18 @@ XXXX-T-01
 章のまとめ
 :::
 
+::: {#contents-ch06 .contents-entry target="06"}
+第6章 REST API連携による登録・更新・削除機能の実装
+:::
+
+::: {#contents-ch06-overview .contents-entry target="06:ch06-overview-title"}
+章の概要
+:::
+
+::: {#contents-ch06-section-1 .contents-entry target="06:ch06-61-title"}
+6.1. 登録機能の実装
+:::
+
 ::::
 
 :::: {#page-5 .source-page}
@@ -314,11 +326,9 @@ XXXX-T-01
 
 第5章　REST API連携による検索機能の実装
 
-第6章　データの登録
+第6章　REST API連携による登録・更新・削除機能の実装
 
-第7章　データの更新・削除
-
-【オプション】第8章　ログイン認証
+【オプション】第7章　ログイン認証
 :::
 
 ::: {#front-overview .paragraph}

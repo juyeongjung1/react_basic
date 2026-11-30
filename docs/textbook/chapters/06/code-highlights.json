@@ -1,0 +1,84 @@
+{
+  "ch06-61-submit-form": [
+    {
+      "text": "onSubmit={handleRegister}",
+      "line": 48
+    }
+  ],
+  "ch06-61-submit-button": [
+    {
+      "text": "type=\"submit\"",
+      "line": 76
+    }
+  ],
+  "ch06-61-prevent-default": [
+    {
+      "text": "event: FormEvent<HTMLFormElement>",
+      "line": 13
+    },
+    {
+      "text": "event.preventDefault()",
+      "line": 14
+    }
+  ],
+  "ch06-61-data": [
+    {
+      "text": "Number(price)",
+      "line": 19
+    }
+  ],
+  "ch06-61-post": [
+    {
+      "text": "axios.post",
+      "line": 30
+    },
+    {
+      "text": "newProduct",
+      "line": 31
+    }
+  ],
+  "ch06-61-receive": [
+    {
+      "text": "app.post",
+      "line": 42
+    },
+    {
+      "text": "req.body?.name",
+      "line": 44
+    },
+    {
+      "text": "req.body?.price",
+      "line": 45
+    },
+    {
+      "text": "req.body?.imagePath",
+      "line": 46
+    }
+  ],
+  "ch06-61-insert": [
+    {
+      "text": "(name, price, imagePath) VALUES (?, ?, ?)",
+      "line": 55
+    },
+    {
+      "text": ".run(name, price, imagePath)",
+      "line": 56
+    }
+  ],
+  "ch06-61-return": [
+    {
+      "text": "status(201)",
+      "line": 57
+    },
+    {
+      "text": "result.lastInsertRowid",
+      "line": 57
+    }
+  ],
+  "ch06-61-navigate": [
+    {
+      "text": "response.data.id",
+      "line": 33
+    }
+  ]
+}
