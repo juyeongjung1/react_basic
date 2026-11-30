@@ -28,14 +28,26 @@
   ],
   "ch05-52-api-full": [
     {
-      "text": "app.get('/api/products', (req, res) => {\n  try {\n    const sql = 'SELECT * FROM products ORDER BY id'\n    const rows = db.prepare(sql).all()\n    res.json(rows)\n  } catch (error) {\n    console.error(error)\n    res.status(500).json({ message: 'データベースの処理に失敗しました。' })\n  }\n})",
-      "line": 7,
+      "text": "app.get('/api/products', (req, res) => {",
+      "line": 7
+    },
+    {
+      "text": "const sql = 'SELECT * FROM products ORDER BY id'\n    const rows = db.prepare(sql).all()",
+      "line": 9,
       "block": true
+    },
+    {
+      "text": "res.json(rows)",
+      "line": 11
     }
   ],
   "ch05-52-select": [
     {
-      "text": "db.prepare(sql).all()",
+      "text": "rows",
+      "line": 10
+    },
+    {
+      "text": ".all()",
       "line": 10
     }
   ],
@@ -58,6 +70,18 @@
     {
       "text": "loadProducts()",
       "line": 28
+    }
+  ],
+  "ch05-52-route": [
+    {
+      "text": "req, res",
+      "line": 7
+    }
+  ],
+  "ch05-52-json": [
+    {
+      "text": "res.json(rows)",
+      "line": 11
     }
   ]
 }

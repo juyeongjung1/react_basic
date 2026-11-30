@@ -127,36 +127,46 @@ npm install
 :::
 
 ::: {#ch05-51-par-06 .paragraph}
-このコマンドを実行すると、APIの作成に必要なExpressがインストールされます。
+このコマンドを実行すると、APIの作成に必要なExpressと、開発中のサーバーを自動的に再起動するためのnodemonがインストールされます。
 :::
 
-::: {#ch05-51-project-reference .training-note}
+::: {#ch05-51-project-reference .training-note breakable="true"}
 【参考】REST API用のプロジェクトを作成する
 
 新しくREST APIを作成する場合は、API用のフォルダーを用意し、そのフォルダーのターミナルで、次のコマンドを実行します。
 
-``` {#ch05-51-npm-init .powershell code-label="コンソールの記述例" example="true"}
+~~~{#ch05-51-npm-init .powershell code-label="コンソールの記述例" example="true"}
 npm init -y
-```
+~~~
 
 npm initは、Node.jsプロジェクトの設定ファイルであるpackage.jsonを作成するためのコマンドです。`-y` を指定すると、質問に回答せずに初期設定で作成できます。
 
 続いて、Expressをインストールします。
 
-``` {#ch05-51-express-install .powershell code-label="コンソールの記述例" example="true"}
+~~~{#ch05-51-express-install .powershell code-label="コンソールの記述例" example="true"}
 npm install express
-```
+~~~
+
+次に、開発用のツールであるnodemonをインストールします。
+
+~~~{#ch05-51-nodemon-install .powershell code-label="コンソールの記述例" example="true"}
+npm install -D nodemon
+~~~
+
+**nodemon（ノードモン）** は、Node.jsのプログラムを実行し、ソースコードの変更を検知するとプログラムを自動的に再起動するツールです。`-D` を指定することで、開発時に使用するライブラリとしてpackage.jsonのdevDependenciesに登録されます。
 
 APIを起動するため、package.jsonのscriptsに次の設定を追加します。
 
-``` {#ch05-51-scripts .json code-label="JSONの記述例" example="true"}
+~~~{#ch05-51-scripts .json code-label="JSONの記述例" example="true"}
 "scripts": {
   "start": "node server.cjs",
-  "dev": "node --watch server.cjs"
+  "dev": "nodemon --ext cjs server.cjs"
 }
-```
+~~~
 
-`npm start` でserver.cjsを実行できます。また、`npm run dev` で起動すると、ソースコードを保存した際にNode.jsがプログラムを自動的に再起動します。
+`dev` は、nodemonを使用してserver.cjsを実行するための設定です。`--ext cjs` は、拡張子が.cjsのファイルの変更を監視するために指定しています。
+
+第1章では、VS CodeのNPMスクリプトを使用して、Reactの開発サーバーを起動しました。REST APIも同様に、package.jsonのscriptsに起動用の設定を用意しておくことで、**NPMスクリプトからマウス操作で起動できるようになります。**
 
 なお、今回配布しているプロジェクトには、上記の設定と初期データを登録済みのデータベースが用意されています。研修中に新しくプロジェクトを作成する必要はありません。
 :::
@@ -192,10 +202,16 @@ SQLiteのデータベースをVS Codeから操作するために、次の2つの
 VS Codeの拡張機能の画面から、それぞれの拡張機能を検索してインストールしてください。既にインストールされている場合は、この作業は不要です。
 :::
 
-![SQLiteとSQLite3 Editorをインストールする](assets/extensions.png){#ch05-51-figure-extensions}
+![SQLite（alexcvzz）のインストール状態を確認する](assets/extensions.png){#ch05-51-figure-extensions}
 
 ::: {#ch05-51-figure-extensions-caption .paragraph}
-SQLiteとSQLite3 Editorをインストールする
+SQLite（alexcvzz）のインストール状態を確認する
+:::
+
+![SQLite3 Editor（yy0931）のインストール状態を確認する](assets/sqlite3-editor-extension.png){#ch05-51-figure-editor-extension}
+
+::: {#ch05-51-figure-editor-extension-caption .paragraph}
+SQLite3 Editor（yy0931）のインストール状態を確認する
 :::
 
 ::: {#ch05-51-view-database .step keep-next="1"}
@@ -229,15 +245,19 @@ SQLite3 Editorでproductsテーブルの内容を確認する
 **1．データベースファイルを作成する**
 :::
 
-API用のプロジェクトに `db` フォルダーを作成し、その中に `products.db` という空のファイルを作成します。
+API用のプロジェクトに `db` フォルダーを作成し、その中に `products.db` という空のファイルを作成します。今回の配布サンプルと同じ構成で作成する場合、データベースのファイルパスは `ch05-api/db/products.db` となります。
 
-※ 既にデータベースファイルが存在する場合は、同じファイルを作成し直さないでください。新しく作成する場合は、別の作業用フォルダーを使用します。
+※ 本研修の配布プロジェクトには、既に商品情報を登録したデータベースが用意されています。配布済みのファイルを作成し直したり、次のSQL文を再実行したりする必要はありません。新しくデータベースを作成する場合は、データの入っていない新規ファイルを使用してください。
 
 ::: {#ch05-51-reference-step-2 .step}
 **2．SQL文を実行するデータベースを指定する**
 :::
 
-［Ctrl］＋［Shift］＋［P］キーを押してコマンドパレットを開き、［SQLite: Open Database］を選択します。作成した `products.db` を選択してください。
+［Ctrl］＋［Shift］＋［P］キーを押してコマンドパレットを開き、［SQLite: Open Database］を選択します。`products.db` を検索し、作成したデータベースファイルを選択してください。次の図では、配布サンプルと同じ `ch05-api/db/products.db` を選択しています。
+
+::: {#ch05-51-figure-open-command .note-figure}
+![SQLite: Open Databaseを選択する](assets/open-command.png)
+:::
 
 ::: {#ch05-51-figure-open-db .note-figure}
 ![SQL文の実行先となるデータベースを開く](assets/open-db.png)
@@ -281,6 +301,10 @@ INSERT INTO products (id, name, price, imagePath) VALUES
 作成した `products.sql` をVS Codeで開きます。コマンドパレットから［SQLite: Use Database］を選択し、手順2で開いたデータベースを指定します。
 
 SQLファイルを開いた状態でコマンドパレットから［SQLite: Run Query］を選択し、記述したSQL文を実行します。これにより、productsテーブルの作成と6件の商品データの登録が行われます。
+
+::: {#ch05-51-figure-use-db .note-figure}
+![SQLite: Use Databaseで実行先を指定する](assets/use-db.png)
+:::
 
 ::: {#ch05-51-figure-run-query .note-figure}
 ![SQL文を実行してテーブルと初期データを作成する](assets/run-query.png)
@@ -413,6 +437,8 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 
 <!-- CODE id="ch05-51-express-install" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->
 
+<!-- CODE id="ch05-51-nodemon-install" example="true" highlight="none" reason="コマンド全体が操作対象" -->
+
 <!-- CODE id="ch05-51-scripts" type="JSONの記述例" example="true" highlight="none" reason="scripts内の追加項目全体が説明対象。通常の新規プロジェクトでの記述例であり、配布版のpackage.json全体ではない。" -->
 
 <!-- CODE id="ch05-51-create-table" path="ch05-api/db/products.sql" lines="1-6" type="SQL" highlight="none" reason="テーブル定義全体が説明対象" -->
@@ -434,7 +460,7 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 ::: {#ch05-52-slide .slide layout="illustration"}
 全件検索機能の実装
 
-![全件検索機能の実装](assets/products-overview.png)
+![全件検索機能の実装](assets/products-overview.svg)
 :::
 
 ::: {#ch05-52-heading-01 .heading level="minor"}
@@ -462,7 +488,7 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 :::
 
 ::: {#ch05-52-par-04 .paragraph}
-通常は、前節で準備したserver.cjsに検索処理を追加します。本研修では節ごとのサンプルを確認できるように、5.2用のファイルを用意しています。
+通常は、前節で準備したserver.cjsに検索処理を追加します。本研修では、節ごとの完成サンプルを残し、必要なAPIを選んで起動できるように、5.2用のファイル `server5_2.cjs` を用意しています。
 :::
 
 ::: {#ch05-52-par-05 .paragraph}
@@ -496,7 +522,23 @@ app.listen(3000, '127.0.0.1', (error) => {
 :::
 
 ::: {#ch05-52-par-06 .paragraph}
-前節のサーバーの基本コードに、7～16行目の処理を追加しています。
+前節のサーバーの基本コードに、7～16行目の処理を追加しています。全件検索のREST APIを実装するうえで、特に重要なのは、次の3つの処理です。
+:::
+
+::: {#ch05-52-par-06-2 .paragraph}
+1．GETリクエストを受け付ける。（7行目）
+:::
+
+::: {#ch05-52-par-06-3 .paragraph}
+2．SQL文を実行し、複数件の検索結果を配列として取得する。（9～10行目）
+:::
+
+::: {#ch05-52-par-06-4 .paragraph}
+3．取得した検索結果をJSON形式でクライアントに返す。（11行目）
+:::
+
+::: {#ch05-52-par-06-5 .paragraph}
+それぞれの処理について確認しましょう。
 :::
 
 ::: {#ch05-52-heading-04 .heading level="minor"}
@@ -518,22 +560,26 @@ app.get()は、指定したURLのパスへのGETリクエストを受け付け�
 :::
 
 ::: {#ch05-52-par-08 .paragraph}
-第1引数にリクエスト先のURLのパス、第2引数にリクエストを受け取ったときに実行する関数を指定します。
+第1引数には、リクエストを受け付けるURLのパスを指定します。第2引数には、そのURLにGETリクエストが送信されたときに実行する関数を指定します。
 :::
 
-::: {#ch05-52-table-1 .table column-widths="35 65"}
-| 記述 | 役割 |
-|---|---|
-| `'/api/products'` | GETリクエストを受け付けるURLのパス。 |
-| `(req, res) => { ... }` | リクエストを受け付けたときに実行する関数。 |
+::: {#ch05-52-objects .paragraph}
+ここで、アロー関数の引数である **reqとres** に注目してください。Expressはリクエストを受け付けたときに、この関数を呼び出し、リクエストとレスポンスを扱うためのオブジェクトを渡します。
+:::
+
+::: {#ch05-52-table-1 .table column-widths="24 31 45"}
+| 引数 | 意味 | 役割 |
+|---|---|---|
+| req（request） | リクエストオブジェクト | クライアントから送られた情報を取得する。 |
+| res（response） | レスポンスオブジェクト | 処理結果をクライアントへ返すために使用する。 |
 :::
 
 ::: {#ch05-52-par-09 .paragraph}
-第2引数に指定する関数の引数reqにはリクエストの情報が、resにはレスポンスを返すためのオブジェクトが渡されます。reqは検索条件などを取得するときに使用し、resは処理結果をクライアントへ返すときに使用します。
+例えば、商品名などの検索条件が送られてきた場合は、reqからその値を取得します。一方、データベースを検索して得られた結果を返すときは、resを使用します。
 :::
 
 ::: {#ch05-52-par-10 .paragraph}
-今回の全件検索では、検索条件がないためreqから値を取り出す処理は記述していません。
+今回の全件検索では、検索条件を指定しないため、reqから値を取り出す処理は記述していません。
 :::
 
 ::: {#ch05-52-heading-06 .step keep-next="1"}
@@ -556,38 +602,67 @@ app.get()は、指定したURLのパスへのGETリクエストを受け付け�
 :::
 
 ::: {#ch05-52-table-2 .table column-widths="35 65"}
-| メソッド | 役割 |
+| 記述 | 役割 |
 |---|---|
 | `db.prepare(sql)` | 実行するSQL文を準備する。 |
-| `.all()` | 準備したSQL文を実行し、すべての検索結果を配列として取得する。 |
+| `.all()` | SQL文を実行し、取得したすべての行を配列として返す。 |
 :::
 
 ::: {#ch05-52-par-13 .paragraph}
-検索結果の1行が1つのオブジェクトとなり、複数行の検索結果が配列に格納されます。該当するデータが1件もない場合は、空配列が返されます。
+**複数件の検索結果を取得する可能性がある場合は、all()を使用します。** 全件検索だけでなく、次の5.3節で学習するキーワード検索も、条件に該当する商品が複数件存在する可能性があるため、all()を使用します。
 :::
 
-![SQLの検索結果をオブジェクトの配列として受け取る](assets/products-query.svg){#ch05-52-figure-1}
+::: {#ch05-52-par-13-2 .paragraph}
+ここで重要なのは、実際に取得できた件数ではなく、検索結果として複数件が返される可能性があるかどうかです。all()は、検索結果が1件だけの場合でも、その1件を含む配列を返します。検索結果が0件の場合は空配列を返します。
+:::
 
-::: {#ch05-52-figure-1-caption .paragraph}
-SQLの検索結果をオブジェクトの配列として受け取る
+::: {#ch05-52-par-13-3 .paragraph}
+10行目の `rows` は、データベースから取得した検索結果を受け取るための定数です。検索結果の1行が1つのJavaScriptオブジェクトとなり、列名がプロパティ名になります。今回の場合は、6件の商品オブジェクトが格納された配列がrowsに代入されます。
+:::
+
+::: {#ch05-52-par-13-4 .paragraph}
+なお、商品番号で特定の商品1件を検索する場合は、get()を使用する方法があります。get()については、5.4節で学習します。
 :::
 
 ::: {#ch05-52-heading-07 .step keep-next="1"}
 **③ 検索結果をJSON形式で返す**
 :::
 
-::: {#ch05-52-json .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="11"}
+::: {#ch05-52-json .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="10"}
 ```javascript
+    const rows = db.prepare(sql).all()
     res.json(rows)
 ```
 :::
 
 ::: {#ch05-52-par-14 .paragraph}
-res.json()は、引数に指定したデータをJSON形式でクライアントへ返すためのExpressのメソッドです。
+SQL文を実行しただけでは、検索結果はまだReact側に送信されていません。10行目でデータベースから取得した商品情報は、REST API側のrowsに格納されている状態です。
 :::
 
 ::: {#ch05-52-par-15 .paragraph}
-今回は、検索結果が格納されているrowsを指定しています。そのため、React側には複数の商品情報がJSONの配列として返されます。
+そこで、11行目の **res.json(rows)** を使用します。res.json()は、引数に指定したデータをJSON形式に変換し、HTTPレスポンスとしてクライアントに返すためのExpressのメソッドです。
+:::
+
+::: {#ch05-52-par-15-2 .paragraph}
+つまり、データベースから取得した検索結果をクライアントへ返すには、次の2つの処理が必要です。
+:::
+
+::: {#ch05-52-par-15-3 .paragraph}
+1．all()でSQL文を実行し、検索結果の配列をrowsに格納する。
+:::
+
+::: {#ch05-52-par-15-4 .paragraph}
+2．res.json(rows)でその配列をJSON形式に変換し、React側に返す。
+:::
+
+::: {#ch05-52-par-15-5 .paragraph}
+**rowsは検索結果を格納する定数、resはその結果をクライアントに返すためのオブジェクト** です。両者を混同しないようにしましょう。
+:::
+
+![データベースから取得した検索結果をJSON形式でReactに返す](assets/products-query.svg){#ch05-52-figure-1}
+
+::: {#ch05-52-figure-1-caption .paragraph}
+データベースから取得した検索結果をJSON形式でReactに返す
 :::
 
 ::: {#ch05-52-heading-08 .step keep-next="1"}
@@ -632,21 +707,35 @@ React側では、第4章で学習したtryとcatchによる通信エラーへの
 :::
 
 ::: {#ch05-52-par-21 .paragraph}
-1．第4章のREST APIが起動している場合は、`ch04-api` のターミナルで［Ctrl］＋［C］キーを押して停止してください。
+1．第4章のREST APIが起動している場合は、そのAPIを起動したターミナルを選択し、［ターミナルの強制終了］（ごみ箱のアイコン）をクリックして停止してください。第4章と第5章のAPIは同じポート番号3000を使用するため、同時に起動することはできません。
 :::
 
 ::: {#ch05-52-par-22 .paragraph}
-2．`ch05-api` のターミナルで、前節のデータベースの準備が完了していることを確認し、次のコマンドを実行してください。
+2．第1章1.5節と同様に、VS Codeのエクスプローラーにある［NPMスクリプト］を開いてください。表示されていない場合は、エクスプローラーの［…］メニューから［NPMスクリプト］を選択します。
 :::
 
-::: {#ch05-52-start .code code-label="コンソールの記述例" example="true"}
-```powershell
-npm run dev:5.2
+::: {#ch05-52-npm-instruction .paragraph}
+`ch05-api` のpackage.jsonを展開すると、起動用のスクリプトが表示されます。今回は、5.2のREST APIを起動するため、**dev:5.2の右側にある［▷］（実行ボタン）をクリックしてください。**
+:::
+
+![NPMスクリプトから5.2のREST APIを起動する](assets/npm-api-run.png){#ch05-52-figure-npm-run}
+
+::: {#ch05-52-figure-npm-run-caption .paragraph}
+NPMスクリプトから5.2のREST APIを起動する
+:::
+
+::: {#ch05-52-npm-started .paragraph}
+正常に起動すると、画面下部のターミナルに次の起動メッセージが表示されます。
+:::
+
+::: {#ch05-52-api-start-message .code code-label="コンソールの表示例" example="true"}
+```text
+REST API: http://127.0.0.1:3000
 ```
 :::
 
-::: {#ch05-52-par-23 .paragraph}
-※ 本研修では、5.2のAPIを起動するためのdev:5.2スクリプトを用意しています。
+::: {#ch05-52-npm-restart .paragraph}
+nodemonを使用しているため、APIのソースコードを変更して保存すると、サーバーが自動的に再起動します。
 :::
 
 ::: {#ch05-52-par-24 .paragraph}
@@ -658,13 +747,27 @@ npm run dev:5.2
 :::
 
 ::: {#ch05-52-par-26 .paragraph}
-データベースから取得した6件の商品情報がJSON形式で表示されれば、検索APIの実装は完了です。
+データベースから取得した6件の商品情報がJSON形式で表示されれば、検索APIは正常に動作しています。
 :::
 
 ![データベースから取得した商品情報がJSON形式で返される](assets/products-json.png){#ch05-52-figure-2}
 
 ::: {#ch05-52-figure-2-caption .paragraph}
 データベースから取得した商品情報がJSON形式で返される
+:::
+
+::: {#ch05-52-switch .step keep-next="1"}
+**REST APIの切り替え**
+:::
+
+::: {#ch05-52-switch-instruction .paragraph}
+ほかのサンプルや確認演習のREST APIを起動する場合は、現在起動しているREST APIのターミナルを選択し、［ターミナルの強制終了］（ごみ箱のアイコン）をクリックしてください。その後、NPMスクリプトから使用するAPIを選択して起動します。
+:::
+
+![起動中のREST APIを停止する](assets/npm-api-stop.png){#ch05-52-figure-npm-stop}
+
+::: {#ch05-52-figure-npm-stop-caption .paragraph}
+起動中のREST APIを停止する
 :::
 
 ::: {#ch05-52-heading-10 .heading level="minor"}
@@ -718,7 +821,19 @@ export default function ProductListPage() {
 :::
 
 ::: {#ch05-52-par-30 .paragraph}
-商品情報を取得する関数loadProducts()を定義し、useEffect()から呼び出しています。取得した商品データの配列はproductsのstateに格納されます。通信に失敗した場合はerrorMessageのstateを更新します。これらの処理は、第4章で学習した方法と同じです。
+商品情報を取得する関数loadProducts()を定義し、useEffect()から呼び出しています。
+:::
+
+::: {#ch05-52-par-30-2 .paragraph}
+19行目のaxios.get()によってGETリクエストを送信すると、REST API側で先ほど確認した検索処理が実行されます。REST APIが `res.json(rows)` で返した商品データは、React側でAxiosの `response.data` から取得できます。
+:::
+
+::: {#ch05-52-par-30-3 .paragraph}
+20行目の `setProducts(response.data)` で取得した商品データの配列をstateに格納します。その結果、商品一覧が更新されます。
+:::
+
+::: {#ch05-52-par-30-4 .paragraph}
+通信に失敗した場合はerrorMessageのstateを更新します。通信処理やエラーへの対応は、第4章で学習した方法と同じです。
 :::
 
 ::: {#ch05-52-par-31 .paragraph}
@@ -750,7 +865,7 @@ export default function ProductListPage() {
 :::
 
 ::: {#ch05-52-par-33 .paragraph}
-1．`ch05-api` のREST APIを起動したまま、`ch05-basic` フォルダーで初回のみnpm installを実行し、開発サーバーを起動してください。
+1．`ch05-api` のREST API（dev:5.2）を起動したまま、`ch05-basic` フォルダーで初回のみnpm installを実行してください。NPMスクリプトから `ch05-basic` のdevを実行し、Reactの開発サーバーを起動してください。
 :::
 
 ::: {#ch05-52-par-34 .paragraph}
@@ -790,7 +905,7 @@ DatabaseSyncでは、SQLの実行中にサーバーのほかの処理が待た�
 :::
 
 ::: {#ch05-52-par-38 .paragraph}
-REST APIの基本構成、データベースの初期化用ファイル、商品一覧画面の基本構成は、あらかじめ用意されています。
+REST APIの基本構成、商品情報を登録済みのデータベース、商品一覧画面の基本構成は、あらかじめ用意されています。
 :::
 
 ::: {#ch05-52-heading-13 .step keep-next="1"}
@@ -798,7 +913,7 @@ REST APIの基本構成、データベースの初期化用ファイル、商品
 :::
 
 ::: {#ch05-52-par-39 .paragraph}
-1．`ch05-api` のREST APIを停止してください。
+1．講義用の `ch05-api` のREST APIを停止してください。起動したターミナルを選択し、［ターミナルの強制終了］をクリックします。
 :::
 
 ::: {#ch05-52-par-40 .paragraph}
@@ -810,13 +925,7 @@ REST APIの基本構成、データベースの初期化用ファイル、商品
 :::
 
 ::: {#ch05-52-par-42 .paragraph}
-4．編集したファイルを保存してください。`ch05-api-q` フォルダーの `db/products.db` が用意されていることを確認します。`ch05-api-q` のターミナルで初回のみnpm installを実行し、次のコマンドで演習用REST APIを起動してください。
-:::
-
-::: {#ch05-52-q-start .code code-label="コンソールの記述例" example="true"}
-```powershell
-npm run dev:5.2
-```
+4．編集したファイルを保存してください。`ch05-api-q/db/products.db` が用意されていることを確認し、初回のみ `ch05-api-q` フォルダーでnpm installを実行してください。VS CodeのNPMスクリプトから、**ch05-api-qのdev:5.2** を実行し、演習用のREST APIを起動してください。
 :::
 
 ::: {#ch05-52-heading-14 .step keep-next="1"}
@@ -832,7 +941,7 @@ npm run dev:5.2
 :::
 
 ::: {#ch05-52-par-45 .paragraph}
-7．編集したファイルを保存し、`ch05-basic-q` の開発サーバーを起動してください。初回のみnpm installを実行してください。
+7．編集したファイルを保存してください。`ch05-basic-q` フォルダーで初回のみnpm installを実行し、NPMスクリプトから `ch05-basic-q` のdevを実行してください。
 :::
 
 ::: {#ch05-52-heading-15 .heading level="minor"}
@@ -866,29 +975,28 @@ REST APIを利用して6件の商品情報を一覧表示できることを確�
 
 ● app.get()を使用すると、指定したURLのパスへのGETリクエストを受け付けられる。
 
-● db.prepare(sql).all()を使用すると、SQL文を実行し、すべての検索結果を配列として取得できる。
+● 複数件の検索結果を取得する可能性がある場合は、all()を使用する。検索結果は、0件または1件の場合も配列として返される。
 
-● res.json()を使用すると、検索結果をJSON形式で返すことができる。
+● データベースから取得した検索結果はrowsなどの定数に格納し、res.json()を使用してJSON形式でクライアントへ返す。
 
-● React側では、第4章で学習した通信処理を使用し、データベースから取得した商品情報を画面に表示できる。
+● React側では、Axiosのresponse.dataから商品データを取得し、stateを更新することで、商品一覧を表示できる。
 :::
 
 ::::
 
 <!-- CODE id="ch05-52-api-full" path="ch05-api/server5_2.cjs" lines="1-21" type="JavaScript" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch05-52-route" path="ch05-api/server5_2.cjs" lines="7" type="JavaScript" highlight="none" reason="掲載したリクエスト受け付けの定義全体が説明対象" -->
+<!-- CODE id="ch05-52-route" path="ch05-api/server5_2.cjs" lines="7" type="JavaScript" highlight="req, resのみ（制作メタデータ参照）" -->
 
 <!-- CODE id="ch05-52-select" path="ch05-api/server5_2.cjs" lines="9-10" type="JavaScript" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch05-52-json" path="ch05-api/server5_2.cjs" lines="11" type="JavaScript" highlight="none" reason="1行全体が説明対象" -->
+<!-- CODE id="ch05-52-json" path="ch05-api/server5_2.cjs" lines="10-11" type="JavaScript" highlight="11行目のres.json(rows)を赤枠" -->
 
 <!-- CODE id="ch05-52-catch" path="ch05-api/server5_2.cjs" lines="8-15" type="JavaScript" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch05-52-start" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->
+
+<!-- CODE id="ch05-52-api-start-message" type="コンソールの表示例" example="true" highlight="none" reason="1行全体が確認対象" -->
 
 <!-- CODE id="ch05-52-react-logic" path="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" lines="1-29" type="TSX" highlights="制作メタデータ参照" -->
 
 <!-- CODE id="ch05-52-react-cards" path="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" lines="40-50" type="TSX" highlight="none" reason="第3章で学習済みの参照用コード。今回の学習対象は取得元の変更であり、既存のProps・mapの構文を強調しない" -->
-
-<!-- CODE id="ch05-52-q-start" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->

@@ -277,12 +277,13 @@
   }
 ]
 #let compact-illustration(id, path, width, height, caption-id, caption, number, highlights: (), file-path: none) = block(
-  width: 100%, breakable: false, inset: (left: 31.04pt), above: 8pt, below: 12pt)[
+  width: 100%, breakable: false, above: 8pt, below: 12pt)[
   #mark("instruction-" + id, "start")
   #layout(size => {
     let caption-text = text(font: "MS PMincho", size: 9.5pt, caption)
-    let frame-width = calc.min(size.width, calc.max(width * 1pt, measure(caption-text).width) + 12pt)
-    block(width: frame-width, inset: 6pt, fill: white,
+    let indent = calc.min(31.04pt, calc.max(0pt, size.width - width * 1pt - 12pt))
+    let frame-width = calc.min(size.width - indent, calc.max(width * 1pt, measure(caption-text).width) + 12pt)
+    pad(left: indent, block(width: frame-width, inset: 6pt, fill: white,
       stroke: 0.65pt + rgb("9AAEBF"), radius: 3pt, above: 0pt, below: 0pt)[
       #mark("figure-frame-" + id, "start")
       #if file-path != none {
@@ -306,7 +307,7 @@
         #mark(caption-id, "start")#caption-text#mark(caption-id, "end")
       ]
       #mark("figure-frame-" + id, "end")
-    ]
+    ])
   })
   #mark("instruction-" + id, "end")
 ]

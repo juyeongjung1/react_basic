@@ -26,9 +26,9 @@
 
 第4章では [練習用REST API](ch04-api)、[完成サンプル](ch04-basic)、[確認演習の穴埋め版](ch04-basic-q) を使用します。最初に `ch04-api` で `npm install` と `npm start` を実行します。APIを起動したまま、別のターミナルで使うReactプロジェクトを開き、`npm install` と `npm run dev` を実行してください。
 
-第5章ではNode.js 24系を使用します。講義用の [ch05-api](ch05-api) と演習用の [ch05-api-q](ch05-api-q) には、それぞれ商品6件を登録した `db/products.db` が同梱されています。VS CodeのSQLite3 Editorで開くと内容を確認できます。基本サーバーを起動する際は、第4章のAPIを停止し、`ch05-api` で初回のみ `npm install` を実行してから、`npm start` または `npm run dev` を実行します。
+第5章ではNode.js 24系を使用します。講義用の [ch05-api](ch05-api) と演習用の [ch05-api-q](ch05-api-q) には、それぞれ商品6件を登録した `db/products.db` が同梱されています。VS CodeのSQLite3 Editorで開くと内容を確認できます。各プロジェクトのフォルダーで、初回のみ `npm install` を実行します。
 
-5.2の講義では [ch05-api](ch05-api) と [ch05-basic](ch05-basic)、確認演習では [ch05-api-q](ch05-api-q) と [ch05-basic-q](ch05-basic-q) を使用します。使うAPI側で `npm install` を初回に実行し、`npm run dev:5.2` で起動します。第4章のAPIやもう一方のAPIは停止しておきます。React側では `npm install` と `npm run dev` を実行し、［5.2 全件検索機能の実装］の［商品一覧］を開きます。
+5.2の講義では [ch05-api](ch05-api) と [ch05-basic](ch05-basic)、確認演習では [ch05-api-q](ch05-api-q) と [ch05-basic-q](ch05-basic-q) を使用します。第4章のAPIを停止し、VS Codeのエクスプローラーで［NPMスクリプト］を開いてください。使用するAPIの `dev:5.2` の実行ボタンをクリックし、続いて対応するReactプロジェクトの `dev` を実行します。［5.2 全件検索機能の実装］の［商品一覧］を開いてください。講義と演習を切り替えるときは、実行中のAPIのターミナルで［ターミナルの強制終了］をクリックしてから次のAPIを起動します。
 
 2.5以降の確認演習も、2.4の `onClick` と同様に、その節で学ぶ属性や式を受講者が一式記述する難易度を基本とします。画面構成や学習対象外の処理は実装済みとし、編集箇所は直前の番号付きコメントで示します。「➀ 確認」「➁ 実装」のように区別し、使う値や操作を「～してください」の形で示します。配布時点で起動できる形にします。教材には、対象ファイルを開いて番号付きコメントに沿って進める手順と、動作確認の方法を記載します。
 

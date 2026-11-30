@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="224" viewBox="0 0 352 224" font-family="Meiryo, sans-serif" fill="#18364e">
+  <title>全件検索のリクエストと検索結果の流れ</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker></defs>
+  <text x="6" y="19" font-size="14" font-weight="bold">リクエストの流れ</text>
+  <g stroke="#96afbe"><rect x="6" y="32" width="96" height="47" rx="4" fill="#edf5fb"/><rect x="249" y="32" width="96" height="47" rx="4" fill="#fff4e5"/></g>
+  <g text-anchor="middle"><g font-weight="bold" font-size="15"><text x="54" y="52">React</text><text x="297" y="52">Express</text></g><g font-size="11.5"><text x="54" y="69">商品一覧画面</text><text x="297" y="69">検索API</text></g></g>
+  <text x="175" y="47" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="12.4">GET /api/products</text>
+  <path d="M116 61H235" marker-end="url(#arrow)" fill="none" stroke="#49738d" stroke-width="1.7"/>
+  <path d="M6 92H345" stroke="#cdd9e1"/>
+  <text x="6" y="114" font-size="14" font-weight="bold">検索結果の流れ</text>
+  <g stroke="#96afbe"><rect x="6" y="128" width="98" height="50" rx="4" fill="#eaf5ef"/><rect x="120" y="128" width="119" height="50" rx="4" fill="#fff4e5"/><rect x="256" y="128" width="89" height="50" rx="4" fill="#edf5fb"/></g>
+  <g text-anchor="middle"><g font-weight="bold" font-size="15"><text x="55" y="148">SQLite</text><text x="179.5" y="148">Express</text><text x="300.5" y="148">React</text></g><g font-size="10.6"><text x="55" y="167">productsテーブル</text><text x="179.5" y="167">JSONに変換して返す</text><text x="300.5" y="167">商品一覧6件</text></g></g>
+  <g fill="none" stroke="#49738d" stroke-width="1.7" marker-end="url(#arrow)"><path d="M106 153h11"/><path d="M242 153h11"/></g>
+  <rect x="6" y="191" width="339" height="28" rx="3" fill="#eaf1f6"/>
+  <text x="175.5" y="210" text-anchor="middle" font-size="12.5" font-weight="bold">データベースから取得した商品情報を一覧表示する</text>
+</svg>
