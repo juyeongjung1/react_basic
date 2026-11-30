@@ -1,21 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" font-family="Meiryo, sans-serif" fill="#18364e" width="400" height="260" viewBox="0 0 400 260">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="219" viewBox="0 0 400 219" font-family="Meiryo, sans-serif" fill="#18364e">
   <title>プレースホルダーと検索条件の対応</title>
   <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#49738d"/></marker></defs>
-  <rect x="1" y="1" width="398" height="54" rx="4" fill="#edf5fb" stroke="#a4b9c8"/>
-  <text x="13" y="19" font-size="12.5" font-weight="bold">検索する値を用意する</text>
-  <text x="15" y="43" font-family="Courier New, Meiryo" font-size="14">keyword = 'ル'</text>
-  <text x="208" y="33" text-anchor="middle" font-size="10.5">前後に % を付ける</text>
-  <path d="M147 41h120" stroke="#49738d" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-  <text x="285" y="45" font-family="Courier New, Meiryo" font-size="15" font-weight="bold" fill="#125984">'%ル%'</text>
-  <rect x="1" y="64" width="398" height="139" rx="4" fill="#fff" stroke="#a4b9c8"/>
-  <text x="13" y="84" font-size="12.5" font-weight="bold">プレースホルダーに値を設定する</text>
-  <g font-size="11.5" fill="#53677a"><text x="16" y="109">11行目</text><text x="16" y="164">10行目</text></g>
-  <g font-family="Courier New" font-size="14.2"><text x="71" y="109">.all(<tspan fill="#125984" font-weight="bold">'%' + keyword + '%'</tspan>)</text><text x="71" y="164">WHERE name LIKE <tspan fill="#125984" font-weight="bold">?</tspan></text></g>
-  <path d="M211 116v32" fill="none" stroke="#49738d" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="222" y="136" font-size="10.7">all()の引数の値を ? に渡す</text>
-  <text x="16" y="190" font-size="11">検索条件のイメージ</text>
-  <text x="150" y="190" font-family="Courier New, Meiryo" font-size="13">name LIKE '%ル%'</text>
-  <rect x="1" y="213" width="398" height="46" rx="4" fill="#eaf5ef" stroke="#a4beb0"/>
-  <text x="13" y="241" font-size="13" font-weight="bold">検索結果</text>
-  <g font-size="12"><text x="90" y="241">102　ボールペン　120円</text><text x="250" y="241">104　ファイル　600円</text></g>
+  <rect x="1" y="1" width="398" height="51" rx="4" fill="#edf5fb" stroke="#a4b9c8"/>
+  <text x="14" y="18" font-size="12.5" font-weight="bold">検索する値を用意する</text>
+  <text x="15" y="40" font-family="Courier New" font-size="14">keyword = '<tspan font-family="Meiryo">ル</tspan>'</text>
+  <text x="210" y="28" text-anchor="middle" font-size="10.8">前後に % を付ける</text>
+  <path d="M145 37h125" fill="none" stroke="#49738d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="287" y="41" fill="#125984" font-family="Courier New" font-size="15" font-weight="bold">'%<tspan font-family="Meiryo">ル</tspan>%'</text>
+  <rect x="1" y="60" width="398" height="111" rx="4" fill="white" stroke="#a4b9c8"/>
+  <g fill="#53677a" font-size="11.5"><text x="15" y="77">16行目</text><text x="15" y="136">15行目の一部</text></g>
+  <g fill="#fbefdd" stroke="#a25727" stroke-width="0.85">
+    <rect x="221.76" y="85.5" width="147.12" height="17"/>
+    <rect x="135.88" y="143.5" width="11.68" height="17"/>
+  </g>
+  <g font-family="Courier New" font-size="12.8" xml:space="preserve"><text x="15" y="98">rows = db.prepare(sql).all(<tspan font-weight="bold" fill="#6b3820">'%' + keyword + '%'</tspan>)</text><text x="15" y="156">WHERE name LIKE <tspan font-weight="bold" fill="#6b3820">?</tspan></text></g>
+  <path d="M295.32 105v11H141.72v24" fill="none" stroke="#49738d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="172" y="137" font-size="11">all()の引数の値を ? に渡す</text>
+  <rect x="1" y="179" width="398" height="39" rx="4" fill="#eaf5ef" stroke="#a4beb0"/>
+  <text x="14" y="204" font-size="13" font-weight="bold">検索結果</text>
+  <text x="111" y="204" font-size="13">ボールペン・ファイルの2件</text>
 </svg>

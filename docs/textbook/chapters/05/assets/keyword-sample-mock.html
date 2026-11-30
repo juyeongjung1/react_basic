@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 キーワード検索後の商品一覧（画面イメージ）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font: 20px/1.45 "Noto Sans CJK JP", "Meiryo", "Yu Gothic", sans-serif; color: #212529; }
+  #figure { width: 720px; padding: 6px; background: #fff; }
+  .window { border: 1px solid #adb5bd; border-radius: 7px; overflow: hidden; }
+  .url { padding: 10px 20px; background: #f1f3f5; border-bottom: 1px solid #ced4da; color: #343a40; font-size: 18px; }
+  .lesson { padding: 13px 18px; font-size: 18px; border-bottom: 1px solid #dee2e6; }
+  .lesson-title { font-weight: 600; margin-bottom: 8px; }
+  .lessons, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 5px 9px; border-radius: 5px; color: #0d6efd; }
+  .active { background: #0d6efd; color: #fff; }
+  header { background: #212529; color: white; padding: 14px 20px; font-weight: 600; font-size: 22px; }
+  nav { padding: 10px 18px; background: #f8f9fa; }
+  main { padding: 16px 20px 20px; }
+  h1 { margin: 0 0 10px; font-size: 29px; font-weight: 600; }
+  .btn { display: inline-block; border-radius: 5px; padding: 6px 12px; color: #fff; background: #0d6efd; white-space: nowrap; font-size: 20px; }
+  .search { display: flex; align-items: center; gap: 9px; margin: 13px 0 10px; padding: 6px; }
+  .input { border: 1px solid #adb5bd; border-radius: 5px; padding: 6px 10px; width: 255px; background: white; }
+  .count { margin: 0 0 8px; }
+  .highlight { outline: 2px solid #d30000; outline-offset: 2px; }
+  .results { padding: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; }
+  .card img { display: block; width: 100%; height: 112px; padding: 6px; object-fit: contain; }
+  .card-body { padding: 8px 12px 12px; }
+  .card h2 { font-size: 23px; margin: 0 0 5px; font-weight: 600; }
+  .card p { margin: 0 0 5px; }
+  footer { background: #f8f9fa; text-align: center; padding: 10px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="figure" aria-label="教材用の検索結果再現図">
+  <div class="window">
+    <div class="url">http://localhost:5173/sample-5-3/products</div>
+    <div class="lesson">
+      <div class="lesson-title">第5章の完成サンプル</div>
+      <div class="lessons"><span class="pill">5.2 全件検索機能の実装</span><span class="pill active">5.3 キーワード検索機能の実装</span></div>
+    </div>
+    <header>商品管理システム</header>
+    <nav><span class="pill">ホーム</span><span class="pill active">商品一覧</span><span class="pill">ご利用案内</span></nav>
+    <main>
+      <h1>商品一覧</h1>
+      <span class="btn">商品登録</span>
+      <div class="search highlight">
+        <span>商品名</span><span class="input">ル</span><span class="btn">検索</span>
+      </div>
+      <div class="results highlight">
+        <p class="count">表示件数：2件</p>
+        <div class="grid">
+          <div class="card">
+            <img src="../../../../../ch05-basic/public/images/products/ballpoint-pen.svg" alt="ボールペン">
+            <div class="card-body"><h2>ボールペン</h2><p>商品番号：102</p><p>単価：120円</p><span class="btn">詳細</span></div>
+          </div>
+          <div class="card">
+            <img src="../../../../../ch05-basic/public/images/products/file-folder.svg" alt="ファイル">
+            <div class="card-body"><h2>ファイル</h2><p>商品番号：104</p><p>単価：600円</p><span class="btn">詳細</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>商品管理システム</footer>
+  </div>
+</div>
+</body>
+</html>

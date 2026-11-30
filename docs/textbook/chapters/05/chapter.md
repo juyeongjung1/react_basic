@@ -1014,7 +1014,7 @@ REST APIを利用して6件の商品情報を一覧表示できることを確�
 :::
 
 ::: {#ch05-53-heading-01 .heading level="minor"}
-**クエリパラメータによる検索条件の指定**
+**キーワード検索機能を実装するには**
 :::
 
 ::: {#ch05-53-par-01 .paragraph}
@@ -1022,101 +1022,29 @@ REST APIを利用して6件の商品情報を一覧表示できることを確�
 :::
 
 ::: {#ch05-53-par-02 .paragraph}
-GETリクエストで検索条件を送信するには、URLに **クエリパラメータ** を指定します。クエリパラメータは、URLのパスの後ろに `?名前=値` の形式で記述します。
+例えば、「ル」と入力して［検索］ボタンをクリックすると、商品名に「ル」を含むボールペンとファイルの2件が表示されます。
 :::
 
-::: {#ch05-53-table-1 .table column-widths="41 59"}
-| 検索内容 | リクエスト |
-|---|---|
-| 全件検索（5.2） | `GET /api/products` |
-| キーワード検索（5.3） | `GET /api/products?keyword=ル` |
-:::
+![キーワード検索後の商品一覧（画面イメージ）](assets/keyword-sample-mock.png){#ch05-53-figure-sample}
 
-::: {#ch05-53-par-03 .paragraph}
-今回のクエリパラメータの名前はkeyword、値は「ル」です。**取得する対象は同じ商品情報なので、URLのパスは変更せず、検索条件をクエリパラメータで指定します。**
-:::
-
-::: {#ch05-53-par-04 .paragraph}
-※ 実際の通信では日本語などがURLで使用できる形式に変換されます。本節では読みやすいように日本語のまま記述しています。
+::: {#ch05-53-figure-sample-caption .paragraph}
+キーワード検索後の商品一覧（画面イメージ）
 :::
 
 ::: {#ch05-53-heading-02 .heading level="minor"}
 **【サンプル】キーワード検索機能を実装する**
 :::
 
-::: {#ch05-53-step-01 .step keep-next="1"}
-**REST API側の変更**
+::: {#ch05-53-par-03 .paragraph}
+［検索］ボタンをクリックしてから検索結果が画面に表示されるまでの処理を、実行される順番に沿って確認しましょう。
 :::
 
-::: {#ch05-53-par-05 .paragraph}
-`ch05-api/server5_3.cjs` を確認してください。5.2の全件検索APIから変更した箇所を抜粋します。
+::: {#ch05-53-step-01 .step keep-next="2"}
+**① ［検索］ボタンをクリックする（React）**
 :::
 
-::: {#ch05-53-api-changes .code code-label="JavaScript" filename="ch05-api/server5_3.cjs" start-line="9"}
-```javascript
-    const keyword = req.query.keyword || ''
-    const sql = 'SELECT * FROM products WHERE name LIKE ? ORDER BY id'
-    const rows = db.prepare(sql).all('%' + keyword + '%')
-    res.json(rows)
-```
-:::
-
-::: {#ch05-53-step-02 .step keep-next="1"}
-**① クエリパラメータの値を取得する（9行目）**
-:::
-
-::: {#ch05-53-par-06 .paragraph}
-Expressでは、**req.query.パラメータ名** の形式でクエリパラメータの値を取得できます。`/api/products?keyword=ル` の場合、req.query.keywordから「ル」という文字列を取得できます。パラメータが省略された場合は、`|| ''` によって空文字列をkeywordに設定します。
-:::
-
-::: {#ch05-53-step-03 .step keep-next="1"}
-**② 検索条件をSQL文に設定する（10～11行目）**
-:::
-
-::: {#ch05-53-par-07 .paragraph}
-商品名の部分一致検索を行うため、SELECT文に `WHERE name LIKE ?` を追加しています。
-:::
-
-::: {#ch05-53-par-08 .paragraph}
-SQL文中の `?` は、後から値を設定する場所を表す **プレースホルダー** です。11行目のall()の引数に、プレースホルダーに対応する値を指定します。
-:::
-
-::: {#ch05-53-par-09 .paragraph}
-keywordが「ル」の場合、`'%' + keyword + '%'` の結果は `'%ル%'` になります。この値をプレースホルダーに設定することで、商品名に「ル」を含む商品が検索されます。
-:::
-
-![プレースホルダーと検索条件の対応](assets/keyword-bind.svg){#ch05-53-figure-bind}
-
-::: {#ch05-53-figure-bind-caption .paragraph}
-プレースホルダーと検索条件の対応
-:::
-
-::: {#ch05-53-par-10 .paragraph}
-画面から受け取った値は、SQL文に直接連結せず、プレースホルダーを使用して別に渡します。これにより、入力値がSQL文の構造として解釈されることを防げます。
-:::
-
-::: {#ch05-53-par-11 .paragraph}
-入力欄が空の場合は `'%%'` が検索条件になります。今回のテーブルでは商品名にNULLが入らないため、すべての商品が検索されます。
-:::
-
-::: {#ch05-53-step-04 .step keep-next="1"}
-**③ 検索結果を返す（11～12行目）**
-:::
-
-::: {#ch05-53-par-12 .paragraph}
-キーワード検索も **複数件取得する可能性があるため、all()を使用します。** 検索結果をrowsに格納し、res.json(rows)でReact側に返す処理は5.2と同じです。検索結果が0件の場合も空配列を返します。
-:::
-
-::: {#ch05-53-step-05 .step keep-next="1"}
-**React側の変更**
-:::
-
-::: {#ch05-53-par-13 .paragraph}
+::: {#ch05-53-par-04 .paragraph}
 `ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx` を確認してください。
-:::
-
-::: {#ch05-53-step-06 .step keep-next="1"}
-**① 入力されたキーワードをstateで管理する**
 :::
 
 ::: {#ch05-53-keyword-state .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="16"}
@@ -1125,30 +1053,31 @@ keywordが「ル」の場合、`'%' + keyword + '%'` の結果は `'%ル%'` に�
 ```
 :::
 
-::: {#ch05-53-par-14 .paragraph}
-商品名の入力値をkeywordというstateで管理します。
-:::
-
-::: {#ch05-53-react-form .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="42"}
+::: {#ch05-53-react-form .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="44"}
 ```tsx
-      <div className="d-flex gap-2 align-items-center mb-3">
-        <label htmlFor="keyword" className="text-nowrap">商品名</label>
         <input id="keyword" type="text" className="form-control w-auto"
           value={keyword} onChange={(e) => setKeyword(e.target.value)} />
         <button type="button" className="btn btn-primary"
           onClick={() => loadProducts(keyword)}>
           検索
         </button>
-      </div>
 ```
 :::
 
-::: {#ch05-53-par-15 .paragraph}
-入力欄とstateを連動させる方法は2.7節と同じです。［検索］ボタンのクリック時に、現在のkeywordをloadProducts()の引数として渡します。
+::: {#ch05-53-par-05 .paragraph}
+入力欄とstateを連動させる方法は2.7節と同じです。入力された値はkeywordに保持されます。
 :::
 
-::: {#ch05-53-step-07 .step keep-next="1"}
-**② Axiosのparamsに検索条件を指定する**
+::: {#ch05-53-par-06 .paragraph}
+47行目では、［検索］ボタンがクリックされたときに、入力されたキーワードを引数としてloadProducts()を呼び出します。「ル」と入力した場合は、loadProducts('ル')が実行されます。
+:::
+
+::: {#ch05-53-step-02 .step keep-next="1"}
+**② 検索条件をREST APIへ送信する（React）**
+:::
+
+::: {#ch05-53-par-07 .paragraph}
+次に、loadProducts()の中でREST APIを呼び出す部分を確認します。
 :::
 
 ::: {#ch05-53-params .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="18"}
@@ -1159,34 +1088,174 @@ keywordが「ル」の場合、`'%' + keyword + '%'` の結果は `'%ル%'` に�
       const response = await axios.get<Product[]>('/api/products', {
         params: { keyword: searchKeyword }
       })
+```
+:::
+
+::: {#ch05-53-par-08 .paragraph}
+18行目の引数searchKeywordには、「ル」が渡されています。
+:::
+
+::: {#ch05-53-par-09 .paragraph}
+GETリクエストで検索条件を送信する場合は、URLのパスの後ろに **クエリパラメータ** を指定します。クエリパラメータは `?名前=値` の形式で記述します。
+:::
+
+::: {#ch05-53-table-1 .table column-widths="34 66"}
+| 検索内容 | リクエスト |
+|---|---|
+| 全件検索 | `GET /api/products` または `GET /api/products?keyword=` |
+| キーワード検索 | `GET /api/products?keyword=ル` |
+:::
+
+::: {#ch05-53-par-10 .paragraph}
+取得する対象は同じ商品情報なので、URLのパスは変更せず、検索条件をクエリパラメータで指定します。
+:::
+
+::: {#ch05-53-par-11 .paragraph}
+Axiosでは、**get()の第2引数のparamsに、クエリパラメータの名前と値を指定します。** 22行目の記述によって、名前がkeyword、値が「ル」のクエリパラメータが付いたGETリクエストが送信されます。
+:::
+
+::: {#ch05-53-par-12 .paragraph}
+※ 実際の通信では日本語などがURLで使用できる形式に変換されます。本節では読みやすいように日本語のまま記述しています。
+:::
+
+::: {#ch05-53-par-13 .paragraph}
+ここから処理はREST API側へ移ります。React側の24行目以降の処理については、APIから検索結果が返された後に確認します。
+:::
+
+::: {#ch05-53-step-03 .step keep-next="2"}
+**③ クエリパラメータを受け取る（REST API）**
+:::
+
+::: {#ch05-53-par-14 .paragraph}
+ここからは、`ch05-api/server5_3.cjs` を確認してください。前節のserver5_2.cjsと同じURLのパスに対するGETリクエストを受け付けます。
+:::
+
+::: {#ch05-53-api-receive .code code-label="JavaScript" filename="ch05-api/server5_3.cjs" start-line="7"}
+```javascript
+app.get('/api/products', (req, res) => {
+  try {
+    const keyword = req.query.keyword || ''
+```
+:::
+
+::: {#ch05-53-par-15 .paragraph}
+Expressでは、**req.query.パラメータ名** の形式でクエリパラメータの値を取得できます。9行目のreq.query.keywordから「ル」を取得し、定数keywordに格納します。クエリパラメータが省略された場合は、`|| ''` によって空文字列を設定します。
+:::
+
+::: {#ch05-53-par-16 .paragraph}
+**Axiosのparamsで指定する名前と、Expressのreq.queryで指定する名前は一致させます。**
+:::
+
+![ReactからREST APIへ検索条件を渡す流れ](assets/keyword-flow.svg){#ch05-53-figure-params}
+
+::: {#ch05-53-figure-params-caption .paragraph}
+ReactからREST APIへ検索条件を渡す流れ
+:::
+
+::: {#ch05-53-step-04 .step keep-next="1"}
+**④ 検索条件に応じてSQL文を使い分ける（REST API）**
+:::
+
+::: {#ch05-53-par-17 .paragraph}
+全件検索とキーワード検索では、実行するSQL文が異なります。今回は、クエリパラメータから取得したkeywordの値に応じて、if文で処理を分けます。
+:::
+
+::: {#ch05-53-api-branch .code code-label="JavaScript" filename="ch05-api/server5_3.cjs" start-line="10"}
+```javascript
+    let rows
+    if (keyword === '') {
+      const sql = 'SELECT * FROM products ORDER BY id'
+      rows = db.prepare(sql).all()
+    } else {
+      const sql = 'SELECT * FROM products WHERE name LIKE ? ORDER BY id'
+      rows = db.prepare(sql).all('%' + keyword + '%')
+    }
+```
+:::
+
+::: {#ch05-53-bullet-01 .paragraph}
+● keywordが空文字列の場合（11～13行目）：WHERE句のないSELECT文を使用して、すべての商品を取得します。これは5.2の全件検索と同じ処理です。
+:::
+
+::: {#ch05-53-bullet-02 .paragraph}
+● keywordに値がある場合（14～17行目）：WHERE句を指定したSELECT文を使用して、商品名にキーワードを含む商品を取得します。
+:::
+
+::: {#ch05-53-table-2 .table column-widths="18 62 20"}
+| 検索条件 | 使用するSQL文 | all()の引数 |
+|---|---|---|
+| 空欄 | `SELECT * FROM products ORDER BY id` | なし |
+| 「ル」 | `SELECT * FROM products WHERE name LIKE ? ORDER BY id` | `'%ル%'` |
+:::
+
+::: {#ch05-53-par-18 .paragraph}
+このように、**全件検索用とキーワード検索用の2つのSQL文を用意し、検索条件の有無に応じて使い分けます。** どちらの検索結果も同じ変数rowsに格納します。10行目でrowsをif文の外に宣言しているため、if文の後でも検索結果を使用できます。
+:::
+
+::: {#ch05-53-placeholder-title .step level="detail" keep-next="1"}
+**プレースホルダーに値を設定する**
+:::
+
+::: {#ch05-53-par-19 .paragraph}
+15行目のSQL文に記述された `?` は、後から値を設定する場所を表す **プレースホルダー** です。16行目のall()の引数に、そのプレースホルダーに対応する値を指定します。
+:::
+
+::: {#ch05-53-par-20 .paragraph}
+keywordが「ル」の場合、`'%' + keyword + '%'` の結果は `'%ル%'` になります。LIKEの検索条件として前後に%を付けることで、「ル」を含む商品名を検索できます。
+:::
+
+![プレースホルダーと検索条件の対応](assets/keyword-bind.svg){#ch05-53-figure-bind}
+
+::: {#ch05-53-figure-bind-caption .paragraph}
+プレースホルダーと検索条件の対応
+:::
+
+::: {#ch05-53-par-21 .paragraph}
+入力された値をSQL文に直接連結するのではなく、プレースホルダーを使用して別に渡します。これにより、入力値がSQL文の構造として解釈されることを防げます。
+:::
+
+::: {#ch05-53-par-22 .paragraph}
+キーワード検索も複数件の検索結果を取得する可能性があるため、前節と同じall()を使用します。
+:::
+
+::: {#ch05-53-step-05 .step keep-next="2"}
+**⑤ 検索結果をReact側へ返す（REST API）**
+:::
+
+::: {#ch05-53-api-return .code code-label="JavaScript" filename="ch05-api/server5_3.cjs" start-line="18"}
+```javascript
+    res.json(rows)
+```
+:::
+
+::: {#ch05-53-par-23 .paragraph}
+全件検索、キーワード検索のどちらの場合も、検索結果を格納したrowsをres.json()の引数に指定し、JSON形式でクライアントに返します。該当する商品がない場合も、空配列が返されます。
+:::
+
+::: {#ch05-53-step-06 .step keep-next="2"}
+**⑥ 受け取った検索結果を画面に表示する（React）**
+:::
+
+::: {#ch05-53-par-24 .paragraph}
+ここで、最初にREST APIを呼び出した `ProductListPage.tsx` に戻りましょう。
+:::
+
+::: {#ch05-53-react-result .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="24"}
+```tsx
       setProducts(response.data)
 ```
 :::
 
-::: {#ch05-53-par-16 .paragraph}
-前節のloadProducts()に引数searchKeywordを追加し、検索条件を受け取れるようにしています。
+::: {#ch05-53-par-25 .paragraph}
+REST API側でres.json(rows)によって返された検索結果は、React側のresponse.dataから取得できます。24行目のsetProducts()でproductsのstateを更新すると、5.2と同じ商品カードの表示処理によって、該当する商品だけが表示されます。
 :::
 
-::: {#ch05-53-par-17 .paragraph}
-Axiosでクエリパラメータを送信するには、**get()の第2引数のparamsに、パラメータの名前と値を指定します。** 今回はkeywordという名前で、引数searchKeywordの値を送信します。
+::: {#ch05-53-par-26 .paragraph}
+今回の例では、ボールペンとファイルの2件が表示され、products.lengthも2になります。
 :::
 
-::: {#ch05-53-par-18 .paragraph}
-例えば、loadProducts('ル')が実行されると、`GET /api/products?keyword=ル` に相当するリクエストが送信されます。
-:::
-
-![AxiosのparamsとExpressのreq.queryの対応](assets/keyword-flow.svg){#ch05-53-figure-params}
-
-::: {#ch05-53-figure-params-caption .paragraph}
-AxiosのparamsとExpressのreq.queryの対応
-:::
-
-::: {#ch05-53-par-19 .paragraph}
-ここで重要なのは、**Axiosのparamsで指定する名前と、Expressのreq.queryで指定する名前を一致させること** です。取得した検索結果は5.2と同じようにresponse.dataから取得し、setProducts()で一覧表示を更新します。
-:::
-
-::: {#ch05-53-step-08 .step keep-next="1"}
-**③ 初期表示時に全件検索を行う**
+::: {#ch05-53-par-27 .paragraph}
+なお、初期表示時には、次のように空文字列を渡しています。
 :::
 
 ::: {#ch05-53-effect .code code-label="TSX" filename="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" start-line="32"}
@@ -1197,52 +1266,91 @@ AxiosのparamsとExpressのreq.queryの対応
 ```
 :::
 
-::: {#ch05-53-par-20 .paragraph}
-初期表示では空文字列を指定して全件検索を行い、［検索］ボタンのクリック時には入力された値で検索を行います。入力するたびに検索する必要はありません。
+::: {#ch05-53-par-28 .paragraph}
+初期表示時や入力欄を空にして検索したときは、REST API側の全件検索の分岐が実行されます。入力欄の値が変わっただけでは検索を行わず、［検索］ボタンをクリックしたときに検索を行います。
 :::
 
-::: {#ch05-53-par-21 .paragraph}
-なお、表示件数にはproducts.lengthを使用し、再検索時にはエラーメッセージをクリアし、通信に失敗した場合は以前の検索結果を消すようにしています。商品カードの表示処理は前節と同じです。
-:::
-
-::: {#ch05-53-step-09 .step keep-next="1"}
+::: {#ch05-53-step-07 .step keep-next="2"}
 **サンプルの動作確認**
 :::
 
-::: {#ch05-53-par-22 .paragraph}
+::: {#ch05-53-par-29 .paragraph}
 起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch05-api` の `dev:5.3` を起動してください。Reactは `ch05-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
 :::
 
-::: {#ch05-53-par-23 .paragraph}
-［5.3 キーワード検索機能の実装］の［商品一覧］を開き、「ル」と入力して［検索］ボタンをクリックしてください。
-:::
-
-![商品名に「ル」を含む2件の商品が表示される](assets/keyword-sample.png){#ch05-53-figure-sample}
-
-::: {#ch05-53-figure-sample-caption .paragraph}
-商品名に「ル」を含む2件の商品が表示される
+::: {#ch05-53-par-30 .paragraph}
+［5.3 キーワード検索機能の実装］の［商品一覧］を開き、「ル」と入力して検索し、ボールペンとファイルの2件が表示されることを確認してください。
 :::
 
 ::: {#ch05-53-heading-03 .heading level="minor"}
 **【確認演習】キーワード検索機能を実装する**
 :::
 
-::: {#ch05-53-par-24 .paragraph}
-講義サンプルと同じキーワード検索機能を実装しましょう。次のファイルに記載された番号付きコメントの指示に従ってください。
+::: {#ch05-53-par-31 .paragraph}
+講義サンプルと同様に、画面から検索条件を送信し、条件に該当する商品を表示します。次の順番で、指定されたファイルを開き、番号付きコメントの指示に従って実装・確認してください。
 :::
 
-::: {#ch05-53-table-2 .table column-widths="69 31"}
-| 対象ファイル | 作業範囲 |
-|---|---|
-| `ch05-api-q/server5_3.cjs` | ➀の確認、➁～➃の実装 |
-| `ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx` | ➄・➅の実装 |
+::: {#ch05-53-exercise-step-1 .step keep-next="3"}
+**1．React側で検索条件を送信する**
 :::
 
-::: {#ch05-53-par-25 .paragraph}
-実装後、起動中の講義用REST APIを停止し、`ch05-api-q` の `dev:5.3` を起動してください。Reactは `ch05-basic-q` の `dev` を使用します（未起動の場合のみ起動してください）。
+::: {#ch05-53-par-32 .paragraph}
+`ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx`
 :::
 
-::: {#ch05-53-par-26 .paragraph}
+::: {#ch05-53-task-01 .paragraph numbered="true"}
+➀ ［検索］ボタンのonClickから、入力されたキーワードを通信関数に渡す。
+:::
+
+::: {#ch05-53-task-02 .paragraph numbered="true"}
+➁ loadProducts()内のAxiosのparamsに検索条件を指定する。
+:::
+
+::: {#ch05-53-exercise-step-2 .step keep-next="6"}
+**2．REST API側で検索条件を受け取り、検索する**
+:::
+
+::: {#ch05-53-par-33 .paragraph}
+`ch05-api-q/server5_3.cjs`
+:::
+
+::: {#ch05-53-task-03 .paragraph numbered="true"}
+➂ クエリパラメータから検索条件を取得する。
+:::
+
+::: {#ch05-53-task-04 .paragraph numbered="true"}
+➃ if文の全件検索の分岐を確認する。
+:::
+
+::: {#ch05-53-task-05 .paragraph numbered="true"}
+➄ elseブロック内のSQL文に、商品名の部分一致検索の条件を追加する。
+:::
+
+::: {#ch05-53-task-06 .paragraph numbered="true"}
+➅ elseブロック内のall()に、プレースホルダーに対応する検索値を指定する。
+:::
+
+::: {#ch05-53-task-07 .paragraph numbered="true"}
+➆ res.json()で検索結果を返していることを確認する。
+:::
+
+::: {#ch05-53-exercise-step-3 .step keep-next="2"}
+**3．React側に戻り、検索結果の表示を確認する**
+:::
+
+::: {#ch05-53-par-34 .paragraph}
+`ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx`
+:::
+
+::: {#ch05-53-task-08 .paragraph numbered="true"}
+➇ loadProducts()内でresponse.dataを使用し、productsのstateを更新していることを確認する。
+:::
+
+::: {#ch05-53-par-35 .paragraph}
+編集したファイルを保存してください。起動中の講義用REST APIを停止し、`ch05-api-q` の `dev:5.3` を起動してください。Reactは `ch05-basic-q` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch05-53-par-36 .paragraph keep-next="1"}
 ［5.3 キーワード検索機能の実装］の［商品一覧］で、次の結果になることを確認してください。
 :::
 
@@ -1258,23 +1366,29 @@ AxiosのparamsとExpressのreq.queryの対応
 ::: {#ch05-53-points .section-points}
 この節のポイント
 
-● GETリクエストでは、クエリパラメータを使用して検索条件を指定できる。
+● Axiosのparamsでクエリパラメータを指定し、REST API側のreq.queryで受け取る。
 
-● Axiosのparamsで送信するパラメータの名前と、Expressのreq.queryで取得する名前を一致させる。
+● 検索条件の有無に応じて、全件検索用のSQL文とキーワード検索用のSQL文を使い分ける。
 
 ● SQL文のプレースホルダーに対応する値をall()の引数に指定する。
 
-● キーワード検索は複数件を取得する可能性があるため、all()を使用する。
+● 検索結果はres.json()で返し、React側ではresponse.dataから取得して画面に表示する。
 :::
 
 ::::
 
-<!-- CODE id="ch05-53-api-changes" path="ch05-api/server5_3.cjs" lines="9-12" type="JavaScript" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch05-53-keyword-state" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="16-16" type="TSX" highlight="none" reason="stateの定義1行全体が説明対象。既習のため追加強調は不要。" -->
 
-<!-- CODE id="ch05-53-keyword-state" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="16-16" type="TSX" highlight="none" reason="掲載行全体が学習対象" -->
+<!-- CODE id="ch05-53-react-form" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="44-49" type="TSX" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch05-53-react-form" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="42-50" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch05-53-params" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="18-23" type="TSX" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch05-53-params" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="18-24" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch05-53-api-receive" path="ch05-api/server5_3.cjs" lines="7-9" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-53-api-branch" path="ch05-api/server5_3.cjs" lines="10-17" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-53-api-return" path="ch05-api/server5_3.cjs" lines="18-18" type="JavaScript" highlight="none" reason="res.json(rows)の1行全体が確認対象。5.2で既習。" -->
+
+<!-- CODE id="ch05-53-react-result" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="24-24" type="TSX" highlight="none" reason="既習のstate更新の1行全体が確認対象。" -->
 
 <!-- CODE id="ch05-53-effect" path="ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx" lines="32-34" type="TSX" highlights="制作メタデータ参照" -->

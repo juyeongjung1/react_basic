@@ -19,9 +19,10 @@ export default function ProductListPage() {
     setErrorMessage('')
     try {
       const response = await axios.get<Product[]>('/api/products', {
-        // ➄ 実装：クエリパラメータkeywordの値に、関数の引数を指定してください。
+        // ➁ 実装：クエリパラメータkeywordの値に、関数の引数を指定してください。
         params: { keyword: '' }
       })
+      // ➇ 確認：REST APIから受け取った検索結果でproductsのstateを更新していることを確認してください。
       setProducts(response.data)
     } catch (error) {
       console.error(error)
@@ -44,7 +45,7 @@ export default function ProductListPage() {
         <label htmlFor="keyword" className="text-nowrap">商品名</label>
         <input id="keyword" type="text" className="form-control w-auto"
           value={keyword} onChange={(e) => setKeyword(e.target.value)} />
-        {/* ➅ 実装：検索ボタンのクリック時に、入力されたキーワードをloadProducts()に渡すように変更してください。 */}
+        {/* ➀ 実装：検索ボタンのクリック時に、入力されたキーワードをloadProducts()に渡すように変更してください。 */}
         <button type="button" className="btn btn-primary"
           onClick={() => loadProducts('')}>
           検索

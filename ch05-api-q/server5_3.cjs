@@ -4,15 +4,22 @@ const { DatabaseSync } = require('node:sqlite')
 const app = express()
 const db = new DatabaseSync('./db/products.db')
 
-// ➀ 確認：GETリクエストを受け付けるURLのパスを確認してください。
 app.get('/api/products', (req, res) => {
   try {
-    // ➁ 実装：クエリパラメータkeywordの値を取得し、省略時は空文字列になるように変更してください。
+    // ➂ 実装：クエリパラメータkeywordの値を取得し、省略時は空文字列になるように変更してください。
     const keyword = ''
-    // ➂ 実装：商品名を部分一致で検索する条件を追加してください。検索値はプレースホルダーで指定してください。
-    const sql = 'SELECT * FROM products ORDER BY id'
-    // ➃ 実装：keywordの前後に%を付けた値をall()の引数に指定してください。
-    const rows = db.prepare(sql).all()
+    let rows
+    // ➃ 確認：keywordが空文字列の場合に、全件検索を行っていることを確認してください。
+    if (keyword === '') {
+      const sql = 'SELECT * FROM products ORDER BY id'
+      rows = db.prepare(sql).all()
+    } else {
+      // ➄ 実装：商品名を部分一致で検索する条件を追加してください。検索値はプレースホルダーで指定してください。
+      const sql = 'SELECT * FROM products ORDER BY id'
+      // ➅ 実装：keywordの前後に%を付けた値をall()の引数に指定してください。
+      rows = db.prepare(sql).all()
+    }
+    // ➆ 確認：全件検索・キーワード検索のどちらでも、検索結果をJSON形式で返していることを確認してください。
     res.json(rows)
   } catch (error) {
     console.error(error)

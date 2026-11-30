@@ -84,33 +84,7 @@
       "line": 11
     }
   ],
-  "ch05-53-api-changes": [
-    {
-      "text": "req.query.keyword",
-      "line": 9
-    },
-    {
-      "text": "|| ''",
-      "line": 9
-    },
-    {
-      "text": "WHERE name LIKE ?",
-      "line": 10
-    },
-    {
-      "text": ".all('%' + keyword + '%')",
-      "line": 11
-    }
-  ],
   "ch05-53-react-form": [
-    {
-      "text": "value={keyword}",
-      "line": 45
-    },
-    {
-      "text": "onChange={(e) => setKeyword(e.target.value)}",
-      "line": 45
-    },
     {
       "text": "onClick={() => loadProducts(keyword)}",
       "line": 47
@@ -124,6 +98,34 @@
     {
       "text": "params: { keyword: searchKeyword }",
       "line": 22
+    }
+  ],
+  "ch05-53-api-receive": [
+    {
+      "text": "req.query.keyword",
+      "line": 9
+    },
+    {
+      "text": "|| ''",
+      "line": 9
+    }
+  ],
+  "ch05-53-api-branch": [
+    {
+      "text": "keyword === ''",
+      "line": 11
+    },
+    {
+      "text": "SELECT * FROM products ORDER BY id",
+      "line": 12
+    },
+    {
+      "text": "WHERE name LIKE ?",
+      "line": 15
+    },
+    {
+      "text": ".all('%' + keyword + '%')",
+      "line": 16
     }
   ],
   "ch05-53-effect": [

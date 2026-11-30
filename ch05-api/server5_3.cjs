@@ -7,8 +7,14 @@ const db = new DatabaseSync('./db/products.db')
 app.get('/api/products', (req, res) => {
   try {
     const keyword = req.query.keyword || ''
-    const sql = 'SELECT * FROM products WHERE name LIKE ? ORDER BY id'
-    const rows = db.prepare(sql).all('%' + keyword + '%')
+    let rows
+    if (keyword === '') {
+      const sql = 'SELECT * FROM products ORDER BY id'
+      rows = db.prepare(sql).all()
+    } else {
+      const sql = 'SELECT * FROM products WHERE name LIKE ? ORDER BY id'
+      rows = db.prepare(sql).all('%' + keyword + '%')
+    }
     res.json(rows)
   } catch (error) {
     console.error(error)

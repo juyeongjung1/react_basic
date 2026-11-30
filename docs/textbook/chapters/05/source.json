@@ -200,70 +200,22 @@
         ]
       ]
     },
-    "ch05-53-figure-bind": {
-      "caption_id": "ch05-53-figure-bind-caption",
-      "width": 400,
-      "max_height": 340,
-      "file_path": "ch05-api/server5_3.cjs",
-      "highlights": [
-        [
-          0.1725,
-          0.369231,
-          0.545,
-          0.073077
-        ],
-        [
-          0.51,
-          0.580769,
-          0.04,
-          0.073077
-        ]
-      ]
+    "ch05-53-figure-sample": {
+      "caption_id": "ch05-53-figure-sample-caption",
+      "width": 403,
+      "max_height": 580,
+      "file_path": "/sample-5-3/products"
     },
     "ch05-53-figure-params": {
       "caption_id": "ch05-53-figure-params-caption",
       "width": 402,
-      "max_height": 335,
-      "highlights": [
-        [
-          0.024876,
-          0.483871,
-          0.5199,
-          0.080645
-        ]
-      ]
+      "max_height": 345
     },
-    "ch05-53-figure-sample": {
-      "caption_id": "ch05-53-figure-sample-caption",
-      "width": 403,
-      "max_height": 555,
-      "file_path": "/sample-5-3/products",
-      "highlights": [
-        [
-          0.108757,
-          0.014077,
-          0.358757,
-          0.093578
-        ],
-        [
-          0.475989,
-          0.014077,
-          0.107345,
-          0.093578
-        ],
-        [
-          0.009887,
-          0.138847,
-          0.190369,
-          0.056881
-        ],
-        [
-          0.009887,
-          0.228756,
-          0.980226,
-          0.757798
-        ]
-      ]
+    "ch05-53-figure-bind": {
+      "caption_id": "ch05-53-figure-bind-caption",
+      "width": 400,
+      "max_height": 340,
+      "file_path": "ch05-api/server5_3.cjs"
     }
   }
 }
