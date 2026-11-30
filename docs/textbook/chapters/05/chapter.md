@@ -1824,3 +1824,51 @@ REST API側でres.json(row)によって返された商品情報は、React側で
 <!-- CODE id="ch05-54-result" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="22-22" type="TSX" highlight="none" reason="既習のstate更新の1行全体が確認対象。" -->
 
 <!-- CODE id="ch05-54-display" path="ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx" lines="41-52" type="TSX" highlights="制作メタデータ参照" -->
+
+:::: {#page-7 .source-page}
+
+::: {#ch05-summary-title .heading}
+章のまとめ
+:::
+
+::: {#ch05-summary-slide .slide layout="summary"}
+章のまとめ
+
+■ REST APIの開発環境
+
+■ 全件検索機能の実装
+
+■ キーワード検索機能の実装
+
+■ 詳細検索機能の実装
+:::
+
+::: {#ch05-summary-par-01 .paragraph}
+この章では、データベースから商品情報を検索するREST APIを作成し、Reactと連携して検索機能を実装する方法を学習しました。
+:::
+
+::: {#ch05-summary-par-02 .paragraph}
+最初に、ExpressとSQLiteを使用したREST APIの開発環境を準備しました。また、DatabaseSyncを使用してデータベースに接続する方法を確認しました。
+:::
+
+::: {#ch05-summary-par-03 .paragraph}
+続いて、全件検索では、検索条件を指定せず、all()を使用してすべての商品情報を取得しました。
+:::
+
+::: {#ch05-summary-par-04 .paragraph}
+キーワード検索では、Reactからクエリパラメータで検索条件を送信し、REST API側のreq.queryで受け取りました。検索条件の有無に応じてSQL文を使い分け、all()で検索結果を取得しました。
+:::
+
+::: {#ch05-summary-par-05 .paragraph}
+詳細検索では、商品番号をパスパラメータとして送信し、REST API側のreq.paramsで受け取りました。複数件の検索結果を配列として取得するall()とは異なり、get()を使用して特定の1件の商品情報を取得しました。
+:::
+
+::: {#ch05-summary-par-06 .paragraph}
+いずれの検索でも、データベースから取得した検索結果をres.json()で返し、React側ではresponse.dataから取得したデータでstateを更新することで、画面に表示しました。
+:::
+
+::: {#ch05-summary-par-07 .paragraph}
+次の第6章では、Reactの入力フォームから商品情報をREST APIに送信し、データベースに新しい商品を登録する方法を学習します。
+:::
+
+::::

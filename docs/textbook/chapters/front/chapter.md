@@ -220,6 +220,10 @@ XXXX-T-01
 5.4. 詳細検索機能の実装
 :::
 
+::: {#contents-ch05-summary .contents-entry target="05:ch05-summary-title"}
+章のまとめ
+:::
+
 ::::
 
 :::: {#page-5 .source-page}
