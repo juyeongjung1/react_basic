@@ -208,6 +208,10 @@ XXXX-T-01
 5.1. REST APIの開発環境
 :::
 
+::: {#contents-ch05-section-2 .contents-entry target="05:ch05-52-title"}
+5.2. 全件検索機能の実装
+:::
+
 ::::
 
 :::: {#page-5 .source-page}

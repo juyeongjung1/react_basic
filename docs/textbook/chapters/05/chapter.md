@@ -355,3 +355,471 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 <!-- CODE id="ch05-51-modules" path="ch05-api/server.cjs" lines="1-5" type="JavaScript" highlights="制作メタデータB参照" -->
 
 <!-- CODE id="ch05-51-listen" path="ch05-api/server.cjs" lines="7-10" type="JavaScript" highlights="制作メタデータC参照" -->
+
+:::: {#page-4 .source-page}
+
+::: {#ch05-52-title .heading}
+5.2. 全件検索機能の実装
+:::
+
+::: {#ch05-52-slide .slide layout="illustration"}
+全件検索機能の実装
+
+![全件検索機能の実装](assets/products-overview.png)
+:::
+
+::: {#ch05-52-heading-01 .heading level="minor"}
+**データベースから商品一覧を取得するには**
+:::
+
+::: {#ch05-52-par-01 .paragraph}
+第4章では、あらかじめ用意されたREST APIから商品情報を取得しました。
+:::
+
+::: {#ch05-52-par-02 .paragraph}
+今回は、前節で準備したデータベースを使用して、商品一覧を取得するREST APIを作成します。Reactから商品一覧の取得が依頼されると、ExpressでSQL文を実行し、その検索結果をJSON形式で返します。
+:::
+
+::: {#ch05-52-heading-02 .heading level="minor"}
+**【サンプル】全件検索機能を実装する**
+:::
+
+::: {#ch05-52-heading-03 .step keep-next="1"}
+**Expressで全件検索のREST APIを作成する**
+:::
+
+::: {#ch05-52-par-03 .paragraph}
+商品一覧を取得するREST APIは、`/api/products` に対するGETリクエストを受け付けるように実装します。
+:::
+
+::: {#ch05-52-par-04 .paragraph}
+通常は、前節で準備したserver.cjsに検索処理を追加します。本研修では節ごとのサンプルを確認できるように、5.2用のファイルを用意しています。
+:::
+
+::: {#ch05-52-par-05 .paragraph}
+`ch05-api` プロジェクトの `server5_2.cjs` を確認してください。
+:::
+
+::: {#ch05-52-api-full .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="1"}
+```javascript
+const express = require('express')
+const { DatabaseSync } = require('node:sqlite')
+
+const app = express()
+const db = new DatabaseSync('./db/products.db')
+
+app.get('/api/products', (req, res) => {
+  try {
+    const sql = 'SELECT * FROM products ORDER BY id'
+    const rows = db.prepare(sql).all()
+    res.json(rows)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: 'データベースの処理に失敗しました。' })
+  }
+})
+
+app.listen(3000, '127.0.0.1', (error) => {
+  if (error) throw error
+  console.log('REST API: http://127.0.0.1:3000')
+})
+```
+:::
+
+::: {#ch05-52-par-06 .paragraph}
+前節のサーバーの基本コードに、7～16行目の処理を追加しています。
+:::
+
+::: {#ch05-52-heading-04 .heading level="minor"}
+**構文の解説（REST API側）**
+:::
+
+::: {#ch05-52-heading-05 .step keep-next="1"}
+**① GETリクエストを受け付ける**
+:::
+
+::: {#ch05-52-route .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="7"}
+```javascript
+app.get('/api/products', (req, res) => {
+```
+:::
+
+::: {#ch05-52-par-07 .paragraph}
+app.get()は、指定したURLのパスへのGETリクエストを受け付けるためのExpressのメソッドです。
+:::
+
+::: {#ch05-52-par-08 .paragraph}
+第1引数にリクエスト先のURLのパス、第2引数にリクエストを受け取ったときに実行する関数を指定します。
+:::
+
+::: {#ch05-52-table-1 .table column-widths="35 65"}
+| 記述 | 役割 |
+|---|---|
+| `'/api/products'` | GETリクエストを受け付けるURLのパス。 |
+| `(req, res) => { ... }` | リクエストを受け付けたときに実行する関数。 |
+:::
+
+::: {#ch05-52-par-09 .paragraph}
+第2引数に指定する関数の引数reqにはリクエストの情報が、resにはレスポンスを返すためのオブジェクトが渡されます。reqは検索条件などを取得するときに使用し、resは処理結果をクライアントへ返すときに使用します。
+:::
+
+::: {#ch05-52-par-10 .paragraph}
+今回の全件検索では、検索条件がないためreqから値を取り出す処理は記述していません。
+:::
+
+::: {#ch05-52-heading-06 .step keep-next="1"}
+**② SQL文を実行して検索結果を取得する**
+:::
+
+::: {#ch05-52-select .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="9"}
+```javascript
+    const sql = 'SELECT * FROM products ORDER BY id'
+    const rows = db.prepare(sql).all()
+```
+:::
+
+::: {#ch05-52-par-11 .paragraph}
+9行目では、productsテーブルからすべての商品情報を検索するSQL文を定義しています。ORDER BY idを指定しているため、商品番号順に検索結果を取得します。
+:::
+
+::: {#ch05-52-par-12 .paragraph}
+10行目では、前節で作成したデータベースの接続オブジェクトdbを使用して、SQL文を実行しています。
+:::
+
+::: {#ch05-52-table-2 .table column-widths="35 65"}
+| メソッド | 役割 |
+|---|---|
+| `db.prepare(sql)` | 実行するSQL文を準備する。 |
+| `.all()` | 準備したSQL文を実行し、すべての検索結果を配列として取得する。 |
+:::
+
+::: {#ch05-52-par-13 .paragraph}
+検索結果の1行が1つのオブジェクトとなり、複数行の検索結果が配列に格納されます。該当するデータが1件もない場合は、空配列が返されます。
+:::
+
+![SQLの検索結果をオブジェクトの配列として受け取る](assets/products-query.svg){#ch05-52-figure-1}
+
+::: {#ch05-52-figure-1-caption .paragraph}
+SQLの検索結果をオブジェクトの配列として受け取る
+:::
+
+::: {#ch05-52-heading-07 .step keep-next="1"}
+**③ 検索結果をJSON形式で返す**
+:::
+
+::: {#ch05-52-json .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="11"}
+```javascript
+    res.json(rows)
+```
+:::
+
+::: {#ch05-52-par-14 .paragraph}
+res.json()は、引数に指定したデータをJSON形式でクライアントへ返すためのExpressのメソッドです。
+:::
+
+::: {#ch05-52-par-15 .paragraph}
+今回は、検索結果が格納されているrowsを指定しています。そのため、React側には複数の商品情報がJSONの配列として返されます。
+:::
+
+::: {#ch05-52-heading-08 .step keep-next="1"}
+**④ SQLの実行に失敗した場合の処理**
+:::
+
+::: {#ch05-52-catch .code code-label="JavaScript" filename="ch05-api/server5_2.cjs" start-line="8"}
+```javascript
+  try {
+    const sql = 'SELECT * FROM products ORDER BY id'
+    const rows = db.prepare(sql).all()
+    res.json(rows)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: 'データベースの処理に失敗しました。' })
+  }
+```
+:::
+
+::: {#ch05-52-par-16 .paragraph}
+SQL文の実行時にエラーが発生した場合に備え、tryとcatchを使用しています。
+:::
+
+::: {#ch05-52-par-17 .paragraph}
+正常に検索できた場合は、11行目のres.json()で検索結果を返します。この場合のHTTPステータスコードは200です。
+:::
+
+::: {#ch05-52-par-18 .paragraph}
+エラーが発生した場合は、catchブロック内でエラーの内容をサーバー側のターミナルに出力し、14行目でHTTPステータスコード500とエラーメッセージを返します。
+:::
+
+::: {#ch05-52-par-19 .paragraph}
+res.status(500)は、レスポンスのHTTPステータスコードを500（サーバー内部のエラー）に設定します。続けてjson()を呼び出すことで、エラーの情報をJSON形式で返します。
+:::
+
+::: {#ch05-52-par-20 .paragraph}
+React側では、第4章で学習したtryとcatchによる通信エラーへの対応を使用できます。
+:::
+
+::: {#ch05-52-heading-09 .heading level="minor"}
+**REST APIの動作確認**
+:::
+
+::: {#ch05-52-par-21 .paragraph}
+1．第4章のREST APIが起動している場合は、`ch04-api` のターミナルで［Ctrl］＋［C］キーを押して停止してください。
+:::
+
+::: {#ch05-52-par-22 .paragraph}
+2．`ch05-api` のターミナルで、前節のデータベースの準備が完了していることを確認し、次のコマンドを実行してください。
+:::
+
+::: {#ch05-52-start .code code-label="コンソールの記述例" example="true"}
+```powershell
+npm run dev:5.2
+```
+:::
+
+::: {#ch05-52-par-23 .paragraph}
+※ 本研修では、5.2のAPIを起動するためのdev:5.2スクリプトを用意しています。
+:::
+
+::: {#ch05-52-par-24 .paragraph}
+3．Webブラウザーのアドレスバーに、次のURLを入力してください。
+:::
+
+::: {#ch05-52-par-25 .paragraph}
+`http://127.0.0.1:3000/api/products`
+:::
+
+::: {#ch05-52-par-26 .paragraph}
+データベースから取得した6件の商品情報がJSON形式で表示されれば、検索APIの実装は完了です。
+:::
+
+![データベースから取得した商品情報がJSON形式で返される](assets/products-json.png){#ch05-52-figure-2}
+
+::: {#ch05-52-figure-2-caption .paragraph}
+データベースから取得した商品情報がJSON形式で返される
+:::
+
+::: {#ch05-52-heading-10 .heading level="minor"}
+**ReactからREST APIを利用する**
+:::
+
+::: {#ch05-52-par-27 .paragraph}
+ここからは、第3章で作成した商品管理システムの商品一覧画面に、第4章で学習した通信処理を組み合わせます。
+:::
+
+::: {#ch05-52-par-28 .paragraph}
+第3章では、商品情報を固定の配列として定義していました。今回はその配列をstateで管理し、REST APIから取得した商品情報で更新します。
+:::
+
+::: {#ch05-52-par-29 .paragraph}
+`ch05-basic` プロジェクトの `src/samples/sample5_2/pages/ProductListPage.tsx` を確認してください。商品一覧画面の通信処理は、次のように記述しています。
+:::
+
+::: {#ch05-52-react-logic .code code-label="TSX" filename="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" start-line="1"}
+```tsx
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import axios from 'axios'
+import ProductCard from '../components/ProductCard'
+
+type Product = {
+  id: number
+  name: string
+  price: number
+  imagePath: string
+}
+
+export default function ProductListPage() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [errorMessage, setErrorMessage] = useState('')
+
+  async function loadProducts() {
+    try {
+      const response = await axios.get<Product[]>('/api/products')
+      setProducts(response.data)
+    } catch (error) {
+      console.error(error)
+      setErrorMessage('商品情報の取得に失敗しました。')
+    }
+  }
+
+  useEffect(() => {
+    loadProducts()
+  }, [])
+```
+:::
+
+::: {#ch05-52-par-30 .paragraph}
+商品情報を取得する関数loadProducts()を定義し、useEffect()から呼び出しています。取得した商品データの配列はproductsのstateに格納されます。通信に失敗した場合はerrorMessageのstateを更新します。これらの処理は、第4章で学習した方法と同じです。
+:::
+
+::: {#ch05-52-par-31 .paragraph}
+取得した商品情報を表示する部分では、第3章と同じようにmap()を使用し、ProductCardコンポーネントに商品情報をPropsとして渡します。
+:::
+
+::: {#ch05-52-react-cards .code code-label="TSX" filename="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" start-line="40"}
+```tsx
+      <div className="row g-3">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            id={product.id}
+            name={product.name}
+            price={product.price}
+            imagePath={product.imagePath}
+          />
+        ))}
+      </div>
+```
+:::
+
+::: {#ch05-52-par-32 .paragraph}
+商品データをソースコード内に記述する代わりに、REST APIから取得したデータでproductsを更新することで、既存の商品カードをそのまま利用できます。
+:::
+
+::: {#ch05-52-heading-11 .heading level="minor"}
+**Reactの動作確認**
+:::
+
+::: {#ch05-52-par-33 .paragraph}
+1．`ch05-api` のREST APIを起動したまま、`ch05-basic` フォルダーで初回のみnpm installを実行し、開発サーバーを起動してください。
+:::
+
+::: {#ch05-52-par-34 .paragraph}
+2．ブラウザーで［5.2 全件検索機能の実装］を選択し、共通メニューの［商品一覧］をクリックしてください。
+:::
+
+::: {#ch05-52-par-35 .paragraph}
+商品番号101～106の6件の商品情報が商品カードとして表示されます。
+:::
+
+![データベースから取得した商品情報を商品カードに表示する](assets/products-sample.png){#ch05-52-figure-3}
+
+::: {#ch05-52-figure-3-caption .paragraph}
+データベースから取得した商品情報を商品カードに表示する
+:::
+
+::: {#ch05-52-par-36 .paragraph}
+※ 画面を表示するためのURLと、商品情報を取得するためのAPIのURLは異なります。本研修の配布サンプルでは、節ごとの画面を区別するために画面表示用のURLに `/sample-5-2` が付いていますが、APIのURLは `/api/products` のままです。
+:::
+
+::: {#ch05-52-sqlite-note .training-note}
+【補足】DatabaseSyncを使用する理由
+
+本研修では、ReactとREST APIの連携を学習するため、SQL文の実行と結果の受け取りを簡潔に記述できるDatabaseSyncを使用しています。
+
+DatabaseSyncでは、SQLの実行中にサーバーのほかの処理が待たされる場合があります。
+
+実務で同時アクセスの多いAPIを作成する際には、非同期でデータベースを操作する方法もあります。ただし、構文がやや複雑になるため、本研修では割愛します。
+:::
+
+::: {#ch05-52-heading-12 .heading level="minor"}
+**【確認演習】全件検索機能を実装する**
+:::
+
+::: {#ch05-52-par-37 .paragraph}
+講義サンプルと同様に、データベースから商品一覧を取得するREST APIを作成し、Reactの商品一覧画面に表示するようにしましょう。
+:::
+
+::: {#ch05-52-par-38 .paragraph}
+REST APIの基本構成、データベースの初期化用ファイル、商品一覧画面の基本構成は、あらかじめ用意されています。
+:::
+
+::: {#ch05-52-heading-13 .step keep-next="1"}
+**① REST API側の実装**
+:::
+
+::: {#ch05-52-par-39 .paragraph}
+1．`ch05-api` のREST APIを停止してください。
+:::
+
+::: {#ch05-52-par-40 .paragraph}
+2．`ch05-api-q` プロジェクトの `server5_2.cjs` を開いてください。
+:::
+
+::: {#ch05-52-par-41 .paragraph}
+3．コード内の➀～➃の番号付きコメントを確認し、指示された箇所を実装してください。➀は確認、➁～➃は実装問題です。
+:::
+
+::: {#ch05-52-par-42 .paragraph}
+4．編集したファイルを保存してください。`ch05-api-q` フォルダーのターミナルで初回のみnpm installとnpm run init-dbを実行し、次のコマンドで演習用REST APIを起動してください。
+:::
+
+::: {#ch05-52-q-start .code code-label="コンソールの記述例" example="true"}
+```powershell
+npm run dev:5.2
+```
+:::
+
+::: {#ch05-52-heading-14 .step keep-next="1"}
+**② React側の実装**
+:::
+
+::: {#ch05-52-par-43 .paragraph}
+5．`ch05-basic-q` プロジェクトの `src/exercises/q5_2/pages/ProductListPage.tsx` を開いてください。
+:::
+
+::: {#ch05-52-par-44 .paragraph}
+6．コード内の➄～➅の番号付きコメントを確認してください。➄は確認、➅は実装問題です。取得した商品情報が画面に表示されるように変更してください。
+:::
+
+::: {#ch05-52-par-45 .paragraph}
+7．編集したファイルを保存し、`ch05-basic-q` の開発サーバーを起動してください。初回のみnpm installを実行してください。
+:::
+
+::: {#ch05-52-heading-15 .heading level="minor"}
+**動作確認**
+:::
+
+::: {#ch05-52-par-46 .paragraph}
+8．ブラウザーで `http://127.0.0.1:3000/api/products` を開き、6件の商品情報がJSON形式で返されることを確認してください。
+:::
+
+::: {#ch05-52-par-47 .paragraph}
+9．演習用のReact画面で［5.2 全件検索機能の実装］を選択し、共通メニューの［商品一覧］をクリックしてください。
+:::
+
+::: {#ch05-52-par-48 .paragraph}
+商品番号101～106の6件の商品情報が表示され、各商品の商品名と単価が正しければ、演習完了です。
+:::
+
+![REST APIを利用して6件の商品情報を一覧表示できることを確認する](assets/products-exercise.png){#ch05-52-figure-4}
+
+::: {#ch05-52-figure-4-caption .paragraph}
+REST APIを利用して6件の商品情報を一覧表示できることを確認する
+:::
+
+::: {#ch05-52-par-49 .paragraph}
+次の5.3節では、検索条件をREST APIに渡し、条件に該当する商品を表示する方法を学習します。
+:::
+
+::: {#ch05-52-points .section-points}
+この節のポイント
+
+● app.get()を使用すると、指定したURLのパスへのGETリクエストを受け付けられる。
+
+● db.prepare(sql).all()を使用すると、SQL文を実行し、すべての検索結果を配列として取得できる。
+
+● res.json()を使用すると、検索結果をJSON形式で返すことができる。
+
+● React側では、第4章で学習した通信処理を使用し、データベースから取得した商品情報を画面に表示できる。
+:::
+
+::::
+
+<!-- CODE id="ch05-52-api-full" path="ch05-api/server5_2.cjs" lines="1-21" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-52-route" path="ch05-api/server5_2.cjs" lines="7" type="JavaScript" highlight="none" reason="掲載したリクエスト受け付けの定義全体が説明対象" -->
+
+<!-- CODE id="ch05-52-select" path="ch05-api/server5_2.cjs" lines="9-10" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-52-json" path="ch05-api/server5_2.cjs" lines="11" type="JavaScript" highlight="none" reason="1行全体が説明対象" -->
+
+<!-- CODE id="ch05-52-catch" path="ch05-api/server5_2.cjs" lines="8-15" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-52-start" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->
+
+<!-- CODE id="ch05-52-react-logic" path="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" lines="1-29" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch05-52-react-cards" path="ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx" lines="40-50" type="TSX" highlight="none" reason="第3章で学習済みの参照用コード。今回の学習対象は取得元の変更であり、既存のProps・mapの構文を強調しない" -->
+
+<!-- CODE id="ch05-52-q-start" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->

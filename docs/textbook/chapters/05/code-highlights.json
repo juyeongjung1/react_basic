@@ -25,5 +25,39 @@
       "text": "3000, '127.0.0.1'",
       "line": 7
     }
+  ],
+  "ch05-52-api-full": [
+    {
+      "text": "app.get('/api/products', (req, res) => {\n  try {\n    const sql = 'SELECT * FROM products ORDER BY id'\n    const rows = db.prepare(sql).all()\n    res.json(rows)\n  } catch (error) {\n    console.error(error)\n    res.status(500).json({ message: 'データベースの処理に失敗しました。' })\n  }\n})",
+      "line": 7,
+      "block": true
+    }
+  ],
+  "ch05-52-select": [
+    {
+      "text": "db.prepare(sql).all()",
+      "line": 10
+    }
+  ],
+  "ch05-52-catch": [
+    {
+      "text": "res.status(500)",
+      "line": 14
+    }
+  ],
+  "ch05-52-react-logic": [
+    {
+      "text": "useState<Product[]>([])",
+      "line": 14
+    },
+    {
+      "text": "const response = await axios.get<Product[]>('/api/products')\n      setProducts(response.data)",
+      "line": 19,
+      "block": true
+    },
+    {
+      "text": "loadProducts()",
+      "line": 28
+    }
   ]
 }

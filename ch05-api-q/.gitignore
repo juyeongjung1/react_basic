@@ -1,0 +1,5 @@
+node_modules/
+db/products.db
+db/products.db-journal
+db/products.db-wal
+db/products.db-shm
