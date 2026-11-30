@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="405" viewBox="0 0 830 405"
+     font-family="Meiryo, MS Gothic, sans-serif" text-anchor="middle" role="img">
+  <title>REST APIの開発環境</title>
+  <desc>第4章まではReactと固定データを持つ練習用REST APIを使用する。第5章ではExpressがSQLiteと連携する。</desc>
+
+  <text x="14" y="28" fill="#18364e" font-size="22" font-weight="700" text-anchor="start">第4章まで</text>
+  <rect x="14" y="44" width="181" height="108" rx="8" fill="#edf5fb" stroke="#88aabe" stroke-width="1.5"/>
+  <rect x="321" y="44" width="495" height="108" rx="8" fill="#f0f4f7" stroke="#aabcca" stroke-width="1.5"/>
+  <g fill="#18364e">
+    <text x="104.5" y="89" font-size="27" font-weight="700">React</text>
+    <text x="104.5" y="123" font-size="20">商品一覧画面</text>
+    <text x="568.5" y="89" font-size="26" font-weight="700">練習用REST API</text>
+    <text x="568.5" y="123" font-size="20">ソースコード内に固定商品データを保持</text>
+  </g>
+  <g fill="#245b85" font-size="17" font-weight="700">
+    <text x="258" y="74">リクエスト</text>
+    <text x="258" y="119">JSON</text>
+  </g>
+  <path d="M204 85h108m-10-5 10 5-10 5M312 130H204m10-5-10 5 10 5"
+        fill="none" stroke="#30678e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M14 176H816" stroke="#bed0dc" stroke-width="1.4"/>
+  <text x="14" y="208" fill="#8a411b" font-size="22" font-weight="700" text-anchor="start">第5章から</text>
+  <rect x="14" y="224" width="181" height="114" rx="8" fill="#edf5fb" stroke="#88aabe" stroke-width="1.5"/>
+  <rect x="321" y="224" width="210" height="114" rx="8" fill="#fff1e6" stroke="#cb895b" stroke-width="1.6"/>
+  <rect x="653" y="224" width="163" height="114" rx="8" fill="#fff1e6" stroke="#cb895b" stroke-width="1.6"/>
+  <g fill="#18364e">
+    <text x="104.5" y="269" font-size="27" font-weight="700">React</text>
+    <text x="104.5" y="303" font-size="20">商品一覧画面</text>
+  </g>
+  <g fill="#87390f">
+    <text x="426" y="256" font-size="27" font-weight="700">Express</text>
+    <text x="426" y="286" font-size="20">Node.js上で動く</text>
+    <text x="426" y="312" font-size="20">REST API</text>
+    <text x="734.5" y="256" font-size="27" font-weight="700">SQLite</text>
+    <text x="734.5" y="286" font-family="Consolas, monospace" font-size="20">products.db</text>
+    <text x="734.5" y="312" font-size="20">商品データ</text>
+  </g>
+  <g fill="#245b85" font-size="17" font-weight="700">
+    <text x="258" y="254">リクエスト</text>
+    <text x="258" y="299">JSON</text>
+  </g>
+  <path d="M204 265h108m-10-5 10 5-10 5M312 310H204m10-5-10 5 10 5"
+        fill="none" stroke="#30678e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#87390f" font-size="17" font-weight="700">
+    <text x="592" y="254">SQL</text>
+    <text x="592" y="299">検索結果</text>
+  </g>
+  <path d="M540 265h104m-10-5 10 5-10 5M644 310H540m10-5-10 5 10 5"
+        fill="none" stroke="#ac5a2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="14" y="357" width="802" height="42" rx="6" fill="#fff1e6" stroke="#cb895b" stroke-width="1.4"/>
+  <text x="415" y="385" fill="#87390f" font-size="22" font-weight="700">商品データをデータベースで管理する</text>
+</svg>

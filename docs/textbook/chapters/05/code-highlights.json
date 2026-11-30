@@ -1,0 +1,29 @@
+{
+  "ch05-51-server-full": [
+    {
+      "text": "const app = express()\nconst db = new DatabaseSync('./db/products.db')",
+      "line": 4,
+      "block": true
+    },
+    {
+      "text": "3000, '127.0.0.1'",
+      "line": 7
+    }
+  ],
+  "ch05-51-modules": [
+    {
+      "text": "express()",
+      "line": 4
+    },
+    {
+      "text": "new DatabaseSync('./db/products.db')",
+      "line": 5
+    }
+  ],
+  "ch05-51-listen": [
+    {
+      "text": "3000, '127.0.0.1'",
+      "line": 7
+    }
+  ]
+}

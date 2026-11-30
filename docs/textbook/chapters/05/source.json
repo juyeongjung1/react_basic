@@ -1,0 +1,23 @@
+{
+  "title": "第5章 REST APIとデータベース連携",
+  "chapter": 5,
+  "first_page": 1,
+  "last_page": 3,
+  "cover_mode": "classic",
+  "cover_wrap_goals": true,
+  "illustrations": {
+    "ch05-51-figure-1": {
+      "caption_id": "ch05-51-figure-1-caption",
+      "width": 285,
+      "max_height": 202,
+      "highlights": [
+        [
+          0.0107,
+          0.2629,
+          0.9786,
+          0.7236
+        ]
+      ]
+    }
+  }
+}
