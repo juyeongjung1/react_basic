@@ -45,9 +45,9 @@ app.post('/api/products', (req, res) => {
     const price = req.body?.price
     const imagePath = req.body?.imagePath
 
-    if (typeof name !== 'string' || name.trim() === '' ||
+    if (typeof name !== 'string' || name === '' ||
         !Number.isSafeInteger(price) || price <= 0 ||
-        typeof imagePath !== 'string' || imagePath.trim() === '') {
+        typeof imagePath !== 'string' || imagePath === '') {
       res.status(400).json({ message: '登録データに誤りがあります。' })
       return
     }

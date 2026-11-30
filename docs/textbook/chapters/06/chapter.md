@@ -130,7 +130,7 @@
 商品名、単価、商品画像のパスをstateとして管理します。商品名の入力欄では、次のようにstateとフォームの入力値を連動させています。
 :::
 
-::: {#ch06-61-field .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="51"}
+::: {#ch06-61-field .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="49"}
 ```tsx
           <input id="name" type="text" className="form-control"
             value={name} onChange={(e) => setName(e.target.value)} required />
@@ -141,14 +141,14 @@
 単価・商品画像についても、2.7節で学習したvalue属性とonChangeを使用します。
 :::
 
-::: {#ch06-61-submit-form .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="47"}
+::: {#ch06-61-submit-form .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="45"}
 ```tsx
       <form className="card p-4" style={{ maxWidth: '520px' }}
         onSubmit={handleRegister}>
 ```
 :::
 
-::: {#ch06-61-submit-button .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="76"}
+::: {#ch06-61-submit-button .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="74"}
 ```tsx
           <button type="submit" className="btn btn-primary">登録</button>
 ```
@@ -166,11 +166,41 @@
 :::
 
 ::: {#ch06-61-par-09 .paragraph}
-handleRegister()の引数eventは、フォームの送信イベントに関する情報を受け取ります。`FormEvent<HTMLFormElement>` は、form要素の送信イベントに対応する型です。
+handleRegister()の引数eventには、フォームの送信イベントに関する情報が渡されます。TypeScriptでは、その引数の型として `FormEvent<HTMLFormElement>` を指定します。FormEventはReactのフォームイベントの型、HTMLFormElementはHTMLのform要素を表す型です。
+:::
+
+::: {#ch06-61-form-event-intro .paragraph keep-next="2"}
+FormEventを使用するには、Reactから次のように型をインポートします。
+:::
+
+::: {#ch06-61-form-event-import .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="2"}
+```tsx
+import type { FormEvent } from 'react'
+```
+:::
+
+::: {#ch06-61-form-event-type .paragraph}
+これまでのimport文とは異なり、importの後ろにtypeを記述しています。**import typeは、TypeScriptで使用する型だけを読み込むための記述です。** FormEventは実行時に呼び出す関数ではなく、型チェックのために使用します。このimport文はJavaScriptへの変換時に取り除かれます。
+:::
+
+::: {#ch06-61-prevent-default-title .step level="detail" keep-next="1"}
+**なぜevent.preventDefault()が必要なのか**
+:::
+
+::: {#ch06-61-form-submit-default .paragraph}
+通常、type="submit"のボタンをクリックすると、submitイベントの処理に続いて、ブラウザーがフォームを送信し、ページを読み込みます。
+:::
+
+::: {#ch06-61-form-submit-async .paragraph}
+今回のようにhandleRegister()内でAxiosによる非同期通信を行う場合、ブラウザーの標準のフォーム送信はAxiosの通信が完了するまで待ってくれません。そのため、Axiosの応答を受け取る前にページの読み込みが始まり、登録結果を受け取った後の処理が実行できなくなる場合があります。
 :::
 
 ::: {#ch06-61-par-10 .paragraph}
-通常のフォーム送信では、ブラウザーがフォームの送信先へアクセスし、ページを読み込みます。今回はAxiosを使用して通信するため、**event.preventDefault()でブラウザーの標準のフォーム送信を止めます。**
+そこで、**通信を開始する前にevent.preventDefault()を実行し、ブラウザーの標準のフォーム送信を止めます。** これにより、ページを再読み込みすることなく、Axiosで通信し、登録結果を受け取ってから必要な画面遷移を行えます。
+:::
+
+::: {#ch06-61-form-submit-pattern .paragraph}
+ReactでフォームのonSubmitを使用し、Axiosで送信する場合は、イベントを受け取る引数の定義と、関数の先頭のevent.preventDefault()をセットで記述するようにしましょう。
 :::
 
 ::: {#ch06-61-step-02 .step keep-next="2"}
@@ -184,7 +214,7 @@ handleRegister()の中で、フォームの入力値を1つのオブジェクト
 ::: {#ch06-61-data .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="17"}
 ```tsx
     const newProduct = {
-      name: name.trim(),
+      name: name,
       price: Number(price),
       imagePath: imagePath
     }
@@ -192,7 +222,7 @@ handleRegister()の中で、フォームの入力値を1つのオブジェクト
 :::
 
 ::: {#ch06-61-par-12 .paragraph}
-商品名にはname、単価にはprice、商品画像のパスにはimagePathの値を使用します。`type="number"` の入力欄でも、今回使用しているe.target.valueから取得した値は文字列です。単価は数値として送信するため、Number(price)で数値に変換します。
+商品名と商品画像のパスには、それぞれname、imagePathの値をそのまま使用します。単価にはpriceの値を使用します。`type="number"` の入力欄でも、今回使用しているe.target.valueから取得した値は文字列です。単価は数値として送信するため、Number(price)で数値に変換します。
 :::
 
 ::: {#ch06-61-par-13 .paragraph}
@@ -201,9 +231,7 @@ handleRegister()の中で、フォームの入力値を1つのオブジェクト
 
 ::: {#ch06-61-post .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="30"}
 ```tsx
-      const response = await axios.post<{ id: number }>(
-        '/api/products', newProduct
-      )
+      const response = await axios.post('/api/products', newProduct)
 ```
 :::
 
@@ -349,8 +377,20 @@ run()の戻り値resultには、実行結果に関する情報が含まれます
 INSERT文を実行して登録に成功すると、result.lastInsertRowidから、自動採番された商品番号を取得できます。
 :::
 
+::: {#ch06-61-search-response .paragraph}
+検索処理では、データベースから取得した検索結果をReact側で表示する必要があるため、res.json()でそのデータを返していました。
+:::
+
+::: {#ch06-61-write-response .paragraph}
+一方、登録・更新・削除では、データベースの内容を変更することが目的です。処理が成功したかどうかはHTTPステータスコードで確認できるため、React側で使用する情報がなければ、商品データを返す必要はありません。
+:::
+
 ::: {#ch06-61-par-28 .paragraph}
-今回は、**res.status(201).json()** を使用して、HTTPステータスコード201と、登録された商品の商品番号をJSON形式で返します。201（Created）は、新しいリソースの作成に成功したことを示します。
+今回は、**新しく登録した商品に自動採番された商品番号をReact側でも使用したい** ため、result.lastInsertRowidの値をidというプロパティに設定し、JSON形式で返します。登録した商品情報の全体を返しているわけではありません。
+:::
+
+::: {#ch06-61-created-status .paragraph}
+また、res.status(201)でHTTPステータスコード201（Created）を指定し、新しいリソースの作成に成功したことを伝えます。
 :::
 
 ::: {#ch06-61-par-29 .paragraph keep-next="1"}
@@ -375,7 +415,7 @@ INSERT文を実行して登録に成功すると、result.lastInsertRowidから�
 再び、`ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx` のhandleRegister()に戻りましょう。AxiosのPOSTリクエストが成功すると、次の処理が実行されます。
 :::
 
-::: {#ch06-61-navigate .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="33"}
+::: {#ch06-61-navigate .code code-label="TSX" filename="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" start-line="31"}
 ```tsx
       alert(`商品が登録されました。商品番号：${response.data.id}`)
       navigate('/sample-6-1/products')
@@ -383,7 +423,7 @@ INSERT文を実行して登録に成功すると、result.lastInsertRowidから�
 :::
 
 ::: {#ch06-61-par-32 .paragraph}
-REST APIが返した商品番号を、response.data.idから取得します。登録完了のメッセージを表示した後、第3章で学習したnavigate()を使用して商品一覧画面へ移動します。
+REST APIが返したJSONのidの値を、response.data.idから取得します。今回は自動採番された商品番号を登録完了のメッセージに表示します。第3章で学習したnavigate()を使用して商品一覧画面へ移動します。
 :::
 
 ::: {#ch06-61-par-33 .paragraph}
@@ -485,30 +525,32 @@ REST APIが返した商品番号を、response.data.idから取得します。�
 ::: {#ch06-61-points .section-points}
 この節のポイント
 
-● フォームのonSubmitで登録処理を呼び出し、event.preventDefault()で標準のフォーム送信を止める。
+● フォームのonSubmitで登録処理を呼び出し、Axiosで通信する前にevent.preventDefault()で標準のフォーム送信を止める。
 
 ● axios.post()の第2引数に登録データを指定し、REST API側ではreq.bodyから受け取る。
 
 ● INSERT文のプレースホルダーの順番に合わせてrun()に値を渡す。
 
-● 登録成功時にHTTP 201と商品番号を返し、React側で成功を確認して画面遷移する。
+● 登録成功時はHTTP 201を返す。React側で自動採番された商品番号を使用する場合は、その値もJSON形式で返す。
 :::
 
 ::::
 
 <!-- CODE id="ch06-61-states" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="8-10" type="TSX" highlight="none" reason="既習のstate定義全体を確認する抜粋。" -->
 
-<!-- CODE id="ch06-61-field" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="51-52" type="TSX" highlight="none" reason="既習のフォーム入力を確認する抜粋。" -->
+<!-- CODE id="ch06-61-field" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="49-50" type="TSX" highlight="none" reason="既習のフォーム入力を確認する抜粋。" -->
 
-<!-- CODE id="ch06-61-submit-form" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="47-48" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch06-61-submit-form" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="45-46" type="TSX" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch06-61-submit-button" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="76-76" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch06-61-submit-button" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="74-74" type="TSX" highlights="制作メタデータ参照" -->
 
 <!-- CODE id="ch06-61-prevent-default" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="13-14" type="TSX" highlights="制作メタデータ参照" -->
 
+<!-- CODE id="ch06-61-form-event-import" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="2-2" type="TSX" highlight="none" reason="型のインポート1行全体が説明対象。" -->
+
 <!-- CODE id="ch06-61-data" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="17-21" type="TSX" highlights="制作メタデータ参照" -->
 
-<!-- CODE id="ch06-61-post" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="30-32" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch06-61-post" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="30-30" type="TSX" highlights="制作メタデータ参照" -->
 
 <!-- CODE id="ch06-61-json-request" example="true" type="JSONの記述例" highlight="none" reason="送信データの例全体が説明対象。実ファイルのコードではない。" -->
 
@@ -522,4 +564,4 @@ REST APIが返した商品番号を、response.data.idから取得します。�
 
 <!-- CODE id="ch06-61-json-response" example="true" type="JSONの記述例" highlight="none" reason="登録成功レスポンスの例全体が説明対象。実ファイルではない。" -->
 
-<!-- CODE id="ch06-61-navigate" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="33-34" type="TSX" highlights="制作メタデータ参照" -->
+<!-- CODE id="ch06-61-navigate" path="ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx" lines="31-32" type="TSX" highlights="制作メタデータ参照" -->

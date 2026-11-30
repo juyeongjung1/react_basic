@@ -2,13 +2,13 @@
   "ch06-61-submit-form": [
     {
       "text": "onSubmit={handleRegister}",
-      "line": 48
+      "line": 46
     }
   ],
   "ch06-61-submit-button": [
     {
       "text": "type=\"submit\"",
-      "line": 76
+      "line": 74
     }
   ],
   "ch06-61-prevent-default": [
@@ -34,7 +34,7 @@
     },
     {
       "text": "newProduct",
-      "line": 31
+      "line": 30
     }
   ],
   "ch06-61-receive": [
@@ -78,7 +78,7 @@
   "ch06-61-navigate": [
     {
       "text": "response.data.id",
-      "line": 33
+      "line": 31
     }
   ]
 }

@@ -15,7 +15,7 @@ export default function ProductRegisterPage() {
     setErrorMessage('')
 
     const newProduct = {
-      name: name.trim(),
+      name: name,
       price: Number(price),
       imagePath: imagePath
     }
@@ -28,9 +28,7 @@ export default function ProductRegisterPage() {
 
     try {
       // ➁ 実装：axios.post()の第2引数に、入力値をまとめた登録データを指定してください。
-      const response = await axios.post<{ id: number }>(
-        '/api/products', {}
-      )
+      const response = await axios.post('/api/products', {})
       alert(`商品が登録されました。商品番号：${response.data.id}`)
       // ➇ 実装：登録成功後に商品一覧画面へ移動するように、次の出力処理を変更してください。
       console.log('商品一覧への移動')

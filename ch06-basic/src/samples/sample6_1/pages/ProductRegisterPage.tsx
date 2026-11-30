@@ -15,7 +15,7 @@ export default function ProductRegisterPage() {
     setErrorMessage('')
 
     const newProduct = {
-      name: name.trim(),
+      name: name,
       price: Number(price),
       imagePath: imagePath
     }
@@ -27,9 +27,7 @@ export default function ProductRegisterPage() {
     }
 
     try {
-      const response = await axios.post<{ id: number }>(
-        '/api/products', newProduct
-      )
+      const response = await axios.post('/api/products', newProduct)
       alert(`商品が登録されました。商品番号：${response.data.id}`)
       navigate('/sample-6-1/products')
     } catch (error) {
