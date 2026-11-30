@@ -5,7 +5,7 @@
 :::
 
 ::: {#ch05-title .heading}
-第5章 REST APIとデータベース連携
+第5章 REST API連携による検索機能の実装
 :::
 
 ::: {#ch05-goals .heading}
@@ -53,7 +53,7 @@
 :::
 
 ::: {#ch05-overview-2 .paragraph}
-この章では、REST APIを作成する側の実装を学習します。Node.jsとExpressを使用して、データベースから商品情報を取得し、Reactに返す処理を実装します。
+この章では、データベースから商品情報を検索するREST APIを作成し、そのAPIと連携した検索画面をReactで実装する方法を学習します。
 :::
 
 ::: {#ch05-overview-3 .paragraph}
@@ -158,7 +158,7 @@ APIを起動するため、package.jsonのscriptsに次の設定を追加しま�
 
 `npm start` でserver.cjsを実行できます。また、`npm run dev` で起動すると、ソースコードを保存した際にNode.jsがプログラムを自動的に再起動します。
 
-なお、今回配布しているプロジェクトには、上記の設定やデータベースの準備に必要なファイルが用意されています。研修中に新しくプロジェクトを作成する必要はありません。
+なお、今回配布しているプロジェクトには、上記の設定と初期データを登録済みのデータベースが用意されています。研修中に新しくプロジェクトを作成する必要はありません。
 :::
 
 ::: {#ch05-51-prepare-database .step keep-next="1"}
@@ -169,39 +169,100 @@ APIを起動するため、package.jsonのscriptsに次の設定を追加しま�
 SQLiteでは、データをファイルに保存できます。専用のデータベースサーバーを別途起動する必要はありません。
 :::
 
-::: {#ch05-51-par-08 .paragraph}
-今回使用するNode.js 24系には、SQLiteを操作するための `node:sqlite` という標準モジュールが用意されています。そのため、SQLiteとの連携に使用する追加のnpmパッケージをインストールする必要はありません。
+::: {#ch05-51-database-files .paragraph}
+本研修では、商品情報を登録済みの `db/products.db` と、データベースを作成するためのSQL文を記述した `db/products.sql` を配布しています。
 :::
 
-::: {#ch05-51-par-09 .paragraph}
-今回の商品管理システムでは、`db/products.db` というデータベースファイルに、productsテーブルを作成します。
+::: {#ch05-51-install-extensions .step keep-next="1"}
+**1．VS Codeの拡張機能をインストールする**
 :::
 
-::: {#ch05-51-par-10 .paragraph}
-productsテーブルは、次のSQL文で作成します。第3章・第4章で使用した商品データと同じ項目を定義します。
+::: {#ch05-51-extension-intro .paragraph}
+SQLiteのデータベースをVS Codeから操作するために、次の2つの拡張機能を使用します。
 :::
 
-::: {#ch05-51-create-table .code code-label="SQL" filename="ch05-api/db/products.sql" start-line="1"}
-```sql
+::: {#ch05-51-extension-table .table column-widths="44 56"}
+| 拡張機能 | 用途 |
+|---|---|
+| SQLite（alexcvzz） | SQL文を実行する。 |
+| SQLite3 Editor（yy0931） | テーブルの構成やデータをGUIで確認・編集する。 |
+:::
+
+::: {#ch05-51-extension-install-instruction .paragraph}
+VS Codeの拡張機能の画面から、それぞれの拡張機能を検索してインストールしてください。既にインストールされている場合は、この作業は不要です。
+:::
+
+![SQLiteとSQLite3 Editorをインストールする](assets/extensions.png){#ch05-51-figure-extensions}
+
+::: {#ch05-51-figure-extensions-caption .paragraph}
+SQLiteとSQLite3 Editorをインストールする
+:::
+
+::: {#ch05-51-view-database .step keep-next="1"}
+**2．データベースの内容を確認する**
+:::
+
+::: {#ch05-51-open-database .paragraph}
+エクスプローラーから `ch05-api` の `db/products.db` を開き、SQLite3 Editorでproductsテーブルを表示してください。別のエディターで開いた場合は、ファイルを右クリックし、［ファイルを開くアプリケーションの選択...（Open with...）］からSQLite3 Editorを選択してください。
+:::
+
+![SQLite3 Editorでproductsテーブルの内容を確認する](assets/db-editor.png){#ch05-51-figure-db-editor}
+
+::: {#ch05-51-figure-db-editor-caption .paragraph}
+SQLite3 Editorでproductsテーブルの内容を確認する
+:::
+
+::: {#ch05-51-editor-description .paragraph}
+このように、SQLite3 Editorを使用すると、SQL文を記述しなくてもテーブルのデータを確認できます。また、セルの値を変更したり、新しい行を追加したりすることもできます。
+:::
+
+::: {#ch05-51-keep-seed-data .paragraph}
+※ データを編集すると、データベースファイルの内容が変更されます。今回は、配布されている商品データをそのまま使用するため、内容の確認だけを行ってください。
+:::
+
+:::: {#ch05-51-database-reference .training-note breakable="true"}
+【参考】SQLiteデータベースを新しく作成する
+
+ここでは、新しいプロジェクトでSQLiteのデータベースを準備する方法を紹介します。研修では、既にproducts.dbが用意されているため、以下の作業を行う必要はありません。
+
+::: {#ch05-51-reference-step-1 .step}
+**1．データベースファイルを作成する**
+:::
+
+API用のプロジェクトに `db` フォルダーを作成し、その中に `products.db` という空のファイルを作成します。
+
+※ 既にデータベースファイルが存在する場合は、同じファイルを作成し直さないでください。新しく作成する場合は、別の作業用フォルダーを使用します。
+
+::: {#ch05-51-reference-step-2 .step}
+**2．SQL文を実行するデータベースを指定する**
+:::
+
+［Ctrl］＋［Shift］＋［P］キーを押してコマンドパレットを開き、［SQLite: Open Database］を選択します。作成した `products.db` を選択してください。
+
+::: {#ch05-51-figure-open-db .note-figure}
+![SQL文の実行先となるデータベースを開く](assets/open-db.png)
+:::
+
+::: {#ch05-51-reference-step-3 .step}
+**3．テーブルを作成するSQL文と初期データを登録するSQL文を用意する**
+:::
+
+`db/products.sql` に次のSQL文を記述します。第3章・第4章で使用した商品データと同じ項目を定義しています。
+
+~~~{#ch05-51-create-table .sql code-label="SQL" filename="ch05-api/db/products.sql" start-line="1"}
 CREATE TABLE products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
   price INTEGER NOT NULL,
   imagePath TEXT NOT NULL
 );
-```
-:::
+~~~
 
-::: {#ch05-51-par-11 .paragraph}
 SQLiteでは、整数を扱う型としてINTEGER、文字列を扱う型としてTEXTを使用します。idは主キーとし、新しい商品を登録する際に商品番号を自動採番できるようAUTOINCREMENTを指定しています。
-:::
 
-::: {#ch05-51-par-12 .paragraph}
-続いて、次のSQL文を使用して、商品データを登録します。
-:::
+続いて、次のSQL文を記述します。
 
-::: {#ch05-51-insert .code code-label="SQL" filename="ch05-api/db/products.sql" start-line="8"}
-```sql
+~~~{#ch05-51-insert .sql code-label="SQL" filename="ch05-api/db/products.sql" start-line="8"}
 INSERT INTO products (id, name, price, imagePath) VALUES
   (101, 'ノート', 250, '/images/products/notebook.svg'),
   (102, 'ボールペン', 120, '/images/products/ballpoint-pen.svg'),
@@ -209,30 +270,26 @@ INSERT INTO products (id, name, price, imagePath) VALUES
   (104, 'ファイル', 600, '/images/products/file-folder.svg'),
   (105, 'クリップ', 180, '/images/products/paper-clips.svg'),
   (106, '付箋', 240, '/images/products/sticky-notes.svg');
-```
+~~~
+
+これらのSQL文は、配布プロジェクトの `db/products.sql` にも用意されています。新しいプロジェクトでデータベースを作成するときは、このSQLファイルを利用できます。
+
+::: {#ch05-51-reference-step-4 .step}
+**4．SQL文を実行する**
 :::
 
-::: {#ch05-51-par-13 .paragraph}
-これらのSQL文は `db/products.sql` に用意されています。配布プロジェクトで次のコマンドを実行してください。
+作成した `products.sql` をVS Codeで開きます。コマンドパレットから［SQLite: Use Database］を選択し、手順2で開いたデータベースを指定します。
+
+SQLファイルを開いた状態でコマンドパレットから［SQLite: Run Query］を選択し、記述したSQL文を実行します。これにより、productsテーブルの作成と6件の商品データの登録が行われます。
+
+::: {#ch05-51-figure-run-query .note-figure}
+![SQL文を実行してテーブルと初期データを作成する](assets/run-query.png)
 :::
 
-::: {#ch05-51-init-db .code code-label="コンソールの記述例" example="true"}
-```powershell
-npm run init-db
-```
-:::
+作成した `products.db` をSQLite3 Editorで開くと、先ほど確認した画面と同様に、productsテーブルのデータを確認できます。
 
-::: {#ch05-51-par-14 .paragraph}
-このコマンドは、配布プロジェクトに用意された初期化用のプログラムを実行し、products.dbが存在しない場合にテーブルの作成と初期データの登録を行います。既にproducts.dbが存在する場合は、データベースを作成し直しません。
-:::
-
-::: {#ch05-51-par-15 .paragraph}
-※ npm run init-dbは、本研修の配布プロジェクトに用意したコマンドです。Node.jsの標準コマンドではありません。
-:::
-
-::: {#ch05-51-par-16 .paragraph}
-※ Node.js 24系のバージョンによっては、node:sqliteの利用時に実験的な機能であることを示す警告が表示される場合があります。警告のみで処理が正常に完了していれば、データベースを使用できます。
-:::
+※ テーブルが作成済みのデータベースに、CREATE TABLE文やINSERT文を再度実行する必要はありません。
+::::
 
 ::: {#ch05-51-prepare-server .step keep-next="1"}
 **③ ExpressによるREST APIサーバーの作成**
@@ -284,15 +341,27 @@ const db = new DatabaseSync('./db/products.db')
 :::
 
 ::: {#ch05-51-par-20 .paragraph}
-require()は、Node.jsで別のモジュールを読み込むための関数です。今回のAPI側では、第4章の練習用REST APIと同様に、拡張子が.cjsのファイルでrequire()を使用します。React側のTSXファイルは、これまでどおりimportを使用します。
+Node.jsでモジュールを読み込む方法の1つにrequire()があります。今回のREST API側では、CommonJS形式の.cjsファイルを使用しているため、require()を使用します。React側では、これまでどおりimportを使用します。
 :::
 
 ::: {#ch05-51-par-21 .paragraph}
-1行目でExpressを読み込み、4行目でExpressを使用するためのオブジェクトappを作成しています。今後、appを使用して、各URLへのリクエストを受け付ける処理を定義します。
+1行目ではExpressを読み込み、4行目ではExpressのアプリケーションオブジェクトappを作成しています。今後は、このappを使用してHTTPリクエストを受け付ける処理を定義します。
 :::
 
 ::: {#ch05-51-par-22 .paragraph}
-2行目では、node:sqliteからDatabaseSyncを読み込んでいます。5行目でproducts.dbを開き、データベースとの接続を表すオブジェクトdbを作成します。次の節以降では、このdbを使用してSQL文を実行します。
+先ほど使用したSQLiteとSQLite3 Editorは、VS Code上でデータベースを準備・確認するための拡張機能です。REST APIのプログラムからSQLiteを操作するためには、Node.js 24系に標準で用意されているnode:sqliteを使用します。追加のnpmパッケージをインストールする必要はありません。
+:::
+
+::: {#ch05-51-open-db-from-node .paragraph}
+2行目では、node:sqliteからSQLiteのデータベースを操作するためのクラスDatabaseSyncを読み込んでいます。5行目では、先ほど確認した `db/products.db` を開き、そのデータベースを操作するためのオブジェクトdbを作成しています。
+:::
+
+::: {#ch05-51-next-db-use .paragraph}
+次の節以降では、このdbを使用してSQL文を実行します。
+:::
+
+::: {#ch05-51-node-sqlite-warning .paragraph}
+※ Node.js 24系のバージョンによっては、node:sqliteの使用時に機能の安定性に関する警告が表示される場合があります。
 :::
 
 ::: {#ch05-51-listen-syntax .step keep-next="1"}
@@ -329,7 +398,9 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 
 ● Expressを使用するためのNode.jsプロジェクトを準備できる。
 
-● node:sqliteのDatabaseSyncを使用して、SQLiteのデータベースファイルを開くことができる。
+● SQLiteのデータベースを準備し、VS Codeの拡張機能を使用してSQL文の実行やデータの確認ができる。
+
+● node:sqliteのDatabaseSyncを使用して、プログラムからSQLiteのデータベースファイルを開くことができる。
 
 ● app.listen()でREST APIサーバーの起動を設定できる。
 :::
@@ -347,8 +418,6 @@ app.listen()を使用して、HTTPリクエストを受け付けるサーバー�
 <!-- CODE id="ch05-51-create-table" path="ch05-api/db/products.sql" lines="1-6" type="SQL" highlight="none" reason="テーブル定義全体が説明対象" -->
 
 <!-- CODE id="ch05-51-insert" path="ch05-api/db/products.sql" lines="8-14" type="SQL" highlight="none" reason="初期データのINSERT文全体が説明対象。参照用のSQLであり、受講者は記述しない。" -->
-
-<!-- CODE id="ch05-51-init-db" type="コンソールの記述例" example="true" highlight="none" reason="コマンド全体が操作対象" -->
 
 <!-- CODE id="ch05-51-server-full" path="ch05-api/server.cjs" lines="1-10" type="JavaScript" highlights="制作メタデータA参照" -->
 
@@ -741,7 +810,7 @@ REST APIの基本構成、データベースの初期化用ファイル、商品
 :::
 
 ::: {#ch05-52-par-42 .paragraph}
-4．編集したファイルを保存してください。`ch05-api-q` フォルダーのターミナルで初回のみnpm installとnpm run init-dbを実行し、次のコマンドで演習用REST APIを起動してください。
+4．編集したファイルを保存してください。`ch05-api-q` フォルダーの `db/products.db` が用意されていることを確認します。`ch05-api-q` のターミナルで初回のみnpm installを実行し、次のコマンドで演習用REST APIを起動してください。
 :::
 
 ::: {#ch05-52-q-start .code code-label="コンソールの記述例" example="true"}

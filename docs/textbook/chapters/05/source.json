@@ -1,5 +1,5 @@
 {
-  "title": "第5章 REST APIとデータベース連携",
+  "title": "第5章 REST API連携による検索機能の実装",
   "chapter": 5,
   "first_page": 1,
   "last_page": 4,
@@ -8,14 +8,102 @@
   "illustrations": {
     "ch05-51-figure-1": {
       "caption_id": "ch05-51-figure-1-caption",
-      "width": 285,
-      "max_height": 202,
+      "width": 170,
+      "max_height": 227,
       "highlights": [
         [
-          0.0107,
-          0.2629,
-          0.9786,
-          0.7236
+          0.027,
+          0.2546,
+          0.9369,
+          0.7362
+        ]
+      ]
+    },
+    "ch05-51-figure-extensions": {
+      "caption_id": "ch05-51-figure-extensions-caption",
+      "width": 380,
+      "max_height": 150,
+      "highlights": [
+        [
+          0.0085,
+          0.1624,
+          0.4788,
+          0.3889
+        ],
+        [
+          0.5141,
+          0.1624,
+          0.4788,
+          0.3889
+        ]
+      ]
+    },
+    "ch05-51-figure-db-editor": {
+      "caption_id": "ch05-51-figure-db-editor-caption",
+      "width": 368,
+      "max_height": 310,
+      "highlights": [
+        [
+          0.0087,
+          0.0084,
+          0.3374,
+          0.1649
+        ],
+        [
+          0.6471,
+          0.0835,
+          0.2215,
+          0.0605
+        ],
+        [
+          0.0069,
+          0.19,
+          0.981,
+          0.3925
+        ],
+        [
+          0.0069,
+          0.5887,
+          0.974,
+          0.3925
+        ]
+      ]
+    },
+    "ch05-51-figure-open-db": {
+      "caption_id": "ch05-51-figure-open-db-caption",
+      "width": 310,
+      "max_height": 130,
+      "highlights": [
+        [
+          0.0201,
+          0.25,
+          0.4286,
+          0.1923
+        ],
+        [
+          0.0201,
+          0.7564,
+          0.9576,
+          0.1923
+        ]
+      ]
+    },
+    "ch05-51-figure-run-query": {
+      "caption_id": "ch05-51-figure-run-query-caption",
+      "width": 310,
+      "max_height": 95,
+      "highlights": [
+        [
+          0.0165,
+          0.4805,
+          0.3621,
+          0.4026
+        ],
+        [
+          0.5226,
+          0.4805,
+          0.3292,
+          0.4026
         ]
       ]
     },

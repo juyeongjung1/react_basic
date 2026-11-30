@@ -5,7 +5,6 @@
   "scripts": {
     "start": "node server.cjs",
     "dev": "node --watch server.cjs",
-    "init-db": "node db/init.cjs",
     "dev:5.2": "node --watch server5_2.cjs"
   },
   "dependencies": {

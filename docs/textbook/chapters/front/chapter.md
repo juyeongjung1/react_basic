@@ -197,7 +197,7 @@ XXXX-T-01
 :::
 
 ::: {#contents-ch05 .contents-entry target="05"}
-第5章 REST APIとデータベース連携
+第5章 REST API連携による検索機能の実装
 :::
 
 ::: {#contents-ch05-overview .contents-entry target="05:ch05-overview-title"}
@@ -300,7 +300,7 @@ XXXX-T-01
 
 第4章　REST APIとの連携
 
-第5章　REST APIとデータベース連携
+第5章　REST API連携による検索機能の実装
 
 第6章　データの登録
 

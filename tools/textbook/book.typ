@@ -363,7 +363,11 @@
 #let cover-content(number, title, goal_title, goals, wrap-goals: false) = {
   at(461.38, 0.12, rect(width: 132.26pt, height: 127.7pt, stroke: none, fill: rgb(91.4%, 29.4%, 13.3%)))
   at(513.7, 88.46, text(font: "Arial", weight: "black", size: 72pt, fill: white, top-edge: 0pt, bottom-edge: 0pt, number))
-  at(85.104, 328.25, text(font: "Meiryo UI", weight: "bold", size: 24pt, top-edge: 0pt, bottom-edge: 0pt, title))
+  at(85.104, 328.25, context {
+    let title-text = text.with(font: "Meiryo UI", weight: "bold", top-edge: 0pt, bottom-edge: 0pt)
+    let width = measure(title-text(size: 24pt, title)).width
+    title-text(size: 24pt * calc.min(1, 428.11pt / width), title)
+  })
   at(83.664, 333.89, rect(width: 428.11pt, height: 0.48pt, fill: black, stroke: none))
   at(85.104, 372.17, text(font: "Meiryo UI", weight: "bold", size: 18pt, top-edge: 0pt, bottom-edge: 0pt, goal_title))
   if wrap-goals {
