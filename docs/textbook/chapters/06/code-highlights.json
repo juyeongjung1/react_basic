@@ -212,5 +212,39 @@
       "text": "${id}",
       "line": 64
     }
+  ],
+  "ch06-63-button": [
+    {
+      "text": "onClick={() => handleDelete(product.id)}",
+      "line": 72
+    }
+  ],
+  "ch06-63-confirm": [
+    {
+      "text": "!window.confirm",
+      "line": 37
+    },
+    {
+      "text": "return",
+      "line": 38
+    }
+  ],
+  "ch06-63-delete": [
+    {
+      "text": "app.delete",
+      "line": 91
+    },
+    {
+      "text": "req.params.id",
+      "line": 93
+    },
+    {
+      "text": "WHERE id = ?",
+      "line": 94
+    },
+    {
+      "text": ".run(id)",
+      "line": 95
+    }
   ]
 }

@@ -1145,3 +1145,317 @@ run()の戻り値のchangesから、UPDATE文の実行によって更新され�
 <!-- CODE id="ch06-62-return" path="ch06-api/server6_2.cjs" lines="80-84" type="JavaScript" highlights="制作メタデータ参照" -->
 
 <!-- CODE id="ch06-62-navigate" path="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" lines="63-64" type="TSX" highlights="制作メタデータ参照" -->
+
+:::: {#page-5 .source-page}
+
+::: {#ch06-63-title .heading}
+6.3. 削除機能の実装
+:::
+
+::: {#ch06-63-slide .slide layout="illustration"}
+削除機能の実装
+
+![削除機能の実装（画面イメージ）](assets/delete-overview-mock.png)
+:::
+
+::: {#ch06-63-heading-01 .heading level="minor"}
+**商品情報を削除するには**
+:::
+
+::: {#ch06-63-par-01 .paragraph}
+今回は、商品詳細画面に［削除］ボタンを追加します。削除したデータは元に戻せないため、すぐに削除するのではなく、確認ダイアログを表示し、利用者が削除を選択した場合だけREST APIを呼び出します。削除が完了したら商品一覧画面へ戻ります。
+:::
+
+::: {#ch06-63-heading-02 .heading level="minor" keep-next="2"}
+**【サンプル】削除機能を実装する**
+:::
+
+::: {#ch06-63-step-01 .step keep-next="1"}
+**① 削除ボタンをクリックする（React）**
+:::
+
+::: {#ch06-63-par-02 .paragraph}
+`ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx` を確認してください。商品情報を表示する部分に［削除］ボタンを追加します。
+:::
+
+::: {#ch06-63-button .code code-label="TSX" filename="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" start-line="71"}
+```tsx
+            <button type="button" className="btn btn-danger ms-2"
+              onClick={() => handleDelete(product.id)}>
+              削除
+            </button>
+```
+:::
+
+::: {#ch06-63-par-03 .paragraph}
+［削除］をクリックすると、表示中の商品番号product.idを引数としてhandleDelete()を呼び出します。
+:::
+
+::: {#ch06-63-step-02 .step keep-next="1"}
+**② 削除の確認を行い、DELETEリクエストを送信する（React）**
+:::
+
+::: {#ch06-63-confirm .code code-label="TSX" filename="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" start-line="36"}
+```tsx
+  async function handleDelete(productId: number) {
+    if (!window.confirm('この商品を削除してもよろしいですか？')) {
+      return
+    }
+```
+:::
+
+::: {#ch06-63-par-04 .paragraph}
+window.confirm()は、ブラウザーの確認ダイアログを表示するメソッドです。［OK］をクリックするとtrue、［キャンセル］をクリックするとfalseが返ります。今回はキャンセルの場合にreturnで関数の処理を終了するため、削除リクエストは送信されません。
+:::
+
+::: {#ch06-63-par-05 .paragraph}
+［OK］をクリックした場合は、次の処理に進みます。
+:::
+
+::: {#ch06-63-request .code code-label="TSX" filename="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" start-line="43"}
+```tsx
+      await axios.delete(`/api/products/${productId}`)
+```
+:::
+
+::: {#ch06-63-par-06 .paragraph}
+削除には、**axios.delete()** を使用します。削除する商品番号だけをURLのパスで指定します。更新処理とは異なり、変更後の商品情報を送信する必要はありません。
+:::
+
+::: {#ch06-63-par-07 .paragraph}
+例えば、商品番号107の商品を削除する場合、`DELETE /api/products/107` が送信されます。
+:::
+
+::: {#ch06-63-step-03 .step keep-next="1"}
+**③ 削除対象の商品番号を受け取り、DELETE文を実行する（REST API）**
+:::
+
+::: {#ch06-63-par-08 .paragraph}
+`ch06-api/server6_3.cjs` に移ります。DELETEリクエストを受け付けるための処理を追加しています。
+:::
+
+::: {#ch06-63-delete .code code-label="JavaScript" filename="ch06-api/server6_3.cjs" start-line="91"}
+```javascript
+app.delete('/api/products/:id', (req, res) => {
+  try {
+    const id = req.params.id
+    const sql = 'DELETE FROM products WHERE id = ?'
+    const result = db.prepare(sql).run(id)
+```
+:::
+
+::: {#ch06-63-par-09 .paragraph}
+app.delete()は、指定したURLのパスへのDELETEリクエストを受け付けます。詳細検索や更新と同じように、req.params.idで対象の商品番号を取得し、DELETE文のプレースホルダーにその値を設定してrun()で実行します。
+:::
+
+::: {#ch06-63-par-10 .paragraph}
+**DELETE文では、WHERE句で削除対象を限定する必要があります。WHERE句を指定しないと、テーブル内のすべてのデータが削除されるため、注意してください。**
+:::
+
+::: {#ch06-63-step-04 .step keep-next="1"}
+**④ 削除結果を返す（REST API）**
+:::
+
+::: {#ch06-63-return .code code-label="JavaScript" filename="ch06-api/server6_3.cjs" start-line="96"}
+```javascript
+    if (result.changes === 0) {
+      res.status(404).json({ message: '商品が見つかりません。' })
+      return
+    }
+    res.status(204).end()
+```
+:::
+
+::: {#ch06-63-par-11 .paragraph}
+6.2と同様に、result.changesで処理件数を確認します。削除対象が存在せず、削除件数が0件の場合はHTTP 404を返します。削除に成功した場合は、React側へ追加で返す情報がないため、HTTP 204（No Content）を返します。
+:::
+
+::: {#ch06-63-step-05 .step keep-next="1"}
+**⑤ 削除完了後に商品一覧画面へ移動する（React）**
+:::
+
+::: {#ch06-63-par-12 .paragraph}
+再び `ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx` のhandleDelete()に戻りましょう。
+:::
+
+::: {#ch06-63-navigate .code code-label="TSX" filename="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" start-line="44"}
+```tsx
+      alert('商品を削除しました。')
+      navigate('/sample-6-3/products')
+```
+:::
+
+::: {#ch06-63-par-13 .paragraph}
+削除処理が成功したら、完了メッセージを表示し、useNavigate()で取得したnavigate()を使用して商品一覧画面へ移動します。商品一覧では再び検索APIが呼び出されるため、削除した商品は表示されなくなります。
+:::
+
+::: {#ch06-63-par-14 .paragraph}
+削除に失敗した場合はcatchブロックでエラーメッセージを表示し、商品詳細画面にとどまります。
+:::
+
+::: {#ch06-63-step-06 .step keep-next="1"}
+**サンプルの動作確認**
+:::
+
+::: {#ch06-63-par-15 .paragraph}
+起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch06-api` の `dev:6.3` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch06-63-par-16 .paragraph}
+［6.3 削除機能の実装］の［商品一覧］から、6.1で登録したリングノートの詳細画面を開いてください。［削除］をクリックし、最初は［キャンセル］を選択して、商品が削除されないことを確認します。次に［削除］をクリックして［OK］を選択し、商品一覧から対象商品がなくなることを確認してください。
+:::
+
+::: {#ch06-63-par-17 .paragraph}
+※ 対象商品がない場合は、商品登録画面からテスト用のリングノート（350円・ノート画像）を登録してから削除してください。自動採番された商品番号を確認し、初期商品101〜106は削除しないようにしてください。
+:::
+
+::: {#ch06-63-heading-03 .heading level="minor"}
+**【確認演習】削除機能を実装する**
+:::
+
+::: {#ch06-63-par-18 .paragraph}
+講義サンプルと同様に、商品詳細画面に削除機能を実装します。検索・登録・更新機能は既に完成しています。次の順番で対象ファイルを開き、番号付きコメントの指示に従ってください。
+:::
+
+::: {#ch06-63-step-07 .step level="detail" keep-next="1"}
+**1．削除リクエストを送信する（React）**
+:::
+
+::: {#ch06-63-par-19 .paragraph}
+`ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx`
+:::
+
+::: {#ch06-63-par-20 .paragraph}
+➀ ［削除］ボタンのonClickを修正し、表示中の商品番号をhandleDelete()に渡してください。
+:::
+
+::: {#ch06-63-par-21 .paragraph}
+➁ handleDelete()内で、確認ダイアログのキャンセル時に処理が終了することを確認してください。
+:::
+
+::: {#ch06-63-par-22 .paragraph}
+➂ axios.delete()のURLを修正し、削除対象の商品番号を送信してください。
+:::
+
+::: {#ch06-63-step-08 .step level="detail" keep-next="1"}
+**2．削除処理を実装する（REST API）**
+:::
+
+::: {#ch06-63-par-23 .paragraph}
+`ch06-api-q/server6_3.cjs`
+:::
+
+::: {#ch06-63-par-24 .paragraph}
+`app.delete('/api/products/:id', ...)` の処理を編集します。
+:::
+
+::: {#ch06-63-par-25 .paragraph}
+➃ パスパラメータから削除対象の商品番号を取得してください。
+:::
+
+::: {#ch06-63-par-26 .paragraph}
+➄ 商品番号で削除対象を限定するDELETE文を指定してください。WHERE句を忘れないようにしてください。
+:::
+
+::: {#ch06-63-par-27 .paragraph}
+➅ run()の引数にプレースホルダーに対応する商品番号を指定してください。
+:::
+
+::: {#ch06-63-par-28 .paragraph}
+➆ 削除件数が0件の場合の処理と、成功時にHTTP 204を返す処理を確認してください。
+:::
+
+::: {#ch06-63-step-09 .step level="detail" keep-next="1"}
+**3．削除完了後の画面遷移を実装する（React）**
+:::
+
+::: {#ch06-63-par-29 .paragraph}
+再び `ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx` を開いてください。
+:::
+
+::: {#ch06-63-par-30 .paragraph}
+➇ handleDelete()内で、削除成功後に商品一覧画面へ移動する処理を実装してください。
+:::
+
+::: {#ch06-63-step-10 .step keep-next="1"}
+**動作確認**
+:::
+
+::: {#ch06-63-par-31 .paragraph}
+編集したファイルを保存し、起動中のREST APIを停止してください。`ch06-api-q` の `dev:6.3` を起動します。Reactは `ch06-basic-q` の `dev` を使用します（未起動の場合のみ起動してください）。
+:::
+
+::: {#ch06-63-par-32 .paragraph}
+［6.3 削除機能の実装］の［商品一覧］から、演習で登録したリングノートを選択して、講義サンプルと同様に確認してください。キャンセルした場合は削除されず、OKを選択した場合は削除完了のメッセージが表示され、一覧に戻ると対象商品がなくなっていれば演習完了です。対象商品がない場合は、先にテスト用の商品を登録してください。
+:::
+
+::: {#ch06-63-points .section-points}
+この節のポイント
+
+● 確認ダイアログを表示し、利用者が削除を選択した場合だけ削除処理を実行する。
+
+● axios.delete()のURLに削除対象の商品番号を指定し、app.delete()でDELETEリクエストを受け付ける。
+
+● DELETE文のWHERE句で削除対象を限定し、run()で実行する。
+
+● 削除成功時はHTTP 204を返し、React側は成功を確認して商品一覧画面へ移動する。
+:::
+
+::::
+
+:::: {#page-6 .source-page}
+
+::: {#ch06-summary-title .heading}
+章のまとめ
+:::
+
+::: {#ch06-summary-slide .slide layout="summary"}
+章のまとめ
+
+■ 登録機能の実装
+
+■ 更新機能の実装
+
+■ 削除機能の実装
+:::
+
+::: {#ch06-summary-par-01 .paragraph}
+この章では、ReactからREST APIへデータを送信し、データベースに商品情報を登録・更新・削除する方法を学習しました。
+:::
+
+::: {#ch06-summary-par-02 .paragraph}
+登録では、フォームの入力内容をPOSTで送信し、INSERT文を実行しました。更新では、詳細検索で取得した商品情報を入力欄に表示し、変更内容と対象の商品番号をPUTで送信して、UPDATE文を実行しました。削除では、利用者の確認後にDELETEリクエストを送信し、対象の商品を削除しました。
+:::
+
+::: {#ch06-summary-par-03 .paragraph}
+第5章と第6章で学習した処理を整理すると、次のようになります。
+:::
+
+::: {#ch06-summary-table-01 .table column-widths="28 24 25 23"}
+| 操作 | HTTPメソッド | Express | SQLの実行 |
+|---|---|---|---|
+| 全件検索 | GET | `app.get()` | `all()` |
+| キーワード検索 | GET | `app.get()` | `all()` |
+| 詳細検索 | GET | `app.get()` | `get()` |
+| 登録 | POST | `app.post()` | `run()` |
+| 更新 | PUT | `app.put()` | `run()` |
+| 削除 | DELETE | `app.delete()` | `run()` |
+:::
+
+::: {#ch06-summary-par-04 .paragraph}
+以上で、Reactによる画面の表示・入力・画面遷移と、REST APIを介したデータベースの操作を組み合わせ、商品の登録・検索・更新・削除（CRUD）ができるSPAを完成させました。
+:::
+
+::::
+
+<!-- CODE id="ch06-63-button" path="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" lines="71-74" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-63-confirm" path="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" lines="36-39" type="TSX" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-63-request" path="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" lines="43-43" type="TSX" highlight="none" reason="DELETEリクエストを送信する1行全体が新規学習対象。" -->
+
+<!-- CODE id="ch06-63-delete" path="ch06-api/server6_3.cjs" lines="91-95" type="JavaScript" highlights="制作メタデータ参照" -->
+
+<!-- CODE id="ch06-63-return" path="ch06-api/server6_3.cjs" lines="96-100" type="JavaScript" highlight="none" reason="6.2と同じ結果判定・204返却の確認。" -->
+
+<!-- CODE id="ch06-63-navigate" path="ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx" lines="44-45" type="TSX" highlight="none" reason="既習の成功通知・navigate()の確認。" -->

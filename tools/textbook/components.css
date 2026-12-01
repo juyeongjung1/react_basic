@@ -166,6 +166,8 @@ pre.source-code {
   overflow-wrap: anywhere;
 }
 
+.code-row[data-source-ids="ch06-63-button"] pre.source-code { padding-inline: 2pt; }
+
 .source-code .keyword { color: #6333a6; font-weight: 700; }
 .source-code .string { color: #a33124; }
 .source-code .number { color: #18568b; }
@@ -238,6 +240,8 @@ pre.source-code {
 .table-card tbody tr:last-child > * { border-bottom-color: #879baf; }
 
 .table-card table { font-size: 9.5pt; }
+
+.table-card tr[data-source-ids="ch06-summary-table-01"] > td { padding-block: 3pt; }
 
 .table-card tbody tr:nth-child(odd) { background: #fff; }
 .table-card tbody tr:nth-child(even) { background: #f7f9fc; }

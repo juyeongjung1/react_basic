@@ -240,6 +240,14 @@ XXXX-T-01
 6.2. 更新機能の実装
 :::
 
+::: {#contents-ch06-section-3 .contents-entry target="06:ch06-63-title"}
+6.3. 削除機能の実装
+:::
+
+::: {#contents-ch06-summary .contents-entry target="06:ch06-summary-title"}
+章のまとめ
+:::
+
 ::::
 
 :::: {#page-5 .source-page}
@@ -301,14 +309,6 @@ XXXX-T-01
 ■ REST API と連携し、CRUD 機能を備えた SPA を構築できる。
 :::
 
-::: {#front-goal-option-title .heading level="minor"}
-**オプション実施時**
-:::
-
-::: {#front-goal-authentication .paragraph}
-■ ログイン・ログアウトを実装し、画面と API へのアクセスを制御できる。
-:::
-
 ::::
 
 :::: {#page-8 .source-page}
@@ -331,12 +331,10 @@ XXXX-T-01
 第5章　REST API連携による検索機能の実装
 
 第6章　REST API連携による登録・更新・削除機能の実装
-
-【オプション】第7章　ログイン認証
 :::
 
 ::: {#front-overview .paragraph}
-本コースは4日間の講義と実機演習で構成されています。講義では商品管理システムを例に、画面と API の処理を確認します。第2章以降の演習では、学んだ内容を人事管理システムに応用します。
+本コースは全6章で、4日間の講義と実機演習で構成されています。講義では商品管理システムを例に、画面と API の処理を確認します。第2章以降の演習では、学んだ内容を人事管理システムに応用します。
 :::
 
 ::::
