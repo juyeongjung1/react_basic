@@ -366,10 +366,10 @@
   at(513.7, 88.46, text(font: "Arial", weight: "black", size: 72pt, fill: white, top-edge: 0pt, bottom-edge: 0pt, number))
   let title-lines = title.split("\n")
   for (i, part) in title-lines.enumerate() {
-    at(85.104, 328.25 - 30 * (title-lines.len() - 1 - i), context {
+    at(83.664, 328.25 - 30 * (title-lines.len() - 1 - i), context {
       let title-text = text.with(font: "Meiryo UI", weight: "bold", top-edge: 0pt, bottom-edge: 0pt)
       let width = measure(title-text(size: 24pt, part)).width
-      title-text(size: 24pt * calc.min(1, 428.11pt / width), part)
+      box(width: 428.11pt, align(center, title-text(size: 24pt * calc.min(1, 428.11pt / width), part)))
     })
   }
   at(83.664, 333.89, rect(width: 428.11pt, height: 0.48pt, fill: black, stroke: none))

@@ -248,6 +248,10 @@ XXXX-T-01
 章のまとめ
 :::
 
+::: {#contents-index .contents-entry target="index"}
+索引
+:::
+
 ::::
 
 :::: {#page-5 .source-page}
@@ -396,14 +400,14 @@ React 開発入門<br>
 テキストの表記
 :::
 
-::: {#front-notation-ui .notation baselines="153.74 180.02 235.70" frames="121.70 250.97 515.73 288.05"}
+::: {#front-notation-ui .notation example-tab="126.03" baselines="153.74 180.02 235.70" frames="121.70 250.97 515.73 288.05"}
 ■ 画面に表示される文字とキーボードキー
 
 メニュー名やキーボードのキーは、［ ］で囲んで表記します。
 
 表記例
 
-画面に表示される文字　 ［ファイル］→［フォルダーを開く］<br>キーボードキー　　　　 ［Ctrl］＋［C］
+画面に表示される文字&#9;［ファイル］→［フォルダーを開く］<br>キーボードキー&#9;［Ctrl］＋［C］
 :::
 
 ::: {#front-notation-command .notation font="mono" baselines="328.73 355.01 410.83" frames="122.18 426.07 515.73 499.15"}

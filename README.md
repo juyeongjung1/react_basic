@@ -99,13 +99,15 @@ npm.cmd ci --prefix tools/textbook
 
 ## 4. 合冊・印刷・索引
 
+React 開発入門では、表紙から数えた通しページで第1～6章の章扉を偶数、索引の先頭を奇数、巻末の奥付を偶数にそろえます。合冊時に必要な白紙が直前に入り、目次と索引のページ番号・リンク先も更新されます。[索引原稿](docs/textbook/index.md) の各用語には、本文で解説している箇所の「章ID:ブロックID」を指定します。[奥付の原稿](docs/textbook/colophon.typ) には発行日と版を記載し、書名・副題・教材番号には表紙の値を使います。
+
 原本を取り込んだ教材を合冊する場合は、[合冊設定のひな形](docs/textbook/templates/collections.json) をもとに `docs/textbook/collections.json` を設定します。章順、元PDFの目次ページ、索引と印刷位置は実際の教材に合わせます。章の元ページ範囲は、合計で元PDFの全ページを順番に覆うように指定します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection textbook
 ```
 
-`print_layout` を使う場合は「はじめに」と奥付の原稿アンカーを指定します。章・付録と索引を奇数ページから始め、奥付を最終の偶数ページに配置します。索引を作る場合は、[索引原稿のひな形](docs/textbook/templates/index.md) で用語と「章ID:ブロックID」を対応させます。目次と索引の番号・PDF内リンクは合冊時に確定します。
+元PDFを取り込む方式の `print_layout` には、「はじめに」と奥付の原稿アンカーを指定します。この方式では、章・付録と索引を奇数ページから始め、奥付を最終の偶数ページに配置します。索引には[索引原稿のひな形](docs/textbook/templates/index.md) を使用できます。
 
 ## 別の教材へ持っていくファイル
 

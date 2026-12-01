@@ -5,7 +5,7 @@ import json
 import re
 
 import pymupdf as fitz
-from build import normalized,read_markdown
+from build import compile_pdf,normalized,q,read_markdown
 from book_index import ANCHOR_EDGES,append_index,collect_anchor_pages
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -102,14 +102,15 @@ def insert_blank(flow, before=None):
     return flow.new_page(pno=position, width=rect.width, height=rect.height).number + 1
 
 
-def pad_before_odd_start(flow, blanks):
-    if len(flow) % 2:
+def pad_before_start(flow, blanks, *, even):
+    next_page_is_even = (len(flow) + 1) % 2 == 0
+    if next_page_is_even != even:
         blanks.append(insert_blank(flow))
 
 
 def append_flow_part(flow, part, blanks, *, odd_start=False, introduction=None):
     if odd_start:
-        pad_before_odd_start(flow, blanks)
+        pad_before_start(flow, blanks, even=False)
     first = len(flow) + 1
     flow.insert_pdf(part)
     pages = list(range(first, len(flow) + 1))
@@ -164,19 +165,27 @@ def assemble_markdown(out, collection):
     checks_name = 'checks.json' if filename == 'flow.pdf' else Path(filename).stem + '.checks.json'
     chapters=[];footer_pages=[]
     entries=[];destinations={}
+    print_layout=collection.get('print_layout', {})
+    blanks=[]
+    index=None
+    cover=None
     with fitz.open() as flow:
         for chapter in collection['parts']:
             config_path=ROOT/'docs/textbook/chapters'/chapter/'source.json'
             config=json.loads(config_path.read_text(encoding='utf-8'))
             generated=out.parent/f'chapter-{chapter}'
             checks=json.loads((generated/'checks.json').read_text(encoding='utf-8'))['flow']
+            if print_layout.get('chapter_start')=='even' and isinstance(config.get('chapter'),int):
+                pad_before_start(flow,blanks,even=True)
             with fitz.open(generated/'chapter-flow.pdf') as part:
                 assert checks['native_text_complete'] and checks['pages']==len(part),chapter
-                pages=append_flow_part(flow,part,[])
+                pages=append_flow_part(flow,part,blanks)
             chapters.append({'chapter':chapter,'title':config['title'],'flow_pages':[pages[0],pages[-1]],
                              'bookmark_page':pages[config.get('bookmark_page',1)-1]})
             destinations[chapter]=chapters[-1]['bookmark_page']
-            nodes=read_markdown(config_path.with_name('chapter.md'))[0]
+            nodes,_,order=read_markdown(config_path.with_name('chapter.md'))
+            if config.get('cover_mode')=='course':
+                cover=[nodes[key]['text'] for key in order[0]['entries']]
             for mark in checks['block_positions']:
                 if mark['edge'] in ANCHOR_EDGES:
                     page=pages[mark['page']-1]
@@ -189,13 +198,38 @@ def assemble_markdown(out, collection):
                 footerless.add(1)
             footer_pages.extend(page for i, page in enumerate(pages, 1) if i not in footerless)
         renumber_footers(flow,footer_pages)
+        bookmarks=[[1,chapter['title'],chapter['bookmark_page']] for chapter in chapters]
+        if collection.get('index'):
+            if print_layout:
+                pad_before_start(flow,blanks,even=False)
+            index=append_index(flow,ROOT/collection['index'],destinations)
+            destinations['index']=index['pages'][0]
+            bookmarks.append([1,'索引',destinations['index']])
+        if template := print_layout.get('colophon'):
+            pad_before_start(flow,blanks,even=True)
+            title,number,subtitle=cover
+            work=ROOT/'tmp/textbook/colophon'
+            work.mkdir(parents=True,exist_ok=True)
+            source=(ROOT/template).read_text(encoding='utf-8')
+            source+=f'\n#colophon({q(title)}, {q(subtitle)}, {q(number)})\n'
+            imprint,_=compile_pdf(work,'colophon',source,[str(Path('C:/Windows/Fonts'))])
+            with imprint:
+                assert len(imprint)==1,'奥付は1ページに収めてください'
+                flow.insert_pdf(imprint)
+            assert len(flow)%2==0,'奥付は偶数ページに置いてください'
         contents=link_markdown_contents(flow,entries,destinations)
         flow.set_metadata({'title':collection['title']})
-        flow.set_toc([[1,chapter['title'],chapter['bookmark_page']] for chapter in chapters])
+        flow.set_toc(bookmarks)
         flow.subset_fonts()
         flow.save(out/filename,garbage=4,deflate=True)
         report={'title':collection['title'],'flow_pages':len(flow),
                 'continuous_footer_numbers':True,'chapters':chapters,'contents':contents}
+        if index:
+            report['index']=index
+        if print_layout:
+            report['print_layout']={'blank_pages':blanks}
+            if print_layout.get('colophon'):
+                report['print_layout']['colophon_page']=len(flow)
     (out/checks_name).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
     return report
@@ -277,14 +311,13 @@ def assemble(name, collection):
     index=None
     if collection.get('index'):
         if print_layout:
-            pad_before_odd_start(flow,blanks)
+            pad_before_start(flow,blanks,even=False)
         index=append_index(flow,ROOT/collection['index'],anchor_pages)
         bookmarks.append([1,'索引',index['pages'][0]])
     if print_layout:
         assert introduction_page and introduction_page%2==1 and len(colophon)==1, 'はじめに、または奥付の配置を確認してください'
         # 奥付が最終の偶数ページになるよう、必要な空白はその手前に入れる。
-        if len(flow)%2==0:
-            blanks.append(insert_blank(flow))
+        pad_before_start(flow,blanks,even=True)
         flow.insert_pdf(colophon)
         page_map[colophon_source]=len(flow)
     contents=update_contents(original,flow,collection,page_map,heading_map)

@@ -792,6 +792,15 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
             title = [(value[1:], style), *title[1:]]
             pieces = ', '.join(f'[{inline(row, keep_lines=True)}]' for row in (title, description, label))
             example_bodies = ', '.join(f'[{inline(row, keep_lines=True)}]' for row in examples)
+            if tab := node['attrs'].get('example-tab'):
+                columns = []
+                for row in examples:
+                    lines = ''.join(value for value, _ in row).splitlines()
+                    cells = (line.split('\t') for line in lines)
+                    columns.append('[' + '#linebreak()'.join(
+                        f'#box(width: {float(tab)}pt, {q(term)})#text({q(value)})'
+                        for term, value in cells) + ']')
+                example_bodies = ', '.join(columns)
             baselines = tuple(map(float, node['attrs']['baselines'].split()))
             frame_coordinates = list(map(float, node['attrs']['frames'].split()))
             if len(baselines) != 3 or len(frame_coordinates) != 4 * len(examples):
