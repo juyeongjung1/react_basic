@@ -166,6 +166,7 @@ def assemble_markdown(out, collection):
     chapters=[];footer_pages=[]
     entries=[];destinations={}
     print_layout=collection.get('print_layout', {})
+    chapter_start=print_layout.get('chapter_start')
     blanks=[]
     index=None
     cover=None
@@ -175,8 +176,8 @@ def assemble_markdown(out, collection):
             config=json.loads(config_path.read_text(encoding='utf-8'))
             generated=out.parent/f'chapter-{chapter}'
             checks=json.loads((generated/'checks.json').read_text(encoding='utf-8'))['flow']
-            if print_layout.get('chapter_start')=='even' and isinstance(config.get('chapter'),int):
-                pad_before_start(flow,blanks,even=True)
+            if chapter_start in ('odd','even') and isinstance(config.get('chapter'),int):
+                pad_before_start(flow,blanks,even=chapter_start=='even')
             with fitz.open(generated/'chapter-flow.pdf') as part:
                 assert checks['native_text_complete'] and checks['pages']==len(part),chapter
                 pages=append_flow_part(flow,part,blanks)

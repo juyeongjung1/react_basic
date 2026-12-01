@@ -3,7 +3,7 @@
     "title": "React 開発入門",
     "index": "docs/textbook/index.md",
     "print_layout": {
-      "chapter_start": "even",
+      "chapter_start": "odd",
       "colophon": "docs/textbook/colophon.typ"
     },
     "parts": ["front", "01", "02", "03", "04", "05", "06"]
