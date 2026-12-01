@@ -249,7 +249,7 @@ export default function Sample3_1() {
 :::
 
 ::: {#ch03-props-line-172 .paragraph}
-`ch03-basic` の開発サーバーを起動し、メニューから「3.1 コンポーネントの分割とProps」を選択してください。
+初回は `ch03-basic` フォルダーで `npm install` を実行してください。1.5節と同じ手順で開発サーバーを起動し、メニューから「3.1 コンポーネントの分割とProps」を選択してください。
 :::
 
 ::: {#ch03-props-line-174 .paragraph}

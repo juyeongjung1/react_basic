@@ -43,9 +43,9 @@
     },
     "ch01-typescript-feature": {
       "caption_id": "ch01-typescript-feature-caption",
-      "width": 342,
+      "width": 240,
       "max_height": 174,
-      "highlights": [[0.033, 0.235, 0.415, 0.185], [0.025, 0.485, 0.960, 0.475]]
+      "highlights": [[0.0336, 0.2811, 0.3037, 0.1378], [0.0396, 0.5378, 0.9407, 0.4351]]
     },
     "ch01-node-installer": {
       "caption_id": "ch01-node-installer-caption",
@@ -149,7 +149,7 @@
       "caption_id": "ch01-stop-terminal-caption",
       "width": 380,
       "max_height": 85,
-      "highlights": [[0.754, 0.136, 0.045, 0.73]]
+      "highlights": [[0.8373, 0.2198, 0.0281, 0.6044]]
     }
   }
 }
