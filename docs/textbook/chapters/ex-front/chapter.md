@@ -69,31 +69,31 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-contents-ex02-21 .contents-entry target="ex02:ex02-21-title"}
-演習 2.1. 変数をJSXに表示する
+演習 2.1. 受取窓口の見出しと案内を表示する
 :::
 
 ::: {#ex-front-contents-ex02-22 .contents-entry target="ex02:ex02-22-title"}
-演習 2.2. 商品情報を表示し、属性を設定する
+演習 2.2. 教材画像と注文金額を表示する
 :::
 
 ::: {#ex-front-contents-ex02-23 .contents-entry target="ex02:ex02-23-title"}
-演習 2.3. useStateで商品の数量を1個ずつ増やす
+演習 2.3. 注文数を2冊ずつ増やす
 :::
 
 ::: {#ex-front-contents-ex02-24 .contents-entry target="ex02:ex02-24-title"}
-演習 2.4. 商品の選択イベントを実装する
+演習 2.4. 受取方法を選ぶ
 :::
 
 ::: {#ex-front-contents-ex02-25 .contents-entry target="ex02:ex02-25-title"}
-演習 2.5. 商品の在庫表示を実装する
+演習 2.5. 申込枠の残数に応じて表示を変える
 :::
 
 ::: {#ex-front-contents-ex02-26 .contents-entry target="ex02:ex02-26-title"}
-演習 2.6. 商品一覧を表示する
+演習 2.6. 教材の在庫一覧を表示する
 :::
 
 ::: {#ex-front-contents-ex02-27 .contents-entry target="ex02:ex02-27-title"}
-演習 2.7. 商品情報の入力フォームを作成する
+演習 2.7. 教材の受取申込フォームを作る
 :::
 
 ::::

@@ -37,7 +37,7 @@
 :::
 
 ::: {#ex02-overview .paragraph}
-各節のサンプルを動かして構文や処理の流れを読み取ります。続いて、穴埋め版で必要な式や属性を書き、ブラウザーで結果を確かめます。
+教材の注文と受け取りを題材に、各節のサンプルで操作とコードを確認します。穴埋め問題では、表示や入力を処理する式と属性を実装します。
 :::
 
 ::: {#ex02-time-title .heading}
@@ -53,7 +53,7 @@
 :::
 
 ::: {#ex02-setup-projects .paragraph}
-完成サンプルは `ch02-basic`、穴埋め版は `ch02-basic-q` を使います。VS Codeで各フォルダーの `package.json` がある場所を開き、それぞれ別のターミナルで起動してください。`npm install` は各フォルダーの初回だけ実行します。
+演習ガイド用の完成サンプルは `ex02/sample`、穴埋め問題は `ex02/question` にあります。各フォルダーの `package.json` がある場所で、別々のターミナルから次のコマンドを実行してください。
 :::
 
 ::: {#ex02-setup-commands .code}
@@ -64,7 +64,7 @@ npm run dev
 :::
 
 ::: {#ex02-setup-urls .paragraph}
-ターミナルに表示された `Local` のURLをそれぞれ開いてください。画面上部に「第2章の完成サンプル」または「第2章の確認演習」と表示されます。節番号は両方のメニューに共通です。
+`npm install` は各フォルダーの初回だけ実行します。それぞれのターミナルに表示された `Local` のURLを開き、画面上部で「演習ガイド 第2章の完成サンプル」または「演習ガイド 第2章の穴埋め問題」を確認してください。
 :::
 
 ::: {#ex02-workflow-title .heading level="minor"}
@@ -72,7 +72,7 @@ npm run dev
 :::
 
 ::: {#ex02-workflow .paragraph}
-各演習の対象ファイルに同じ記号のコメントがあります。「確認」では既存のコードを読み、「実装」では指定された位置にコードを書いてください。保存したら、穴埋め版のブラウザーで指定の節を選んで動作を確かめます。
+メニューから対象の演習を選びます。「確認」ではコメントの位置にあるコードを読み、「実装」では同じ記号のコメントに沿ってコードを書いてください。保存後、動作確認の表に沿って操作します。
 :::
 
 ::::
@@ -80,7 +80,7 @@ npm run dev
 :::: {#page-3 .source-page}
 
 ::: {#ex02-21-title .heading}
-[演習 2.1. 変数をJSXに表示する]{.s001}
+[演習 2.1. 受取窓口の見出しと案内を表示する]{.s001}
 :::
 
 ::: {#ex02-21-sample-title .heading level="minor"}
@@ -88,7 +88,7 @@ npm run dev
 :::
 
 ::: {#ex02-21-sample .paragraph}
-`ch02-basic/src/components/Sample2_1.tsx` が対象です。2.1を開き、見出しに「社員管理システム」、その下に「社員情報を確認できます。」が表示されることを確認してください。画面の2つの文字列が、どの変数から渡されているかを読み取ります。
+`ex02/sample/src/components/Sample2_1.tsx` が対象です。見出しに「教材売店」、案内に「授業の教材を販売しています。」と表示されます。どの変数がどの要素に対応するかを確認してください。
 :::
 
 ::: {#ex02-21-task-title .heading level="minor"}
@@ -96,7 +96,7 @@ npm run dev
 :::
 
 ::: {#ex02-21-task .paragraph}
-`ch02-basic-q/src/components/Q2_1.tsx` を開いてください。
+`ex02/question/src/components/Q2_1.tsx` を開いてください。
 :::
 
 ::: {#ex02-21-step-1 .paragraph numbered="true"}
@@ -104,11 +104,11 @@ npm run dev
 :::
 
 ::: {#ex02-21-step-2 .paragraph numbered="true"}
-➁ 実装　見出しの「未設定」を、`systemName` の値を表示するJSXの式に置き換えてください。
+➁ 実装　見出しの「未設定」を、`shopTitle` の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-21-step-3 .paragraph numbered="true"}
-➂ 実装　案内文の「未設定」を、`guideMessage` の値を表示するJSXの式に置き換えてください。
+➂ 実装　案内文の「未設定」を、`pickupGuide` の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-21-check-title .heading level="minor"}
@@ -118,8 +118,8 @@ npm run dev
 ::: {#ex02-21-check-table .table}
 | 確認する場所 | 期待する結果 |
 | --- | --- |
-| 見出し | 社員管理システム |
-| 案内文 | 社員情報を確認できます。 |
+| 見出し | 教材受取窓口 |
+| 案内文 | 受け取りには受講票が必要です。 |
 :::
 
 ::::
@@ -127,7 +127,7 @@ npm run dev
 :::: {#page-4 .source-page}
 
 ::: {#ex02-22-title .heading}
-[演習 2.2. 商品情報を表示し、属性を設定する]{.s001}
+[演習 2.2. 教材画像と注文金額を表示する]{.s001}
 :::
 
 ::: {#ex02-22-sample-title .heading level="minor"}
@@ -135,7 +135,7 @@ npm run dev
 :::
 
 ::: {#ex02-22-sample .paragraph}
-`ch02-basic/src/components/Sample2_2.tsx` が対象です。2.2を開き、ノートの画像と250円×2個の合計500円を確認してください。商品オブジェクトのプロパティを、画像の属性と本文のどちらにも使っている箇所を探します。
+`ex02/sample/src/components/Sample2_2.tsx` が対象です。実習ノートの画像と、小計が560円（280円×2冊）になることを確認してください。オブジェクトの値が画像の属性や本文に使われています。
 :::
 
 ::: {#ex02-22-task-title .heading level="minor"}
@@ -143,23 +143,23 @@ npm run dev
 :::
 
 ::: {#ex02-22-task .paragraph}
-`ch02-basic-q/src/components/Q2_2.tsx` を開いてください。
+`ex02/question/src/components/Q2_2.tsx` を開いてください。
 :::
 
 ::: {#ex02-22-step-1 .paragraph numbered="true"}
-➀ 実装　画像の `src` と `alt` を追加し、`product` の `imagePath` と `name` をそれぞれ指定してください。
+➀ 実装　画像に `src` と `alt` を追加し、`material` の `imagePath` と `name` を順に指定してください。
 :::
 
 ::: {#ex02-22-step-2 .paragraph numbered="true"}
-➁ 実装　商品名、単価、数量の「未設定」を、`product` の `name` と `price`、変数 `quantity` の値に置き換えてください。
+➁ 実装　教材名、単価、注文数の「未設定」を、`material` の `name` と `price`、変数 `quantity` の値に置き換えてください。
 :::
 
 ::: {#ex02-22-step-3 .paragraph numbered="true"}
-➂ 実装　合計の「未設定」を、単価と数量を掛けた結果に置き換えてください。
+➂ 実装　小計の「未設定」を、単価と注文数を掛けた結果に置き換えてください。
 :::
 
 ::: {#ex02-22-step-4 .paragraph numbered="true"}
-➃ 実装　合計の `<p>` に `className` を追加し、`textClass` の値を指定してください。
+➃ 実装　小計の `<p>` に `className` を追加し、`amountClass` の値を指定してください。
 :::
 
 ::: {#ex02-22-check-title .heading level="minor"}
@@ -169,9 +169,9 @@ npm run dev
 ::: {#ex02-22-check-table .table}
 | 確認する場所 | 期待する結果 |
 | --- | --- |
-| 画像と代替テキスト | ノートの画像が表示され、`alt` の値が「ノート」になる |
-| 商品情報 | 商品名はノート、単価は300円、数量は3個 |
-| 合計 | 900円が青色の太字で表示される |
+| 画像 | ノートの画像が表示され、`alt` は「方眼ノート」になる |
+| 教材情報 | 方眼ノート、単価320円、注文数4冊 |
+| 小計 | 1280円が青色の太字で表示される |
 :::
 
 ::::
@@ -179,7 +179,7 @@ npm run dev
 :::: {#page-5 .source-page}
 
 ::: {#ex02-23-title .heading}
-[演習 2.3. useStateで商品の数量を1個ずつ増やす]{.s001}
+[演習 2.3. 注文数を2冊ずつ増やす]{.s001}
 :::
 
 ::: {#ex02-23-sample-title .heading level="minor"}
@@ -187,7 +187,7 @@ npm run dev
 :::
 
 ::: {#ex02-23-sample .paragraph}
-`ch02-basic/src/components/Sample2_3.tsx` が対象です。2.3で［1個追加］を押し、数量と合計が同時に変わることを確認してください。ボタンから `addOne` が呼ばれ、stateが更新される流れを追います。
+`ex02/sample/src/components/Sample2_3.tsx` が対象です。［1冊追加］を押し、注文数が1冊ずつ増えることを確かめてください。`addBooks` がstateを更新すると、小計も変わります。
 :::
 
 ::: {#ex02-23-task-title .heading level="minor"}
@@ -195,7 +195,7 @@ npm run dev
 :::
 
 ::: {#ex02-23-task .paragraph}
-`ch02-basic-q/src/components/Q2_3.tsx` を開いてください。
+`ex02/question/src/components/Q2_3.tsx` を開いてください。
 :::
 
 ::: {#ex02-23-step-1 .paragraph numbered="true"}
@@ -203,19 +203,19 @@ npm run dev
 :::
 
 ::: {#ex02-23-step-2 .paragraph numbered="true"}
-➁ 実装　数量の宣言を `useState` に置き換えてください。初期値を1、stateを `quantity`、更新用関数を `setQuantity` とします。
+➁ 実装　仮の宣言を `useState` に置き換えてください。初期値を2、state名を `bookCount`、更新用関数名を `setBookCount` とします。
 :::
 
 ::: {#ex02-23-step-3 .paragraph numbered="true"}
-➂ 実装　`addOne` の仮の代入を、`setQuantity` で数量を1増やす処理に置き換えてください。
+➂ 実装　`addBooks` 内で `setBookCount` を呼び、注文数を2冊増やしてください。
 :::
 
 ::: {#ex02-23-step-4 .paragraph numbered="true"}
-➃ 実装　数量欄の `xxx` に数量を、合計欄の `yyy` に単価と数量を掛けた結果を表示してください。
+➃ 実装　注文数欄に `bookCount` を、小計欄に1冊の単価と注文数を掛けた結果を表示してください。
 :::
 
 ::: {#ex02-23-step-5 .paragraph numbered="true"}
-➄ 確認　［1個追加］の `onClick` に `addOne` が指定されていることを確認してください。
+➄ 確認　［2冊追加］の `onClick` に `addBooks` が指定されていることを確認してください。
 :::
 
 ::: {#ex02-23-check-title .heading level="minor"}
@@ -225,9 +225,9 @@ npm run dev
 ::: {#ex02-23-check-table .table}
 | 操作 | 期待する結果 |
 | --- | --- |
-| 初期表示 | 数量1個、合計250円 |
-| ［1個追加］を1回押す | 数量2個、合計500円 |
-| もう1回押す | 数量3個、合計750円 |
+| 初期表示 | 注文数2冊、小計360円 |
+| ［2冊追加］を1回押す | 注文数4冊、小計720円 |
+| もう1回押す | 注文数6冊、小計1080円 |
 :::
 
 ::::
@@ -235,7 +235,7 @@ npm run dev
 :::: {#page-6 .source-page}
 
 ::: {#ex02-24-title .heading}
-[演習 2.4. 商品の選択イベントを実装する]{.s001}
+[演習 2.4. 受取方法を選ぶ]{.s001}
 :::
 
 ::: {#ex02-24-sample-title .heading level="minor"}
@@ -243,7 +243,7 @@ npm run dev
 :::
 
 ::: {#ex02-24-sample .paragraph}
-`ch02-basic/src/components/Sample2_4.tsx` が対象です。2.4の選択ボタンと解除ボタンを押してください。商品名を引数で渡すハンドラーと、引数を受け取らないハンドラーの指定方法を見比べます。
+`ex02/sample/src/components/Sample2_4.tsx` が対象です。［窓口で受け取る］と［ロッカーで受け取る］を押してください。選択時に引数を渡す方法と、解除時に引数なしで関数を呼ぶ方法を確認します。
 :::
 
 ::: {#ex02-24-task-title .heading level="minor"}
@@ -251,27 +251,27 @@ npm run dev
 :::
 
 ::: {#ex02-24-task .paragraph}
-`ch02-basic-q/src/components/Q2_4.tsx` を開いてください。
+`ex02/question/src/components/Q2_4.tsx` を開いてください。
 :::
 
 ::: {#ex02-24-step-1 .paragraph numbered="true"}
-➀ 確認　`showSelection` が引数でもらった商品名で `selectedName` を更新することを確認してください。
+➀ 確認　`choosePickup` が引数の値で `pickup` を更新することを確認してください。
 :::
 
 ::: {#ex02-24-step-2 .paragraph numbered="true"}
-➁ 確認　`clearSelection` が選択を「未選択」に戻すことを確認してください。
+➁ 確認　`clearPickup` が受取方法を「未選択」に戻すことを確認してください。
 :::
 
 ::: {#ex02-24-step-3 .paragraph numbered="true"}
-➂ 実装　［ノートを選択］に `onClick` を追加し、クリック時に `showSelection` に「ノート」を渡してください。
+➂ 実装　［売店で受け取る］に `onClick` を追加し、クリック時に `choosePickup` に「売店受取」を渡してください。
 :::
 
 ::: {#ex02-24-step-4 .paragraph numbered="true"}
-➃ 実装　［ボールペンを選択］に `onClick` を追加し、クリック時に `showSelection` に「ボールペン」を渡してください。
+➃ 実装　［教室へ届ける］に `onClick` を追加し、クリック時に `choosePickup` に「教室配送」を渡してください。
 :::
 
 ::: {#ex02-24-step-5 .paragraph numbered="true"}
-➄ 実装　［選択を解除］に `onClick` を追加し、`clearSelection` を指定してください。
+➄ 実装　［選択を解除］に `onClick` を追加し、`clearPickup` を指定してください。
 :::
 
 ::: {#ex02-24-check-title .heading level="minor"}
@@ -279,10 +279,10 @@ npm run dev
 :::
 
 ::: {#ex02-24-check-table .table}
-| 操作 | 選択中の商品 |
+| 操作 | 受取方法の表示 |
 | --- | --- |
-| ［ノートを選択］ | ノート |
-| ［ボールペンを選択］ | ボールペン |
+| ［売店で受け取る］ | 売店受取 |
+| ［教室へ届ける］ | 教室配送 |
 | ［選択を解除］ | 未選択 |
 :::
 
@@ -291,7 +291,7 @@ npm run dev
 :::: {#page-7 .source-page}
 
 ::: {#ex02-25-title .heading}
-[演習 2.5. 商品の在庫表示を実装する]{.s001}
+[演習 2.5. 申込枠の残数に応じて表示を変える]{.s001}
 :::
 
 ::: {#ex02-25-sample-title .heading level="minor"}
@@ -299,7 +299,7 @@ npm run dev
 :::
 
 ::: {#ex02-25-sample .paragraph}
-`ch02-basic/src/components/Sample2_5.tsx` が対象です。2.5で［1個購入］を2回押し、在庫が2、1、0と変わるときの案内とボタンの状態を確認してください。条件式で表示や属性を決める箇所を読み取ります。
+`ex02/sample/src/components/Sample2_5.tsx` が対象です。［1枠申し込む］を2回押してください。残数が2、1、0と変わるときのメッセージとボタンの状態を確かめます。
 :::
 
 ::: {#ex02-25-task-title .heading level="minor"}
@@ -307,27 +307,27 @@ npm run dev
 :::
 
 ::: {#ex02-25-task .paragraph}
-`ch02-basic-q/src/components/Q2_5.tsx` を開いてください。
+`ex02/question/src/components/Q2_5.tsx` を開いてください。
 :::
 
 ::: {#ex02-25-step-1 .paragraph numbered="true"}
-➀ 確認　在庫数 `stock` がstateで管理され、初期値が2であることを確認してください。
+➀ 確認　残数 `remaining` の初期値が3であることを確認してください。
 :::
 
 ::: {#ex02-25-step-2 .paragraph numbered="true"}
-➁ 実装　`purchaseOne` を修正し、在庫が0より大きい場合だけ `if` 文で1個減らしてください。
+➁ 実装　`reserveSlot` 内で `if` 文を使い、残数が0より多い場合だけ1枠減らしてください。
 :::
 
 ::: {#ex02-25-step-3 .paragraph numbered="true"}
-➂ 実装　三項演算子で在庫状況を「在庫あり」か「在庫切れ」、購入可否を「購入できます」か「購入できません」に切り替えてください。購入可否のクラスも在庫に応じて `text-success fw-bold` か `text-danger fw-bold` に切り替えてください。
+➂ 実装　三項演算子で「受付中」か「受付終了」と表示してください。案内文も「申し込めます」か「申し込めません」に切り替え、クラスを `text-success fw-bold` か `text-danger fw-bold` にしてください。
 :::
 
 ::: {#ex02-25-step-4 .paragraph numbered="true"}
-➃ 実装　`&&` を使い、在庫が1個のときだけ「残り1個です」を表示してください。`<p>` のクラスは `alert alert-warning` とします。
+➃ 実装　`&&` を使い、残数が1枠のときだけ「残り1枠です」と表示してください。`<p>` のクラスは `alert alert-warning` とします。
 :::
 
 ::: {#ex02-25-step-5 .paragraph numbered="true"}
-➄ 実装　［1個購入］に `disabled` を追加し、在庫が0個のときだけ無効にしてください。
+➄ 実装　［1枠申し込む］に `disabled` を追加し、残数が0枠のときだけ無効にしてください。
 :::
 
 ::: {#ex02-25-check-title .heading level="minor"}
@@ -337,9 +337,10 @@ npm run dev
 ::: {#ex02-25-check-table .table}
 | 操作 | 期待する結果 |
 | --- | --- |
-| 初期表示 | 在庫2個。「在庫あり」「購入できます」と表示される |
-| 1個購入 | 在庫1個。黄色の背景で「残り1個です」と表示される |
-| さらに1個購入 | 在庫0個。「在庫切れ」「購入できません」と表示され、購入ボタンが無効になる |
+| 初期表示 | 残数3枠。「受付中」「申し込めます」が表示される |
+| 1回目の申込 | 残数2枠。受付を続けられる |
+| 2回目の申込 | 残数1枠。「残り1枠です」が黄色の背景で表示される |
+| 3回目の申込 | 残数0枠。「受付終了」「申し込めません」が表示され、ボタンは無効になる |
 :::
 
 ::::
@@ -347,7 +348,7 @@ npm run dev
 :::: {#page-8 .source-page}
 
 ::: {#ex02-26-title .heading}
-[演習 2.6. 商品一覧を表示する]{.s001}
+[演習 2.6. 教材の在庫一覧を表示する]{.s001}
 :::
 
 ::: {#ex02-26-sample-title .heading level="minor"}
@@ -355,7 +356,7 @@ npm run dev
 :::
 
 ::: {#ex02-26-sample .paragraph}
-`ch02-basic/src/components/Sample2_6.tsx` が対象です。2.6を開き、商品番号101〜103の3件を確認してください。`map()` が1商品につき1行を作り、`key` に商品番号を使う箇所を探します。
+`ex02/sample/src/components/Sample2_6.tsx` が対象です。教材番号301〜303の3行を確認してください。1件のデータから1行を作る `map()` と、行を識別する `key` の位置を確認します。
 :::
 
 ::: {#ex02-26-task-title .heading level="minor"}
@@ -363,27 +364,27 @@ npm run dev
 :::
 
 ::: {#ex02-26-task .paragraph}
-`ch02-basic-q/src/components/Q2_6.tsx` を開いてください。
+`ex02/question/src/components/Q2_6.tsx` を開いてください。
 :::
 
 ::: {#ex02-26-step-1 .paragraph numbered="true"}
-➀ 確認　`products` 配列に4件の商品データがあることを確認してください。
+➀ 確認　`materials` 配列に4件の教材データがあることを確認してください。
 :::
 
 ::: {#ex02-26-step-2 .paragraph numbered="true"}
-➁ 確認　表の見出しが「商品番号」「商品名」「単価」であることを確認してください。
+➁ 確認　表の見出しが「教材番号」「教材名」「在庫数」の順であることを確認してください。
 :::
 
 ::: {#ex02-26-step-3 .paragraph numbered="true"}
-➂ 実装　`products` を `map()` で繰り返し、1件につき `<tr>` を1行作ってください。1件分の変数名は `product` とします。
+➂ 実装　`materials` を `map()` で繰り返し、1件につき `<tr>` を1行作ってください。1件分の変数名は `material` とします。
 :::
 
 ::: {#ex02-26-step-4 .paragraph numbered="true"}
-➃ 実装　その `<tr>` の `key` に `product.id` を指定してください。
+➃ 実装　その `<tr>` の `key` に `material.id` を指定してください。
 :::
 
 ::: {#ex02-26-step-5 .paragraph numbered="true"}
-➄ 実装　各セルの「未設定」を、商品番号、商品名、単価の値に置き換えてください。
+➄ 実装　各セルの「未設定」を、`material` の `id`、`name`、`stock` の値に置き換えてください。
 :::
 
 ::: {#ex02-26-check-title .heading level="minor"}
@@ -391,16 +392,16 @@ npm run dev
 :::
 
 ::: {#ex02-26-check .paragraph}
-商品一覧に、次の4件が表示されることを確認してください。
+在庫一覧に次の4件が表示されることを確認してください。
 :::
 
 ::: {#ex02-26-check-table .table}
-| 商品番号 | 商品名 | 単価 |
+| 教材番号 | 教材名 | 在庫数 |
 | --- | --- | --- |
-| 201 | ファイル | 600円 |
-| 202 | クリップ | 180円 |
-| 203 | 付箋 | 240円 |
-| 204 | 封筒 | 100円 |
+| 401 | 方眼ノート | 8点 |
+| 402 | レポート用紙 | 12点 |
+| 403 | クリアファイル | 5点 |
+| 404 | インデックス | 3点 |
 :::
 
 ::::
@@ -408,7 +409,7 @@ npm run dev
 :::: {#page-9 .source-page}
 
 ::: {#ex02-27-title .heading}
-[演習 2.7. 商品情報の入力フォームを作成する]{.s001}
+[演習 2.7. 教材の受取申込フォームを作る]{.s001}
 :::
 
 ::: {#ex02-27-sample-title .heading level="minor"}
@@ -416,7 +417,7 @@ npm run dev
 :::
 
 ::: {#ex02-27-sample .paragraph}
-`ch02-basic/src/components/Sample2_7.tsx` が対象です。2.7で「リングノート」と入力し、カテゴリを「事務用品」に変え、［販売中］にチェックを付けてください。確認欄が入力と連動し、［入力をクリア］で初期値に戻ることを確かめます。
+`ex02/sample/src/components/Sample2_7.tsx` が対象です。申込者名を入力し、ロッカー受取を選び、領収書のチェックを付けてください。確認欄が変わり、［入力をクリア］で初期値に戻ることを確かめます。
 :::
 
 ::: {#ex02-27-task-title .heading level="minor"}
@@ -424,31 +425,31 @@ npm run dev
 :::
 
 ::: {#ex02-27-task .paragraph}
-`ch02-basic-q/src/components/Q2_7.tsx` を開いてください。
+`ex02/question/src/components/Q2_7.tsx` を開いてください。
 :::
 
 ::: {#ex02-27-step-1 .paragraph numbered="true"}
-➀ 確認　商品名、カテゴリ、販売状態のstateと、それぞれの更新用関数を確認してください。
+➀ 確認　申込者名、受取方法、領収書の要否に対応する3つのstateと、それぞれの更新用関数を確認してください。
 :::
 
 ::: {#ex02-27-step-2 .paragraph numbered="true"}
-➁ 実装　商品名の `input` に `value` と `onChange` を追加し、入力値と `productName` を連動させてください。
+➁ 実装　申込者名の `input` に `value` と `onChange` を追加し、入力値と `applicant` を連動させてください。
 :::
 
 ::: {#ex02-27-step-3 .paragraph numbered="true"}
-➂ 実装　カテゴリの `select` に `value` と `onChange` を追加し、選択値と `category` を連動させてください。
+➂ 実装　受取方法の `select` に `value` と `onChange` を追加し、選択値と `pickup` を連動させてください。
 :::
 
 ::: {#ex02-27-step-4 .paragraph numbered="true"}
-➃ 実装　販売中の `input` に `checked` と `onChange` を追加し、チェックの有無と `isAvailable` を連動させてください。
+➃ 実装　領収書の `input` に `checked` と `onChange` を追加し、チェックの有無と `needsReceipt` を連動させてください。
 :::
 
 ::: {#ex02-27-step-5 .paragraph numbered="true"}
-➄ 確認　［入力をクリア］が `clearInputs` を呼び、3つのstateを初期値に戻すことを確認してください。
+➄ 確認　［入力をクリア］が `clearForm` を呼び、3つのstateを初期値に戻すことを確認してください。
 :::
 
 ::: {#ex02-27-step-6 .paragraph numbered="true"}
-➅ 実装　確認欄に商品名、カテゴリ、販売状態を表示してください。商品名が空なら「未入力」、販売状態は三項演算子で「販売中」か「販売停止」とします。
+➅ 実装　確認欄に申込者名、受取方法、領収書の要否を表示してください。申込者名が空なら「未入力」、領収書は三項演算子で「必要」か「不要」とします。
 :::
 
 ::: {#ex02-27-check-title .heading level="minor"}
@@ -458,9 +459,9 @@ npm run dev
 ::: {#ex02-27-check-table .table}
 | 操作 | 期待する結果 |
 | --- | --- |
-| 「リングノート」を入力し、「事務用品」を選び、［販売中］をチェック | 確認欄に「リングノート」「事務用品」「販売中」と表示される |
-| ［販売中］のチェックを外す | 確認欄の販売状態が「販売停止」に変わる |
-| ［入力をクリア］ | 入力欄は空、カテゴリは文房具、チェックなし。確認欄は「未入力」「文房具」「販売停止」 |
+| 「田中」と入力し、「教室配送」を選び、［領収書が必要］にチェックを付ける | 確認欄に「田中」「教室配送」「必要」と表示される |
+| チェックを外す | 領収書の表示が「不要」に変わる |
+| ［入力をクリア］ | 入力欄は空、売店受取、チェックなし。確認欄は「未入力」「売店受取」「不要」 |
 :::
 
 ::::

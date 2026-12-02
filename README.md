@@ -48,9 +48,9 @@
 
 第1章の演習では、配布された作業フォルダーの中に `vite-demo` を作り、ライブラリの導入、起動、表示の変更を順に行います。[作業フォルダー](ch01-setup-q/)・[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
 
-第2章では、完成サンプルを動かしてから、穴埋め版をガイドと同じ記号のコメントに沿って編集します。[完成サンプル](ch02-basic/)・[穴埋め版](ch02-basic-q/)・[第2章の原稿](docs/textbook/chapters/ex02/chapter.md)
+第2章の演習ガイドでは、教材の注文と受け取りを題材にします。完成サンプルを動かした後、穴埋め版をガイドと同じ記号のコメントに沿って編集します。[ガイド用の完成サンプル](ex02/sample/)・[ガイド用の穴埋め版](ex02/question/)・[第2章の原稿](docs/textbook/chapters/ex02/chapter.md)
 
-前付と各章を合冊するには、次のコマンドを実行します。第1・2章版のPDFは `output/pdf/textbook/exercise/chapter-01-02.pdf` に出力されます。
+前付と各章を合冊するには、次のコマンドを実行します。第1・2章版のPDFは `output/pdf/textbook/exercise/chapter-01-02-revised.pdf` に出力されます。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise --mode flow
