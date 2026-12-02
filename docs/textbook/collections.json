@@ -7,5 +7,12 @@
       "colophon": "docs/textbook/colophon.typ"
     },
     "parts": ["front", "01", "02", "03", "04", "05", "06"]
+  },
+  "exercise": {
+    "title": "React 開発入門 演習ガイド",
+    "print_layout": {
+      "chapter_start": "odd"
+    },
+    "parts": ["ex-front", "ex01"]
   }
 }

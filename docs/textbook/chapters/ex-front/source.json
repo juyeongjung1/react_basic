@@ -1,0 +1,9 @@
+{
+  "title": "React 開発入門 演習ガイド",
+  "chapter": "ex-front",
+  "first_page": 1,
+  "last_page": 3,
+  "cover_mode": "course",
+  "no_running_header_pages": [2, 3],
+  "no_footer_pages": [2]
+}
