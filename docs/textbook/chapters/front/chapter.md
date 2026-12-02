@@ -9,7 +9,7 @@ XXXX-T-01
 :::
 
 ::: {#front-cover-subtitle .paragraph}
-～SPA開発実践(TypeScript対応)~
+～SPA開発実践(TypeScript対応)～
 :::
 
 ::::
@@ -338,7 +338,7 @@ XXXX-T-01
 :::
 
 ::: {#front-overview .paragraph}
-本コースは全6章で、4日間の講義と実機演習で構成されています。講義では商品管理システムを例に、画面と API の処理を確認します。第2章以降の演習では、学んだ内容を人事管理システムに応用します。
+本コースは全6章で、4日間の講義と実機演習で構成されています。講義では商品管理システムを例に、画面と API の処理を確認します。本書の確認演習では、2.1節で社員管理システムの見出しと案内文を表示し、2.2節以降は商品を題材に画面や機能を実装します。
 :::
 
 ::::
@@ -365,7 +365,7 @@ Vue.js 3 フロントエンド開発<br>
 ～SPA構築実践(TypeScript対応)～
 
 React 開発入門<br>
-～SPA開発実践(TypeScript対応)~
+～SPA開発実践(TypeScript対応)～
 :::
 
 ::: {#front-course-audience .paragraph}
@@ -423,7 +423,7 @@ node -v<br>npm -v<br>npm install<br>npm run dev
 ::: {#front-notation-var .notation font="mono" baselines="539.83 566.14 621.82" frames="123.74 637.06 515.73 656.14 123.74 666.10 515.73 703.18"}
 ■ ユーザーが任意に指定する値
 
-コマンドの例で置き換えられるフォルダ名などは、太字の斜体で表記します。
+コマンドの例で置き換えられるフォルダー名などは、太字の斜体で表記します。
 
 表記例
 

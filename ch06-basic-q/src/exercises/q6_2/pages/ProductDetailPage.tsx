@@ -47,7 +47,7 @@ export default function ProductDetailPage() {
             <h2 className="h5 card-title">{product.name}</h2>
             <p className="card-text">商品番号：{product.id}</p>
             <p className="card-text">単価：{product.price}円</p>
-            {/* ➀ 確認：［編集］のLinkに、表示中の商品の商品番号が指定されていることを確認してください。 */}
+            {/* ➀ 確認：［編集］のLinkに、表示中の商品番号が指定されていることを確認してください。 */}
             <Link to={`/sample-6-2/products/${product.id}/edit`}
               className="btn btn-primary">
               編集

@@ -439,7 +439,7 @@ REST APIが返したJSONのidの値を、response.data.idから取得します�
 :::
 
 ::: {#ch06-61-par-35 .paragraph}
-起動中のREST APIを停止し、`ch06-api` と `ch06-basic` で初回のみnpm installを実行してください。VS Codeの［NPMスクリプト］から `ch06-api` の `dev:6.1` と `ch06-basic` の `dev` を起動します。不要なReact開発サーバーは停止してください。
+起動中のREST APIを停止し、`ch06-api` と `ch06-basic` で初回のみnpm installを実行してください。VS Codeの［Npm スクリプト］から `ch06-api` の `dev:6.1` と `ch06-basic` の `dev` を起動します。不要なReact開発サーバーは停止してください。
 :::
 
 ::: {#ch06-61-par-36 .paragraph}
@@ -606,7 +606,7 @@ REST APIが返したJSONのidの値を、response.data.idから取得します�
 :::
 
 ::: {#ch06-62-par-04 .paragraph}
-今回のサンプルでは、商品詳細画面から編集画面へ移動し、商品番号101の「ノート」を「大学ノート」、単価を250円から300円に変更します。
+今回のサンプルでは、商品詳細画面から編集画面へ移動し、商品番号101の商品名を「ノート」から「大学ノート」に、単価を250円から300円に変更します。
 :::
 
 ![商品編集画面の初期表示と更新後の商品詳細（画面イメージ）](assets/update-screen.png){#ch06-62-figure-screen}
@@ -754,7 +754,7 @@ REST APIが返したJSONのidの値を、response.data.idから取得します�
 :::
 
 ::: {#ch06-62-par-17 .paragraph}
-入力欄の商品名を「大学ノート」、単価を「300」に変更します。フォームの入力内容は、6.1と同じvalue属性・onChangeによってstateと連動しています。
+入力欄の商品名を「大学ノート」に、単価を「300」に変更します。フォームの入力内容は、6.1と同じvalue属性・onChangeによってstateと連動しています。
 :::
 
 ::: {#ch06-62-submit-form .code code-label="TSX" filename="ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx" start-line="80"}
@@ -975,11 +975,11 @@ run()の戻り値のchangesから、UPDATE文の実行によって更新され�
 :::
 
 ::: {#ch06-62-par-40 .paragraph}
-起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch06-api` の `dev:6.2` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
+起動中のREST APIを停止し、VS Codeの［Npm スクリプト］から `ch06-api` の `dev:6.2` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
 :::
 
 ::: {#ch06-62-par-41 .paragraph}
-［6.2 更新機能の実装］の［商品一覧］から商品番号101の詳細を開き、［編集］をクリックしてください。編集画面に現在の商品情報が表示されることを確認し、商品名を「大学ノート」、単価を300円に変更して［保存］をクリックします。詳細画面に変更後の商品情報が表示され、商品番号が101のままであることを確認してください。
+［6.2 更新機能の実装］の［商品一覧］から商品番号101の詳細を開き、［編集］をクリックしてください。編集画面に現在の商品情報が表示されることを確認し、商品名を「大学ノート」に、単価を300円に変更して［保存］をクリックします。詳細画面に変更後の商品情報が表示され、商品番号が101のままであることを確認してください。
 :::
 
 ::: {#ch06-62-par-42 .paragraph}
@@ -1007,7 +1007,7 @@ run()の戻り値のchangesから、UPDATE文の実行によって更新され�
 :::
 
 ::: {#ch06-62-par-45 .paragraph}
-➀ ［編集］のLinkに、表示中の商品の商品番号を指定していることを確認してください。
+➀ ［編集］のLinkに、表示中の商品番号を指定していることを確認してください。
 :::
 
 ::: {#ch06-62-exercise-02 .step level="detail" keep-next="2"}
@@ -1298,7 +1298,7 @@ app.delete()は、指定したURLのパスへのDELETEリクエストを受け�
 :::
 
 ::: {#ch06-63-par-15 .paragraph}
-起動中のREST APIを停止し、VS Codeの［NPMスクリプト］から `ch06-api` の `dev:6.3` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
+起動中のREST APIを停止し、VS Codeの［Npm スクリプト］から `ch06-api` の `dev:6.3` を起動してください。Reactは `ch06-basic` の `dev` を使用します（未起動の場合のみ起動してください）。
 :::
 
 ::: {#ch06-63-par-16 .paragraph}
@@ -1420,7 +1420,7 @@ app.delete()は、指定したURLのパスへのDELETEリクエストを受け�
 :::
 
 ::: {#ch06-summary-par-01 .paragraph}
-この章では、ReactからREST APIへデータを送信し、データベースに商品情報を登録・更新・削除する方法を学習しました。
+この章では、ReactからREST APIへデータを送信し、データベースで商品の登録・更新・削除を行う方法を学習しました。
 :::
 
 ::: {#ch06-summary-par-02 .paragraph}

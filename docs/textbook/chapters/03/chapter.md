@@ -2370,7 +2370,7 @@ Bootstrapの `nav-pills` を親の `<nav>` に、`nav-link` を各 `NavLink` に
 :::
 
 ::: {#ch03-navigation-r704-3 .paragraph numbered="true"}
-3\. React Routerが、`routes/AppRoutes.tsx` で定義されている商品一覧の子ルートに対応することを判断する。
+3\. React Routerが、`routes/AppRoutes.tsx` の定義から、新しいURLに一致する商品一覧の子ルートを選ぶ。
 :::
 
 ::: {#ch03-navigation-r704-4 .paragraph numbered="true"}
@@ -3142,7 +3142,7 @@ REST APIとデータベースを連携させるアプリケーションでは、
 :::
 
 ::: {#ch03-params-r512 .paragraph numbered="true"}
-6．共通メニューの［商品一覧］をクリックしてください。次に、ファイルの［詳細］をクリックし、次の内容を確認します。
+6．共通メニューの［商品一覧］をクリックしてください。次に、商品「ファイル」の［詳細］をクリックし、次の内容を確認します。
 :::
 
 ::: {#ch03-params-r514-1 .paragraph}
@@ -3153,14 +3153,14 @@ REST APIとデータベースを連携させるアプリケーションでは、
 ● 詳細画面に「商品番号：201」と表示されていること。
 :::
 
-![ファイルの［詳細］をクリックし、URLと取得した商品番号を確認する](assets/url-parameters-check-201.svg){#ch03-params-figure-5}
+![商品「ファイル」の［詳細］をクリックし、URLと取得した商品番号を確認する](assets/url-parameters-check-201.svg){#ch03-params-figure-5}
 
 ::: {#ch03-params-figure-5-caption .caption}
-ファイルの［詳細］をクリックし、URLと取得した商品番号を確認する
+商品「ファイル」の［詳細］をクリックし、URLと取得した商品番号を確認する
 :::
 
 ::: {#ch03-params-r528 .paragraph}
-続いて、［商品一覧へ戻る］をクリックしてください。商品一覧画面に戻ったら、今度はクリップの［詳細］をクリックします。
+続いて、［商品一覧へ戻る］をクリックしてください。商品一覧画面に戻ったら、今度は商品「クリップ」の［詳細］をクリックします。
 :::
 
 ::: {#ch03-params-r530 .paragraph}
@@ -3349,7 +3349,7 @@ export default function ProductRegisterPage() {
 :::
 
 ::: {#ch03-programmatic-r701 .step punctuation-font="inherit"}
-**商品一覧画面へのリンクの追加**
+**商品登録画面へのリンクの追加**
 :::
 
 ::: {#ch03-programmatic-r703 .paragraph}

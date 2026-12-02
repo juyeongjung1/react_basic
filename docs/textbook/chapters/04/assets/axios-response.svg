@@ -10,7 +10,7 @@
 <text x="23" y="146" font-size="13.5" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;name&quot;: &quot;ノート&quot;,</text>
 <text x="23" y="165" font-size="13.5" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;price&quot;: 250,</text>
 <text x="106" y="187" font-size="12.5" fill="#536d80" text-anchor="middle">…（以下省略）</text>
-<text x="106" y="235" font-size="13.5" fill="#536d80" text-anchor="middle">6件の配列の一部</text>
+<text x="106" y="235" font-size="13.5" fill="#536d80" text-anchor="middle">商品6件分の配列（抜粋）</text>
 <path d="M208 122H226M220 118L226 122L220 126" fill="none" stroke="#2b648d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="231" y="10" width="129" height="242" rx="5" fill="#f3f7fa" stroke="#a7bdce" stroke-width="1"/>
 <text x="295.5" y="34" font-size="16" fill="#18364e" text-anchor="middle" font-weight="700">レスポンス</text>
@@ -18,7 +18,7 @@
 <rect x="242" y="73" width="107" height="64" rx="5" fill="#e9f5ef" stroke="#a6caba" stroke-width="1"/>
 <rect x="241" y="72" width="109" height="66" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
 <text x="253" y="98" font-size="15" fill="#24664e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">data</text>
-<text x="253" y="122" font-size="14" fill="#24664e" text-anchor="start" font-weight="700">6件の配列</text>
+<text x="253" y="122" font-size="14" fill="#24664e" text-anchor="start" font-weight="700">商品6件分</text>
 <rect x="242" y="151" width="107" height="37" rx="5" fill="#fff" stroke="#a7bdce" stroke-width="1"/>
 <text x="253" y="174" font-size="13.7" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">status: 200</text>
 <rect x="242" y="199" width="107" height="36" rx="5" fill="#fff" stroke="#a7bdce" stroke-width="1"/>

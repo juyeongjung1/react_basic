@@ -63,7 +63,7 @@
 :::
 
 ::: {#ch04-overview-3 .paragraph}
-この章では、まずREST APIの役割と仕組みを学習します。続いて、Axiosを使用してREST APIからデータを取得し、取得したデータを画面に表示する方法を学習します。
+この章では、まずREST APIの役割と仕組みを学習します。続いて、Axiosを使用してREST APIからデータを取得して画面に表示する方法を学習します。
 :::
 
 ::: {#ch04-overview-4 .paragraph}
@@ -255,7 +255,7 @@ REST APIでは、操作の種類に応じてGET、POST、PUT、DELETEなどのHT
 :::
 
 ::: {#ch04-rest-31 .paragraph}
-ここで、商品番号101の取得・更新・削除では、同じURLのパスが使用されていることに注目してください。
+ここで、商品番号101の商品を取得・更新・削除するときに、同じURLのパスを使うことに注目してください。
 :::
 
 ![URLとHTTPメソッドの組み合わせ](assets/rest-url-methods.svg){#ch04-rest-figure-2}
@@ -304,7 +304,7 @@ JSONでは、JavaScriptのオブジェクトと似た形式でデータを表現
 :::
 
 ::: {#ch04-rest-41 .paragraph}
-そのため、Reactと異なるプログラミング言語で作成したAPIであっても、JSON形式でデータをやり取りできます。
+そのため、JavaやPythonで作成したAPIとも、React側でJSON形式のデータをやり取りできます。
 :::
 
 ::: {#ch04-rest-42 .heading level="minor"}
@@ -378,7 +378,7 @@ Axiosとは
 :::
 
 ::: {#ch04-42-par-04 .paragraph}
-前節では、REST APIではURLで操作対象を指定し、HTTPメソッドで操作内容を指定することを学習しました。
+前節では、REST APIの操作対象をURLで、操作内容をHTTPメソッドで指定することを学習しました。
 :::
 
 ::: {#ch04-42-par-05 .paragraph}
@@ -1325,7 +1325,7 @@ useEffectの第1引数と第2引数
 :::
 
 ::: {#ch04-44-par-39 .paragraph}
-商品情報を取得する非同期関数 `loadProducts()` は、useEffect()の外側に定義しています。商品情報を取得し、取得したデータでstateを更新する処理は、前節と同じです。
+商品情報を取得する非同期関数 `loadProducts()` は、useEffect()の外側に定義しています。取得した商品情報でstateを更新する処理は、前節と同じです。
 :::
 
 ::: {#ch04-44-par-40 .paragraph}
@@ -1620,7 +1620,7 @@ REST APIから商品情報を取得できず、「商品情報の取得に失敗
 :::
 
 ::: {#ch04-45-par-31 .paragraph}
-今回のコードでは、tryブロック内でREST APIから商品情報を取得し、取得したデータをstateに格納しています。
+今回のコードでは、tryブロック内でREST APIから取得した商品情報をstateに格納しています。
 :::
 
 ::: {#ch04-45-par-32 .paragraph}
@@ -1646,7 +1646,7 @@ tryブロック内で例外が発生した場合はcatchブロックの処理を
 :::
 
 ::: {#ch04-45-par-35 .paragraph}
-catchブロックでは、`error` に受け取った例外の情報を `console.error(error)` で開発者ツールに出力します。また、`setErrorMessage()` を使用して、利用者に表示するエラーメッセージを設定します。
+catchブロックでは、変数 `error` に格納された例外の情報を `console.error(error)` で開発者ツールのコンソールに出力します。また、`setErrorMessage()` を使用して、利用者に表示するエラーメッセージを設定します。
 :::
 
 ::: {#ch04-45-par-36 .paragraph}

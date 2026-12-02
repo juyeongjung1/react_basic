@@ -20,5 +20,5 @@
 <text x="30" y="241" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;price&quot;: 120,</text>
 <text x="30" y="258" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;imagePath&quot;: &quot;/images/products/ballpoint-pen.svg&quot;</text>
 <text x="30" y="275" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">  },</text>
-<text x="270" y="311" font-size="14" fill="#40596c" text-anchor="middle">画面の一部（全6件の配列・整形表示）</text>
+<text x="270" y="311" font-size="14" fill="#40596c" text-anchor="middle">商品6件分の配列を整形して表示（先頭2件を抜粋）</text>
 </svg>

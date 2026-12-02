@@ -238,7 +238,7 @@ Reactはデータが更新されたことを受けて、画面に必要な変更
 :::
 
 ::: {#ch01-spa-react-next-chapter .paragraph}
-※ `useState` や `onClick`、HTMLに似た記述方法（JSX）の詳しい書き方は、第2章で学習します。ここでは、**「データが変わると、その結果が画面に反映される」**というReactの考え方を抑えてください。
+※ `useState` や `onClick`、HTMLに似た記述方法（JSX）の詳しい書き方は、第2章で学習します。ここでは、**「データが変わると、その結果が画面に反映される」**というReactの考え方を押さえてください。
 :::
 
 ::: {#ch01-spa-react-components .paragraph}
@@ -1702,7 +1702,7 @@ NPMスクリプト<br>
 VS Codeから`dev`を実行
 
 開発サーバー<br>
-ViteがReactを動かす<br>（Node.js上で動作）
+Node.js上のViteが<br>コードを変換・配信する
 
 Webブラウザー<br>
 URLにアクセスして<br>動作を確認する
@@ -1825,7 +1825,7 @@ VS Codeの左側にある［エクスプローラー］を開きます。
 :::
 
 ::: {#ch01-start-run-2 .paragraph}
-VS Codeのエクスプローラー内に表示された［NPMスクリプト］を開きます。
+VS Codeのエクスプローラー内に表示された［Npm スクリプト］を開きます。
 :::
 
 ::: {#ch01-start-run-3 .paragraph}
