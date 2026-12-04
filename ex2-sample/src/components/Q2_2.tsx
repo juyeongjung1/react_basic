@@ -1,12 +1,21 @@
 // 演習 2.2. プロフィール画面に社員情報を表示する
 
+import { useState } from 'react'
+
+const workplaces = {
+  initial: { workLocation: '未設定', photoUrl: '/images/photo1.png', workLocationClass: '' },
+  office: { workLocation: '新宿オフィス', photoUrl: '/images/photo2.png', workLocationClass: 'text-primary fw-bold' },
+  remote: { workLocation: '在宅勤務', photoUrl: '/images/photo3.png', workLocationClass: 'text-danger fw-bold' }
+}
+
 export default function Q2_2() {
+  // 出勤場所を切り替える処理は実装済みです。
+  // 解説：出勤場所・画像のURL・文字色のクラスをまとめて切り替える。
+  const [workplace, setWorkplace] = useState(workplaces.initial)
   const employee = {
     name: '田中 太郎',
     department: '開発部',
-    workLocation: '新宿オフィス',
-    photoUrl: '/images/photo1.png',
-    workLocationClass: 'text-primary fw-bold'
+    ...workplace
   }
 
   return (
@@ -30,6 +39,15 @@ export default function Q2_2() {
           出勤場所を表示する `<p>` の `className` に `employee.workLocationClass` を指定してください。
           解説：クラス名の文字列を渡すと、Bootstrapの色と太さが適用される。 */}
       <p className={employee.workLocationClass}>出勤場所：{employee.workLocation}</p>
+
+      <hr />
+      <h2>本日の出勤場所</h2>
+      <button type="button" className="btn btn-outline-primary me-2" onClick={() => setWorkplace(workplaces.office)}>
+        オフィス
+      </button>
+      <button type="button" className="btn btn-outline-primary" onClick={() => setWorkplace(workplaces.remote)}>
+        リモートワーク
+      </button>
     </main>
   )
 }
