@@ -69,31 +69,31 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-contents-ex02-21 .contents-entry target="ex02:ex02-21-title"}
-演習 2.1. 受取窓口の見出しと案内を表示する
+演習 2.1. 社員管理システムのトップ画面を作る
 :::
 
 ::: {#ex-front-contents-ex02-22 .contents-entry target="ex02:ex02-22-title"}
-演習 2.2. 教材画像と注文金額を表示する
+演習 2.2. プロフィール画面に社員情報を表示する
 :::
 
 ::: {#ex-front-contents-ex02-23 .contents-entry target="ex02:ex02-23-title"}
-演習 2.3. 注文数を2冊ずつ増やす
+演習 2.3. 出勤・退勤に応じて勤怠状況を更新する
 :::
 
 ::: {#ex-front-contents-ex02-24 .contents-entry target="ex02:ex02-24-title"}
-演習 2.4. 受取方法を選ぶ
+演習 2.4. 社員の選択ボタンを実装する
 :::
 
 ::: {#ex-front-contents-ex02-25 .contents-entry target="ex02:ex02-25-title"}
-演習 2.5. 申込枠の残数に応じて表示を変える
+演習 2.5. 在席状況に応じて案内とボタンを切り替える
 :::
 
 ::: {#ex-front-contents-ex02-26 .contents-entry target="ex02:ex02-26-title"}
-演習 2.6. 教材の在庫一覧を表示する
+演習 2.6. 社員一覧を表で表示する
 :::
 
 ::: {#ex-front-contents-ex02-27 .contents-entry target="ex02:ex02-27-title"}
-演習 2.7. 教材の受取申込フォームを作る
+演習 2.7. 社員登録フォームと確認欄を作る
 :::
 
 ::::

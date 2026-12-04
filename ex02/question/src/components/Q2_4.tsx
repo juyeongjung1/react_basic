@@ -1,40 +1,69 @@
 import { useState } from 'react'
 
 export default function Q2_4() {
-  const [pickup, setPickup] = useState('未選択')
+  const [selectedName, setSelectedName] = useState('未選択')
 
-  // ➀ 確認：choosePickup が引数の値で pickup を更新することを確認してください。
-  const choosePickup = (method: string) => {
-    setPickup(method)
+  // a. 選択用の関数の確認
+  // selectEmployee が引数の氏名で selectedName を更新することを確認してください。
+  const selectEmployee = (name: string) => {
+    setSelectedName(name)
   }
 
-  // ➁ 確認：clearPickup が受取方法を「未選択」に戻すことを確認してください。
-  const clearPickup = () => {
-    setPickup('未選択')
+  // b. 解除用の関数の確認
+  // clearSelection が表示を「未選択」に戻すことを確認してください。
+  const clearSelection = () => {
+    setSelectedName('未選択')
   }
 
   return (
     <main className="container mt-4">
-      <h1>受取方法の選択</h1>
-      <p>受取方法：{pickup}</p>
+      <h1>社員の選択</h1>
+      <p>選択中の社員：{selectedName}</p>
 
-      {/* ➂ 実装：［売店で受け取る］に onClick を追加し、クリック時に choosePickup に「売店受取」を渡してください。 */}
-      <button
-        type="button"
-        className="btn btn-outline-primary me-2"
-      >
-        売店で受け取る
-      </button>
+      <table className="table table-bordered w-auto">
+        <thead className="table-light">
+          <tr>
+            <th scope="col">社員番号</th>
+            <th scope="col">氏名</th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>田中 太郎</td>
+            <td>
+              {/* c. 田中さんの選択
+                  田中 太郎の行の［選択］に onClick を追加し、クリック時に selectEmployee に「田中 太郎」を渡してください。 */}
+              <button
+                type="button"
+                className="btn btn-outline-primary btn-sm"
+                aria-label="田中 太郎を選択"
+              >
+                選択
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>鈴木 花子</td>
+            <td>
+              {/* d. 鈴木さんの選択
+                  鈴木 花子の行の［選択］に onClick を追加し、クリック時に selectEmployee に「鈴木 花子」を渡してください。 */}
+              <button
+                type="button"
+                className="btn btn-outline-primary btn-sm"
+                aria-label="鈴木 花子を選択"
+              >
+                選択
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-      {/* ➃ 実装：［教室へ届ける］に onClick を追加し、クリック時に choosePickup に「教室配送」を渡してください。 */}
-      <button
-        type="button"
-        className="btn btn-outline-primary me-2"
-      >
-        教室へ届ける
-      </button>
-
-      {/* ➄ 実装：［選択を解除］に onClick を追加し、clearPickup を指定してください。 */}
+      {/* e. 選択解除
+          ［選択を解除］の onClick に clearSelection を指定してください。 */}
       <button
         type="button"
         className="btn btn-secondary"

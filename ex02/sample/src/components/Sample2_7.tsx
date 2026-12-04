@@ -1,53 +1,55 @@
 import { useState } from 'react'
 
 export default function Sample2_7() {
-  const [applicant, setApplicant] = useState('')
-  const [pickup, setPickup] = useState('窓口受取')
-  const [needsReceipt, setNeedsReceipt] = useState(false)
+  const [name, setName] = useState('')
+  const [department, setDepartment] = useState('未設定')
+  const [hasReactExperience, setHasReactExperience] = useState(false)
 
   const clearForm = () => {
-    setApplicant('')
-    setPickup('窓口受取')
-    setNeedsReceipt(false)
+    setName('')
+    setDepartment('未設定')
+    setHasReactExperience(false)
   }
 
   return (
     <main className="container mt-4">
-      <h1>教材の受取申込</h1>
+      <h1>社員登録</h1>
 
       <div className="mb-3">
-        <label htmlFor="applicant" className="form-label">申込者名</label>
+        <label htmlFor="employeeName" className="form-label">氏名</label>
         <input
-          id="applicant"
+          id="employeeName"
           type="text"
           className="form-control"
-          value={applicant}
-          onChange={(event) => setApplicant(event.target.value)}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
         />
       </div>
 
       <div className="mb-3">
-        <label htmlFor="pickup" className="form-label">受取方法</label>
+        <label htmlFor="department" className="form-label">部署</label>
         <select
-          id="pickup"
+          id="department"
           className="form-select"
-          value={pickup}
-          onChange={(event) => setPickup(event.target.value)}
+          value={department}
+          onChange={(event) => setDepartment(event.target.value)}
         >
-          <option value="窓口受取">窓口受取</option>
-          <option value="ロッカー受取">ロッカー受取</option>
+          <option value="未設定">未設定</option>
+          <option value="営業部">営業部</option>
+          <option value="開発部">開発部</option>
+          <option value="総務部">総務部</option>
         </select>
       </div>
 
       <div className="form-check mb-3">
         <input
-          id="needsReceipt"
+          id="hasReactExperience"
           type="checkbox"
           className="form-check-input"
-          checked={needsReceipt}
-          onChange={(event) => setNeedsReceipt(event.target.checked)}
+          checked={hasReactExperience}
+          onChange={(event) => setHasReactExperience(event.target.checked)}
         />
-        <label htmlFor="needsReceipt" className="form-check-label">領収書が必要</label>
+        <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
 
       <button type="button" className="btn btn-secondary mb-3" onClick={clearForm}>
@@ -55,9 +57,9 @@ export default function Sample2_7() {
       </button>
 
       <h2 className="h5">入力内容の確認</h2>
-      <p>申込者名：{applicant || '未入力'}</p>
-      <p>受取方法：{pickup}</p>
-      <p>領収書：{needsReceipt ? '必要' : '不要'}</p>
+      <p>氏名：{name || '未入力'}</p>
+      <p>部署：{department}</p>
+      <p>Reactの経験：{hasReactExperience ? 'あり' : 'なし'}</p>
     </main>
   )
 }

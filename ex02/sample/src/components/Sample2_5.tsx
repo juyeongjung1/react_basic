@@ -1,35 +1,45 @@
 import { useState } from 'react'
 
 export default function Sample2_5() {
-  const [remaining, setRemaining] = useState(2)
+  const [isAtDesk, setIsAtDesk] = useState(false)
 
-  const reserveSlot = () => {
-    if (remaining > 0) {
-      setRemaining(remaining - 1)
+  const markAway = () => {
+    if (isAtDesk) {
+      setIsAtDesk(false)
     }
+  }
+
+  const returnToDesk = () => {
+    setIsAtDesk(true)
   }
 
   return (
     <main className="container mt-4">
-      <h1>教材の申込枠</h1>
-      <p>残数：{remaining}枠</p>
+      <h1>社員の在席状況</h1>
 
-      <p>受付状況：{remaining > 0 ? '受付中' : '受付終了'}</p>
-      <p className={remaining > 0 ? 'text-success fw-bold' : 'text-danger fw-bold'}>
-        {remaining > 0 ? '申し込めます' : '申し込めません'}
+      <p className={isAtDesk ? 'text-success fw-bold' : 'text-danger fw-bold'}>
+        在席状況：{isAtDesk ? '在席中' : '離席中'}
       </p>
 
-      {remaining === 1 && (
-        <p className="alert alert-warning">残り1枠です</p>
+      {!isAtDesk && (
+        <p className="text-danger">緊急の連絡は電話でお願いします。</p>
       )}
 
       <button
         type="button"
-        className="btn btn-primary"
-        onClick={reserveSlot}
-        disabled={remaining === 0}
+        className="btn btn-outline-primary me-2"
+        onClick={markAway}
+        disabled={!isAtDesk}
       >
-        1枠申し込む
+        離席する
+      </button>
+      <button
+        type="button"
+        className="btn btn-outline-primary"
+        onClick={returnToDesk}
+        disabled={isAtDesk}
+      >
+        在席に戻る
       </button>
     </main>
   )

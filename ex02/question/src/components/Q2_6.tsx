@@ -1,33 +1,38 @@
 export default function Q2_6() {
-  // ➀ 確認：materials 配列に4件の教材データがあることを確認してください。
-  const materials = [
-    { id: 401, name: '方眼ノート', stock: 8 },
-    { id: 402, name: 'レポート用紙', stock: 12 },
-    { id: 403, name: 'クリアファイル', stock: 5 },
-    { id: 404, name: 'インデックス', stock: 3 }
+  // a. 社員データの確認
+  // employees に社員情報が4件格納されていることを確認してください。
+  const employees = [
+    { id: 101, name: '田中 太郎', department: '開発部' },
+    { id: 102, name: '鈴木 花子', department: '総務部' },
+    { id: 103, name: '佐藤 健一', department: '営業部' },
+    { id: 104, name: '伊藤 美咲', department: '開発部' }
   ]
 
   return (
     <main className="container mt-4">
-      <h1>教材の在庫一覧</h1>
+      <h1>社員一覧</h1>
       <table className="table table-bordered w-auto">
-        {/* ➁ 確認：表の見出しが「教材番号」「教材名」「在庫数」の順であることを確認してください。 */}
+        {/* b. 表の構成の確認
+            <thead> に「社員番号」「氏名」「部署」の見出しがあることを確認してください。 */}
         <thead className="table-light">
           <tr>
-            <th>教材番号</th>
-            <th>教材名</th>
-            <th>在庫数</th>
+            <th scope="col">社員番号</th>
+            <th scope="col">氏名</th>
+            <th scope="col">部署</th>
           </tr>
         </thead>
         <tbody>
-          {/* ➂ 実装：materials を map() で繰り返し、1件につき <tr> を1行作ってください。
-              1件分の変数名は material とします。
-              ➃ 実装：その <tr> の key に material.id を指定してください。 */}
+          {/* c. 社員ごとの行の生成
+              <tbody> 内で employees を map() で処理し、1件につき <tr> を1行生成してください。
+              1件分の変数名は employee とします。 */}
+          {/* d. 行の識別
+              各 <tr> の key に、一意な employee.id を指定してください。 */}
           <tr>
-            {/* ➄ 実装：各セルの「未設定」を、material の id、name、stock の値に置き換えてください。 */}
+            {/* e. 各列の値の表示
+                各セルの「未設定」を、employee の id、name、department の値に置き換えてください。 */}
             <td>未設定</td>
             <td>未設定</td>
-            <td>未設定点</td>
+            <td>未設定</td>
           </tr>
         </tbody>
       </table>

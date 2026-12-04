@@ -37,15 +37,51 @@
 :::
 
 ::: {#ex02-overview .paragraph}
-教材の注文と受け取りを題材に、各節のサンプルで操作とコードを確認します。穴埋め問題では、表示や入力を処理する式と属性を実装します。
+演習ガイドでは社員管理システムを作成します。第2章で実装する画面と機能は次のとおりです。
+:::
+
+::: {#ex02-overview-profile .paragraph}
+● トップ画面のシステム名と案内文、社員情報画面の氏名・部署・出勤場所・プロフィール画像を表示する。
+:::
+
+::: {#ex02-overview-interactions .paragraph}
+● 出勤・退勤や社員の選択を画面に反映する。在席状況に応じて案内文とボタンを切り替える。
+:::
+
+::: {#ex02-overview-list-form .paragraph}
+● 社員一覧を表に表示し、社員登録フォームの入力内容を確認欄に反映する。
 :::
 
 ::: {#ex02-time-title .heading}
 [予想所要時間]{.s001}
 :::
 
-::: {#ex02-time .paragraph}
-2.1は5分、2.2〜2.4は各10分、2.5は15分、2.6は10分、2.7は15分です。
+::: {#ex02-time-21 .paragraph}
+● 演習2.1　5分
+:::
+
+::: {#ex02-time-22 .paragraph}
+● 演習2.2　10分
+:::
+
+::: {#ex02-time-23 .paragraph}
+● 演習2.3　10分
+:::
+
+::: {#ex02-time-24 .paragraph}
+● 演習2.4　10分
+:::
+
+::: {#ex02-time-25 .paragraph}
+● 演習2.5　15分
+:::
+
+::: {#ex02-time-26 .paragraph}
+● 演習2.6　10分
+:::
+
+::: {#ex02-time-27 .paragraph}
+● 演習2.7　15分
 :::
 
 ::: {#ex02-setup-title .heading}
@@ -53,7 +89,7 @@
 :::
 
 ::: {#ex02-setup-projects .paragraph}
-演習ガイド用の完成サンプルは `ex02/sample`、穴埋め問題は `ex02/question` にあります。各フォルダーの `package.json` がある場所で、別々のターミナルから次のコマンドを実行してください。
+完成サンプルは `ex02/sample`、修正するプロジェクトは `ex02/question` です。それぞれ `package.json` があるフォルダーで実行してください。
 :::
 
 ::: {#ex02-setup-commands .code}
@@ -64,15 +100,7 @@ npm run dev
 :::
 
 ::: {#ex02-setup-urls .paragraph}
-`npm install` は各フォルダーの初回だけ実行します。それぞれのターミナルに表示された `Local` のURLを開き、画面上部で「演習ガイド 第2章の完成サンプル」または「演習ガイド 第2章の穴埋め問題」を確認してください。
-:::
-
-::: {#ex02-workflow-title .heading level="minor"}
-進め方
-:::
-
-::: {#ex02-workflow .paragraph}
-メニューから対象の演習を選びます。「確認」ではコメントの位置にあるコードを読み、「実装」では同じ記号のコメントに沿ってコードを書いてください。保存後、動作確認の表に沿って操作します。
+`npm install` は初回だけ行います。ターミナルの `Local` に表示されたURLを開き、メニューから演習を選択してください。修正箇所は問題文と同じ記号のコメントで示します。
 :::
 
 ::::
@@ -80,46 +108,49 @@ npm run dev
 :::: {#page-3 .source-page}
 
 ::: {#ex02-21-title .heading}
-[演習 2.1. 受取窓口の見出しと案内を表示する]{.s001}
-:::
-
-::: {#ex02-21-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-21-sample .paragraph}
-`ex02/sample/src/components/Sample2_1.tsx` が対象です。見出しに「教材売店」、案内に「授業の教材を販売しています。」と表示されます。どの変数がどの要素に対応するかを確認してください。
-:::
-
-::: {#ex02-21-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.1. 社員管理システムのトップ画面を作る]{.s001}
 :::
 
 ::: {#ex02-21-task .paragraph}
-`ex02/question/src/components/Q2_1.tsx` を開いてください。
+社員管理システムのトップ画面を作成します。システム名と利用者向けの案内文を、用意された定数の値で表示してください。
 :::
 
-::: {#ex02-21-step-1 .paragraph numbered="true"}
-➀ 確認　関数コンポーネントの宣言と、JSXを返す `return` の位置を確認してください。
+::: {#ex02-21-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_1.tsx`
 :::
 
-::: {#ex02-21-step-2 .paragraph numbered="true"}
-➁ 実装　見出しの「未設定」を、`shopTitle` の値を表示するJSXの式に置き換えてください。
+::: {#ex02-21-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_1.tsx`。勤怠確認画面の見出しと案内文が、定数からどの要素に表示されるかを確認してください。
 :::
 
-::: {#ex02-21-step-3 .paragraph numbered="true"}
-➂ 実装　案内文の「未設定」を、`pickupGuide` の値を表示するJSXの式に置き換えてください。
+::: {#ex02-21-step-a .paragraph keep-lines="true"}
+**a. 表示する値の確認**<br>
+定数 `systemName` に「社員管理システム」、`guideMessage` に「社員情報と勤怠状況を確認できます。」が設定されていることを確認してください。
+:::
+
+::: {#ex02-21-step-b .paragraph keep-lines="true"}
+**b. システム名の表示**<br>
+`<h1>` の「未設定」を、`systemName` の値を表示するJSXの式に置き換えてください。
+:::
+
+::: {#ex02-21-step-c .paragraph keep-lines="true"}
+**c. 案内文の表示**<br>
+`<p>` の「未設定」を、`guideMessage` の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-21-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-21-check .paragraph}
+ブラウザーで「2.1」を開き、次のように表示されることを確認してください。
+:::
+
 ::: {#ex02-21-check-table .table}
 | 確認する場所 | 期待する結果 |
 | --- | --- |
-| 見出し | 教材受取窓口 |
-| 案内文 | 受け取りには受講票が必要です。 |
+| 見出し | 社員管理システム |
+| 案内文 | 社員情報と勤怠状況を確認できます。 |
 :::
 
 ::::
@@ -127,51 +158,55 @@ npm run dev
 :::: {#page-4 .source-page}
 
 ::: {#ex02-22-title .heading}
-[演習 2.2. 教材画像と注文金額を表示する]{.s001}
-:::
-
-::: {#ex02-22-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-22-sample .paragraph}
-`ex02/sample/src/components/Sample2_2.tsx` が対象です。実習ノートの画像と、小計が560円（280円×2冊）になることを確認してください。オブジェクトの値が画像の属性や本文に使われています。
-:::
-
-::: {#ex02-22-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.2. プロフィール画面に社員情報を表示する]{.s001}
 :::
 
 ::: {#ex02-22-task .paragraph}
-`ex02/question/src/components/Q2_2.tsx` を開いてください。
+社員情報画面に、氏名・部署・出勤場所・プロフィール画像を表示します。表示内容と画像の属性には、社員情報オブジェクト `employee` の値を使ってください。
 :::
 
-::: {#ex02-22-step-1 .paragraph numbered="true"}
-➀ 実装　画像に `src` と `alt` を追加し、`material` の `imagePath` と `name` を順に指定してください。
+::: {#ex02-22-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_2.tsx`
 :::
 
-::: {#ex02-22-step-2 .paragraph numbered="true"}
-➁ 実装　教材名、単価、注文数の「未設定」を、`material` の `name` と `price`、変数 `quantity` の値に置き換えてください。
+::: {#ex02-22-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_2.tsx`。プロフィール画像と出勤場所の文字色に指定しているプロパティを確認してください。
 :::
 
-::: {#ex02-22-step-3 .paragraph numbered="true"}
-➂ 実装　小計の「未設定」を、単価と注文数を掛けた結果に置き換えてください。
+::: {#ex02-22-step-a .paragraph keep-lines="true"}
+**a. プロフィール画像の設定**<br>
+`<img>` の `src` に `employee.photoUrl`、`alt` に `employee.name` を指定してください。
 :::
 
-::: {#ex02-22-step-4 .paragraph numbered="true"}
-➃ 実装　小計の `<p>` に `className` を追加し、`amountClass` の値を指定してください。
+::: {#ex02-22-step-b .paragraph keep-lines="true"}
+**b. 氏名と部署の表示**<br>
+氏名と部署の「未設定」を、それぞれ `employee.name` と `employee.department` の値に置き換えてください。
+:::
+
+::: {#ex02-22-step-c .paragraph keep-lines="true"}
+**c. 出勤場所の表示**<br>
+出勤場所の「未設定」を、`employee.workLocation` の値に置き換えてください。
+:::
+
+::: {#ex02-22-step-d .paragraph keep-lines="true"}
+**d. 出勤場所の文字色**<br>
+出勤場所を表示する `<p>` の `className` に `employee.workLocationClass` を指定してください。
 :::
 
 ::: {#ex02-22-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-22-check .paragraph}
+ブラウザーで「2.2」を開き、社員情報と画像を確認してください。
+:::
+
 ::: {#ex02-22-check-table .table}
 | 確認する場所 | 期待する結果 |
 | --- | --- |
-| 画像 | ノートの画像が表示され、`alt` は「方眼ノート」になる |
-| 教材情報 | 方眼ノート、単価320円、注文数4冊 |
-| 小計 | 1280円が青色の太字で表示される |
+| プロフィール画像 | 画像が表示され、`alt` に「田中 太郎」が指定されている |
+| 氏名・部署 | 田中 太郎・開発部 |
+| 出勤場所 | 新宿オフィスが青色の太字で表示される |
 :::
 
 ::::
@@ -179,55 +214,60 @@ npm run dev
 :::: {#page-5 .source-page}
 
 ::: {#ex02-23-title .heading}
-[演習 2.3. 注文数を2冊ずつ増やす]{.s001}
-:::
-
-::: {#ex02-23-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-23-sample .paragraph}
-`ex02/sample/src/components/Sample2_3.tsx` が対象です。［1冊追加］を押し、注文数が1冊ずつ増えることを確かめてください。`addBooks` がstateを更新すると、小計も変わります。
-:::
-
-::: {#ex02-23-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.3. 出勤・退勤に応じて勤怠状況を更新する]{.s001}
 :::
 
 ::: {#ex02-23-task .paragraph}
-`ex02/question/src/components/Q2_3.tsx` を開いてください。
+勤怠画面に現在の勤怠状況を表示します。［出勤する］と［退勤する］を押したときに状況を更新し、表示に反映してください。
 :::
 
-::: {#ex02-23-step-1 .paragraph numbered="true"}
-➀ 確認　`useState` を `react` からインポートしていることを確認してください。
+::: {#ex02-23-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_3.tsx`
 :::
 
-::: {#ex02-23-step-2 .paragraph numbered="true"}
-➁ 実装　仮の宣言を `useState` に置き換えてください。初期値を2、state名を `bookCount`、更新用関数名を `setBookCount` とします。
+::: {#ex02-23-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_3.tsx`。勤務開始と勤務終了の各ボタンを押し、同じstateを二つの関数が更新する流れを確認してください。
 :::
 
-::: {#ex02-23-step-3 .paragraph numbered="true"}
-➂ 実装　`addBooks` 内で `setBookCount` を呼び、注文数を2冊増やしてください。
+::: {#ex02-23-step-a .paragraph keep-lines="true"}
+**a. 使用するHookの確認**<br>
+`useState` が `react` からインポートされていることを確認してください。
 :::
 
-::: {#ex02-23-step-4 .paragraph numbered="true"}
-➃ 実装　注文数欄に `bookCount` を、小計欄に1冊の単価と注文数を掛けた結果を表示してください。
+::: {#ex02-23-step-b .paragraph keep-lines="true"}
+**b. 勤怠状況の定義**<br>
+仮の宣言を `useState` に置き換え、`workState` の初期値を「未出勤」としてください。更新用関数名は `setWorkState` とします。
 :::
 
-::: {#ex02-23-step-5 .paragraph numbered="true"}
-➄ 確認　［2冊追加］の `onClick` に `addBooks` が指定されていることを確認してください。
+::: {#ex02-23-step-c .paragraph keep-lines="true"}
+**c. 出勤処理**<br>
+`workStart` で勤怠状況を「出勤中」に更新してください。
+:::
+
+::: {#ex02-23-step-d .paragraph keep-lines="true"}
+**d. 退勤処理**<br>
+`workEnd` で勤怠状況を「退勤済み」に更新してください。
+:::
+
+::: {#ex02-23-step-e .paragraph keep-lines="true"}
+**e. 現在の状況の表示**<br>
+勤怠状況欄の「未設定」を、`workState` の値に置き換えてください。
 :::
 
 ::: {#ex02-23-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-23-check .paragraph}
+ブラウザーで「2.3」を開き、各ボタンを押して表示を確認してください。
+:::
+
 ::: {#ex02-23-check-table .table}
-| 操作 | 期待する結果 |
+| 操作 | 勤怠状況の表示 |
 | --- | --- |
-| 初期表示 | 注文数2冊、小計360円 |
-| ［2冊追加］を1回押す | 注文数4冊、小計720円 |
-| もう1回押す | 注文数6冊、小計1080円 |
+| 初期表示 | 未出勤 |
+| ［出勤する］を押す | 出勤中 |
+| ［退勤する］を押す | 退勤済み |
 :::
 
 ::::
@@ -235,54 +275,59 @@ npm run dev
 :::: {#page-6 .source-page}
 
 ::: {#ex02-24-title .heading}
-[演習 2.4. 受取方法を選ぶ]{.s001}
-:::
-
-::: {#ex02-24-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-24-sample .paragraph}
-`ex02/sample/src/components/Sample2_4.tsx` が対象です。［窓口で受け取る］と［ロッカーで受け取る］を押してください。選択時に引数を渡す方法と、解除時に引数なしで関数を呼ぶ方法を確認します。
-:::
-
-::: {#ex02-24-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.4. 社員の選択ボタンを実装する]{.s001}
 :::
 
 ::: {#ex02-24-task .paragraph}
-`ex02/question/src/components/Q2_4.tsx` を開いてください。
+社員の選択画面を作ります。表の［選択］ボタンを押すとその行の氏名が表示され、［選択を解除］を押すと「未選択」に戻るようにしてください。
 :::
 
-::: {#ex02-24-step-1 .paragraph numbered="true"}
-➀ 確認　`choosePickup` が引数の値で `pickup` を更新することを確認してください。
+::: {#ex02-24-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_4.tsx`
 :::
 
-::: {#ex02-24-step-2 .paragraph numbered="true"}
-➁ 確認　`clearPickup` が受取方法を「未選択」に戻すことを確認してください。
+::: {#ex02-24-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_4.tsx`。各行のボタンが関数に渡す引数と、選択解除ボタンの指定方法を確認してください。
 :::
 
-::: {#ex02-24-step-3 .paragraph numbered="true"}
-➂ 実装　［売店で受け取る］に `onClick` を追加し、クリック時に `choosePickup` に「売店受取」を渡してください。
+::: {#ex02-24-step-a .paragraph keep-lines="true"}
+**a. 選択用の関数の確認**<br>
+`selectEmployee` が引数の氏名で `selectedName` を更新することを確認してください。
 :::
 
-::: {#ex02-24-step-4 .paragraph numbered="true"}
-➃ 実装　［教室へ届ける］に `onClick` を追加し、クリック時に `choosePickup` に「教室配送」を渡してください。
+::: {#ex02-24-step-b .paragraph keep-lines="true"}
+**b. 解除用の関数の確認**<br>
+`clearSelection` が表示を「未選択」に戻すことを確認してください。
 :::
 
-::: {#ex02-24-step-5 .paragraph numbered="true"}
-➄ 実装　［選択を解除］に `onClick` を追加し、`clearPickup` を指定してください。
+::: {#ex02-24-step-c .paragraph keep-lines="true"}
+**c. 田中さんの選択**<br>
+田中 太郎の行の［選択］に `onClick` を追加し、クリック時に `selectEmployee` に「田中 太郎」を渡してください。
+:::
+
+::: {#ex02-24-step-d .paragraph keep-lines="true"}
+**d. 鈴木さんの選択**<br>
+鈴木 花子の行の［選択］に `onClick` を追加し、クリック時に `selectEmployee` に「鈴木 花子」を渡してください。
+:::
+
+::: {#ex02-24-step-e .paragraph keep-lines="true"}
+**e. 選択解除**<br>
+［選択を解除］の `onClick` に `clearSelection` を指定してください。
 :::
 
 ::: {#ex02-24-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-24-check .paragraph}
+ブラウザーで「2.4」を開き、表示が次のように変わることを確認してください。
+:::
+
 ::: {#ex02-24-check-table .table}
-| 操作 | 受取方法の表示 |
+| 操作 | 選択中の社員 |
 | --- | --- |
-| ［売店で受け取る］ | 売店受取 |
-| ［教室へ届ける］ | 教室配送 |
+| 田中 太郎の行で［選択］ | 田中 太郎 |
+| 鈴木 花子の行で［選択］ | 鈴木 花子 |
 | ［選択を解除］ | 未選択 |
 :::
 
@@ -291,56 +336,60 @@ npm run dev
 :::: {#page-7 .source-page}
 
 ::: {#ex02-25-title .heading}
-[演習 2.5. 申込枠の残数に応じて表示を変える]{.s001}
-:::
-
-::: {#ex02-25-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-25-sample .paragraph}
-`ex02/sample/src/components/Sample2_5.tsx` が対象です。［1枠申し込む］を2回押してください。残数が2、1、0と変わるときのメッセージとボタンの状態を確かめます。
-:::
-
-::: {#ex02-25-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.5. 在席状況に応じて案内とボタンを切り替える]{.s001}
 :::
 
 ::: {#ex02-25-task .paragraph}
-`ex02/question/src/components/Q2_5.tsx` を開いてください。
+在席状況の画面を作ります。在席中と離席中で表示と操作できるボタンを切り替え、離席中だけ緊急連絡の案内を表示してください。
 :::
 
-::: {#ex02-25-step-1 .paragraph numbered="true"}
-➀ 確認　残数 `remaining` の初期値が3であることを確認してください。
+::: {#ex02-25-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_5.tsx`
 :::
 
-::: {#ex02-25-step-2 .paragraph numbered="true"}
-➁ 実装　`reserveSlot` 内で `if` 文を使い、残数が0より多い場合だけ1枠減らしてください。
+::: {#ex02-25-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_5.tsx`。離席中から在席に戻り、再び離席してください。案内文と二つのボタンの状態を確認します。
 :::
 
-::: {#ex02-25-step-3 .paragraph numbered="true"}
-➂ 実装　三項演算子で「受付中」か「受付終了」と表示してください。案内文も「申し込めます」か「申し込めません」に切り替え、クラスを `text-success fw-bold` か `text-danger fw-bold` にしてください。
+::: {#ex02-25-step-a .paragraph keep-lines="true"}
+**a. 初期値の確認**<br>
+`isAtDesk` の初期値が `true` であることを確認してください。
 :::
 
-::: {#ex02-25-step-4 .paragraph numbered="true"}
-➃ 実装　`&&` を使い、残数が1枠のときだけ「残り1枠です」と表示してください。`<p>` のクラスは `alert alert-warning` とします。
+::: {#ex02-25-step-b .paragraph keep-lines="true"}
+**b. 離席処理の実装**<br>
+`markAway` で `if` を使い、在席中のときだけ `isAtDesk` を `false` に更新してください。
 :::
 
-::: {#ex02-25-step-5 .paragraph numbered="true"}
-➄ 実装　［1枠申し込む］に `disabled` を追加し、残数が0枠のときだけ無効にしてください。
+::: {#ex02-25-step-c .paragraph keep-lines="true"}
+**c. 在席状況の表示**<br>
+三項演算子で「在席中」と「離席中」を表示し、文字色のクラスを `text-success fw-bold` と `text-danger fw-bold` に切り替えてください。
+:::
+
+::: {#ex02-25-step-d .paragraph keep-lines="true"}
+**d. 離席中の案内**<br>
+`&&` を使い、離席中だけ「緊急の連絡は電話でお願いします。」を赤字で表示してください。
+:::
+
+::: {#ex02-25-step-e .paragraph keep-lines="true"}
+**e. ボタンの有効・無効**<br>
+`disabled` を使い、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
 :::
 
 ::: {#ex02-25-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-25-check .paragraph}
+ブラウザーで「2.5」を開き、次の順に確認してください。
+:::
+
 ::: {#ex02-25-check-table .table}
 | 操作 | 期待する結果 |
 | --- | --- |
-| 初期表示 | 残数3枠。「受付中」「申し込めます」が表示される |
-| 1回目の申込 | 残数2枠。受付を続けられる |
-| 2回目の申込 | 残数1枠。「残り1枠です」が黄色の背景で表示される |
-| 3回目の申込 | 残数0枠。「受付終了」「申し込めません」が表示され、ボタンは無効になる |
+| 初期表示 | 「在席中」が緑色。［在席に戻る］は無効 |
+| ［離席する］を押す | 「離席中」と緊急連絡の案内が赤字で表示される。［離席する］は無効 |
+| ［在席に戻る］を押す | 「在席中」に戻り、緊急連絡の案内が消える |
 :::
 
 ::::
@@ -348,43 +397,44 @@ npm run dev
 :::: {#page-8 .source-page}
 
 ::: {#ex02-26-title .heading}
-[演習 2.6. 教材の在庫一覧を表示する]{.s001}
-:::
-
-::: {#ex02-26-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-26-sample .paragraph}
-`ex02/sample/src/components/Sample2_6.tsx` が対象です。教材番号301〜303の3行を確認してください。1件のデータから1行を作る `map()` と、行を識別する `key` の位置を確認します。
-:::
-
-::: {#ex02-26-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.6. 社員一覧を表で表示する]{.s001}
 :::
 
 ::: {#ex02-26-task .paragraph}
-`ex02/question/src/components/Q2_6.tsx` を開いてください。
+社員一覧画面を作ります。配列の各社員について、社員番号・氏名・部署を表の1行に表示してください。
 :::
 
-::: {#ex02-26-step-1 .paragraph numbered="true"}
-➀ 確認　`materials` 配列に4件の教材データがあることを確認してください。
+::: {#ex02-26-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_6.tsx`
 :::
 
-::: {#ex02-26-step-2 .paragraph numbered="true"}
-➁ 確認　表の見出しが「教材番号」「教材名」「在庫数」の順であることを確認してください。
+::: {#ex02-26-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_6.tsx`。配列の1件から表の1行を生成する処理と、一意な `key` の指定を確認してください。
 :::
 
-::: {#ex02-26-step-3 .paragraph numbered="true"}
-➂ 実装　`materials` を `map()` で繰り返し、1件につき `<tr>` を1行作ってください。1件分の変数名は `material` とします。
+::: {#ex02-26-step-a .paragraph keep-lines="true"}
+**a. 社員データの確認**<br>
+`employees` に社員情報が4件格納されていることを確認してください。
 :::
 
-::: {#ex02-26-step-4 .paragraph numbered="true"}
-➃ 実装　その `<tr>` の `key` に `material.id` を指定してください。
+::: {#ex02-26-step-b .paragraph keep-lines="true"}
+**b. 表の構成の確認**<br>
+`<thead>` に「社員番号」「氏名」「部署」の見出しがあることを確認してください。
 :::
 
-::: {#ex02-26-step-5 .paragraph numbered="true"}
-➄ 実装　各セルの「未設定」を、`material` の `id`、`name`、`stock` の値に置き換えてください。
+::: {#ex02-26-step-c .paragraph keep-lines="true"}
+**c. 社員ごとの行の生成**<br>
+`<tbody>` 内で `employees` を `map()` で処理し、1件につき `<tr>` を1行生成してください。1件分の変数名は `employee` とします。
+:::
+
+::: {#ex02-26-step-d .paragraph keep-lines="true"}
+**d. 行の識別**<br>
+各 `<tr>` の `key` に、一意な `employee.id` を指定してください。
+:::
+
+::: {#ex02-26-step-e .paragraph keep-lines="true"}
+**e. 各列の値の表示**<br>
+各セルの「未設定」を、`employee` の `id`、`name`、`department` の値に置き換えてください。
 :::
 
 ::: {#ex02-26-check-title .heading level="minor"}
@@ -392,16 +442,16 @@ npm run dev
 :::
 
 ::: {#ex02-26-check .paragraph}
-在庫一覧に次の4件が表示されることを確認してください。
+ブラウザーで「2.6」を開き、次の4件が表示されることを確認してください。
 :::
 
 ::: {#ex02-26-check-table .table}
-| 教材番号 | 教材名 | 在庫数 |
+| 社員番号 | 氏名 | 部署 |
 | --- | --- | --- |
-| 401 | 方眼ノート | 8点 |
-| 402 | レポート用紙 | 12点 |
-| 403 | クリアファイル | 5点 |
-| 404 | インデックス | 3点 |
+| 101 | 田中 太郎 | 開発部 |
+| 102 | 鈴木 花子 | 総務部 |
+| 103 | 佐藤 健一 | 営業部 |
+| 104 | 伊藤 美咲 | 開発部 |
 :::
 
 ::::
@@ -409,59 +459,65 @@ npm run dev
 :::: {#page-9 .source-page}
 
 ::: {#ex02-27-title .heading}
-[演習 2.7. 教材の受取申込フォームを作る]{.s001}
-:::
-
-::: {#ex02-27-sample-title .heading level="minor"}
-サンプル
-:::
-
-::: {#ex02-27-sample .paragraph}
-`ex02/sample/src/components/Sample2_7.tsx` が対象です。申込者名を入力し、ロッカー受取を選び、領収書のチェックを付けてください。確認欄が変わり、［入力をクリア］で初期値に戻ることを確かめます。
-:::
-
-::: {#ex02-27-task-title .heading level="minor"}
-穴埋め問題
+[演習 2.7. 社員登録フォームと確認欄を作る]{.s001}
 :::
 
 ::: {#ex02-27-task .paragraph}
-`ex02/question/src/components/Q2_7.tsx` を開いてください。
+社員登録画面に、氏名・部署・Reactの経験を入力できるようにします。入力を変えるたびに、フォームの下の確認欄を更新してください。
 :::
 
-::: {#ex02-27-step-1 .paragraph numbered="true"}
-➀ 確認　申込者名、受取方法、領収書の要否に対応する3つのstateと、それぞれの更新用関数を確認してください。
+::: {#ex02-27-target .paragraph}
+**修正対象ファイル**　`ex02/question/src/components/Q2_7.tsx`
 :::
 
-::: {#ex02-27-step-2 .paragraph numbered="true"}
-➁ 実装　申込者名の `input` に `value` と `onChange` を追加し、入力値と `applicant` を連動させてください。
+::: {#ex02-27-sample .paragraph}
+**参考サンプル**　`ex02/sample/src/components/Sample2_7.tsx`。各入力欄を操作し、下の確認欄と［入力をクリア］の動作を確かめてください。
 :::
 
-::: {#ex02-27-step-3 .paragraph numbered="true"}
-➂ 実装　受取方法の `select` に `value` と `onChange` を追加し、選択値と `pickup` を連動させてください。
+::: {#ex02-27-step-a .paragraph keep-lines="true"}
+**a. フォームの初期値の確認**<br>
+`name`、`department`、`hasReactExperience` と、それぞれの更新用関数を確認してください。
 :::
 
-::: {#ex02-27-step-4 .paragraph numbered="true"}
-➃ 実装　領収書の `input` に `checked` と `onChange` を追加し、チェックの有無と `needsReceipt` を連動させてください。
+::: {#ex02-27-step-b .paragraph keep-lines="true"}
+**b. 氏名入力**<br>
+氏名の `input` に `value` と `onChange` を指定し、入力値と `name` を連動させてください。
 :::
 
-::: {#ex02-27-step-5 .paragraph numbered="true"}
-➄ 確認　［入力をクリア］が `clearForm` を呼び、3つのstateを初期値に戻すことを確認してください。
+::: {#ex02-27-step-c .paragraph keep-lines="true"}
+**c. 部署選択**<br>
+部署の `select` に `value` と `onChange` を指定し、選択値と `department` を連動させてください。
 :::
 
-::: {#ex02-27-step-6 .paragraph numbered="true"}
-➅ 実装　確認欄に申込者名、受取方法、領収書の要否を表示してください。申込者名が空なら「未入力」、領収書は三項演算子で「必要」か「不要」とします。
+::: {#ex02-27-step-d .paragraph keep-lines="true"}
+**d. チェックボックス**<br>
+Reactの経験を選ぶ `input` に `checked` と `onChange` を指定し、チェックの有無と `hasReactExperience` を連動させてください。
+:::
+
+::: {#ex02-27-step-e .paragraph keep-lines="true"}
+**e. 初期値に戻す操作の確認**<br>
+［入力をクリア］が `clearForm` を呼び、3つのstateを初期値に戻すことを確認してください。
+:::
+
+::: {#ex02-27-step-f .paragraph keep-lines="true"}
+**f. 確認欄の表示**<br>
+氏名と部署を確認欄に表示し、氏名が空なら「未入力」としてください。Reactの経験は三項演算子で「あり」と「なし」に切り替えてください。
 :::
 
 ::: {#ex02-27-check-title .heading level="minor"}
 動作確認
 :::
 
+::: {#ex02-27-check .paragraph}
+ブラウザーで「2.7」を開き、次の操作で確認欄が変わることを確かめてください。
+:::
+
 ::: {#ex02-27-check-table .table}
 | 操作 | 期待する結果 |
 | --- | --- |
-| 「田中」と入力し、「教室配送」を選び、［領収書が必要］にチェックを付ける | 確認欄に「田中」「教室配送」「必要」と表示される |
-| チェックを外す | 領収書の表示が「不要」に変わる |
-| ［入力をクリア］ | 入力欄は空、売店受取、チェックなし。確認欄は「未入力」「売店受取」「不要」 |
+| 「高橋 直人」と入力し、営業部を選び、［Reactの経験あり］をチェック | 確認欄に「高橋 直人」「営業部」「あり」が表示される |
+| チェックを外す | Reactの経験が「なし」に変わる |
+| ［入力をクリア］を押す | 氏名欄は空、部署は未設定、チェックなし。確認欄も初期表示に戻る |
 :::
 
 ::::

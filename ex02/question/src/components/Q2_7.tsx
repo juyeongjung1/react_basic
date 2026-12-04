@@ -1,64 +1,72 @@
 import { useState } from 'react'
 
 export default function Q2_7() {
-  // ➀ 確認：申込者名、受取方法、領収書の要否に対応する3つのstateと、それぞれの更新用関数を確認してください。
-  const [applicant, setApplicant] = useState('')
-  const [pickup, setPickup] = useState('売店受取')
-  const [needsReceipt, setNeedsReceipt] = useState(false)
+  // a. フォームの初期値の確認
+  // name、department、hasReactExperience と、それぞれの更新用関数を確認してください。
+  const [name, setName] = useState('')
+  const [department, setDepartment] = useState('未設定')
+  const [hasReactExperience, setHasReactExperience] = useState(false)
 
   const clearForm = () => {
-    setApplicant('')
-    setPickup('売店受取')
-    setNeedsReceipt(false)
+    setName('')
+    setDepartment('未設定')
+    setHasReactExperience(false)
   }
 
   return (
     <main className="container mt-4">
-      <h1>教材の受取申込</h1>
+      <h1>社員登録</h1>
 
       <div className="mb-3">
-        <label htmlFor="applicant" className="form-label">申込者名</label>
-        {/* ➁ 実装：申込者名の input に value と onChange を追加し、入力値と applicant を連動させてください。 */}
+        <label htmlFor="employeeName" className="form-label">氏名</label>
+        {/* b. 氏名入力
+            氏名の input に value と onChange を指定し、入力値と name を連動させてください。 */}
         <input
-          id="applicant"
+          id="employeeName"
           type="text"
           className="form-control"
         />
       </div>
 
       <div className="mb-3">
-        <label htmlFor="pickup" className="form-label">受取方法</label>
-        {/* ➂ 実装：受取方法の select に value と onChange を追加し、選択値と pickup を連動させてください。 */}
+        <label htmlFor="department" className="form-label">部署</label>
+        {/* c. 部署選択
+            部署の select に value と onChange を指定し、選択値と department を連動させてください。 */}
         <select
-          id="pickup"
+          id="department"
           className="form-select"
         >
-          <option value="売店受取">売店受取</option>
-          <option value="教室配送">教室配送</option>
+          <option value="未設定">未設定</option>
+          <option value="営業部">営業部</option>
+          <option value="開発部">開発部</option>
+          <option value="総務部">総務部</option>
         </select>
       </div>
 
       <div className="form-check mb-3">
-        {/* ➃ 実装：領収書の input に checked と onChange を追加し、チェックの有無と needsReceipt を連動させてください。 */}
+        {/* d. チェックボックス
+            Reactの経験を選ぶ input に checked と onChange を指定し、チェックの有無と hasReactExperience を連動させてください。 */}
         <input
-          id="needsReceipt"
+          id="hasReactExperience"
           type="checkbox"
           className="form-check-input"
         />
-        <label htmlFor="needsReceipt" className="form-check-label">領収書が必要</label>
+        <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
 
-      {/* ➄ 確認：［入力をクリア］が clearForm を呼び、3つのstateを初期値に戻すことを確認してください。 */}
+      {/* e. 初期値に戻す操作の確認
+          ［入力をクリア］が clearForm を呼び、3つのstateを初期値に戻すことを確認してください。 */}
       <button type="button" className="btn btn-secondary mb-3" onClick={clearForm}>
         入力をクリア
       </button>
 
       <h2 className="h5">入力内容の確認</h2>
-      {/* ➅ 実装：確認欄に申込者名、受取方法、領収書の要否を表示してください。
-          申込者名が空なら「未入力」、領収書は三項演算子で「必要」か「不要」とします。 */}
-      <p>申込者名：</p>
-      <p>受取方法：</p>
-      <p>領収書：</p>
+      {/* f. 確認欄の表示
+          氏名と部署を確認欄に表示し、氏名が空なら「未入力」としてください。
+          Reactの経験は三項演算子で「あり」と「なし」に切り替えてください。 */}
+      <p>氏名：</p>
+      <p>部署：</p>
+      <p>Reactの経験：</p>
     </main>
   )
 }

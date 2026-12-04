@@ -1,24 +1,21 @@
 export default function Sample2_2() {
-  const material = {
-    name: '実習ノート',
-    price: 280,
-    imagePath: '/images/notebook.png'
+  const employee = {
+    name: '加藤 陽子',
+    department: '総務部',
+    workLocation: '在宅勤務',
+    photoUrl: '/images/profile.png',
+    workLocationClass: 'text-success fw-bold'
   }
-
-  const quantity = 2
-  const amountClass = 'text-primary fw-bold'
 
   return (
     <main className="container mt-4">
-      <h1>教材の注文金額</h1>
+      <h1>社員情報</h1>
+      <img src={employee.photoUrl} alt={employee.name} width={140} />
 
-      <img src={material.imagePath} alt={material.name} width={180} />
+      <p>氏名：{employee.name}</p>
+      <p>部署：{employee.department}</p>
 
-      <p>教材名：{material.name}</p>
-      <p>単価：{material.price}円</p>
-      <p>注文数：{quantity}冊</p>
-
-      <p className={amountClass}>小計：{material.price * quantity}円</p>
+      <p className={employee.workLocationClass}>出勤場所：{employee.workLocation}</p>
     </main>
   )
 }

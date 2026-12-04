@@ -1,29 +1,35 @@
-// ➀ 確認：useState を react からインポートしていることを確認してください。
+// a. 使用するHookの確認
+// useState が react からインポートされていることを確認してください。
 import { useState } from 'react'
 
 export default function Q2_3() {
-  const pricePerBook = 180
+  // b. 勤怠状況の定義
+  // 仮の宣言を useState に置き換え、workState の初期値を「未出勤」としてください。
+  // 更新用関数名は setWorkState とします。
+  let workState = '未出勤'
 
-  // ➁ 実装：仮の宣言を useState に置き換えてください。
-  // 初期値を2、state名を bookCount、更新用関数名を setBookCount とします。
-  let bookCount = 2
+  const workStart = () => {
+    // c. 出勤処理
+    // workStart で勤怠状況を「出勤中」に更新してください。
+  }
 
-  const addBooks = () => {
-    // ➂ 実装：addBooks 内で setBookCount を呼び、注文数を2冊増やしてください。
+  const workEnd = () => {
+    // d. 退勤処理
+    // workEnd で勤怠状況を「退勤済み」に更新してください。
   }
 
   return (
     <main className="container mt-4">
-      <h1>教材の注文数</h1>
-      <p>1冊の単価：{pricePerBook}円</p>
+      <h1>勤怠状況</h1>
+      {/* e. 現在の状況の表示
+          勤怠状況欄の「未設定」を、workState の値に置き換えてください。 */}
+      <p>勤怠状況：未設定</p>
 
-      {/* ➃ 実装：注文数欄に bookCount を、小計欄に1冊の単価と注文数を掛けた結果を表示してください。 */}
-      <p>注文数：未設定冊</p>
-      <p>小計：未設定円</p>
-
-      {/* ➄ 確認：［2冊追加］の onClick に addBooks が指定されていることを確認してください。 */}
-      <button type="button" className="btn btn-primary" onClick={addBooks}>
-        2冊追加
+      <button type="button" className="btn btn-primary me-2" onClick={workStart}>
+        出勤する
+      </button>
+      <button type="button" className="btn btn-secondary" onClick={workEnd}>
+        退勤する
       </button>
     </main>
   )

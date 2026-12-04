@@ -1,24 +1,26 @@
 import { useState } from 'react'
 
 export default function Sample2_3() {
-  const pricePerBook = 200
+  const [workState, setWorkState] = useState('勤務前')
 
-  const [bookCount, setBookCount] = useState(1)
+  const workStart = () => {
+    setWorkState('勤務中')
+  }
 
-  const addBooks = () => {
-    setBookCount(bookCount + 1)
+  const workEnd = () => {
+    setWorkState('勤務終了')
   }
 
   return (
     <main className="container mt-4">
-      <h1>教材の注文数</h1>
-      <p>1冊の単価：{pricePerBook}円</p>
+      <h1>勤怠状況</h1>
+      <p>勤怠状況：{workState}</p>
 
-      <p>注文数：{bookCount}冊</p>
-      <p>小計：{pricePerBook * bookCount}円</p>
-
-      <button type="button" className="btn btn-primary" onClick={addBooks}>
-        1冊追加
+      <button type="button" className="btn btn-primary me-2" onClick={workStart}>
+        勤務開始
+      </button>
+      <button type="button" className="btn btn-secondary" onClick={workEnd}>
+        勤務終了
       </button>
     </main>
   )
