@@ -33,7 +33,7 @@
 :::
 
 ::: {#ex01-overview .paragraph}
-配布された `ch01-setup-q` を作業場所に使います。Viteでその中に `vite-demo` を作り、ライブラリの導入、起動、画面の変更までを同じプロジェクトで行います。
+配布された `ex01` を作業場所に使います。Viteでその中に `vite-demo` を作り、ライブラリの導入、起動、画面の変更までを同じプロジェクトで行います。
 :::
 
 ::: {#ex01-time-title .heading}
@@ -57,11 +57,11 @@
 :::
 
 ::: {#ex01-setup-folder .paragraph numbered="true"}
-1．VS Codeの［ファイル］→［フォルダーを開く...］で、配布された `ch01-setup-q` フォルダーを開いてください。
+1．VS Codeの［ファイル］→［フォルダーを開く...］で、配布された `ex01` フォルダーを開いてください。
 :::
 
 ::: {#ex01-setup-terminal .paragraph numbered="true"}
-2．［ターミナル］→［新しいターミナル］を選択してください。PowerShellのプロンプトに表示されるパスの末尾が `ch01-setup-q` であることを確認してください。
+2．［ターミナル］→［新しいターミナル］を選択してください。PowerShellのプロンプトに表示されるパスの末尾が `ex01` であることを確認してください。
 :::
 
 ::: {#ex01-setup-versions .paragraph numbered="true"}
@@ -92,7 +92,7 @@ npm -v
 :::
 
 ::: {#ex01-13-step-01 .paragraph numbered="true"}
-1．`ch01-setup-q` で開いたターミナルで、次のコマンドを実行してください。
+1．`ex01` で開いたターミナルで、次のコマンドを実行してください。
 :::
 
 ::: {#ex01-13-command .code}
