@@ -101,30 +101,20 @@
 :::
 
 ::: {#ex03-setup-projects .paragraph}
-この章では、問題用プロジェクト `ex3-question` を使用します。研修開始時に登録したワークスペースに、次の2つのプロジェクトが表示されていることを確認してください。前の章の開発サーバーが起動中の場合は停止してください。
-
-● `ex3-question`：受講者が演習を行うための問題用プロジェクト
-
-● `ex3-sample`：演習の完成コードを収めた、講師の解説用プロジェクト
+この章では、問題用プロジェクト `ex3-question` を使用します。研修開始時に登録したワークスペースに、`ex3-question` が表示されていることを確認してください。前の章の開発サーバーが起動中の場合は停止してください。
 :::
 
 ::: {#ex03-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
 ```text
 ex3-question/
-├─ package.json        ← 受講者はこのフォルダーで npm install
-├─ package-lock.json
-├─ index.html
-└─ src/
-
-ex3-sample/
-├─ package.json        ← 講師は解説時にこちらで npm install
+├─ package.json        ← このフォルダーで npm install
 ├─ package-lock.json
 ├─ index.html
 └─ src/
 ```
 :::
 
-::: {#ex03-setup-terminal .paragraph numbered="true"}
+::: {#ex03-setup-terminal .paragraph numbered="true" keep-next="1"}
 1．エクスプローラーの `ex3-question` を右クリックし、［統合ターミナルで開く］を選択してください。ターミナルのパスの末尾が `ex3-question` であることを確認し、次のコマンドを実行してください。
 :::
 
@@ -141,11 +131,11 @@ npm install
 :::
 
 ::: {#ex03-setup-dev-fallback .paragraph}
-※実行ボタンで起動できない場合は、エラーを確認したうえで `ex3-question` のターミナルで `npm run dev` を実行してください。PowerShellでnpm.ps1の実行が制限される場合は `npm.cmd run dev` を使用します。
+※実行ボタンで起動できない場合は、エラーを確認したうえで `ex3-question` のターミナルで `npm run dev` を実行してください。
 :::
 
 ::: {#ex03-setup-reference-note .paragraph}
-各演習の「参考サンプル」には、メインテキストの講義で使用したファイルを記載しています。講義用のソースコードを参考に、`ex3-question` を編集してください。`ex3-sample` は演習の解答・解説用です。演習中の参照先ではありません。講師が解説時に使用する場合は、`ex3-sample` のターミナルで初回のみ `npm install` を実行し、同プロジェクトの［Npm スクリプト］から `dev` を実行します。
+各演習の「参考サンプル」には、メインテキストの講義で使用したファイルを記載しています。講義用のソースコードを参考に、`ex3-question` を編集してください。
 :::
 
 ::: {#ex03-setup-procedure .paragraph}

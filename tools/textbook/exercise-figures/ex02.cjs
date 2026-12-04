@@ -3,7 +3,7 @@ const path = require('node:path');
 const { arrow, browser, button, comparison, panel, sequence, table } = require('./components.cjs');
 
 const excerpt = '対象画面のみ抜粋';
-const profile = readFileSync(path.join(__dirname, '../../../ex2-question/public/images/profile.png')).toString('base64');
+const profile = readFileSync(path.join(__dirname, '../../../ex2-question/public/images/photo1.png')).toString('base64');
 
 const employeeRows = [
   [101, '田中 太郎', '開発部'],

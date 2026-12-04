@@ -57,7 +57,7 @@
 :::
 
 ::: {#ex01-setup-folder .paragraph numbered="true"}
-1．研修の最初に使用した `react-basic.code-workspace` を開いてください。VS Codeのエクスプローラーに、講師から配布された `ex01` フォルダーが表示されていることを確認してください。新しいウィンドウを開いたり、フォルダーを作成し直したりする必要はありません。
+1．研修の最初に使用した `react-basic.code-workspace` を開いてください。VS Codeのエクスプローラーに、配布された `ex01` フォルダーが表示されていることを確認してください。新しいウィンドウを開いたり、フォルダーを作成し直したりする必要はありません。
 :::
 
 ::: {#ex01-setup-terminal .paragraph numbered="true"}

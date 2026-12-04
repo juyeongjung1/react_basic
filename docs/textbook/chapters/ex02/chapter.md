@@ -89,23 +89,13 @@
 :::
 
 ::: {#ex02-setup-projects .paragraph}
-この章では、問題用プロジェクト `ex2-question` を使用します。研修開始時に登録したワークスペースに、次の2つのプロジェクトが表示されていることを確認してください。前の章の開発サーバーが起動中の場合は停止してください。
-
-● `ex2-question`：受講者が演習を行うための問題用プロジェクト
-
-● `ex2-sample`：演習の完成コードを収めた、講師の解説用プロジェクト
+この章では、問題用プロジェクト `ex2-question` を使用します。研修開始時に登録したワークスペースに、`ex2-question` が表示されていることを確認してください。前の章の開発サーバーが起動中の場合は停止してください。
 :::
 
 ::: {#ex02-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
 ```text
 ex2-question/
-├─ package.json        ← 受講者はこのフォルダーで npm install
-├─ package-lock.json
-├─ index.html
-└─ src/
-
-ex2-sample/
-├─ package.json        ← 講師は解説時にこちらで npm install
+├─ package.json        ← このフォルダーで npm install
 ├─ package-lock.json
 ├─ index.html
 └─ src/
@@ -129,11 +119,11 @@ npm install
 :::
 
 ::: {#ex02-setup-dev-fallback .paragraph}
-※実行ボタンで起動できない場合は、エラーを確認したうえで `ex2-question` のターミナルで `npm run dev` を実行してください。PowerShellでnpm.ps1の実行が制限される場合は `npm.cmd run dev` を使用します。
+※実行ボタンで起動できない場合は、エラーを確認したうえで `ex2-question` のターミナルで `npm run dev` を実行してください。
 :::
 
 ::: {#ex02-setup-reference-note .paragraph}
-各演習の「参考サンプル」には、メインテキストの講義で使用したファイルを記載しています。講義用のソースコードを参考に、`ex2-question` を編集してください。`ex2-sample` は演習の解答・解説用です。演習中の参照先ではありません。講師が解説時に使用する場合は、`ex2-sample` のターミナルで初回のみ `npm install` を実行し、同プロジェクトの［Npm スクリプト］から `dev` を実行します。
+各演習の「参考サンプル」には、メインテキストの講義で使用したファイルを記載しています。講義用のソースコードを参考に、`ex2-question` を編集してください。
 :::
 
 ::: {#ex02-setup-procedure .paragraph}

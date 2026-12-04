@@ -5,7 +5,7 @@ export default function Q2_2() {
     name: '田中 太郎',
     department: '開発部',
     workLocation: '新宿オフィス',
-    photoUrl: '/images/profile.png',
+    photoUrl: '/images/photo1.png',
     workLocationClass: 'text-primary fw-bold'
   }
 

@@ -48,9 +48,9 @@
 
 研修開始時に `react-basic.code-workspace` を開きます。第1章の演習では、登録済みの空フォルダー `ex01` に `npm create vite@8.0.0 . -- --template react-ts` でひな形を作り、その直下でライブラリの導入、起動、表示の変更を行います。[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
 
-第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。講師は解答版で同じ問題の完成コードと日本語の解説を確認できます。
+第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。
 
-| 章 | 受講者の問題版 | 講師の解答版 | 原稿 |
+| 章 | 問題版 | 解答版 | 原稿 |
 | --- | --- | --- | --- |
 | 第2章 | [ex2-question](ex2-question/) | [ex2-sample](ex2-sample/) | [第2章](docs/textbook/chapters/ex02/chapter.md) |
 | 第3章 | [ex3-question](ex3-question/) | [ex3-sample](ex3-sample/) | [第3章](docs/textbook/chapters/ex03/chapter.md) |
@@ -72,7 +72,7 @@
 
 ### 配布用ZIPの作成
 
-リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版と講師用解答版を `output/exercise/chapter-01-03-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
+リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版と解答版を `output/exercise/chapter-01-03-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/package_exercises.py
