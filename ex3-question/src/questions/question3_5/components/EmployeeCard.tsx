@@ -2,7 +2,10 @@
 // 社員1名分の情報を表示するコンポーネント
 
 // b. 詳細リンクの設定（EmployeeCard.tsx）
-// React Routerから `Link` をインポートし、カードの［詳細］ボタンを `Link` に変更してください。Propsで受け取った `id` を使用して、移動先を `/exercise-3-5/employees/社員番号` の形式にしてください。既存のボタンの装飾クラスは維持します。
+// React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
+// Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
+// 既存の装飾クラスを維持します。
+
 type EmployeeCardProps = {
   id: number
   name: string
@@ -18,7 +21,9 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
           <p className="card-text">部署：{department}</p>
           <p className="card-text">社員番号：{id}</p>
           {/* b. 詳細リンクの設定（EmployeeCard.tsx）
-              React Routerから `Link` をインポートし、カードの［詳細］ボタンを `Link` に変更してください。Propsで受け取った `id` を使用して、移動先を `/exercise-3-5/employees/社員番号` の形式にしてください。既存のボタンの装飾クラスは維持します。 */}
+              React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
+              Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
+              既存の装飾クラスを維持します。 */}
           <button type="button" className="btn btn-outline-primary btn-sm">詳細</button>
         </div>
       </div>

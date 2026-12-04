@@ -100,8 +100,9 @@ module.exports = {
     panel('社員一覧に戻る', screen(5, 'list', { action: 102 })),
     panel('鈴木 花子の詳細', screen(5, 'detail', { id: 102, markAddress: true })),
   ], ['田中 太郎の<br>［詳細］', '［社員一覧へ戻る］', '鈴木 花子の<br>［詳細］']),
-  'ex03-36-compare': compare(screen(6, 'register', { action: 'save' }), screen(6, 'list', { markAddress: true }),
-    '両方で［登録］を押した結果。画面遷移のみで、社員数は4件のまま。'),
+  'ex03-36-compare': compare(screen(6, 'list', { action: 'register' }),
+    screen(6, 'register', { markAddress: true, markTitle: true }),
+    '両方で社員一覧の［社員登録］をクリックした直後'),
   'ex03-36-states': `<div class="route-exercises"><p class="figure-note">${excerpt}<br>完成後の操作順</p>
     <div class="cycle">${panel('社員一覧', screen(6, 'list'))}
       <div class="cycle-arrows">${arrow('［社員登録］')}${arrow('イベントの<br>［登録］', true)}${arrow('リンクの<br>［キャンセル］', true)}</div>

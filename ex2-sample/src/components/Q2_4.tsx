@@ -1,20 +1,29 @@
 // 演習 2.4. 社員の選択ボタンを実装する
 
+// a. 選択中の社員名の定義
+// Reactから useState をインポートし、選択中の社員名を管理するstate selectedName を定義してください。
+// 初期値は「未選択」、更新用関数名は setSelectedName とします。
+// 解説：useStateを読み込み、選択中の氏名を描画の間で保持します。
 import { useState } from 'react'
 
 export default function Q2_4() {
+  // a. 選択中の社員名の定義
+  // Reactから useState をインポートし、選択中の社員名を管理するstate selectedName を定義してください。
+  // 初期値は「未選択」、更新用関数名は setSelectedName とします。
+  // 解説：未選択という初期値と、社員を選択した後の氏名を同じ文字列のstateで扱います。
   const [selectedName, setSelectedName] = useState('未選択')
 
-  // a. 選択用の関数の確認
-  // `selectEmployee` が引数の氏名で `selectedName` を更新することを確認してください。
-  // 解説：引数で受け取った氏名をstateに保存し、表示に反映する。
+  // b. 選択用の関数の作成
+  // 文字列型の引数 name を受け取る selectEmployee 関数を作成してください。
+  // 受け取った氏名で selectedName を更新します。
+  // 解説：string型の引数で氏名を受け取るため、どの社員の行からも同じ関数を利用できます。
   const selectEmployee = (name: string) => {
     setSelectedName(name)
   }
 
-  // b. 解除用の関数の確認
-  // `clearSelection` が表示を「未選択」に戻すことを確認してください。
-  // 解説：解除時はstateを初期値の「未選択」に戻す。
+  // c. 解除用の関数の作成
+  // 引数のない clearSelection 関数を作成し、selectedName を「未選択」に戻してください。
+  // 解説：選択解除は引数を必要とせず、初期表示の値に戻します。
   const clearSelection = () => {
     setSelectedName('未選択')
   }
@@ -22,6 +31,9 @@ export default function Q2_4() {
   return (
     <main className="container mt-4">
       <h1>社員の選択</h1>
+      {/* d. 選択中の社員の表示
+          「選択中の社員：未選択」の「未選択」を、selectedName の値に置き換えてください。
+          解説：選択や解除によるstateの変更がこの段落に表示されます。 */}
       <p>選択中の社員：{selectedName}</p>
 
       <table className="table table-bordered w-auto">
@@ -37,9 +49,9 @@ export default function Q2_4() {
             <td>101</td>
             <td>田中 太郎</td>
             <td>
-              {/* c. 田中さんの選択
-                  田中 太郎の行の［選択］に `onClick` を追加し、クリック時に `selectEmployee` に「田中 太郎」を渡してください。
-                  解説：アロー関数を渡すと、描画時ではなくクリック時に行の氏名を渡せる。 */}
+              {/* e. 田中さんの選択
+                  田中 太郎の行の［選択］ボタンに、クリック時に selectEmployee を呼び出し、氏名「田中 太郎」を渡す処理を記述してください。
+                  解説：アロー関数を渡すと、田中さんの氏名をクリック時に引数として渡せます。 */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"
@@ -54,9 +66,10 @@ export default function Q2_4() {
             <td>102</td>
             <td>鈴木 花子</td>
             <td>
-              {/* d. 鈴木さんの選択
-                  鈴木 花子の行の［選択］に `onClick` を追加し、クリック時に `selectEmployee` に「鈴木 花子」を渡してください。
-                  解説：対象行ごとに、クリック時に渡す氏名を変える。 */}
+              {/* f. 鈴木さんの選択
+                  鈴木 花子の行の［選択］ボタンにも同様の処理を記述してください。
+                  渡す氏名は「鈴木 花子」とします。
+                  解説：同じ選択関数に鈴木さんの氏名を渡し、その行の選択を表します。 */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"
@@ -70,9 +83,9 @@ export default function Q2_4() {
         </tbody>
       </table>
 
-      {/* e. 選択解除
-          ［選択を解除］の `onClick` に `clearSelection` を指定してください。
-          解説：引数が不要な処理は、関数を呼び出さずそのまま渡す。 */}
+      {/* g. 選択解除
+          ［選択を解除］ボタンをクリックすると clearSelection が実行されるようにしてください。
+          解説：関数参照を渡すと、描画時に呼び出さずクリックまで実行を待てます。 */}
       <button
         type="button"
         className="btn btn-secondary"

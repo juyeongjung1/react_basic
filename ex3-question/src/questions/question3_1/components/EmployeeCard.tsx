@@ -2,9 +2,11 @@
 // 社員1名分の情報を表示するコンポーネント
 
 // a. Propsの型の定義（EmployeeCard.tsx）
-// 型エイリアス `EmployeeCardProps` を定義し、`id`（number型）、`name`（string型）、`department`（string型）の3つのプロパティを指定してください。
+// 型エイリアス EmployeeCardProps を定義してください。
+// プロパティは id（number型）、name（string型）、department（string型）とします。
+
 // b. Propsの受け取り（EmployeeCard.tsx）
-// 関数 `EmployeeCard` の引数で `EmployeeCardProps` 型のPropsを受け取り、分割代入で `id`、`name`、`department` を取り出してください。
+// 関数 EmployeeCard の引数で EmployeeCardProps 型のPropsを受け取り、分割代入で3つのプロパティの値を取り出してください。
 export default function EmployeeCard() {
   return (
     <div className="col-12 col-sm-6 col-lg-4">

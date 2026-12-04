@@ -88,7 +88,7 @@ function registration(name, department, checked, { before = false, field = '', c
 
 module.exports = {
   'ex02-21-comparison': comparison(
-    browser('未設定', '<p>未設定</p>'),
+    browser('', ''),
     browser('社員管理システム', '<p class="changed component-change">社員情報と勤怠状況を確認できます。</p>', 'changed top-title'),
     { note: excerpt },
   ),

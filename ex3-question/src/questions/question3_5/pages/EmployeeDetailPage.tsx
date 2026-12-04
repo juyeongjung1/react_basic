@@ -2,20 +2,28 @@
 // URLから受け取る社員番号を表示する画面
 
 // c. URLパラメータの取得（EmployeeDetailPage.tsx）
-// React Routerから `useParams` をインポートし、関数コンポーネントの中で呼び出してください。戻り値から分割代入で `id` を取り出します。
-import { Link } from 'react-router'
+// React Routerから useParams をインポートし、関数コンポーネント内で呼び出してください。
+// 戻り値から分割代入で id を取得します。
+// e. 社員一覧へ戻るリンク（EmployeeDetailPage.tsx）
+// React Routerから Link をインポートし、［社員一覧へ戻る］を /exercise-3-5/employees へ移動するリンクに変更してください。
+// 既存の装飾クラスを維持します。
 
 export default function EmployeeDetailPage() {
   // c. URLパラメータの取得（EmployeeDetailPage.tsx）
-  // React Routerから `useParams` をインポートし、関数コンポーネントの中で呼び出してください。戻り値から分割代入で `id` を取り出します。
+  // React Routerから useParams をインポートし、関数コンポーネント内で呼び出してください。
+  // 戻り値から分割代入で id を取得します。
+
   return (
     <main className="container mt-4">
       <h1>社員詳細</h1>
       {/* d. 社員番号の表示（EmployeeDetailPage.tsx）
-          「社員番号：未設定」の「未設定」を、取得した `id` の値に置き換えてください。 */}
+          「社員番号：未設定」の「未設定」を、取得した id の値に置き換えてください。 */}
       <p>社員番号：未設定</p>
       <p className="alert alert-info">この演習では、URLから社員番号を取得する処理を確認します。</p>
-      <Link className="btn btn-secondary" to="/exercise-3-5/employees">社員一覧へ戻る</Link>
+      {/* e. 社員一覧へ戻るリンク（EmployeeDetailPage.tsx）
+          React Routerから Link をインポートし、［社員一覧へ戻る］を /exercise-3-5/employees へ移動するリンクに変更してください。
+          既存の装飾クラスを維持します。 */}
+      <button type="button" className="btn btn-secondary">社員一覧へ戻る</button>
     </main>
   )
 }
