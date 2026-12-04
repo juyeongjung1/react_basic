@@ -61,7 +61,21 @@
 ひな形を `chapter.md` にコピーし、冒頭のコメントに沿って教材番号や演習内容を記入します。
 
 - 表紙、商標、目次を用意する。[前付のひな形](docs/textbook/templates/exercise-guide-front.md)
-- 章扉、演習の目標、作業手順、動作確認を記入する。[章原稿のひな形](docs/textbook/templates/exercise-guide.md)
+- 章扉、演習の目標、作業手順、動作確認を記入する。修正対象ファイルには `.exercise-target`、参考サンプルには `.exercise-sample` を使う。[章原稿のひな形](docs/textbook/templates/exercise-guide.md)・[演習ガイドの制作共通ルール](docs/textbook/templates/exercise-guide-rules.md)
+
+### 動作確認図の再生成
+
+HTMLの共通部品、CSS、各章の表示内容を `tools/textbook/exercise-figures/` に置いています。`ex03` 以降は `ex02.cjs` を参照して、章ごとのファイルに図版IDをキーとするHTMLを用意します。比較部品に修正前後の画面を渡し、複数の状態を確認する演習では操作順も記載します。章原稿の「動作確認」に同じ図版IDとファイル名で画像を参照し、代替テキストにキャプションを記述します。合冊する章は `docs/textbook/collections.json` に追加し、前付の目次から新しい演習の見出しを参照します。
+
+Microsoft Edgeを使い、リポジトリのルートから以下を実行します。生成先は各章の `assets/`、確認用HTMLの出力先は `output/html/textbook/exercise-figures/` です。1章だけ生成する場合は、コマンドの末尾に `ex01` などの章IDを指定します。
+
+```powershell
+npm.cmd ci --prefix tools/textbook
+node tools/textbook/exercise-figures/render.cjs
+.\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise --mode flow
+```
+
+章ごとのPDFは `output/pdf/textbook/chapter-ex01/chapter-flow.pdf` などに出力されます。装飾ブロックのHTMLプレビューは `output/html/textbook/ex01.html` などで確認できます。
 
 ## 1. 見本を生成する
 

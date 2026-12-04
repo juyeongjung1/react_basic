@@ -152,7 +152,7 @@ async function main() {
           const card = document.querySelector('#component-root > .card');
           const origin = card.getBoundingClientRect();
           const anchors = {};
-          for (const element of card.querySelectorAll('th, td, pre.source-code')) {
+          for (const element of card.querySelectorAll('th, td, pre.source-code, .exercise-file p')) {
             if (element.scrollWidth > element.clientWidth + 2) {
               const source = element.closest('[data-source-ids]')?.dataset.sourceIds || id;
               throw new Error(`カード ${id} / ${source}: ${element.tagName}の内容が横幅からはみ出しています。`);

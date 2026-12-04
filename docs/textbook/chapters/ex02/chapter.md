@@ -89,7 +89,7 @@
 :::
 
 ::: {#ex02-setup-projects .paragraph}
-完成サンプルは `ex02/sample`、修正するプロジェクトは `ex02/question` です。それぞれ `package.json` があるフォルダーで実行してください。
+参考サンプルは `ex02/sample`、演習で修正するプロジェクトは `ex02/question` です。VS Codeで使用するプロジェクトのフォルダーを開き、`package.json` があるフォルダーで次のコマンドを実行してください。
 :::
 
 ::: {#ex02-setup-commands .code}
@@ -100,7 +100,11 @@ npm run dev
 :::
 
 ::: {#ex02-setup-urls .paragraph}
-`npm install` は初回だけ行います。ターミナルの `Local` に表示されたURLを開き、メニューから演習を選択してください。修正箇所は問題文と同じ記号のコメントで示します。
+`npm install` は各プロジェクトで初回だけ行います。ターミナルの `Local` に表示されたURLをブラウザーで開き、メニューから演習を選択してください。
+:::
+
+::: {#ex02-setup-procedure .paragraph}
+各演習では、まず参考サンプルの画面とソースコードを確認してください。その後、`ex02/question` の修正対象ファイルを開き、問題文と同じ記号（a.、b.、c. …）のコメントに沿って作業してください。参考サンプルは変更しません。ファイルを保存し、穴埋め問題の画面で動作を確認してください。
 :::
 
 ::::
@@ -115,12 +119,22 @@ npm run dev
 社員管理システムのトップ画面を作成します。システム名と利用者向けの案内文を、用意された定数の値で表示してください。
 :::
 
-::: {#ex02-21-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_1.tsx`
+::: {#ex02-21-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_1.tsx`
 :::
 
-::: {#ex02-21-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_1.tsx`。勤怠確認画面の見出しと案内文が、定数からどの要素に表示されるかを確認してください。
+::: {#ex02-21-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_1.tsx`
+
+勤怠確認画面の見出しと案内文が、定数からどの要素に表示されるかを確認してください。
+:::
+
+::: {#ex02-21-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-21-step-a .paragraph keep-lines="true"}
@@ -143,15 +157,10 @@ npm run dev
 :::
 
 ::: {#ex02-21-check .paragraph}
-ブラウザーで「2.1」を開き、次のように表示されることを確認してください。
+ブラウザーで［2.1 社員管理システムのトップ画面を作る］を選択してください。見出しと案内文が修正前の「未設定」から、次のように変わることを確認してください。
 :::
 
-::: {#ex02-21-check-table .table}
-| 確認する場所 | 期待する結果 |
-| --- | --- |
-| 見出し | 社員管理システム |
-| 案内文 | 社員情報と勤怠状況を確認できます。 |
-:::
+![トップ画面の修正前と修正後](assets/ex02-21-comparison.png){#ex02-21-comparison}
 
 ::::
 
@@ -165,12 +174,22 @@ npm run dev
 社員情報画面に、氏名・部署・出勤場所・プロフィール画像を表示します。表示内容と画像の属性には、社員情報オブジェクト `employee` の値を使ってください。
 :::
 
-::: {#ex02-22-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_2.tsx`
+::: {#ex02-22-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_2.tsx`
 :::
 
-::: {#ex02-22-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_2.tsx`。プロフィール画像と出勤場所の文字色に指定しているプロパティを確認してください。
+::: {#ex02-22-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_2.tsx`
+
+プロフィール画像と出勤場所の文字色に指定しているプロパティを確認してください。
+:::
+
+::: {#ex02-22-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-22-step-a .paragraph keep-lines="true"}
@@ -198,15 +217,13 @@ npm run dev
 :::
 
 ::: {#ex02-22-check .paragraph}
-ブラウザーで「2.2」を開き、社員情報と画像を確認してください。
+ブラウザーで［2.2 プロフィール画面に社員情報を表示する］を選択してください。プロフィール画像、氏名、部署、出勤場所が表示され、出勤場所が青色の太字になっていることを確認してください。
 :::
 
-::: {#ex02-22-check-table .table}
-| 確認する場所 | 期待する結果 |
-| --- | --- |
-| プロフィール画像 | 画像が表示され、`alt` に「田中 太郎」が指定されている |
-| 氏名・部署 | 田中 太郎・開発部 |
-| 出勤場所 | 新宿オフィスが青色の太字で表示される |
+![社員情報画面の修正前と修正後](assets/ex02-22-comparison.png){#ex02-22-comparison}
+
+::: {#ex02-22-check-detail .paragraph}
+`<img>` の `alt` に「田中 太郎」が指定されることもソースコードで確認してください。
 :::
 
 ::::
@@ -221,12 +238,22 @@ npm run dev
 勤怠画面に現在の勤怠状況を表示します。［出勤する］と［退勤する］を押したときに状況を更新し、表示に反映してください。
 :::
 
-::: {#ex02-23-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_3.tsx`
+::: {#ex02-23-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_3.tsx`
 :::
 
-::: {#ex02-23-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_3.tsx`。勤務開始と勤務終了の各ボタンを押し、同じstateを二つの関数が更新する流れを確認してください。
+::: {#ex02-23-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_3.tsx`
+
+勤務開始と勤務終了の各ボタンを押し、同じstateを二つの関数が更新する流れを確認してください。
+:::
+
+::: {#ex02-23-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-23-step-a .paragraph keep-lines="true"}
@@ -259,15 +286,13 @@ npm run dev
 :::
 
 ::: {#ex02-23-check .paragraph}
-ブラウザーで「2.3」を開き、各ボタンを押して表示を確認してください。
+ブラウザーで［2.3 出勤・退勤に応じて勤怠状況を更新する］を選択してください。初期表示が「未出勤」であることを確認し、［出勤する］、［退勤する］の順に押してください。
 :::
 
-::: {#ex02-23-check-table .table}
-| 操作 | 勤怠状況の表示 |
-| --- | --- |
-| 初期表示 | 未出勤 |
-| ［出勤する］を押す | 出勤中 |
-| ［退勤する］を押す | 退勤済み |
+![勤怠状況の修正前と修正後およびボタン操作による変化](assets/ex02-23-comparison.png){#ex02-23-comparison}
+
+::: {#ex02-23-check-detail .paragraph}
+勤怠状況が「未出勤」→「出勤中」→「退勤済み」の順に変わることを確認してください。
 :::
 
 ::::
@@ -282,12 +307,22 @@ npm run dev
 社員の選択画面を作ります。表の［選択］ボタンを押すとその行の氏名が表示され、［選択を解除］を押すと「未選択」に戻るようにしてください。
 :::
 
-::: {#ex02-24-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_4.tsx`
+::: {#ex02-24-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_4.tsx`
 :::
 
-::: {#ex02-24-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_4.tsx`。各行のボタンが関数に渡す引数と、選択解除ボタンの指定方法を確認してください。
+::: {#ex02-24-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_4.tsx`
+
+各行のボタンが関数に渡す引数と、選択解除ボタンの指定方法を確認してください。
+:::
+
+::: {#ex02-24-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-24-step-a .paragraph keep-lines="true"}
@@ -320,15 +355,13 @@ npm run dev
 :::
 
 ::: {#ex02-24-check .paragraph}
-ブラウザーで「2.4」を開き、表示が次のように変わることを確認してください。
+ブラウザーで［2.4 社員の選択ボタンを実装する］を選択してください。田中 太郎の行の［選択］、鈴木 花子の行の［選択］、［選択を解除］の順に押してください。
 :::
 
-::: {#ex02-24-check-table .table}
-| 操作 | 選択中の社員 |
-| --- | --- |
-| 田中 太郎の行で［選択］ | 田中 太郎 |
-| 鈴木 花子の行で［選択］ | 鈴木 花子 |
-| ［選択を解除］ | 未選択 |
+![選択ボタンの修正前と修正後および選択の切り替え](assets/ex02-24-comparison.png){#ex02-24-comparison}
+
+::: {#ex02-24-check-detail .paragraph}
+「選択中の社員」が「田中 太郎」→「鈴木 花子」→「未選択」の順に変わることを確認してください。
 :::
 
 ::::
@@ -343,12 +376,22 @@ npm run dev
 在席状況の画面を作ります。在席中と離席中で表示と操作できるボタンを切り替え、離席中だけ緊急連絡の案内を表示してください。
 :::
 
-::: {#ex02-25-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_5.tsx`
+::: {#ex02-25-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_5.tsx`
 :::
 
-::: {#ex02-25-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_5.tsx`。離席中から在席に戻り、再び離席してください。案内文と二つのボタンの状態を確認します。
+::: {#ex02-25-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_5.tsx`
+
+離席中から在席に戻り、再び離席してください。案内文と二つのボタンの状態を確認してください。
+:::
+
+::: {#ex02-25-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-25-step-a .paragraph keep-lines="true"}
@@ -381,15 +424,13 @@ npm run dev
 :::
 
 ::: {#ex02-25-check .paragraph}
-ブラウザーで「2.5」を開き、次の順に確認してください。
+ブラウザーで［2.5 在席状況に応じて案内とボタンを切り替える］を選択してください。初期表示を確認し、［離席する］、［在席に戻る］の順に押してください。
 :::
 
-::: {#ex02-25-check-table .table}
-| 操作 | 期待する結果 |
-| --- | --- |
-| 初期表示 | 「在席中」が緑色。［在席に戻る］は無効 |
-| ［離席する］を押す | 「離席中」と緊急連絡の案内が赤字で表示される。［離席する］は無効 |
-| ［在席に戻る］を押す | 「在席中」に戻り、緊急連絡の案内が消える |
+![在席状況の修正前と修正後および離席・在席の切り替え](assets/ex02-25-comparison.png){#ex02-25-comparison}
+
+::: {#ex02-25-check-detail .paragraph}
+在席中は緑色で［在席に戻る］が無効になり、離席中は赤色で緊急連絡の案内が表示され、［離席する］が無効になることを確認してください。在席に戻ると案内が消えます。
 :::
 
 ::::
@@ -404,12 +445,22 @@ npm run dev
 社員一覧画面を作ります。配列の各社員について、社員番号・氏名・部署を表の1行に表示してください。
 :::
 
-::: {#ex02-26-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_6.tsx`
+::: {#ex02-26-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_6.tsx`
 :::
 
-::: {#ex02-26-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_6.tsx`。配列の1件から表の1行を生成する処理と、一意な `key` の指定を確認してください。
+::: {#ex02-26-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_6.tsx`
+
+配列の1件から表の1行を生成する処理と、一意な `key` の指定を確認してください。
+:::
+
+::: {#ex02-26-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-26-step-a .paragraph keep-lines="true"}
@@ -442,17 +493,10 @@ npm run dev
 :::
 
 ::: {#ex02-26-check .paragraph}
-ブラウザーで「2.6」を開き、次の4件が表示されることを確認してください。
+ブラウザーで［2.6 社員一覧を表で表示する］を選択してください。修正前の「未設定」の行が、社員情報4件の行に変わることを確認してください。
 :::
 
-::: {#ex02-26-check-table .table}
-| 社員番号 | 氏名 | 部署 |
-| --- | --- | --- |
-| 101 | 田中 太郎 | 開発部 |
-| 102 | 鈴木 花子 | 総務部 |
-| 103 | 佐藤 健一 | 営業部 |
-| 104 | 伊藤 美咲 | 開発部 |
-:::
+![社員一覧画面の修正前と修正後](assets/ex02-26-comparison.png){#ex02-26-comparison}
 
 ::::
 
@@ -466,12 +510,22 @@ npm run dev
 社員登録画面に、氏名・部署・Reactの経験を入力できるようにします。入力を変えるたびに、フォームの下の確認欄を更新してください。
 :::
 
-::: {#ex02-27-target .paragraph}
-**修正対象ファイル**　`ex02/question/src/components/Q2_7.tsx`
+::: {#ex02-27-target .exercise-target}
+**修正対象ファイル**
+
+`ex02/question/src/components/Q2_7.tsx`
 :::
 
-::: {#ex02-27-sample .paragraph}
-**参考サンプル**　`ex02/sample/src/components/Sample2_7.tsx`。各入力欄を操作し、下の確認欄と［入力をクリア］の動作を確かめてください。
+::: {#ex02-27-sample .exercise-sample}
+**参考サンプル**
+
+`ex02/sample/src/components/Sample2_7.tsx`
+
+各入力欄を操作し、下の確認欄と［入力をクリア］の動作を確かめてください。
+:::
+
+::: {#ex02-27-steps-title .heading level="minor"}
+作業手順
 :::
 
 ::: {#ex02-27-step-a .paragraph keep-lines="true"}
@@ -509,15 +563,14 @@ Reactの経験を選ぶ `input` に `checked` と `onChange` を指定し、チ�
 :::
 
 ::: {#ex02-27-check .paragraph}
-ブラウザーで「2.7」を開き、次の操作で確認欄が変わることを確かめてください。
+ブラウザーで［2.7 社員登録フォームと確認欄を作る］を選択してください。氏名に「高橋 直人」と入力し、部署で「営業部」を選択して、［Reactの経験あり］をチェックしてください。確認欄に入力内容が反映されることを確認してください。
 :::
 
-::: {#ex02-27-check-table .table}
-| 操作 | 期待する結果 |
-| --- | --- |
-| 「高橋 直人」と入力し、営業部を選び、［Reactの経験あり］をチェック | 確認欄に「高橋 直人」「営業部」「あり」が表示される |
-| チェックを外す | Reactの経験が「なし」に変わる |
-| ［入力をクリア］を押す | 氏名欄は空、部署は未設定、チェックなし。確認欄も初期表示に戻る |
+![同じ入力を行ったときの修正前と修正後および入力クリアの動作](assets/ex02-27-comparison.png){#ex02-27-comparison}
+
+::: {#ex02-27-check-detail .paragraph}
+チェックを外すと確認欄のReactの経験が「なし」に変わります。［入力をクリア］を押すと、氏名欄が空、部署が「未設定」、チェックなしとなり、確認欄も初期表示に戻ることを確認してください。
 :::
 
 ::::
+

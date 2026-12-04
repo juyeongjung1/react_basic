@@ -47,7 +47,7 @@ def font_style(style):
     return dict(style, font=family, weight="black" if "Black" in name else "bold" if "Bold" in name else "regular", slant="italic" if "Italic" in name else "normal")
 
 
-def flatten(nodes, style=None):
+def flatten(nodes, style=None, *, preserve_code=False):
     """Pandocのインライン要素を、編集された文字と書式の列にする。"""
     result = []
     for node in nodes:
@@ -64,13 +64,14 @@ def flatten(nodes, style=None):
             classes = value[0][1]
             base = next((c for c in classes if c.startswith("s") and c[1:].isdigit()), None)
             prefix = style.rsplit(":", 1)[0] + ":" if style and ":" in style else ""
-            result += flatten(value[1], prefix + base if base else style)
+            result += flatten(value[1], prefix + base if base else style, preserve_code=preserve_code)
         elif kind in ("Strong", "Emph", "Underline"):
-            result += flatten(value, kind.lower() + ":" + (style or ""))
+            result += flatten(value, kind.lower() + ":" + (style or ""), preserve_code=preserve_code)
         elif kind == "Link":
-            result += flatten(value[1], 'link%' + quote(value[2][0], safe='') + ':' + (style or ''))
+            result += flatten(value[1], 'link%' + quote(value[2][0], safe='') + ':' + (style or ''),
+                              preserve_code=preserve_code)
         elif kind == "Code":
-            result.append((value[1], style))
+            result.append((value[1], 'code:' + (style or '') if preserve_code else style))
         else:
             raise ValueError(f"未対応のMarkdown: {kind}")
     return result
@@ -86,7 +87,7 @@ def read_table(value, attrs):
     return rows, has_header
 
 
-def read_markdown(path):
+def read_markdown(path, *, figure_captions=False):
     run = subprocess.run(["pandoc", str(path), "-f", "markdown-smart-citations-implicit_figures-tex_math_dollars", "--preserve-tabs", "-t", "json"], check=True, capture_output=True, encoding="utf-8")
     doc = json.loads(run.stdout)
     nodes, figures, order = {}, {}, []
@@ -118,6 +119,7 @@ def read_markdown(path):
                 parts = []
                 language = None
                 note = attrs[1][0] == 'training-note'
+                exercise_file = attrs[1][0] in html_components.EXERCISE_FILE_BLOCKS
                 embedded_components = []
                 for child in children:
                     if note and child['t'] in ('CodeBlock', 'Div'):
@@ -168,7 +170,7 @@ def read_markdown(path):
                     elif child["t"] in ("Para", "Plain"):
                         if parts:
                             parts.append(("\n\n", None))
-                        parts += flatten(child["c"])
+                        parts += flatten(child["c"], preserve_code=exercise_file)
                     else:
                         raise ValueError(f"未対応のブロック: {child['t']}")
                 nodes[attrs[0]] = {"kind": attrs[1][0], "parts": parts, "text": "".join(p[0] for p in parts), "language": language, "attrs": dict(attrs[2])}
@@ -189,6 +191,16 @@ def read_markdown(path):
                     raise ValueError("図版IDの欠落または重複")
                 figures[image[0][0]] = image[2][0]
                 entries.append(image[0][0])
+                if figure_captions and image[1]:
+                    figure_id = image[0][0]
+                    caption_id = figure_id + '-caption'
+                    if caption_id in nodes or caption_id in figures:
+                        raise ValueError(f'図版キャプションIDの重複: {caption_id}')
+                    parts = flatten(image[1])
+                    nodes[caption_id] = dict(kind='caption', parts=parts,
+                                             text=''.join(value for value, _ in parts),
+                                             attrs={'figure': figure_id}, language=None)
+                    entries.append(caption_id)
             else:
                 raise ValueError(f"未対応のページ要素: {block['t']}")
         page_id = page["c"][0][0]
@@ -470,6 +482,8 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
         commands += ['#native-cover['+'\n'.join(body)+']','#pagebreak()']
     figure_map = {f["id"]: f for f in layout["figures"]}
     compact_figures, illustration_captions = {}, {}
+    exercise_captions = {node['attrs']['figure']: ident for ident, node in nodes.items()
+                         if node['kind'] == 'caption' and 'figure' in node['attrs']}
     source_pages = {ident: page['source_page'] for page in order for ident in page['entries']}
     joined_paragraphs = dict(paragraph_pairs)
     joined_continuations = set(joined_paragraphs.values())
@@ -706,7 +720,8 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
     def heading_margin(ident):
         if ident in slide_body_first:
             return '0pt'
-        margin = 'subheading-above' if nodes[ident]['kind'] == 'step' or ident in minor_headings else '18pt'
+        is_subheading = nodes[ident]['kind'] == 'step' or ident in minor_headings
+        margin = 'subheading-above' if is_subheading and config.get('kind') != 'exercise' else '18pt'
         extra = heading_spacing.get(ident, 0)
         return f'{margin} + {extra}pt' if extra else margin
 
@@ -728,7 +743,10 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
             width = (fig['box'][2] - fig['box'][0]) * figure_scales.get(ident, 1)
             offset = fig['box'][0] - 85.104
             number = f', number: {q(numbered[ident]["number"])}' if ident in numbered else ''
-            return f'#illustration({q(ident)}, {q(path)}, {width}, offset: {offset}pt{number})'
+            caption = ''
+            if caption_id := exercise_captions.get(ident):
+                caption = f', caption: figure-caption({q(caption_id)}, [{inline(nodes[caption_id]["parts"])}])'
+            return f'#illustration({q(ident)}, {q(path)}, {width}, offset: {offset}pt{number}{caption})'
         node = nodes[ident]
         if node['kind'] == 'blank-page':
             return '#box(height: 1pt)'
@@ -848,7 +866,8 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
                     body += f'#mark({q(following)}, "start")' + inline(nodes[following]['parts'])
                 return f'#paragraph({q(ident)}, [{body}], indent: {size}pt, end-id: {q(following)})'
             if keep_lines:
-                return f'#paragraph({q(ident)}, [{inline(parts, keep_lines=True)}], indent: 0pt, left: {size}pt)'
+                breakable = ', breakable: false' if config.get('kind') == 'exercise' else ''
+                return f'#paragraph({q(ident)}, [{inline(parts, keep_lines=True)}], indent: 0pt, left: {size}pt{breakable})'
             if size != 11.04:
                 return f'#paragraph({q(ident)}, [{inline(parts)}], indent: {size}pt)'
         if node['kind'] == 'step' and config['chapter'] == 'front':
@@ -970,7 +989,7 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
             commands += ['#pagebreak(weak: true)','#[#set page(header: none, footer: none)\n#mark('+q(ident)+',"native-page")\n#native-cover['+native_page_map[ident[len('__native-'):]]+']\n#pagebreak(weak: true)]']
             i+=1
             continue
-        if ident in illustration_captions or ident in joined_continuations:
+        if ident in illustration_captions or ident in exercise_captions.values() or ident in joined_continuations:
             i += 1
             continue
         if ident in note_components:
@@ -1075,7 +1094,7 @@ def build(chapter="01", mode="all", markdown=None, output=None):
     config = json.loads((folder / "source.json").read_text(encoding="utf-8"))
     explicit_markdown=markdown is not None
     markdown = Path(markdown) if markdown else folder / "chapter.md"
-    nodes, figures, order = read_markdown(markdown)
+    nodes, figures, order = read_markdown(markdown, figure_captions=config.get('kind') == 'exercise')
     layout_path = folder / 'source-layout.json'
     if layout_path.is_file() or config.get('pdf'):
         layout = json.loads(layout_path.read_text(encoding='utf-8'))

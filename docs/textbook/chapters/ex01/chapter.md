@@ -118,14 +118,13 @@ npm create vite@8.0.0 vite-demo -- --template react-ts
 :::
 
 ::: {#ex01-13-check .paragraph}
-`Done. Now run:` と表示されたら、VS Codeのエクスプローラーで `vite-demo` を展開し、作成されたファイルを確認してください。
+`Done. Now run:` と表示されたら、VS Codeのエクスプローラーで `vite-demo` を展開してください。
 :::
 
-::: {#ex01-13-check-table .table}
-| 確認する場所 | 期待する結果 |
-| --- | --- |
-| `vite-demo` の直下 | `package.json` と `index.html` がある |
-| `vite-demo/src` | `App.tsx` と `main.tsx` がある |
+![プロジェクトを作成する前と作成した後のフォルダー構成](assets/ex01-13-comparison.png){#ex01-13-comparison}
+
+::: {#ex01-13-check-detail .paragraph}
+`vite-demo` の直下に `package.json` と `index.html` があり、`src` フォルダー内に `App.tsx` と `main.tsx` があることを確認してください。
 :::
 
 ::::
@@ -169,11 +168,14 @@ npm install bootstrap
 動作確認
 :::
 
-::: {#ex01-14-check-table .table}
-| 確認する場所 | 期待する結果 |
-| --- | --- |
-| `vite-demo` の直下 | `node_modules` フォルダーと `package-lock.json` がある |
-| `vite-demo/package.json` | `dependencies` に `bootstrap` が追加されている |
+::: {#ex01-14-check .paragraph}
+VS Codeのエクスプローラーと `package.json` を開き、インストール前と比べて、次のように変化していることを確認してください。
+:::
+
+![ライブラリを導入する前と導入した後のフォルダー構成およびpackage.json](assets/ex01-14-comparison.png){#ex01-14-comparison}
+
+::: {#ex01-14-check-detail .paragraph}
+`vite-demo` の直下に `node_modules` フォルダーと `package-lock.json` があり、`package.json` の `dependencies` に `bootstrap` が追加されていることを確認してください。
 :::
 
 ::::
@@ -185,7 +187,13 @@ npm install bootstrap
 :::
 
 ::: {#ex01-15-task .paragraph}
-テキスト1.5で学んだ操作を、自分で作ったプロジェクトで試します。
+テキスト1.5で学んだ操作を、自分で作ったプロジェクトで試します。開発サーバーを起動し、ボタンの操作とソースコードの変更がブラウザーの表示に反映されることを確認してください。
+:::
+
+::: {#ex01-15-target .exercise-target}
+**修正対象ファイル**
+
+`ex01/vite-demo/src/App.tsx`
 :::
 
 ::: {#ex01-15-steps-title .heading level="minor"}
@@ -203,7 +211,7 @@ npm run dev
 :::
 
 ::: {#ex01-15-step-02 .paragraph numbered="true"}
-2．ターミナルの `Local` に表示されたURLをブラウザーで開き、下の表で初期画面とボタンの動作を確認してください。
+2．ターミナルの `Local` に表示されたURLをブラウザーで開いてください。見出しに「Vite + React」と表示されていることを確認し、［count is 0］を1回クリックしてください。
 :::
 
 ::: {#ex01-15-step-03 .paragraph numbered="true"}
@@ -214,16 +222,15 @@ npm run dev
 動作確認
 :::
 
-::: {#ex01-15-check-table .table}
-| 操作 | 期待する結果 |
-| --- | --- |
-| `Local` のURLを開く | 見出しに「Vite + React」と表示される |
-| ［count is 0］を1回クリックする | ボタンの表示が［count is 1］に変わる |
-| `App.tsx` を編集して保存する | 再読み込みの操作をせずに見出しが「はじめてのReact」に変わる |
+::: {#ex01-15-check .paragraph}
+［count is 0］をクリックすると［count is 1］に変わります。ファイルを保存すると、ブラウザーを再読み込みしなくても見出しが「はじめてのReact」に変わることを確認してください。
 :::
+
+![ボタンをクリックしたときとApp.tsxを編集して保存したときの表示の変化](assets/ex01-15-comparison.png){#ex01-15-comparison}
 
 ::: {#ex01-15-stop .paragraph}
 表示の変化を確認できたら、開発サーバーを起動したターミナルを選び、［Ctrl］+［C］を押して停止してください。
 :::
 
 ::::
+

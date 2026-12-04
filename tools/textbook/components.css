@@ -24,6 +24,35 @@ html, body {
   overflow: hidden;
 }
 
+.exercise-file {
+  padding: 6pt 10pt;
+  break-inside: avoid;
+  color: #17212b;
+  font-size: 11.04pt;
+}
+
+.exercise-target {
+  border: 0.75pt solid #245fa6;
+  border-left-width: 3.5pt;
+  background: #eff5fc;
+}
+
+.exercise-sample {
+  border: 0.75pt dashed #43806a;
+  background: #f1f7f3;
+}
+
+.exercise-file p { margin: 0; }
+.exercise-file p + p { margin-top: 3pt; }
+
+.exercise-file-label { font-family: "Meiryo UI", "MS PGothic", sans-serif; }
+
+.exercise-file code {
+  font-family: Consolas, "MS Gothic", monospace;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .card-header {
   display: flex;
   align-items: flex-start;

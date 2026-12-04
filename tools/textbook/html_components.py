@@ -30,6 +30,7 @@ LABELS = {'java': 'Java', 'html': 'HTML', 'xml': 'XML', 'css': 'CSS',
           'javascript': 'JavaScript', 'jsx': 'JSX', 'typescript': 'TypeScript', 'tsx': 'TSX',
           'json': 'JSON', 'bash': 'シェル'}
 LANGUAGE_ALIASES = {'js': 'javascript', 'ts': 'typescript', 'sh': 'bash'}
+EXERCISE_FILE_BLOCKS = {'exercise-target', 'exercise-sample'}
 
 
 def normalized(value):
@@ -361,8 +362,10 @@ def meaning_parts(row, nodes):
     return parts
 
 
-def meaning_span(text, style_id, layout):
+def meaning_span(text, style_id, layout, *, code=False):
     safe = escape(text.translate(SYMBOLS)).replace('\n', '')
+    if code:
+        safe = '<code>' + safe.replace('/', '/<wbr>') + '</code>'
     if not style_id:
         return safe
     effects = style_id.split(':')
@@ -423,6 +426,25 @@ def meaning_html(row, nodes, layout):
             body, ids = [], []
             paragraph_start = end
     return ''.join(paragraphs)
+
+
+def exercise_file_html(ident, node, layout):
+    paragraphs = [[]]
+    for value, style in node['parts']:
+        if value == '\n\n':
+            paragraphs.append([])
+        elif value == '\n':
+            paragraphs[-1].append('<br>')
+        elif style and style.startswith('code:'):
+            paragraphs[-1].append(meaning_span(value, style.removeprefix('code:'), layout, code=True))
+        elif len(paragraphs) == 1:
+            paragraphs[-1].append(escape(value))
+        else:
+            paragraphs[-1].append(meaning_span(value, style, layout))
+    label, *body = map(''.join, paragraphs)
+    content = ''.join(f'<p>{part}</p>' for part in body)
+    return (f'<section class="card exercise-file {node["kind"]}"{ids_attr([ident])}>'
+            f'<p class="exercise-file-label"><strong>{label}</strong></p>{content}</section>')
 
 
 def explanation_html(record, nodes, layout=None):
@@ -523,6 +545,8 @@ def prepare(folder, config, layout, nodes, figures, order):
                 width = min(width, NOTE_CONTENT_WIDTH)
             offset=0
             add(ident,ident,[ident],table_html(folder,layout,ident,node),width,offset,'table')
+        elif node['kind'] in EXERCISE_FILE_BLOCKS and pages[ident] not in fixed:
+            add(ident, ident, [ident], exercise_file_html(ident, node, layout), kind=node['kind'])
     for index,record in enumerate(explanations):
         add('explanation-'+str(index+1),record['anchor_id'],record['consume_ids'],explanation_html(record,nodes,layout),kind='explanation')
     consume = {}
@@ -557,7 +581,9 @@ def prepare(folder, config, layout, nodes, figures, order):
                         events += [{'id':ident,'edge':'start','x':box['x0'],'y':box['y0']},
                                    {'id':ident,'edge':'end','x':box['x1'],'y':box['y1']}]
                     continue
-                if kind=='heading' or ident in [i for i in spec['consume'] if i in nodes and FILE_LABEL.fullmatch(nodes[i]['text'].strip())]:
+                file_label = (ident in spec['consume'] and ident in nodes and kind not in EXERCISE_FILE_BLOCKS
+                              and FILE_LABEL.fullmatch(nodes[ident]['text'].strip()))
+                if kind == 'heading' or file_label:
                     if index==first:events.append({'id':ident,'edge':'heading','x':box['x0'],'y':box['y0']})
                 else:
                     if index==first:

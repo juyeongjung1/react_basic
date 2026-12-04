@@ -25,8 +25,8 @@
 #let glyph(x, y, value, style) = at(x, y, text(top-edge: 0pt, bottom-edge: 0pt)[#if value.starts-with("【") {box(width: 0pt, height: 0pt)}#styled(style, value)])
 #let mark(id, edge) = context [#metadata((id: id, edge: edge, page: here().page(), x: here().position().x / 1pt, y: here().position().y / 1pt))<book-check>]
 // 本文の行送り18ptに対し、段落境界は24ptにする。
-#let paragraph(id, body, indent: 11.04pt, end-id: none, left: 0pt) = block(
-  above: 0pt, below: 12.96pt, inset: (left: left))[
+#let paragraph(id, body, indent: 11.04pt, end-id: none, left: 0pt, breakable: true) = block(
+  above: 0pt, below: 12.96pt, inset: (left: left), breakable: breakable)[
   #set par(first-line-indent: (amount: indent, all: true))
   #mark(id, "start")#body#mark(if end-id == none {id} else {end-id}, "end")#parbreak()
 ]
@@ -261,17 +261,23 @@
   #mark("figure-number-" + id, "start")#text(font: "MS Gothic", size: 9pt,
     weight: "bold", fill: rgb("35536C"), number)#mark("figure-number-" + id, "end")
 ]
+#let figure-caption(id, body) = block(above: 5pt, below: 0pt)[
+  #set par(first-line-indent: 0pt, leading: 3pt, spacing: 0pt)
+  #set text(size: 9.5pt)
+  #mark(id, "start")#body#mark(id, "end")
+]
 // 枠の余白を外側へ出し、原図の左端と幅を保つ。
-#let illustration(id, path, width, offset: 0pt, number: none) = block(width: 100%, breakable: false,
+#let illustration(id, path, width, offset: 0pt, number: none, caption: []) = block(width: 100%, breakable: false,
   inset: (left: offset - (if number == none {0pt} else {6pt})), above: 8pt, below: 12pt)[
   #if number == none {
-    [#mark(id, "start")#image(path, width: width * 1pt)#mark(id, "end")]
+    [#mark(id, "start")#image(path, width: width * 1pt)#mark(id, "end")#caption]
   } else {
     block(width: width * 1pt + 12pt, inset: 6pt, fill: white,
       stroke: 0.65pt + rgb("9AAEBF"), radius: 3pt, above: 0pt, below: 0pt)[
       #mark("figure-frame-" + id, "start")
       #figure-number(id, number, offset: calc.max(0pt, -offset))
       #mark(id, "start")#image(path, width: width * 1pt)#mark(id, "end")
+      #caption
       #mark("figure-frame-" + id, "end")
     ]
   }
