@@ -1,0 +1,27 @@
+// 演習 3.5. 社員番号をURLから取得する
+// 社員1名分の情報を表示するコンポーネント
+
+// b. 詳細リンクの設定（EmployeeCard.tsx）
+// React Routerから `Link` をインポートし、カードの［詳細］ボタンを `Link` に変更してください。Propsで受け取った `id` を使用して、移動先を `/exercise-3-5/employees/社員番号` の形式にしてください。既存のボタンの装飾クラスは維持します。
+type EmployeeCardProps = {
+  id: number
+  name: string
+  department: string
+}
+
+export default function EmployeeCard({ id, name, department }: EmployeeCardProps) {
+  return (
+    <div className="col-12 col-sm-6 col-lg-4">
+      <div className="card h-100">
+        <div className="card-body">
+          <h2 className="h5 card-title">{name}</h2>
+          <p className="card-text">部署：{department}</p>
+          <p className="card-text">社員番号：{id}</p>
+          {/* b. 詳細リンクの設定（EmployeeCard.tsx）
+              React Routerから `Link` をインポートし、カードの［詳細］ボタンを `Link` に変更してください。Propsで受け取った `id` を使用して、移動先を `/exercise-3-5/employees/社員番号` の形式にしてください。既存のボタンの装飾クラスは維持します。 */}
+          <button type="button" className="btn btn-outline-primary btn-sm">詳細</button>
+        </div>
+      </div>
+    </div>
+  )
+}

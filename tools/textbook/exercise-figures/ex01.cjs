@@ -12,7 +12,7 @@ function installation(installed) {
     entries.unshift(['node_modules', [], true]);
     entries.splice(-1, 0, ['package-lock.json', null, true]);
   }
-  return `${explorer(files([['vite-demo', entries]]))}
+  return `${explorer(files([['ex01', entries]]))}
     <div class="window editor"><h3>package.json <small>dependencies（抜粋）</small></h3>
     <ul class="package-keys">${installed ? '<li><span class="changed">bootstrap</span></li>' : ''}
       <li>react</li><li>react-dom</li></ul></div>`;
@@ -24,11 +24,11 @@ function vite(title, count, { clicked = false, edited = false } = {}) {
 }
 
 module.exports = {
-  'ex01-13-comparison': comparison(
+  'ex01-13-comparison': `<div class="scaffold">${comparison(
     explorer(files([['ex01', []]])),
-    explorer(files([['ex01', [['vite-demo', scaffold, true]]]])),
+    explorer(files([['ex01', scaffold]])),
     { beforeLabel: 'Before（作成前）', afterLabel: 'After（作成後）', action: 'プロジェクト<br>を作成' },
-  ),
+  )}</div>`,
   'ex01-14-comparison': `<div class="installation">${comparison(installation(false), installation(true), {
     beforeLabel: 'Before（導入前）', afterLabel: 'After（導入後）', action: 'ライブラリ<br>を導入',
     note: '<code>npm install</code> → <code>npm install bootstrap</code>',

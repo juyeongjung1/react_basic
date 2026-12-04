@@ -90,7 +90,7 @@ def read_table(value, attrs):
 def read_markdown(path, *, figure_captions=False):
     run = subprocess.run(["pandoc", str(path), "-f", "markdown-smart-citations-implicit_figures-tex_math_dollars", "--preserve-tabs", "-t", "json"], check=True, capture_output=True, encoding="utf-8")
     doc = json.loads(run.stdout)
-    nodes, figures, order = {}, {}, []
+    nodes, figures, order, alternate_captions = {}, {}, [], {}
     for page in doc["blocks"]:
         if page["t"] == "RawBlock":
             continue
@@ -159,14 +159,14 @@ def read_markdown(path, *, figure_captions=False):
                     elif child['t']=='Table':
                         rows, has_header = read_table(child['c'], dict(attrs[2]))
                         parts=[('\n'.join(' '.join(row) for row in rows),None)]
-                    elif note and child['t'] in ('BulletList', 'OrderedList'):
+                    elif (note or figure_captions and attrs[1][0] == 'paragraph') and child['t'] in ('BulletList', 'OrderedList'):
                         numbered = child['t'] == 'OrderedList'
                         start, items = (child['c'][0][0], child['c'][1]) if numbered else (1, child['c'])
                         for number, item in enumerate(items, start):
                             if len(item) != 1 or item[0]['t'] not in ('Plain', 'Para'):
-                                raise ValueError(f'補足枠の箇条書きは各項目を1段落で記述してください: {attrs[0]}')
+                                raise ValueError(f'箇条書きは各項目を1段落で記述してください: {attrs[0]}')
                             marker = f'{number}. ' if numbered else '● '
-                            parts += [('\n\n', None), (marker, None), *flatten(item[0]['c'])]
+                            parts += [('\n\n' if note else '\n', None), (marker, None), *flatten(item[0]['c'])]
                     elif child["t"] in ("Para", "Plain"):
                         if parts:
                             parts.append(("\n\n", None))
@@ -191,20 +191,29 @@ def read_markdown(path, *, figure_captions=False):
                     raise ValueError("図版IDの欠落または重複")
                 figures[image[0][0]] = image[2][0]
                 entries.append(image[0][0])
-                if figure_captions and image[1]:
-                    figure_id = image[0][0]
-                    caption_id = figure_id + '-caption'
-                    if caption_id in nodes or caption_id in figures:
-                        raise ValueError(f'図版キャプションIDの重複: {caption_id}')
-                    parts = flatten(image[1])
-                    nodes[caption_id] = dict(kind='caption', parts=parts,
-                                             text=''.join(value for value, _ in parts),
-                                             attrs={'figure': figure_id}, language=None)
-                    entries.append(caption_id)
+                if figure_captions:
+                    alternate_captions[image[0][0]] = flatten(image[1])
             else:
                 raise ValueError(f"未対応のページ要素: {block['t']}")
         page_id = page["c"][0][0]
         order.append({"id": page_id, "source_page": int(page_id[5:]) if re.fullmatch(r'page-\d+', page_id) else None, "entries": entries})
+    for page in order:
+        entries = page['entries']
+        for index, figure_id in reversed(list(enumerate(entries))):
+            if figure_id not in alternate_captions:
+                continue
+            caption_id = figure_id + '-caption'
+            if caption_id in nodes:
+                caption = nodes[caption_id]
+                if caption['kind'] != 'caption' or entries[index + 1:index + 2] != [caption_id]:
+                    raise ValueError(f'図の直後にキャプションを配置してください: {caption_id}')
+                caption['attrs']['figure'] = figure_id
+            elif parts := alternate_captions[figure_id]:
+                if caption_id in figures:
+                    raise ValueError(f'図版キャプションIDの重複: {caption_id}')
+                nodes[caption_id] = dict(kind='caption', parts=parts, text=''.join(value for value, _ in parts),
+                                         attrs={'figure': figure_id}, language=None)
+                entries.insert(index + 1, caption_id)
     return nodes, figures, order
 
 
@@ -844,6 +853,8 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
                 marker = inline([(value[0], style)])
                 parts[0] = (value[1:], style)
                 inset = ', left: 29.04pt' if node['attrs'].get('nested-bullet') == 'true' else ''
+                if config.get('kind') == 'exercise' and re.fullmatch(r'●\s*演習\s*\d+\.\d+\s*\d+\s*分', node['text'].strip()):
+                    inset += ', spacing: 4pt'
                 bullet_body = inline(parts, keep_lines=keep_lines,
                                      preserve_punctuation_font=node['attrs'].get('punctuation-font') == 'inherit')
                 return f'#bullet-paragraph({q(ident)}, [{marker}], [{bullet_body}], continuing: {str(ident in list_with_continuation).lower()}{inset})'

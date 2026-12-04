@@ -39,7 +39,7 @@
 
 ## 演習ガイド
 
-`ex01`、`ex02`、後続の演習ガイドには[演習ガイドの制作共通ルール](templates/exercise-guide-rules.md)と[章原稿のひな形](templates/exercise-guide.md)を適用する。修正対象ファイルと参考サンプルは専用ブロックで組版する。動作確認のBefore／After図は、配布コードと実際の動作を照合したうえで、HTML/CSS等を使って作成する。
+第1章の `ex01` と、第2章以降の `exN-question`・`exN-sample` には[演習ガイドの制作共通ルール](templates/exercise-guide-rules.md)と[章原稿のひな形](templates/exercise-guide.md)を適用する。問題版と解答版は独立したプロジェクトとし、両方に原稿と共通の指示コメントを記載する。修正対象ファイルと参考サンプルは専用ブロックで組版する。動作確認のBefore／After図は、配布コードと実際の動作を照合したうえで、HTML/CSS等を使って作成する。
 
 ## 第5章5.3以降のREST API連携の説明順・確認演習
 

@@ -30,8 +30,8 @@
   #set par(first-line-indent: (amount: indent, all: true))
   #mark(id, "start")#body#mark(if end-id == none {id} else {end-id}, "end")#parbreak()
 ]
-#let bullet-paragraph(id, marker, body, continuing: false, left: 11.04pt) = block(
-  above: 12.96pt, below: if continuing {6.96pt} else {12.96pt}, inset: (left: left))[
+#let bullet-paragraph(id, marker, body, continuing: false, left: 11.04pt, spacing: 12.96pt) = block(
+  above: spacing, below: if continuing {6.96pt} else {spacing}, inset: (left: left))[
   #mark(id, "start")#grid(columns: (12pt, 1fr), column-gutter: 6pt, marker, body)#mark(id, "end")
 ]
 #let numbered-paragraph(id, marker, body) = block(

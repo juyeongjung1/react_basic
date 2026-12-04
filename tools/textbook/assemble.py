@@ -184,7 +184,7 @@ def assemble_markdown(out, collection):
             chapters.append({'chapter':chapter,'title':config['title'],'flow_pages':[pages[0],pages[-1]],
                              'bookmark_page':pages[config.get('bookmark_page',1)-1]})
             destinations[chapter]=chapters[-1]['bookmark_page']
-            nodes,_,order=read_markdown(config_path.with_name('chapter.md'))
+            nodes,_,order=read_markdown(config_path.with_name('chapter.md'), figure_captions=config.get('kind') == 'exercise')
             if config.get('cover_mode')=='course':
                 cover=[nodes[key]['text'] for key in order[0]['entries']]
             for mark in checks['block_positions']:

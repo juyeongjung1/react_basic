@@ -47,6 +47,21 @@
 		},
 		{
 			"path": "ch06-basic-q"
+		},
+		{
+			"path": "ex01"
+		},
+		{
+			"path": "ex2-sample"
+		},
+		{
+			"path": "ex2-question"
+		},
+		{
+			"path": "ex3-sample"
+		},
+		{
+			"path": "ex3-question"
 		}
 	],
 	"settings": {

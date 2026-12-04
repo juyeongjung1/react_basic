@@ -23,10 +23,11 @@ function sequence(states, actions, title = '完成後の操作順') {
     <div class="sequence">${steps.join('')}</div></section>`;
 }
 
-function browser(title, body, titleClass = '') {
+function browser(title, body, titleClass = '', { address = '', header = '', footer = '' } = {}) {
   return `<div class="window browser">
     <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="screen">${title ? `<h3 class="${titleClass}">${title}</h3>` : ''}${body}</div>
+    ${address ? `<div class="browser-address"><code>${address}</code></div>` : ''}${header}
+    <div class="screen">${title ? `<h3 class="${titleClass}">${title}</h3>` : ''}${body}</div>${footer}
   </div>`;
 }
 

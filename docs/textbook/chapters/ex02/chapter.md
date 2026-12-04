@@ -89,22 +89,55 @@
 :::
 
 ::: {#ex02-setup-projects .paragraph}
-参考サンプルは `ex02/sample`、演習で修正するプロジェクトは `ex02/question` です。VS Codeで使用するプロジェクトのフォルダーを開き、`package.json` があるフォルダーで次のコマンドを実行してください。
+この章では、問題用プロジェクト `ex2-question` を使用します。研修開始時に登録したワークスペースに、次の2つのプロジェクトが表示されていることを確認してください。前の章の開発サーバーが起動中の場合は停止してください。
+
+● `ex2-question`：受講者が演習を行うための問題用プロジェクト
+
+● `ex2-sample`：演習の完成コードを収めた、講師の解説用プロジェクト
+:::
+
+::: {#ex02-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
+```text
+ex2-question/
+├─ package.json        ← 受講者はこのフォルダーで npm install
+├─ package-lock.json
+├─ index.html
+└─ src/
+
+ex2-sample/
+├─ package.json        ← 講師は解説時にこちらで npm install
+├─ package-lock.json
+├─ index.html
+└─ src/
+```
+:::
+
+::: {#ex02-setup-terminal .paragraph numbered="true"}
+1．エクスプローラーの `ex2-question` を右クリックし、［統合ターミナルで開く］を選択してください。ターミナルのパスの末尾が `ex2-question` であることを確認し、次のコマンドを実行してください。
 :::
 
 ::: {#ex02-setup-commands .code}
 ```powershell
 npm install
-npm run dev
 ```
 :::
 
 ::: {#ex02-setup-urls .paragraph}
-`npm install` は各プロジェクトで初回だけ行います。ターミナルの `Local` に表示されたURLをブラウザーで開き、メニューから演習を選択してください。
+2．インストールが完了し、`ex2-question` の直下に `node_modules` があることを確認してください。
+
+3．［Npm スクリプト］で `ex2-question` の `package.json` を展開し、`dev`（右側に `vite` と表示される行）の［▷］をクリックしてください。ターミナルの `Local` に表示されたURLをブラウザーで開きます。すでに起動している場合は、新たに起動する必要はありません。
+:::
+
+::: {#ex02-setup-dev-fallback .paragraph}
+※実行ボタンで起動できない場合は、エラーを確認したうえで `ex2-question` のターミナルで `npm run dev` を実行してください。PowerShellでnpm.ps1の実行が制限される場合は `npm.cmd run dev` を使用します。
+:::
+
+::: {#ex02-setup-reference-note .paragraph}
+各演習の「参考サンプル」には、メインテキストの講義で使用したファイルを記載しています。講義用のソースコードを参考に、`ex2-question` を編集してください。`ex2-sample` は演習の解答・解説用です。演習中の参照先ではありません。講師が解説時に使用する場合は、`ex2-sample` のターミナルで初回のみ `npm install` を実行し、同プロジェクトの［Npm スクリプト］から `dev` を実行します。
 :::
 
 ::: {#ex02-setup-procedure .paragraph}
-各演習では、まず参考サンプルの画面とソースコードを確認してください。その後、`ex02/question` の修正対象ファイルを開き、問題文と同じ記号（a.、b.、c. …）のコメントに沿って作業してください。参考サンプルは変更しません。ファイルを保存し、穴埋め問題の画面で動作を確認してください。
+ブラウザーの演習選択メニューから対象の演習を選択し、`ex2-question` の修正対象ファイルを開いてください。問題文と同じ記号（a.、b.、c. …）のコメントに沿って作業し、保存してください。演習の動作確認には `ex2-question` の開発サーバーのURLを使用します。
 :::
 
 ::::
@@ -122,15 +155,17 @@ npm run dev
 ::: {#ex02-21-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_1.tsx`
+`ex2-question/src/components/Q2_1.tsx`
 :::
 
 ::: {#ex02-21-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_1.tsx`
+テキスト2.1節（66〜69ページ）
 
-勤怠確認画面の見出しと案内文が、定数からどの要素に表示されるかを確認してください。
+`ch01-setup/src/App.tsx`
+
+関数コンポーネント内で定義した変数を、JSXの見出しや段落に表示する方法を確認してください。
 :::
 
 ::: {#ex02-21-steps-title .heading level="minor"}
@@ -177,15 +212,17 @@ npm run dev
 ::: {#ex02-22-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_2.tsx`
+`ex2-question/src/components/Q2_2.tsx`
 :::
 
 ::: {#ex02-22-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_2.tsx`
+テキスト2.2節（76〜83ページ）
 
-プロフィール画像と出勤場所の文字色に指定しているプロパティを確認してください。
+`ch02-basic/src/components/Sample2_2.tsx`
+
+商品情報オブジェクトのプロパティの表示、画像の `src`・`alt`、`className` に変数を設定する方法を確認してください。
 :::
 
 ::: {#ex02-22-steps-title .heading level="minor"}
@@ -241,15 +278,17 @@ npm run dev
 ::: {#ex02-23-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_3.tsx`
+`ex2-question/src/components/Q2_3.tsx`
 :::
 
 ::: {#ex02-23-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_3.tsx`
+テキスト2.3節（87〜94ページ）
 
-勤務開始と勤務終了の各ボタンを押し、同じstateを二つの関数が更新する流れを確認してください。
+`ch02-basic/src/components/Sample2_3.tsx`
+
+商品の数量を `useState` で管理し、更新用の関数で値を更新して画面に反映する方法を確認してください。
 :::
 
 ::: {#ex02-23-steps-title .heading level="minor"}
@@ -310,15 +349,17 @@ npm run dev
 ::: {#ex02-24-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_4.tsx`
+`ex2-question/src/components/Q2_4.tsx`
 :::
 
 ::: {#ex02-24-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_4.tsx`
+テキスト2.4節（100〜107ページ）
 
-各行のボタンが関数に渡す引数と、選択解除ボタンの指定方法を確認してください。
+`ch02-basic/src/components/Sample2_4.tsx`
+
+ボタンの `onClick` にアロー関数を指定して引数を渡す方法と、引数のない関数を指定する方法を確認してください。
 :::
 
 ::: {#ex02-24-steps-title .heading level="minor"}
@@ -379,15 +420,17 @@ npm run dev
 ::: {#ex02-25-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_5.tsx`
+`ex2-question/src/components/Q2_5.tsx`
 :::
 
 ::: {#ex02-25-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_5.tsx`
+テキスト2.5節（112〜119ページ）
 
-離席中から在席に戻り、再び離席してください。案内文と二つのボタンの状態を確認してください。
+`ch02-basic/src/components/Sample2_5.tsx`
+
+商品の在庫数に応じて処理を行うif文、三項演算子、論理AND演算子、`disabled` の指定方法を確認してください。
 :::
 
 ::: {#ex02-25-steps-title .heading level="minor"}
@@ -448,15 +491,17 @@ npm run dev
 ::: {#ex02-26-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_6.tsx`
+`ex2-question/src/components/Q2_6.tsx`
 :::
 
 ::: {#ex02-26-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_6.tsx`
+テキスト2.6節（126〜135ページ）
 
-配列の1件から表の1行を生成する処理と、一意な `key` の指定を確認してください。
+`ch02-basic/src/components/Sample2_6.tsx`
+
+商品配列を `map()` で処理して表の行を生成する方法と、`key` の指定方法を確認してください。
 :::
 
 ::: {#ex02-26-steps-title .heading level="minor"}
@@ -513,15 +558,17 @@ npm run dev
 ::: {#ex02-27-target .exercise-target}
 **修正対象ファイル**
 
-`ex02/question/src/components/Q2_7.tsx`
+`ex2-question/src/components/Q2_7.tsx`
 :::
 
 ::: {#ex02-27-sample .exercise-sample}
-**参考サンプル**
+**参考サンプル（メインテキスト）**
 
-`ex02/sample/src/components/Sample2_7.tsx`
+テキスト2.7節（139〜153ページ）
 
-各入力欄を操作し、下の確認欄と［入力をクリア］の動作を確かめてください。
+`ch02-basic/src/components/Sample2_7.tsx`
+
+テキスト入力・セレクトボックス・チェックボックスをstateと連動させ、入力内容を確認欄に表示する方法を確認してください。
 :::
 
 ::: {#ex02-27-steps-title .heading level="minor"}
@@ -573,4 +620,3 @@ Reactの経験を選ぶ `input` に `checked` と `onChange` を指定し、チ�
 :::
 
 ::::
-

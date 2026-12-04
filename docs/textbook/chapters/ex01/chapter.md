@@ -33,7 +33,7 @@
 :::
 
 ::: {#ex01-overview .paragraph}
-配布された `ex01` を作業場所に使います。Viteでその中に `vite-demo` を作り、ライブラリの導入、起動、画面の変更までを同じプロジェクトで行います。
+研修の最初にワークスペースへ追加した `ex01` フォルダーを使用します。空のフォルダーにReactプロジェクトのひな形を作成し、ライブラリの導入、開発サーバーの起動、画面表示の変更までを同じフォルダーで行います。
 :::
 
 ::: {#ex01-time-title .heading}
@@ -57,15 +57,15 @@
 :::
 
 ::: {#ex01-setup-folder .paragraph numbered="true"}
-1．VS Codeの［ファイル］→［フォルダーを開く...］で、配布された `ex01` フォルダーを開いてください。
+1．研修の最初に使用した `react-basic.code-workspace` を開いてください。VS Codeのエクスプローラーに、講師から配布された `ex01` フォルダーが表示されていることを確認してください。新しいウィンドウを開いたり、フォルダーを作成し直したりする必要はありません。
 :::
 
 ::: {#ex01-setup-terminal .paragraph numbered="true"}
-2．［ターミナル］→［新しいターミナル］を選択してください。PowerShellのプロンプトに表示されるパスの末尾が `ex01` であることを確認してください。
+2．エクスプローラーの `ex01` を右クリックし、［統合ターミナルで開く］を選択してください。ターミナルのパスの末尾が `ex01` であり、そのフォルダーが空であることを確認してください。
 :::
 
 ::: {#ex01-setup-versions .paragraph numbered="true"}
-3．次のコマンドを1行ずつ実行し、Node.jsは `v24.` で始まるバージョン、npmはバージョン番号が表示されることを確認してください。準備の手順はテキスト1.2を参照してください。
+3．Node.jsとnpmのバージョンは、研修開始時にテキスト1.2節で確認済みです。必要に応じて、次のコマンドで確認してください。Node.jsは24系を使用します。
 :::
 
 ::: {#ex01-setup-version-commands .code}
@@ -87,22 +87,30 @@ npm -v
 テキスト1.3で学んだ `create-vite` を使い、ReactとTypeScriptのプロジェクトのひな形を作ります。
 :::
 
+::: {#ex01-13-sample .exercise-sample}
+**参考サンプル（メインテキスト）**
+
+テキスト1.3節（34〜43ページ）
+
+ひな形作成コマンドのドット（現在のフォルダー）と `--template react-ts` の指定方法を確認してください。
+:::
+
 ::: {#ex01-13-steps-title .heading level="minor"}
 作業手順
 :::
 
 ::: {#ex01-13-step-01 .paragraph numbered="true"}
-1．`ex01` で開いたターミナルで、次のコマンドを実行してください。
+1．`ex01` のターミナルで、次のコマンドを実行してください。
 :::
 
 ::: {#ex01-13-command .code}
 ```powershell
-npm create vite@8.0.0 vite-demo -- --template react-ts
+npm create vite@8.0.0 . -- --template react-ts
 ```
 :::
 
 ::: {#ex01-13-command-args .paragraph}
-`vite-demo` は作成先のフォルダー名です。`react-ts` はReactとTypeScriptを組み合わせたひな形を指定します。
+ドット（`.`）は現在のフォルダーを意味します。`ex01` の直下にひな形を作成します。別のプロジェクトフォルダーを作る必要はありません。
 :::
 
 ::: {#ex01-13-step-02 .paragraph numbered="true"}
@@ -118,13 +126,13 @@ npm create vite@8.0.0 vite-demo -- --template react-ts
 :::
 
 ::: {#ex01-13-check .paragraph}
-`Done. Now run:` と表示されたら、VS Codeのエクスプローラーで `vite-demo` を展開してください。
+`Done. Now run:` と表示されたら、VS Codeのエクスプローラーで `ex01` を展開してください。
 :::
 
 ![プロジェクトを作成する前と作成した後のフォルダー構成](assets/ex01-13-comparison.png){#ex01-13-comparison}
 
 ::: {#ex01-13-check-detail .paragraph}
-`vite-demo` の直下に `package.json` と `index.html` があり、`src` フォルダー内に `App.tsx` と `main.tsx` があることを確認してください。
+`ex01` の直下に `package.json` と `index.html` があり、`src` フォルダー内に `App.tsx` と `main.tsx` があることを確認してください。
 :::
 
 ::::
@@ -136,7 +144,17 @@ npm create vite@8.0.0 vite-demo -- --template react-ts
 :::
 
 ::: {#ex01-14-task .paragraph}
-テキスト1.4で学んだ `npm install` を使い、自分で作った `vite-demo` の依存ライブラリを導入します。
+テキスト1.4節で学んだ `npm install` を使い、演習1.3で作成した `ex01` プロジェクトに依存ライブラリを導入します。
+:::
+
+::: {#ex01-14-sample .exercise-sample}
+**参考サンプル（メインテキスト）**
+
+テキスト1.4節（44〜49ページ）
+
+`ch01-setup/package.json`
+
+依存ライブラリを管理する `package.json` と、npmによるライブラリの導入手順を確認してください。
 :::
 
 ::: {#ex01-14-steps-title .heading level="minor"}
@@ -144,12 +162,11 @@ npm create vite@8.0.0 vite-demo -- --template react-ts
 :::
 
 ::: {#ex01-14-step-01 .paragraph numbered="true"}
-1．演習1.3で使ったターミナルで、次のコマンドを1行ずつ実行してください。`vite-demo` に移動し、`package.json` に記載されたライブラリをインストールします。
+1．演習1.3で使用した `ex01` のターミナルで、次のコマンドを実行してください。`ex01/package.json` に記載されたライブラリがインストールされます。
 :::
 
 ::: {#ex01-14-install .code}
 ```powershell
-cd vite-demo
 npm install
 ```
 :::
@@ -175,7 +192,7 @@ VS Codeのエクスプローラーと `package.json` を開き、インストー
 ![ライブラリを導入する前と導入した後のフォルダー構成およびpackage.json](assets/ex01-14-comparison.png){#ex01-14-comparison}
 
 ::: {#ex01-14-check-detail .paragraph}
-`vite-demo` の直下に `node_modules` フォルダーと `package-lock.json` があり、`package.json` の `dependencies` に `bootstrap` が追加されていることを確認してください。
+`ex01` の直下に `node_modules` フォルダーと `package-lock.json` があり、`package.json` の `dependencies` に `bootstrap` が追加されていることを確認してください。
 :::
 
 ::::
@@ -193,7 +210,19 @@ VS Codeのエクスプローラーと `package.json` を開き、インストー
 ::: {#ex01-15-target .exercise-target}
 **修正対象ファイル**
 
-`ex01/vite-demo/src/App.tsx`
+`ex01/src/App.tsx`
+:::
+
+::: {#ex01-15-sample .exercise-sample}
+**参考サンプル（メインテキスト）**
+
+テキスト1.5節（50〜60ページ）
+
+`ch01-setup/src/App.tsx`
+
+`ch01-setup/package.json`
+
+開発サーバーの起動方法と、App.tsxを編集して保存するとブラウザーに変更が反映されることを確認してください。演習の初期画面はViteのひな形なので、テキストの配布サンプルとは表示が異なります。
 :::
 
 ::: {#ex01-15-steps-title .heading level="minor"}
@@ -201,11 +230,12 @@ VS Codeのエクスプローラーと `package.json` を開き、インストー
 :::
 
 ::: {#ex01-15-step-01 .paragraph numbered="true"}
-1．`vite-demo` にいることを確認し、次のコマンドで開発サーバーを起動してください。
+1．VS Codeのエクスプローラーの［Npm スクリプト］を開き、`ex01` の `package.json` を展開してください。`dev`（右側に `vite` と表示される行）の［▷］をクリックします。［Npm スクリプト］が表示されていない場合は、テキスト1.5節の手順で表示してください。
 :::
 
 ::: {#ex01-15-dev .code}
 ```powershell
+# 同じ起動処理をターミナルから実行する場合（ex01）
 npm run dev
 ```
 :::
@@ -215,7 +245,7 @@ npm run dev
 :::
 
 ::: {#ex01-15-step-03 .paragraph numbered="true"}
-3．VS Codeで `vite-demo/src/App.tsx` を開き、`<h1>` 内の `Vite + React` を `はじめてのReact` に書き換えて保存してください。
+3．VS Codeで `ex01/src/App.tsx` を開き、`<h1>` 内の `Vite + React` を `はじめてのReact` に書き換えて保存してください。
 :::
 
 ::: {#ex01-15-check-title .heading level="minor"}
@@ -229,8 +259,7 @@ npm run dev
 ![ボタンをクリックしたときとApp.tsxを編集して保存したときの表示の変化](assets/ex01-15-comparison.png){#ex01-15-comparison}
 
 ::: {#ex01-15-stop .paragraph}
-表示の変化を確認できたら、開発サーバーを起動したターミナルを選び、［Ctrl］+［C］を押して停止してください。
+表示の変化を確認できたら、`ex01` の開発サーバーを起動したターミナルを選択し、［ターミナルの強制終了］（ごみ箱のアイコン）をクリックしてください。
 :::
 
 ::::
-

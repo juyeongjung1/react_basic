@@ -46,11 +46,18 @@
 
 ## 演習ガイド
 
-第1章の演習では、配布された `ex01` フォルダーの中に `vite-demo` を作り、ライブラリの導入、起動、表示の変更を順に行います。[作業フォルダー](ex01/)・[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
+研修開始時に `react-basic.code-workspace` を開きます。第1章の演習では、登録済みの空フォルダー `ex01` に `npm create vite@8.0.0 . -- --template react-ts` でひな形を作り、その直下でライブラリの導入、起動、表示の変更を行います。[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
 
-第2章の演習ガイドでは、社員管理システムの社員情報・勤怠・在席状況・社員一覧・社員登録フォームを実装します。完成サンプルを確認した後、問題文と同じ記号のコメントに沿って穴埋め版を編集します。[ガイド用の完成サンプル](ex02/sample/)・[ガイド用の穴埋め版](ex02/question/)・[第2章の原稿](docs/textbook/chapters/ex02/chapter.md)
+第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。講師は解答版で同じ問題の完成コードと日本語の解説を確認できます。
 
-前付と各章を合冊するには、次のコマンドを実行します。第1・2章版のPDFは `output/pdf/textbook/exercise/chapter-01-02-employee-management.pdf` に出力されます。
+| 章 | 受講者の問題版 | 講師の解答版 | 原稿 |
+| --- | --- | --- | --- |
+| 第2章 | [ex2-question](ex2-question/) | [ex2-sample](ex2-sample/) | [第2章](docs/textbook/chapters/ex02/chapter.md) |
+| 第3章 | [ex3-question](ex3-question/) | [ex3-sample](ex3-sample/) | [第3章](docs/textbook/chapters/ex03/chapter.md) |
+
+初回は、起動するプロジェクトの `package.json` があるフォルダーで `npm install` を実行します。第1章はひな形を生成した `ex01` で実行します。VS Codeの［Npm スクリプト］で対象プロジェクトの `dev` の［▷］をクリックし、ターミナルの `Local` に表示されたURLを開きます。同じ起動処理をターミナルで行う場合は、同じフォルダーで `npm run dev` を実行します。
+
+前付と各章を合冊するには、次のコマンドを実行します。第1〜3章版のPDFは `output/pdf/textbook/exercise/chapter-01-03-exercise-guide.pdf` に出力されます。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise --mode flow
@@ -63,9 +70,17 @@
 - 表紙、商標、目次を用意する。[前付のひな形](docs/textbook/templates/exercise-guide-front.md)
 - 章扉、演習の目標、作業手順、動作確認を記入する。修正対象ファイルには `.exercise-target`、参考サンプルには `.exercise-sample` を使う。[章原稿のひな形](docs/textbook/templates/exercise-guide.md)・[演習ガイドの制作共通ルール](docs/textbook/templates/exercise-guide-rules.md)
 
+### 配布用ZIPの作成
+
+リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版と講師用解答版を `output/exercise/chapter-01-03-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
+
+```powershell
+.\.venv\Scripts\python.exe tools/textbook/package_exercises.py
+```
+
 ### 動作確認図の再生成
 
-HTMLの共通部品、CSS、各章の表示内容を `tools/textbook/exercise-figures/` に置いています。`ex03` 以降は `ex02.cjs` を参照して、章ごとのファイルに図版IDをキーとするHTMLを用意します。比較部品に修正前後の画面を渡し、複数の状態を確認する演習では操作順も記載します。章原稿の「動作確認」に同じ図版IDとファイル名で画像を参照し、代替テキストにキャプションを記述します。合冊する章は `docs/textbook/collections.json` に追加し、前付の目次から新しい演習の見出しを参照します。
+HTMLの共通部品、CSS、各章の表示内容を `tools/textbook/exercise-figures/` に置いています。第4章以降は `ex03.cjs` を参照して、章ごとのファイルに図版IDをキーとするHTMLを用意します。比較部品に修正前後の画面を渡し、複数の状態を確認する演習では操作順も記載します。章原稿の「動作確認」で同じ図版IDとファイル名を参照し、代替テキストにキャプションを記述します。キャプションを独立して記述する場合は、図のすぐあとに図版IDへ `-caption` を付けた `.caption` ブロックを置きます。合冊する章は `docs/textbook/collections.json` に追加し、前付の目次から新しい演習の見出しを参照します。
 
 Microsoft Edgeを使い、リポジトリのルートから以下を実行します。生成先は各章の `assets/`、確認用HTMLの出力先は `output/html/textbook/exercise-figures/` です。1章だけ生成する場合は、コマンドの末尾に `ex01` などの章IDを指定します。
 

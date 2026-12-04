@@ -5,7 +5,7 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-cover-number .paragraph}
-第1・2章版
+第1〜3章版
 :::
 
 ::: {#ex-front-cover-subtitle .paragraph}
@@ -94,6 +94,34 @@ React 開発入門 演習ガイド
 
 ::: {#ex-front-contents-ex02-27 .contents-entry target="ex02:ex02-27-title"}
 演習 2.7. 社員登録フォームと確認欄を作る
+:::
+
+::: {#ex-front-contents-ex03 .contents-entry target="ex03"}
+第3章 ルーティングと画面構成
+:::
+
+::: {#ex-front-contents-ex03-31 .contents-entry target="ex03:ex03-31-title"}
+演習 3.1. 社員カードをコンポーネントに分割する
+:::
+
+::: {#ex-front-contents-ex03-32 .contents-entry target="ex03:ex03-32-title"}
+演習 3.2. URLに応じて画面を切り替える
+:::
+
+::: {#ex-front-contents-ex03-33 .contents-entry target="ex03:ex03-33-title"}
+演習 3.3. 共通レイアウトを作成する
+:::
+
+::: {#ex-front-contents-ex03-34 .contents-entry target="ex03:ex03-34-title"}
+演習 3.4. メニューから画面を切り替える
+:::
+
+::: {#ex-front-contents-ex03-35 .contents-entry target="ex03:ex03-35-title"}
+演習 3.5. 社員番号をURLから取得する
+:::
+
+::: {#ex-front-contents-ex03-36 .contents-entry target="ex03:ex03-36-title"}
+演習 3.6. 登録ボタンから社員一覧へ移動する
 :::
 
 ::::
