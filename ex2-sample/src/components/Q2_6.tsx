@@ -14,11 +14,11 @@ export default function Q2_6() {
      name（氏名） / string
      department（部署） / string
      isAtDesk（在席中かどうか（true: 在席中、false: 離席中）） / boolean
-     社員番号（id） / 氏名（name） / 部署（department） / 在席状況（isAtDesk）
-     101 / '田中 太郎' / '開発部' / true
-     102 / '鈴木 花子' / '総務部' / false
-     103 / '佐藤 健一' / '営業部' / true
-     104 / '伊藤 美咲' / '開発部' / false
+     社員番号（id）, 氏名（name）, 部署（department）, 在席状況（isAtDesk）
+     101, '田中 太郎', '開発部', true
+     102, '鈴木 花子', '総務部', false
+     103, '佐藤 健一', '営業部', true
+     104, '伊藤 美咲', '開発部', false
      解説: 固定の社員情報は通常の配列として保持し、操作で変化する選択中の氏名と区別します。
    */
   const employees = [

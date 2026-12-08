@@ -52,8 +52,8 @@ export default function Q2_4() {
                 /* f. 各社員の選択ボタンの設定
                    各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
                    引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                   - 田中 太郎の行: '田中 太郎'、'開発部'
-                   - 鈴木 花子の行: '鈴木 花子'、'総務部'
+                   - 田中 太郎の行: '田中 太郎', '開発部'
+                   - 鈴木 花子の行: '鈴木 花子', '総務部'
                  */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
@@ -71,8 +71,8 @@ export default function Q2_4() {
                 /* f. 各社員の選択ボタンの設定
                    各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
                    引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                   - 田中 太郎の行: '田中 太郎'、'開発部'
-                   - 鈴木 花子の行: '鈴木 花子'、'総務部'
+                   - 田中 太郎の行: '田中 太郎', '開発部'
+                   - 鈴木 花子の行: '鈴木 花子', '総務部'
                  */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
