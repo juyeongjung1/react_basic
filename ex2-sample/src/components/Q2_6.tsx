@@ -31,7 +31,8 @@ export default function Q2_6() {
   /* c. 選択中の社員名と選択処理の定義
      選択中の氏名（selectedName）をstateとして定義してください。
      初期値は '未選択'、更新用関数名は setSelectedName とします。
-     氏名（name）を文字列型の引数として受け取る selectEmployee 関数を作成し、その値で選択中の氏名（selectedName）を更新してください。
+     選択した社員の氏名をstateに反映する関数（selectEmployee）を作成してください。
+     氏名（name）を文字列型の引数として受け取り、その値で選択中の氏名（selectedName）を更新してください。
      解説: 配列データと、ユーザーが選択した氏名のstateは別々に管理します。
    */
   const [selectedName, setSelectedName] = useState('未選択')

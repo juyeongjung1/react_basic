@@ -21,7 +21,7 @@ export default function Q2_3() {
 
   const changeOfficeWork = () => {
     /* c. オフィス勤務への切り替え
-       changeOfficeWork 関数内で、各stateの更新用関数を使用し、出勤場所（workLocation）を '新宿オフィス'、画像のパス（photoUrl）を '/images/photo2.png'、文字色のクラス（workLocationClass）を 'text-primary fw-bold' に更新してください。
+       オフィス勤務の表示に切り替える関数（changeOfficeWork）の中で、各stateの更新用関数を使い、出勤場所（workLocation）を '新宿オフィス'、画像のパス（photoUrl）を '/images/photo2.png'、文字色のクラス（workLocationClass）を 'text-primary fw-bold' に更新してください。
        解説: 3つの更新用関数を呼び出して、オフィス勤務の表示に必要な値を設定します。
      */
     setWorkLocation('新宿オフィス')
@@ -31,7 +31,7 @@ export default function Q2_3() {
 
   const changeRemoteWork = () => {
     /* d. リモートワークへの切り替え
-       changeRemoteWork 関数内で、各stateの更新用関数を使用し、出勤場所（workLocation）を '在宅勤務'、画像のパス（photoUrl）を '/images/photo3.png'、文字色のクラス（workLocationClass）を 'text-danger fw-bold' に更新してください。
+       リモートワークの表示に切り替える関数（changeRemoteWork）の中で、各stateの更新用関数を使い、出勤場所（workLocation）を '在宅勤務'、画像のパス（photoUrl）を '/images/photo3.png'、文字色のクラス（workLocationClass）を 'text-danger fw-bold' に更新してください。
        解説: 別の勤務形態でも同じstateを使い、更新用関数に異なる値を渡します。
      */
     setWorkLocation('在宅勤務')

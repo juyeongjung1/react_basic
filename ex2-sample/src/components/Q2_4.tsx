@@ -18,7 +18,8 @@ export default function Q2_4() {
   const [selectedDepartment, setSelectedDepartment] = useState('未設定')
 
   /* c. 選択用の関数の作成
-     氏名（name）と部署（department）を文字列型の引数として受け取る selectEmployee 関数を作成してください。
+     選択した社員の氏名と部署をstateに反映する関数（selectEmployee）を作成してください。
+     氏名（name）と部署（department）を、この順に文字列型の引数として受け取ってください。
      氏名（name）で選択中の氏名（selectedName）を、部署（department）で選択中の部署（selectedDepartment）を更新してください。
      解説: 共通の関数に2つの引数を渡すことで、選択した社員に応じて表示を更新できます。
    */
@@ -28,7 +29,7 @@ export default function Q2_4() {
   }
 
   /* d. 選択解除用の関数の作成
-     引数のない clearSelection 関数を作成してください。
+     社員の選択を解除する関数（clearSelection）を引数なしで作成してください。
      選択中の氏名（selectedName）を '未選択'、選択中の部署（selectedDepartment）を '未設定' に戻してください。
      解説: 解除する場合には引数は不要です。更新用関数で初期値を再設定します。
    */

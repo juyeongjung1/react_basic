@@ -326,12 +326,12 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-23-step-c .paragraph keep-lines="true"}
 **c. オフィス勤務への切り替え**<br>
-`changeOfficeWork` 関数内で、各stateの更新用関数を使用し、出勤場所（`workLocation`）を `'新宿オフィス'`、画像のパス（`photoUrl`）を `'/images/photo2.png'`、文字色のクラス（`workLocationClass`）を `'text-primary fw-bold'` に更新してください。
+オフィス勤務の表示に切り替える関数（`changeOfficeWork`）の中で、各stateの更新用関数を使い、出勤場所（`workLocation`）を `'新宿オフィス'`、画像のパス（`photoUrl`）を `'/images/photo2.png'`、文字色のクラス（`workLocationClass`）を `'text-primary fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-d .paragraph keep-lines="true"}
 **d. リモートワークへの切り替え**<br>
-`changeRemoteWork` 関数内で、各stateの更新用関数を使用し、出勤場所（`workLocation`）を `'在宅勤務'`、画像のパス（`photoUrl`）を `'/images/photo3.png'`、文字色のクラス（`workLocationClass`）を `'text-danger fw-bold'` に更新してください。
+リモートワークの表示に切り替える関数（`changeRemoteWork`）の中で、各stateの更新用関数を使い、出勤場所（`workLocation`）を `'在宅勤務'`、画像のパス（`photoUrl`）を `'/images/photo3.png'`、文字色のクラス（`workLocationClass`）を `'text-danger fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-e .paragraph keep-lines="true"}
@@ -414,12 +414,12 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-24-step-c .paragraph keep-lines="true"}
 **c. 選択用の関数の作成**<br>
-氏名（`name`）と部署（`department`）を文字列型の引数として受け取る `selectEmployee` 関数を作成してください。氏名（`name`）で選択中の氏名（`selectedName`）を、部署（`department`）で選択中の部署（`selectedDepartment`）を更新してください。
+選択した社員の氏名と部署をstateに反映する関数（`selectEmployee`）を作成してください。氏名（`name`）と部署（`department`）を、この順に文字列型の引数として受け取ってください。氏名（`name`）で選択中の氏名（`selectedName`）を、部署（`department`）で選択中の部署（`selectedDepartment`）を更新してください。
 :::
 
 ::: {#ex02-24-step-d .paragraph keep-lines="true"}
 **d. 選択解除用の関数の作成**<br>
-引数のない `clearSelection` 関数を作成してください。選択中の氏名（`selectedName`）を `'未選択'`、選択中の部署（`selectedDepartment`）を `'未設定'` に戻してください。
+社員の選択を解除する関数（`clearSelection`）を引数なしで作成してください。選択中の氏名（`selectedName`）を `'未選択'`、選択中の部署（`selectedDepartment`）を `'未設定'` に戻してください。
 :::
 
 ::: {#ex02-24-step-e .paragraph keep-lines="true"}
@@ -502,12 +502,12 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-25-step-c .paragraph keep-lines="true"}
 **c. 離席処理の作成**<br>
-引数のない `markAway` 関数を作成してください。if文で在席状況（`isAtDesk`）が `true` かどうかを判定し、在席中の場合だけ `false` に更新してください。同じif文の中で離席回数（`awayCount`）を1増やしてください。
+在席中の社員を離席中に切り替え、離席回数を増やす関数（`markAway`）を引数なしで作成してください。if文で在席状況（`isAtDesk`）が `true` かどうかを判定し、在席中の場合だけ `false` に更新してください。同じif文の中で離席回数（`awayCount`）を1増やしてください。
 :::
 
 ::: {#ex02-25-step-d .paragraph keep-lines="true"}
 **d. 復席処理の作成**<br>
-引数のない `returnToDesk` 関数を作成し、在席状況（`isAtDesk`）を `true` に更新してください。離席回数（`awayCount`）は変更しません。
+社員を在席中に戻す関数（`returnToDesk`）を引数なしで作成してください。在席状況（`isAtDesk`）を `true` に更新し、離席回数（`awayCount`）を維持してください。
 :::
 
 ::: {#ex02-25-step-e .paragraph keep-lines="true"}
@@ -611,7 +611,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-26-step-c .paragraph keep-lines="true"}
 **c. 選択中の社員名と選択処理の定義**<br>
-選択中の氏名（`selectedName`）をstateとして定義してください。初期値は `'未選択'`、更新用関数名は `setSelectedName` とします。氏名（`name`）を文字列型の引数として受け取る `selectEmployee` 関数を作成し、その値で選択中の氏名（`selectedName`）を更新してください。
+選択中の氏名（`selectedName`）をstateとして定義してください。初期値は `'未選択'`、更新用関数名は `setSelectedName` とします。選択した社員の氏名をstateに反映する関数（`selectEmployee`）を作成してください。氏名（`name`）を文字列型の引数として受け取り、その値で選択中の氏名（`selectedName`）を更新してください。
 :::
 
 ::: {#ex02-26-step-d .paragraph keep-lines="true"}
@@ -722,7 +722,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-27-step-g .paragraph keep-lines="true"}
 **g. 入力内容のクリア処理**<br>
-引数のない `clearForm` 関数を作成し、氏名（`name`）を `''`（空文字列）、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻してください。［入力をクリア］の `onClick` にこの関数を指定してください。
+フォームの入力内容を初期値に戻す関数（`clearForm`）を引数なしで作成してください。氏名（`name`）を `''`（空文字列）、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻してください。［入力をクリア］の `onClick` に `clearForm` を指定してください。
 :::
 
 ::: {#ex02-27-step-h .paragraph keep-lines="true"}

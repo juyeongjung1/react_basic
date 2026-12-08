@@ -21,9 +21,9 @@ export default function EmployeeRegisterPage() {
    */
   const navigate = useNavigate()
 
-  /* d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）
-     引数のない handleRegister 関数を作成してください。
-     その中で画面遷移用の関数（navigate）に文字列 '/exercise-3-6/employees' を渡して呼び出してください。
+  /* d. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）
+     社員一覧へ戻る関数（handleRegister）を引数なしで作成してください。
+     関数内で画面遷移用の関数（navigate）に '/exercise-3-6/employees' を渡して呼び出してください。
      ［登録］ボタンの onClick に handleRegister を指定してください。
      解説: クリック時にnavigateへ一覧のURLを渡します。社員データは更新しないため件数は4件のままです。
    */
@@ -37,9 +37,9 @@ export default function EmployeeRegisterPage() {
       <p className="alert alert-info">この演習では、社員登録処理は行わず、画面遷移のみを確認します。</p>
       <div className="d-flex gap-2">
         <button
-          /* d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）
-             引数のない handleRegister 関数を作成してください。
-             その中で画面遷移用の関数（navigate）に文字列 '/exercise-3-6/employees' を渡して呼び出してください。
+          /* d. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）
+             社員一覧へ戻る関数（handleRegister）を引数なしで作成してください。
+             関数内で画面遷移用の関数（navigate）に '/exercise-3-6/employees' を渡して呼び出してください。
              ［登録］ボタンの onClick に handleRegister を指定してください。
              解説: 関数参照を渡して、登録ボタンが押されたときに遷移させます。
            */

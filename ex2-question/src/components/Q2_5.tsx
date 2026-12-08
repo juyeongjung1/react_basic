@@ -13,13 +13,14 @@ export default function Q2_5() {
    */
 
   /* c. 離席処理の作成
-     引数のない markAway 関数を作成してください。
+     在席中の社員を離席中に切り替え、離席回数を増やす関数（markAway）を引数なしで作成してください。
      if文で在席状況（isAtDesk）が true かどうかを判定し、在席中の場合だけ false に更新してください。
      同じif文の中で離席回数（awayCount）を1増やしてください。
    */
 
   /* d. 復席処理の作成
-     引数のない returnToDesk 関数を作成し、在席状況（isAtDesk）を true に更新してください。離席回数（awayCount）は変更しません。
+     社員を在席中に戻す関数（returnToDesk）を引数なしで作成してください。
+     在席状況（isAtDesk）を true に更新し、離席回数（awayCount）を維持してください。
    */
 
   return (

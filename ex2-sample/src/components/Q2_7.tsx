@@ -22,8 +22,9 @@ export default function Q2_7() {
   const [hasReactExperience, setHasReactExperience] = useState(false)
 
   /* g. 入力内容のクリア処理
-     引数のない clearForm 関数を作成し、氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
-     ［入力をクリア］の onClick にこの関数を指定してください。
+     フォームの入力内容を初期値に戻す関数（clearForm）を引数なしで作成してください。
+     氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
+     ［入力をクリア］の onClick に clearForm を指定してください。
      解説: stateを初期値に戻すことで、valueとcheckedを通じて入力欄も初期状態に戻ります。
    */
   const clearForm = () => {
@@ -126,8 +127,9 @@ export default function Q2_7() {
       </div>
       <button
         /* g. 入力内容のクリア処理
-           引数のない clearForm 関数を作成し、氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
-           ［入力をクリア］の onClick にこの関数を指定してください。
+           フォームの入力内容を初期値に戻す関数（clearForm）を引数なしで作成してください。
+           氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
+           ［入力をクリア］の onClick に clearForm を指定してください。
            解説: stateを初期値に戻すことで、valueとcheckedを通じて入力欄も初期状態に戻ります。
          */
         type="button"

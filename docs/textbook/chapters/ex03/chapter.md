@@ -626,8 +626,8 @@ React Routerから `useNavigate` をインポートしてください。関数�
 :::
 
 ::: {#ex03-36-step-d .paragraph keep-lines="true"}
-**d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）**<br>
-引数のない `handleRegister` 関数を作成してください。その中で画面遷移用の関数（`navigate`）に文字列 `'/exercise-3-6/employees'` を渡して呼び出してください。［登録］ボタンの `onClick` に `handleRegister` を指定してください。
+**d. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）**<br>
+社員一覧へ戻る関数（`handleRegister`）を引数なしで作成してください。関数内で画面遷移用の関数（`navigate`）に `'/exercise-3-6/employees'` を渡して呼び出してください。［登録］ボタンの `onClick` に `handleRegister` を指定してください。
 :::
 
 ::: {#ex03-36-step-e .paragraph keep-lines="true"}
