@@ -2,13 +2,16 @@
 // ヘッダー、メニュー、フッターを共有するレイアウト
 
 /* a. 画面の表示位置の指定（MainLayout.tsx）
-   React Routerから Outlet をインポートし、メニューとフッターの間にJSX要素として配置してください。
+   子ルートの画面を表示するための Outlet はReact Routerから読み込み済みです。
+   メニューとフッターの間に Outlet をJSX要素として配置してください。
  */
+import { Outlet } from 'react-router'
 
 export default function MainLayout() {
   return (
     /* a. 画面の表示位置の指定（MainLayout.tsx）
-       React Routerから Outlet をインポートし、メニューとフッターの間にJSX要素として配置してください。
+       子ルートの画面を表示するための Outlet はReact Routerから読み込み済みです。
+       メニューとフッターの間に Outlet をJSX要素として配置してください。
      */
     <>
       <header className="bg-dark text-white p-3">

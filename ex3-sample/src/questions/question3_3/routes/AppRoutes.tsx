@@ -5,8 +5,8 @@ import { Route, Routes } from 'react-router'
 import HomePage from '../pages/HomePage'
 import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
-/* b. 共通レイアウトの読み込み（AppRoutes.tsx）
-   layouts フォルダーにある MainLayout をインポートしてください。
+/* b. 共通レイアウトの読み込みの確認（AppRoutes.tsx）
+   親ルートの element に使う共通レイアウト（MainLayout）が、layouts フォルダーから読み込まれていることを確認してください。
    解説: 共通レイアウトを読み込み、親ルートのelementとして使います。
  */
 import MainLayout from '../layouts/MainLayout'

@@ -1,19 +1,22 @@
 // 演習 3.1. 社員カードをコンポーネントに分割する
 // 社員データをカード形式で並べる画面
 
-/* d. 子コンポーネントの読み込み（EmployeeListPage.tsx）
-   components フォルダーにある EmployeeCard.tsx から EmployeeCard をインポートしてください。
+/* d. 子コンポーネントの読み込みの確認（EmployeeListPage.tsx）
+   社員ごとにカードを表示できるよう、社員カード（EmployeeCard）を components フォルダーから読み込んでいます。
+   ファイルの先頭にあるインポートを確認してください。
  */
+import EmployeeCard from '../components/EmployeeCard'
 
-/* e. 社員データの定義（EmployeeListPage.tsx）
-   定数 employees を、aの定義表のプロパティを持つ4名分のオブジェクトの配列で初期化してください。
-   各オブジェクトには、下表に示した社員番号（id）、氏名（name）、部署（department）を指定してください。
-   社員番号（id）, 氏名（name）, 部署（department）
-   101, '田中 太郎', '開発部'
-   102, '鈴木 花子', '総務部'
-   103, '佐藤 健一', '営業部'
-   104, '伊藤 美咲', '開発部'
+/* e. 社員データの確認（EmployeeListPage.tsx）
+   カードに渡す4名分の社員データ（employees）は配列で用意してあります。
+   各要素の社員番号（id）、氏名（name）、部署（department）を確認してください。
  */
+const employees = [
+  { id: 101, name: '田中 太郎', department: '開発部' },
+  { id: 102, name: '鈴木 花子', department: '総務部' },
+  { id: 103, name: '佐藤 健一', department: '営業部' },
+  { id: 104, name: '伊藤 美咲', department: '開発部' }
+]
 
 export default function EmployeeListPage() {
   return (

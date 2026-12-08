@@ -69,7 +69,7 @@
 :::
 
 ::: {#ex03-time-31 .paragraph}
-● 演習3.1　15分
+● 演習3.1　10分
 :::
 
 ::: {#ex03-time-32 .paragraph}
@@ -89,11 +89,11 @@
 :::
 
 ::: {#ex03-time-36 .paragraph}
-● 演習3.6　15分
+● 演習3.6　10分
 :::
 
 ::: {#ex03-time-total .paragraph}
-合計：約80分
+合計：約70分
 :::
 
 ::: {#ex03-setup-title .heading}
@@ -206,13 +206,13 @@ Propsの型定義と受け取り方、親コンポーネントから配列の値
 :::
 
 ::: {#ex03-31-step-d .paragraph keep-lines="true"}
-**d. 子コンポーネントの読み込み（EmployeeListPage.tsx）**<br>
-`components` フォルダーにある `EmployeeCard.tsx` から `EmployeeCard` をインポートしてください。
+**d. 子コンポーネントの読み込みの確認（EmployeeListPage.tsx）**<br>
+社員ごとにカードを表示できるよう、社員カード（`EmployeeCard`）を `components` フォルダーから読み込んでいます。ファイルの先頭にあるインポートを確認してください。
 :::
 
 ::: {#ex03-31-step-e .paragraph keep-lines="true" keep-next="1"}
-**e. 社員データの定義（EmployeeListPage.tsx）**<br>
-定数 `employees` を、aの定義表のプロパティを持つ4名分のオブジェクトの配列で初期化してください。各オブジェクトには、下表に示した社員番号（`id`）、氏名（`name`）、部署（`department`）を指定してください。
+**e. 社員データの確認（EmployeeListPage.tsx）**<br>
+カードに渡す4名分の社員データ（`employees`）は配列で用意してあります。各要素の社員番号（`id`）、氏名（`name`）、部署（`department`）を確認してください。
 :::
 
 ::: {#ex03-31-step-e-table .table}
@@ -276,8 +276,8 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-step-a .paragraph keep-lines="true"}
-**a. 画面コンポーネントの読み込み**<br>
-`pages` フォルダーにある `HomePage`、`EmployeeListPage`、`GuidePage` の3つのコンポーネントをインポートしてください。
+**a. 画面コンポーネントの読み込みの確認**<br>
+各ルートの `element` で使うホーム画面（`HomePage`）、社員一覧画面（`EmployeeListPage`）、ご利用案内画面（`GuidePage`）が、`pages` フォルダーから読み込まれていることを確認してください。
 :::
 
 ::: {#ex03-32-step-b .paragraph keep-lines="true"}
@@ -367,12 +367,12 @@ URLと表示画面の対応
 
 ::: {#ex03-33-step-a .paragraph keep-lines="true"}
 **a. 画面の表示位置の指定（MainLayout.tsx）**<br>
-React Routerから `Outlet` をインポートし、メニューとフッターの間にJSX要素として配置してください。
+子ルートの画面を表示するための `Outlet` はReact Routerから読み込み済みです。メニューとフッターの間に `Outlet` をJSX要素として配置してください。
 :::
 
 ::: {#ex03-33-step-b .paragraph keep-lines="true"}
-**b. 共通レイアウトの読み込み（AppRoutes.tsx）**<br>
-`layouts` フォルダーにある `MainLayout` をインポートしてください。
+**b. 共通レイアウトの読み込みの確認（AppRoutes.tsx）**<br>
+親ルートの `element` に使う共通レイアウト（`MainLayout`）が、`layouts` フォルダーから読み込まれていることを確認してください。
 :::
 
 ::: {#ex03-33-step-c .paragraph keep-lines="true"}
@@ -438,8 +438,8 @@ React Routerから `Outlet` をインポートし、メニューとフッター�
 :::
 
 ::: {#ex03-34-step-a .paragraph keep-lines="true"}
-**a. LinkとNavLinkの読み込み**<br>
-React Routerから `Link` と `NavLink` をインポートしてください。
+**a. LinkとNavLinkの読み込みの確認**<br>
+React Routerから、画面を移動する `Link` と、現在の画面に対応する項目を強調できる `NavLink` を読み込んでいます。ヘッダーとメニューで使う2つのコンポーネントを確認してください。
 :::
 
 ::: {#ex03-34-step-b .paragraph keep-lines="true"}
@@ -494,7 +494,7 @@ React Routerから `Link` と `NavLink` をインポートしてください。
 :::
 
 ::: {#ex03-35-task .paragraph}
-社員カードの［詳細］をクリックすると、社員番号を含むURLへ移動するようにします。詳細画面ではURLから取得した社員番号を表示し、［社員一覧へ戻る］から一覧画面へ戻れるようにしてください。この演習では社員データの検索は行いません。
+社員カードの［詳細］をクリックすると、社員番号を含むURLへ移動するようにします。詳細画面にはURLから取得した社員番号を表示してください。詳細画面から一覧に戻る［社員一覧へ戻る］リンクは用意してあります。この演習では社員データの検索は行いません。
 :::
 
 ::: {#ex03-35-target .exercise-target}
@@ -527,17 +527,17 @@ React Routerから `Link` と `NavLink` をインポートしてください。
 
 ::: {#ex03-35-step-a .paragraph keep-lines="true"}
 **a. 詳細画面のルート設定（AppRoutes.tsx）**<br>
-`EmployeeDetailPage` をインポートし、共通レイアウトの子ルートの `path` に `'employees/:id'`、`element` に社員詳細画面（`EmployeeDetailPage`）のReact要素を指定してください。
+社員詳細画面（`EmployeeDetailPage`）は読み込み済みです。共通レイアウトの子ルートの `path` に `'employees/:id'`、`element` に社員詳細画面（`EmployeeDetailPage`）のReact要素を指定してください。
 :::
 
 ::: {#ex03-35-step-b .paragraph keep-lines="true"}
 **b. 詳細リンクの設定（EmployeeCard.tsx）**<br>
-React Routerから `Link` をインポートし、カードの［詳細］ボタンをリンクに変更してください。`to` には、Propsで受け取った社員番号（`id`）を含むURLをテンプレートリテラルで設定してください。移動先は `/exercise-3-5/employees/社員番号` の形式です（例 `'/exercise-3-5/employees/101'`）。表示文字列 `'詳細'` と既存の装飾クラスを維持してください。
+React Routerの `Link` は読み込み済みです。カードの［詳細］ボタンをリンクに変更してください。`to` には、Propsで受け取った社員番号（`id`）を含むURLをテンプレートリテラルで設定してください。移動先は `/exercise-3-5/employees/社員番号` の形式です（例 `'/exercise-3-5/employees/101'`）。表示文字列 `'詳細'` と既存の装飾クラスを維持してください。
 :::
 
 ::: {#ex03-35-step-c .paragraph keep-lines="true"}
 **c. URLパラメータの取得（EmployeeDetailPage.tsx）**<br>
-React Routerから `useParams` をインポートし、関数コンポーネント内で `useParams()` を呼び出してください。戻り値から分割代入で社員番号（`id`）を取得してください。
+URLパラメータを取り出すフック（`useParams`）は読み込み済みです。関数コンポーネント内で `useParams()` を呼び出し、戻り値から分割代入で社員番号（`id`）を取得してください。
 :::
 
 ::: {#ex03-35-step-d .paragraph keep-lines="true"}
@@ -546,8 +546,8 @@ React Routerから `useParams` をインポートし、関数コンポーネン�
 :::
 
 ::: {#ex03-35-step-e .paragraph keep-lines="true"}
-**e. 社員一覧へ戻るリンク（EmployeeDetailPage.tsx）**<br>
-React Routerから `Link` をインポートし、［社員一覧へ戻る］ボタンをリンクに変更してください。`to` に `'/exercise-3-5/employees'` を指定し、表示文字列 `'社員一覧へ戻る'` と既存の装飾クラスを維持してください。
+**e. 社員一覧へ戻るリンクの確認（EmployeeDetailPage.tsx）**<br>
+詳細画面から一覧に戻れるよう、［社員一覧へ戻る］を `Link` で用意してあります。`to` に `'/exercise-3-5/employees'` が指定されていることを確認してください。
 :::
 
 ::: {#ex03-35-check-title .heading level="minor"}
@@ -579,7 +579,7 @@ React Routerから `Link` をインポートし、［社員一覧へ戻る］ボ
 :::
 
 ::: {#ex03-36-task .paragraph}
-社員一覧から社員登録画面へ移動するルートとリンクを設定し、登録画面の［登録］ボタンからプログラムによって社員一覧へ戻れるようにしてください。［キャンセル］からも社員一覧へ戻れるようにします。今回は登録処理は行わず、画面遷移のみを実装します。
+社員一覧の［社員登録］から登録画面を開けるようにしてあります。登録画面の［登録］ボタンを押したときに、`useNavigate()` を使って社員一覧へ戻る処理を実装してください。今回は登録処理は行わず、画面遷移のみを実装します。
 :::
 
 ::: {#ex03-36-target .exercise-target}
@@ -611,18 +611,18 @@ React Routerから `Link` をインポートし、［社員一覧へ戻る］ボ
 :::
 
 ::: {#ex03-36-step-a .paragraph keep-lines="true"}
-**a. 社員登録画面のルート設定（AppRoutes.tsx）**<br>
-`EmployeeRegisterPage` をインポートし、共通レイアウトの子ルートの `path` に `'employees/new'`、`element` に社員登録画面（`EmployeeRegisterPage`）のReact要素を指定してください。
+**a. 社員登録画面のルートの確認（AppRoutes.tsx）**<br>
+登録画面を開けるよう、共通レイアウトの子ルートを設定してあります。`path` が `'employees/new'` で、`element` に社員登録画面（`EmployeeRegisterPage`）のReact要素が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-b .paragraph keep-lines="true"}
-**b. 社員登録画面へのリンク（EmployeeListPage.tsx）**<br>
-React Routerから `Link` をインポートし、［社員登録］ボタンをリンクに変更してください。`to` に `'/exercise-3-6/employees/new'` を指定し、表示文字列 `'社員登録'` と既存の装飾クラスを維持してください。
+**b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）**<br>
+社員一覧から登録画面を開けるよう、［社員登録］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees/new'` が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-c .paragraph keep-lines="true"}
 **c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）**<br>
-React Routerから `useNavigate` をインポートしてください。関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
+React Routerの `useNavigate` は読み込み済みです。関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
 :::
 
 ::: {#ex03-36-step-d .paragraph keep-lines="true"}
@@ -631,8 +631,8 @@ React Routerから `useNavigate` をインポートしてください。関数�
 :::
 
 ::: {#ex03-36-step-e .paragraph keep-lines="true"}
-**e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）**<br>
-React Routerから `Link` をインポートし、［キャンセル］ボタンをリンクに変更してください。`to` に `'/exercise-3-6/employees'` を指定し、表示文字列 `'キャンセル'` と既存の装飾クラスを維持してください。
+**e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）**<br>
+登録を取り消して一覧に戻れるよう、［キャンセル］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees'` が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-check-title .heading level="minor"}
@@ -643,10 +643,10 @@ React Routerから `Link` をインポートし、［キャンセル］ボタン
 ブラウザーの演習選択メニューで［3.6］を選択し、システム内の［社員一覧］を開いてください。［社員登録］をクリックすると `/exercise-3-6/employees/new` に移動し、社員登録画面が表示されることを確認してください。［登録］を押すと `/exercise-3-6/employees` に戻ります。再度［社員登録］を開き、［キャンセル］を押した場合も同じ社員一覧に戻ることを確認してください。社員登録処理は行っていないため、社員数は4件のままです。
 :::
 
-![社員登録画面を開く操作の修正前後](assets/ex03-36-compare.png){#ex03-36-compare}
+![登録ボタンを押したときの修正前後](assets/ex03-36-compare.png){#ex03-36-compare}
 
 ::: {#ex03-36-compare-caption .caption}
-社員登録画面を開く操作の修正前後
+登録ボタンを押したときの修正前後
 :::
 
 ![登録・キャンセルによる画面遷移](assets/ex03-36-states.png){#ex03-36-states}

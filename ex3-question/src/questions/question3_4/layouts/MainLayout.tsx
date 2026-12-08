@@ -1,10 +1,11 @@
 // 演習 3.4. メニューから画面を切り替える
 // ヘッダー、メニュー、フッターを共有するレイアウト
 
-/* a. LinkとNavLinkの読み込み
-   React Routerから Link と NavLink をインポートしてください。
+/* a. LinkとNavLinkの読み込みの確認
+   React Routerから、画面を移動する Link と、現在の画面に対応する項目を強調できる NavLink を読み込んでいます。
+   ヘッダーとメニューで使う2つのコンポーネントを確認してください。
  */
-import { Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 
 export default function MainLayout() {
   return (

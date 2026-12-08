@@ -77,15 +77,15 @@
 :::
 
 ::: {#ex02-time-26 .paragraph}
-● 演習2.6　20分
+● 演習2.6　15分
 :::
 
 ::: {#ex02-time-27 .paragraph}
-● 演習2.7　25分
+● 演習2.7　20分
 :::
 
 ::: {#ex02-time-total .paragraph}
-合計：約110分
+合計：約100分
 :::
 
 ::: {#ex02-setup-title .heading}
@@ -562,7 +562,7 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-26-task .paragraph}
-社員情報4件を1つの配列で管理し、社員番号・氏名・部署・在席状況を一覧に表示します。在席状況を文字色で区別し、各行の［選択］を押すと選択した社員名が表の上に表示されるようにしてください。
+用意された配列から社員1名につき表の1行を生成し、社員番号・氏名・部署・在席状況を表示します。在席状況を文字色で区別し、各行の［選択］を押すと選択した社員名が表の上に表示されるようにしてください。
 :::
 
 ::: {#ex02-26-target .exercise-target}
@@ -586,13 +586,13 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-26-step-a .paragraph keep-lines="true"}
-**a. Hookの読み込み**<br>
-Reactから `useState` をインポートしてください。
+**a. Hookの読み込みの確認**<br>
+選択中の氏名をstateで管理するため、Reactから `useState` を読み込んでいます。ファイルの先頭にあるインポートを確認してください。
 :::
 
 ::: {#ex02-26-step-b .paragraph keep-lines="true"}
-**b. 社員データの定義**<br>
-定数 `employees` を宣言し、次のプロパティを持つ4件の社員情報をオブジェクトの配列として定義してください。
+**b. 社員データの確認**<br>
+表の各行の元になる社員データ（`employees`）には、4名分のオブジェクトを用意してあります。各要素にどのプロパティと値が含まれるかを確認してください。
 :::
 
 ::: {#ex02-26-schema-b .table}
@@ -614,13 +614,13 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-26-step-c .paragraph keep-lines="true"}
-**c. 選択中の社員名と選択処理の定義**<br>
-選択中の氏名（`selectedName`）をstateとして定義してください。初期値は `'未選択'`、更新用関数名は `setSelectedName` とします。選択した社員の氏名をstateに反映する関数（`selectEmployee`）を作成してください。氏名（`name`）を文字列型の引数として受け取り、その値で選択中の氏名（`selectedName`）を更新してください。
+**c. 選択中の社員名と選択処理の確認**<br>
+選択中の氏名（`selectedName`）の初期値は `'未選択'` です。選択した社員の氏名を記録する関数（`selectEmployee`）が、文字列型の引数で受け取った氏名（`name`）を氏名の更新用関数（`setSelectedName`）に渡すことを確認してください。
 :::
 
 ::: {#ex02-26-step-d .paragraph keep-lines="true"}
-**d. 選択中の社員名の表示**<br>
-選択中の社員名の仮の文字列 `'未選択'` を、選択中の氏名（`selectedName`）の値を表示するJSXの式に置き換えてください。
+**d. 選択中の社員名の表示の確認**<br>
+［選択］の結果を表の上に反映するため、選択中の氏名（`selectedName`）を表示欄のJSXの式で参照していることを確認してください。
 :::
 
 ::: {#ex02-26-step-e .paragraph keep-lines="true"}
@@ -662,7 +662,7 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-27-task .paragraph}
-社員登録画面に、氏名・部署・勤務先・Reactの経験を入力するフォームを作成します。入力や選択を行うたびに、画面下部の確認欄に内容が反映されるようにしてください。［入力をクリア］でフォームと確認欄を初期状態に戻します。実際の社員登録処理は行いません。
+社員登録画面のフォームをstateと連動させます。氏名・部署・勤務先・Reactの経験を入力または選択するたび、画面下部の確認欄に内容が反映されるようにしてください。［入力をクリア］でフォームと確認欄が初期状態に戻ることも確認します。実際の社員登録処理は行いません。
 :::
 
 ::: {#ex02-27-target .exercise-target}
@@ -686,13 +686,13 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-27-step-a .paragraph keep-lines="true"}
-**a. Hookの読み込み**<br>
-Reactから `useState` をインポートしてください。
+**a. Hookの読み込みの確認**<br>
+フォームの各入力値をstateで管理するため、Reactから `useState` を読み込んでいます。ファイルの先頭にあるインポートを確認してください。
 :::
 
 ::: {#ex02-27-step-b .paragraph keep-lines="true"}
-**b. フォームのstateの定義**<br>
-次の4つのstateを定義してください。
+**b. フォームのstateの確認**<br>
+各入力項目の値を保持する4つのstateは定義済みです。各stateがどの入力項目に対応し、どの初期値と更新用関数を持つかを確認してください。
 :::
 
 ::: {#ex02-27-data-b .table column-widths="25 24 31 20"}
@@ -725,8 +725,8 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-27-step-g .paragraph keep-lines="true"}
-**g. 入力内容のクリア処理**<br>
-フォームの入力内容を初期値に戻す関数（`clearForm`）を引数なしで作成してください。氏名（`name`）を `''`（空文字列）、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻してください。［入力をクリア］の `onClick` に `clearForm` を指定してください。
+**g. 入力内容のクリア処理の確認**<br>
+［入力をクリア］の `onClick` には、フォームの入力内容を初期値に戻す関数（`clearForm`）を設定してあります。氏名（`name`）を `''`、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻す処理を確認してください。
 :::
 
 ::: {#ex02-27-step-h .paragraph keep-lines="true"}

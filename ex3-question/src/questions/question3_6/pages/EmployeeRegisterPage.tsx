@@ -2,17 +2,18 @@
 // イベントハンドラーから一覧へ戻る操作を確認する画面
 
 /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-   React Routerから useNavigate をインポートしてください。
+   React Routerの useNavigate は読み込み済みです。
    関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
  */
-/* e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）
-   React Routerから Link をインポートし、［キャンセル］ボタンをリンクに変更してください。
-   to に '/exercise-3-6/employees' を指定し、表示文字列 'キャンセル' と既存の装飾クラスを維持してください。
+/* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
+   登録を取り消して一覧に戻れるよう、［キャンセル］を Link で用意してあります。
+   to に '/exercise-3-6/employees' が指定されていることを確認してください。
  */
+import { Link, useNavigate } from 'react-router'
 
 export default function EmployeeRegisterPage() {
   /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-     React Routerから useNavigate をインポートしてください。
+     React Routerの useNavigate は読み込み済みです。
      関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
    */
 
@@ -35,13 +36,13 @@ export default function EmployeeRegisterPage() {
            */
           type="button" className="btn btn-primary"
         >登録</button>
-        <button
-          /* e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）
-             React Routerから Link をインポートし、［キャンセル］ボタンをリンクに変更してください。
-             to に '/exercise-3-6/employees' を指定し、表示文字列 'キャンセル' と既存の装飾クラスを維持してください。
+        <Link
+          /* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
+             登録を取り消して一覧に戻れるよう、［キャンセル］を Link で用意してあります。
+             to に '/exercise-3-6/employees' が指定されていることを確認してください。
            */
-          type="button" className="btn btn-secondary"
-        >キャンセル</button>
+          className="btn btn-secondary" to="/exercise-3-6/employees"
+        >キャンセル</Link>
       </div>
     </main>
   )

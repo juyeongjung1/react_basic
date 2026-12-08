@@ -1,19 +1,16 @@
 /* 演習 2.7. 社員登録フォームと入力内容の確認欄を作る */
 
-/* a. Hookの読み込み
-   Reactから useState をインポートしてください。
+/* a. Hookの読み込みの確認
+   フォームの各入力値をstateで管理するため、Reactから useState を読み込んでいます。
+   ファイルの先頭にあるインポートを確認してください。
    解説: フォームの各入力値をstateで管理するために読み込みます。
  */
 import { useState } from 'react'
 
 export default function Q2_7() {
-  /* b. フォームのstateの定義
-     次の4つのstateを定義してください。
-     state名（意味） / 更新用関数名 / 初期値
-     name（氏名） / setName / ''
-     department（部署） / setDepartment / '未設定'
-     workLocation（勤務先） / setWorkLocation / '新宿オフィス'
-     hasReactExperience（Reactの経験の有無） / setHasReactExperience / false
+  /* b. フォームのstateの確認
+     各入力項目の値を保持する4つのstateは定義済みです。
+     各stateがどの入力項目に対応し、どの初期値と更新用関数を持つかを確認してください。
      解説: 文字列で管理する3項目と、真偽値で管理するチェックボックスを区別します。
    */
   const [name, setName] = useState('')
@@ -21,10 +18,9 @@ export default function Q2_7() {
   const [workLocation, setWorkLocation] = useState('新宿オフィス')
   const [hasReactExperience, setHasReactExperience] = useState(false)
 
-  /* g. 入力内容のクリア処理
-     フォームの入力内容を初期値に戻す関数（clearForm）を引数なしで作成してください。
-     氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
-     ［入力をクリア］の onClick に clearForm を指定してください。
+  /* g. 入力内容のクリア処理の確認
+     ［入力をクリア］の onClick には、フォームの入力内容を初期値に戻す関数（clearForm）を設定してあります。
+     氏名（name）を ''、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻す処理を確認してください。
      解説: stateを初期値に戻すことで、valueとcheckedを通じて入力欄も初期状態に戻ります。
    */
   const clearForm = () => {
@@ -126,10 +122,9 @@ export default function Q2_7() {
         <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
       <button
-        /* g. 入力内容のクリア処理
-           フォームの入力内容を初期値に戻す関数（clearForm）を引数なしで作成してください。
-           氏名（name）を ''（空文字列）、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻してください。
-           ［入力をクリア］の onClick に clearForm を指定してください。
+        /* g. 入力内容のクリア処理の確認
+           ［入力をクリア］の onClick には、フォームの入力内容を初期値に戻す関数（clearForm）を設定してあります。
+           氏名（name）を ''、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻す処理を確認してください。
            解説: stateを初期値に戻すことで、valueとcheckedを通じて入力欄も初期状態に戻ります。
          */
         type="button"

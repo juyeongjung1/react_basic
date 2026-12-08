@@ -2,8 +2,8 @@
 // 演習内のURLと画面を対応付けるルート設定
 
 import { Route, Routes } from 'react-router'
-/* a. 画面コンポーネントの読み込み
-   pages フォルダーにある HomePage、EmployeeListPage、GuidePage の3つのコンポーネントをインポートしてください。
+/* a. 画面コンポーネントの読み込みの確認
+   各ルートの element で使うホーム画面（HomePage）、社員一覧画面（EmployeeListPage）、ご利用案内画面（GuidePage）が、pages フォルダーから読み込まれていることを確認してください。
    解説: 3画面を読み込むと、各コンポーネントをRouteのelementで使用できます。
  */
 import HomePage from '../pages/HomePage'

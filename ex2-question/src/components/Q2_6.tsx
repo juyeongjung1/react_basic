@@ -1,39 +1,40 @@
 /* 演習 2.6. 社員一覧を表で表示し、社員を選択する */
 
-/* a. Hookの読み込み
-   Reactから useState をインポートしてください。
+/* a. Hookの読み込みの確認
+   選択中の氏名をstateで管理するため、Reactから useState を読み込んでいます。
+   ファイルの先頭にあるインポートを確認してください。
  */
+import { useState } from 'react'
 
 export default function Q2_6() {
-  /* b. 社員データの定義
-     定数 employees を宣言し、次のプロパティを持つ4件の社員情報をオブジェクトの配列として定義してください。
-     プロパティ名（意味） / 型
-     id（社員番号） / number
-     name（氏名） / string
-     department（部署） / string
-     isAtDesk（在席中かどうか（true: 在席中、false: 離席中）） / boolean
-     社員番号（id）, 氏名（name）, 部署（department）, 在席状況（isAtDesk）
-     101, '田中 太郎', '開発部', true
-     102, '鈴木 花子', '総務部', false
-     103, '佐藤 健一', '営業部', true
-     104, '伊藤 美咲', '開発部', false
+  /* b. 社員データの確認
+     表の各行の元になる社員データ（employees）には、4名分のオブジェクトを用意してあります。
+     各要素にどのプロパティと値が含まれるかを確認してください。
    */
+  const employees = [
+    { id: 101, name: '田中 太郎', department: '開発部', isAtDesk: true },
+    { id: 102, name: '鈴木 花子', department: '総務部', isAtDesk: false },
+    { id: 103, name: '佐藤 健一', department: '営業部', isAtDesk: true },
+    { id: 104, name: '伊藤 美咲', department: '開発部', isAtDesk: false }
+  ]
 
-  /* c. 選択中の社員名と選択処理の定義
-     選択中の氏名（selectedName）をstateとして定義してください。
-     初期値は '未選択'、更新用関数名は setSelectedName とします。
-     選択した社員の氏名をstateに反映する関数（selectEmployee）を作成してください。
-     氏名（name）を文字列型の引数として受け取り、その値で選択中の氏名（selectedName）を更新してください。
+  /* c. 選択中の社員名と選択処理の確認
+     選択中の氏名（selectedName）の初期値は '未選択' です。
+     選択した社員の氏名を記録する関数（selectEmployee）が、文字列型の引数で受け取った氏名（name）を氏名の更新用関数（setSelectedName）に渡すことを確認してください。
    */
+  const [selectedName, setSelectedName] = useState('未選択')
+  const selectEmployee = (name: string) => {
+    setSelectedName(name)
+  }
 
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
       <p
-        /* d. 選択中の社員名の表示
-           選択中の社員名の仮の文字列 '未選択' を、選択中の氏名（selectedName）の値を表示するJSXの式に置き換えてください。
+        /* d. 選択中の社員名の表示の確認
+           ［選択］の結果を表の上に反映するため、選択中の氏名（selectedName）を表示欄のJSXの式で参照していることを確認してください。
          */
-      >選択中の社員：未選択</p>
+      >選択中の社員：{selectedName}</p>
       <table className="table table-bordered w-auto">
         <thead className="table-light">
           <tr>

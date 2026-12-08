@@ -1,10 +1,11 @@
 // 演習 3.6. 登録ボタンから社員一覧へ移動する
 // 社員データをカード形式で並べる画面
 
-/* b. 社員登録画面へのリンク（EmployeeListPage.tsx）
-   React Routerから Link をインポートし、［社員登録］ボタンをリンクに変更してください。
-   to に '/exercise-3-6/employees/new' を指定し、表示文字列 '社員登録' と既存の装飾クラスを維持してください。
+/* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
+   社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
+   to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
  */
+import { Link } from 'react-router'
 import EmployeeCard from '../components/EmployeeCard'
 
 const employees = [
@@ -18,13 +19,13 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      <button
-        /* b. 社員登録画面へのリンク（EmployeeListPage.tsx）
-           React Routerから Link をインポートし、［社員登録］ボタンをリンクに変更してください。
-           to に '/exercise-3-6/employees/new' を指定し、表示文字列 '社員登録' と既存の装飾クラスを維持してください。
+      <Link
+        /* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
+           社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
+           to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
          */
-        type="button" className="btn btn-primary mb-3"
-      >社員登録</button>
+        className="btn btn-primary mb-3" to="/exercise-3-6/employees/new"
+      >社員登録</Link>
       <div className="row g-3">
         {employees.map((employee) => (
           <EmployeeCard
