@@ -12,15 +12,16 @@ export default function Q2_5() {
      awayCount（本日の離席回数） / setAwayCount / 0
    */
 
-  /* c. 離席処理の作成
-     在席中の社員を離席中に切り替え、離席回数を増やす関数（markAway）を引数なしで作成してください。
-     if文で在席状況（isAtDesk）が true かどうかを判定し、在席中の場合だけ false に更新してください。
-     同じif文の中で離席回数（awayCount）を1増やしてください。
+  /* c. 離席中に切り替えて離席回数を増やす関数（markAway）の作成
+     引数なしの関数を作成してください。
+     if文で在席状況（isAtDesk）を判定し、true（在席中）の場合だけ、同じif文の中で次の2つを行ってください。
+     1. 在席状況の更新用関数（setIsAtDesk）に false を渡してください。
+     2. 離席回数の更新用関数（setAwayCount）に、本日の離席回数（awayCount）に1を足した値を渡してください。
    */
 
-  /* d. 復席処理の作成
-     社員を在席中に戻す関数（returnToDesk）を引数なしで作成してください。
-     在席状況（isAtDesk）を true に更新し、離席回数（awayCount）を維持してください。
+  /* d. 在席中に戻す関数（returnToDesk）の作成
+     引数なしの関数を作成し、在席状況の更新用関数（setIsAtDesk）に true を渡してください。
+     本日の離席回数（awayCount）はそれまでの回数を保持してください。
    */
 
   return (
@@ -48,8 +49,10 @@ export default function Q2_5() {
 
 
       <button
-        /* h. ボタンのイベント設定
-           ［離席する］の onClick に markAway、［在席に戻る］の onClick に returnToDesk を指定してください。
+        /* h. ボタンから呼び出す関数の設定
+           各ボタンの onClick に、クリック時に実行する関数を指定してください。
+           1. ［離席する］には、離席中に切り替えて離席回数を増やす関数（markAway）を指定してください。
+           2. ［在席に戻る］には、在席中に戻す関数（returnToDesk）を指定してください。
          */
         /* i. ボタンの有効・無効の切り替え
            在席状況（isAtDesk）の値を使い、disabled 属性に真偽値を指定してください。
@@ -61,8 +64,10 @@ export default function Q2_5() {
 
       >離席する</button>
       <button
-        /* h. ボタンのイベント設定
-           ［離席する］の onClick に markAway、［在席に戻る］の onClick に returnToDesk を指定してください。
+        /* h. ボタンから呼び出す関数の設定
+           各ボタンの onClick に、クリック時に実行する関数を指定してください。
+           1. ［離席する］には、離席中に切り替えて離席回数を増やす関数（markAway）を指定してください。
+           2. ［在席に戻る］には、在席中に戻す関数（returnToDesk）を指定してください。
          */
         /* i. ボタンの有効・無効の切り替え
            在席状況（isAtDesk）の値を使い、disabled 属性に真偽値を指定してください。

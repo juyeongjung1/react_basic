@@ -476,7 +476,7 @@ Reactから `useState` をインポートしてください。
 
 `ch02-basic/src/components/Sample2_5.tsx`
 
-在庫数に応じて処理するif文、三項演算子による文字列・CSSクラスの切り替え、論理AND演算子による表示、disabled属性を確認してください。
+［1個購入］ボタンから呼び出す関数（`purchaseOne`）で、if文を使って在庫があるときだけ在庫数を1減らす処理を確認してください。この関数をボタンの `onClick` に指定する方法、三項演算子による文字列・CSSクラスの切り替え、論理AND演算子による表示、`disabled` 属性も確認してください。
 :::
 
 ::: {#ex02-25-steps-title .heading level="minor"}
@@ -501,13 +501,15 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-25-step-c .paragraph keep-lines="true"}
-**c. 離席処理の作成**<br>
-在席中の社員を離席中に切り替え、離席回数を増やす関数（`markAway`）を引数なしで作成してください。if文で在席状況（`isAtDesk`）が `true` かどうかを判定し、在席中の場合だけ `false` に更新してください。同じif文の中で離席回数（`awayCount`）を1増やしてください。
+**c. 離席中に切り替えて離席回数を増やす関数（`markAway`）の作成**<br>
+引数なしの関数を作成してください。if文で在席状況（`isAtDesk`）を判定し、`true`（在席中）の場合だけ、同じif文の中で次の2つを行ってください。<br>
+① 在席状況の更新用関数（`setIsAtDesk`）に `false` を渡してください。<br>
+② 離席回数の更新用関数（`setAwayCount`）に、本日の離席回数（`awayCount`）に1を足した値を渡してください。
 :::
 
 ::: {#ex02-25-step-d .paragraph keep-lines="true"}
-**d. 復席処理の作成**<br>
-社員を在席中に戻す関数（`returnToDesk`）を引数なしで作成してください。在席状況（`isAtDesk`）を `true` に更新し、離席回数（`awayCount`）を維持してください。
+**d. 在席中に戻す関数（`returnToDesk`）の作成**<br>
+引数なしの関数を作成し、在席状況の更新用関数（`setIsAtDesk`）に `true` を渡してください。本日の離席回数（`awayCount`）はそれまでの回数を保持してください。
 :::
 
 ::: {#ex02-25-step-e .paragraph keep-lines="true"}
@@ -528,8 +530,10 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-25-step-h .paragraph keep-lines="true"}
-**h. ボタンのイベント設定**<br>
-［離席する］の `onClick` に `markAway`、［在席に戻る］の `onClick` に `returnToDesk` を指定してください。
+**h. ボタンから呼び出す関数の設定**<br>
+各ボタンの `onClick` に、クリック時に実行する関数を指定してください。<br>
+① ［離席する］には、離席中に切り替えて離席回数を増やす関数（`markAway`）を指定してください。<br>
+② ［在席に戻る］には、在席中に戻す関数（`returnToDesk`）を指定してください。
 :::
 
 ::: {#ex02-25-step-i .paragraph keep-lines="true"}
