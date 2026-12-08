@@ -143,9 +143,9 @@ body { margin: 0; background: #fff; }
 .text-primary { color: var(--primary); }
 .text-success { color: #198754; }
 .text-danger { color: #dc3545; }
-.profile { display: block; width: 108px; height: auto; margin-bottom: 8px; }
-.profile-actions { margin-top: 12px; padding-top: 7px; border-top: 1px solid #cbd2d8; }
-.profile-actions h4 { margin: 0 0 8px; font-size: 21px; font-weight: 500; }
+.profile { display: block; height: auto; margin-bottom: 12px; }
+.profile-empty { height: 24px; }
+.screen .profile-location { margin-top: 12px; }
 .presence .urgent { font-size: 18px; }
 .presence .button-row { margin-top: 10px; }
 .data-table { border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }

@@ -3,11 +3,6 @@ const path = require('node:path');
 const { browser, button, comparison, panel, table } = require('./components.cjs');
 
 const excerpt = '対象画面のみ抜粋';
-const workplaces = {
-  initial: { image: 'photo1.png', location: '未設定', color: '' },
-  office: { image: 'photo2.png', location: '新宿オフィス', color: 'text-primary' },
-  remote: { image: 'photo3.png', location: '在宅勤務', color: 'text-danger' },
-};
 
 const employeeRows = [
   [101, '田中 太郎', '開発部'],
@@ -27,20 +22,18 @@ function operationScreens(steps, threeColumns = false) {
     </div>`;
 }
 
-function profileScreen(workplace, { changed = false, highlightAll = false, action = '' } = {}) {
-  const highlight = changed ? ' changed component-change' : '';
-  let picture = '';
-  if (workplace) {
-    const file = path.join(__dirname, '../../../ex2-question/public/images', workplace.image);
-    picture = `<img class="profile${highlight}" src="data:image/png;base64,${readFileSync(file).toString('base64')}" alt="田中 太郎">`;
-  }
-  const location = `出勤場所：${workplace?.location ?? '未設定'}`;
-  return browser('社員情報', `<div${highlightAll ? ' class="changed component-change"' : ''}>${picture}
-      <p>氏名：${workplace ? '田中 太郎' : '未設定'}</p><p>部署：${workplace ? '開発部' : '未設定'}</p>
-      <p class="${workplace?.color ?? ''}${highlight}">${workplace?.color ? `<strong>${location}</strong>` : location}</p>
-    </div><div class="profile-actions"><h4>本日の出勤場所</h4>
-      ${buttons(button('オフィス', 'outline', { pressed: action === 'office' }),
-        button('リモートワーク', 'outline', { pressed: action === 'remote' }))}</div>`);
+function profileComparison() {
+  const file = path.join(__dirname, '../../../ex2-sample/public/images/photo2.png');
+  const photo = readFileSync(file).toString('base64');
+  return comparison(
+    browser('社員情報', `<div class="profile-empty" aria-hidden="true"></div>
+      <div><p>氏名：未設定</p><p>部署：未設定</p></div>
+      <p class="profile-location">出勤場所：未設定</p>`),
+    browser('社員情報', `<img class="profile changed" src="data:image/png;base64,${photo}" width="140" alt="田中 太郎">
+      <div class="changed component-change"><p>氏名：田中 太郎</p><p>部署：開発部</p></div>
+      <p class="profile-location changed component-change"><strong class="text-primary">出勤場所：新宿オフィス</strong></p>`),
+    { note: excerpt, action: '指定箇所を<br>実装して保存' },
+  );
 }
 
 function attendance(status, { changed = false, action = '' } = {}) {
@@ -92,15 +85,7 @@ module.exports = {
     browser('社員管理システム', '<p class="changed component-change">社員情報と勤怠状況を確認できます。</p>', 'changed top-title'),
     { note: excerpt },
   ),
-  'ex02-22-comparison': comparison(
-    profileScreen(null, { action: 'office' }), profileScreen(workplaces.office, { highlightAll: true }),
-    { note: `${excerpt}／両方で［オフィス］を押した直後` },
-  ),
-  'ex02-22-states': operationScreens([
-    ['初期表示', profileScreen(workplaces.initial, { action: 'office' })],
-    ['［オフィス］の直後', profileScreen(workplaces.office, { changed: true, action: 'remote' })],
-    ['［リモートワーク］の直後', profileScreen(workplaces.remote, { changed: true })],
-  ], true),
+  'ex02-22-comparison': profileComparison(),
   'ex02-23-comparison': comparison(attendance('未設定', { action: 'start' }), attendance('出勤中', { changed: true }), {
     note: `${excerpt}／両方で［出勤する］を押した状態`,
   }),
