@@ -39,10 +39,11 @@ export default function Q2_7() {
 
       <div className="mb-3">
         <label htmlFor="employeeName" className="form-label">氏名</label>
-        {/* b. 氏名入力
-            氏名の input に value と onChange を設定し、入力欄と name を連動させてください。
-            解説：valueで表示とstateを揃え、入力時にはvalueから新しい文字列を取得します。 */}
         <input
+          /* b. 氏名入力
+           * 氏名の input に value と onChange を設定し、入力欄と name を連動させてください。
+           * 解説：valueで表示とstateを揃え、入力時にはvalueから新しい文字列を取得します。
+           */
           id="employeeName"
           type="text"
           className="form-control"
@@ -53,10 +54,11 @@ export default function Q2_7() {
 
       <div className="mb-3">
         <label htmlFor="department" className="form-label">部署</label>
-        {/* c. 部署選択
-            部署の select に value と onChange を設定し、選択値と department を連動させてください。
-            解説：選択したoptionのvalueを読み取り、部署を更新します。 */}
         <select
+          /* c. 部署選択
+           * 部署の select に value と onChange を設定し、選択値と department を連動させてください。
+           * 解説：選択したoptionのvalueを読み取り、部署を更新します。
+           */
           id="department"
           className="form-select"
           value={department}
@@ -70,10 +72,11 @@ export default function Q2_7() {
       </div>
 
       <div className="form-check mb-3">
-        {/* d. チェックボックス
-            Reactの経験を選ぶ input に checked と onChange を設定し、チェックの有無と hasReactExperience を連動させてください。
-            解説：チェックボックスはcheckedの真偽値を読み書きします。 */}
         <input
+          /* d. チェックボックス
+           * Reactの経験を選ぶ input に checked と onChange を設定し、チェックの有無と hasReactExperience を連動させてください。
+           * 解説：チェックボックスはcheckedの真偽値を読み書きします。
+           */
           id="hasReactExperience"
           type="checkbox"
           className="form-check-input"
@@ -83,20 +86,26 @@ export default function Q2_7() {
         <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
 
-      {/* e. 入力内容のクリア処理
-          引数のない clearForm 関数を作成し、3つのstateをそれぞれaの初期値に戻してください。
-          ［入力をクリア］ボタンをクリックしたときに、この関数が実行されるようにしてください。
-          解説：クリック時にクリア関数を呼び、まとめて値を戻します。 */}
-      <button type="button" className="btn btn-secondary mb-3" onClick={clearForm}>
+      <button
+        /* e. 入力内容のクリア処理
+         * 引数のない clearForm 関数を作成し、3つのstateをそれぞれaの初期値に戻してください。
+         * ［入力をクリア］ボタンをクリックしたときに、この関数が実行されるようにしてください。
+         * 解説：クリック時にクリア関数を呼び、まとめて値を戻します。
+         */
+        type="button" className="btn btn-secondary mb-3" onClick={clearForm}
+      >
         入力をクリア
       </button>
 
-      <h2 className="h5">入力内容の確認</h2>
-      {/* f. 確認欄の表示
-          氏名と部署を確認欄に表示してください。
-          氏名が空文字列の場合は「未入力」と表示します。
-          Reactの経験は三項演算子で「あり」と「なし」を切り替えてください。
-          解説：氏名が空のときは未入力、Reactの経験は真偽値に応じてあり・なしを表示します。 */}
+      <h2
+        /* f. 確認欄の表示
+         * 氏名と部署を確認欄に表示してください。
+         * 氏名が空文字列の場合は「未入力」と表示します。
+         * Reactの経験は三項演算子で「あり」と「なし」を切り替えてください。
+         * 解説：氏名が空のときは未入力、Reactの経験は真偽値に応じてあり・なしを表示します。
+         */
+        className="h5"
+      >入力内容の確認</h2>
       <p>氏名：{name || '未入力'}</p>
       <p>部署：{department}</p>
       <p>Reactの経験：{hasReactExperience ? 'あり' : 'なし'}</p>

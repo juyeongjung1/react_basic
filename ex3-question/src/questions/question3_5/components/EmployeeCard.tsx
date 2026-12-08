@@ -20,11 +20,14 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
           <h2 className="h5 card-title">{name}</h2>
           <p className="card-text">部署：{department}</p>
           <p className="card-text">社員番号：{id}</p>
-          {/* b. 詳細リンクの設定（EmployeeCard.tsx）
-              React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
-              Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
-              既存の装飾クラスを維持します。 */}
-          <button type="button" className="btn btn-outline-primary btn-sm">詳細</button>
+          <button
+            /* b. 詳細リンクの設定（EmployeeCard.tsx）
+             * React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
+             * Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
+             * 既存の装飾クラスを維持します。
+             */
+            type="button" className="btn btn-outline-primary btn-sm"
+          >詳細</button>
         </div>
       </div>
     </div>

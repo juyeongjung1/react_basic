@@ -30,24 +30,33 @@ export default function Q2_2() {
   return (
     <main className="container mt-4">
       <h1>社員情報</h1>
-      {/* c. プロフィール画像の設定
-          <img> の src に employee の画像のパス、alt に氏名を指定してください。
-          解説：srcで写真を選び、altには画像の代わりに伝える社員名を設定します。 */}
-      <img src={employee.photoUrl} alt={employee.name} width={140} />
+      <img
+        /* c. プロフィール画像の設定
+         * <img> の src に employee の画像のパス、alt に氏名を指定してください。
+         * 解説：srcで写真を選び、altには画像の代わりに伝える社員名を設定します。
+         */
+        src={employee.photoUrl} alt={employee.name} width={140}
+      />
 
-      {/* d. 氏名と部署の表示
-          氏名と部署の「未設定」を、それぞれ employee の氏名と部署の値に置き換えてください。
-          解説：同じ社員オブジェクトから、それぞれの欄に対応する値を取り出します。 */}
-      <p>氏名：{employee.name}</p>
+      <p
+        /* d. 氏名と部署の表示
+         * 氏名と部署の「未設定」を、それぞれ employee の氏名と部署の値に置き換えてください。
+         * 解説：同じ社員オブジェクトから、それぞれの欄に対応する値を取り出します。
+         */
+      >氏名：{employee.name}</p>
       <p>部署：{employee.department}</p>
 
-      {/* e. 出勤場所の表示
-          出勤場所の「未設定」を、employee の出勤場所の値に置き換えてください。
-          解説：勤務先の切り替えで新しい出勤場所が表示されます。 */}
-      {/* f. 出勤場所の文字色
-          出勤場所を表示する <p> の className に、employee の文字色のクラスを指定してください。
-          解説：勤務先ごとに用意したBootstrapのクラスで文字色と太さが決まります。 */}
-      <p className={employee.workLocationClass}>出勤場所：{employee.workLocation}</p>
+      <p
+        /* e. 出勤場所の表示
+         * 出勤場所の「未設定」を、employee の出勤場所の値に置き換えてください。
+         * 解説：勤務先の切り替えで新しい出勤場所が表示されます。
+         */
+        /* f. 出勤場所の文字色
+         * 出勤場所を表示する <p> の className に、employee の文字色のクラスを指定してください。
+         * 解説：勤務先ごとに用意したBootstrapのクラスで文字色と太さが決まります。
+         */
+        className={employee.workLocationClass}
+      >出勤場所：{employee.workLocation}</p>
 
       <hr />
       <h2>本日の出勤場所</h2>

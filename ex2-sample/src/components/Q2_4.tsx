@@ -29,11 +29,12 @@ export default function Q2_4() {
   }
 
   return (
+    /* d. 選択中の社員の表示
+     * 「選択中の社員：未選択」の「未選択」を、selectedName の値に置き換えてください。
+     * 解説：選択や解除によるstateの変更がこの段落に表示されます。
+     */
     <main className="container mt-4">
       <h1>社員の選択</h1>
-      {/* d. 選択中の社員の表示
-          「選択中の社員：未選択」の「未選択」を、selectedName の値に置き換えてください。
-          解説：選択や解除によるstateの変更がこの段落に表示されます。 */}
       <p>選択中の社員：{selectedName}</p>
 
       <table className="table table-bordered w-auto">
@@ -49,10 +50,11 @@ export default function Q2_4() {
             <td>101</td>
             <td>田中 太郎</td>
             <td>
-              {/* e. 田中さんの選択
-                  田中 太郎の行の［選択］ボタンに、クリック時に selectEmployee を呼び出し、氏名「田中 太郎」を渡す処理を記述してください。
-                  解説：アロー関数を渡すと、田中さんの氏名をクリック時に引数として渡せます。 */}
               <button
+                /* e. 田中さんの選択
+                 * 田中 太郎の行の［選択］ボタンに、クリック時に selectEmployee を呼び出し、氏名「田中 太郎」を渡す処理を記述してください。
+                 * 解説：アロー関数を渡すと、田中さんの氏名をクリック時に引数として渡せます。
+                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="田中 太郎を選択"
@@ -66,11 +68,12 @@ export default function Q2_4() {
             <td>102</td>
             <td>鈴木 花子</td>
             <td>
-              {/* f. 鈴木さんの選択
-                  鈴木 花子の行の［選択］ボタンにも同様の処理を記述してください。
-                  渡す氏名は「鈴木 花子」とします。
-                  解説：同じ選択関数に鈴木さんの氏名を渡し、その行の選択を表します。 */}
               <button
+                /* f. 鈴木さんの選択
+                 * 鈴木 花子の行の［選択］ボタンにも同様の処理を記述してください。
+                 * 渡す氏名は「鈴木 花子」とします。
+                 * 解説：同じ選択関数に鈴木さんの氏名を渡し、その行の選択を表します。
+                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="鈴木 花子を選択"
@@ -83,10 +86,11 @@ export default function Q2_4() {
         </tbody>
       </table>
 
-      {/* g. 選択解除
-          ［選択を解除］ボタンをクリックすると clearSelection が実行されるようにしてください。
-          解説：関数参照を渡すと、描画時に呼び出さずクリックまで実行を待てます。 */}
       <button
+        /* g. 選択解除
+         * ［選択を解除］ボタンをクリックすると clearSelection が実行されるようにしてください。
+         * 解説：関数参照を渡すと、描画時に呼び出さずクリックまで実行を待てます。
+         */
         type="button"
         className="btn btn-secondary"
         onClick={clearSelection}

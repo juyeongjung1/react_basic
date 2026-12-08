@@ -19,11 +19,14 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* b. 社員登録画面へのリンク（EmployeeListPage.tsx）
-          React Routerから Link をインポートし、［社員登録］ボタンを /exercise-3-6/employees/new へ移動するリンクに変更してください。
-          既存の装飾クラスを維持します。
-          解説：ボタンの見た目を保ったまま、toで社員登録画面のURLを指定します。 */}
-      <Link className="btn btn-primary mb-3" to="/exercise-3-6/employees/new">社員登録</Link>
+      <Link
+        /* b. 社員登録画面へのリンク（EmployeeListPage.tsx）
+         * React Routerから Link をインポートし、［社員登録］ボタンを /exercise-3-6/employees/new へ移動するリンクに変更してください。
+         * 既存の装飾クラスを維持します。
+         * 解説：ボタンの見た目を保ったまま、toで社員登録画面のURLを指定します。
+         */
+        className="btn btn-primary mb-3" to="/exercise-3-6/employees/new"
+      >社員登録</Link>
       <div className="row g-3">
         {employees.map((employee) => (
           <EmployeeCard

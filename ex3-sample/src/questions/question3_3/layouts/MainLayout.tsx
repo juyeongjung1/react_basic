@@ -8,6 +8,10 @@ import { Outlet } from 'react-router'
 
 export default function MainLayout() {
   return (
+    /* a. 画面の表示位置の指定（MainLayout.tsx）
+     * React Routerから Outlet をインポートし、メニューとフッターの間に配置してください。
+     * 解説：一致した子ルートの画面をメニューとフッターの間に表示します。
+     */
     <>
       <header className="bg-dark text-white p-3">
         社員管理システム
@@ -18,9 +22,6 @@ export default function MainLayout() {
         <span className="nav-link text-dark">ご利用案内</span>
       </nav>
 
-      {/* a. 画面の表示位置の指定（MainLayout.tsx）
-          React Routerから Outlet をインポートし、メニューとフッターの間に配置してください。
-          解説：一致した子ルートの画面をメニューとフッターの間に表示します。 */}
       <Outlet />
 
       <footer className="bg-light text-center p-3 mt-4">社員管理システム</footer>

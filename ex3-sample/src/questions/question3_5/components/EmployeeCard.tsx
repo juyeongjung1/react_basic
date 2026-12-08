@@ -22,12 +22,15 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
           <h2 className="h5 card-title">{name}</h2>
           <p className="card-text">部署：{department}</p>
           <p className="card-text">社員番号：{id}</p>
-          {/* b. 詳細リンクの設定（EmployeeCard.tsx）
-              React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
-              Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
-              既存の装飾クラスを維持します。
-              解説：カードのidをパスに含めると、その社員の詳細に移動できます。 */}
-          <Link className="btn btn-outline-primary btn-sm" to={`/exercise-3-5/employees/${id}`}>詳細</Link>
+          <Link
+            /* b. 詳細リンクの設定（EmployeeCard.tsx）
+             * React Routerから Link をインポートし、カードの［詳細］ボタンをリンクに変更してください。
+             * Propsで受け取った id を使い、移動先が /exercise-3-5/employees/社員番号 となるようにしてください。
+             * 既存の装飾クラスを維持します。
+             * 解説：カードのidをパスに含めると、その社員の詳細に移動できます。
+             */
+            className="btn btn-outline-primary btn-sm" to={`/exercise-3-5/employees/${id}`}
+          >詳細</Link>
         </div>
       </div>
     </div>

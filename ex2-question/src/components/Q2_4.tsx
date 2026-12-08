@@ -17,10 +17,11 @@ export default function Q2_4() {
   // 引数のない clearSelection 関数を作成し、selectedName を「未選択」に戻してください。
 
   return (
+    /* d. 選択中の社員の表示
+     * 「選択中の社員：未選択」の「未選択」を、selectedName の値に置き換えてください。
+     */
     <main className="container mt-4">
       <h1>社員の選択</h1>
-      {/* d. 選択中の社員の表示
-          「選択中の社員：未選択」の「未選択」を、selectedName の値に置き換えてください。 */}
       <p>選択中の社員：未選択</p>
 
       <table className="table table-bordered w-auto">
@@ -36,9 +37,10 @@ export default function Q2_4() {
             <td>101</td>
             <td>田中 太郎</td>
             <td>
-              {/* e. 田中さんの選択
-                  田中 太郎の行の［選択］ボタンに、クリック時に selectEmployee を呼び出し、氏名「田中 太郎」を渡す処理を記述してください。 */}
               <button
+                /* e. 田中さんの選択
+                 * 田中 太郎の行の［選択］ボタンに、クリック時に selectEmployee を呼び出し、氏名「田中 太郎」を渡す処理を記述してください。
+                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="田中 太郎を選択"
@@ -51,10 +53,11 @@ export default function Q2_4() {
             <td>102</td>
             <td>鈴木 花子</td>
             <td>
-              {/* f. 鈴木さんの選択
-                  鈴木 花子の行の［選択］ボタンにも同様の処理を記述してください。
-                  渡す氏名は「鈴木 花子」とします。 */}
               <button
+                /* f. 鈴木さんの選択
+                 * 鈴木 花子の行の［選択］ボタンにも同様の処理を記述してください。
+                 * 渡す氏名は「鈴木 花子」とします。
+                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="鈴木 花子を選択"
@@ -66,9 +69,10 @@ export default function Q2_4() {
         </tbody>
       </table>
 
-      {/* g. 選択解除
-          ［選択を解除］ボタンをクリックすると clearSelection が実行されるようにしてください。 */}
       <button
+        /* g. 選択解除
+         * ［選択を解除］ボタンをクリックすると clearSelection が実行されるようにしてください。
+         */
         type="button"
         className="btn btn-secondary"
       >

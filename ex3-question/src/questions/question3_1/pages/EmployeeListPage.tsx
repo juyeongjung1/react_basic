@@ -18,11 +18,14 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      <div className="row g-3">
-        {/* f. 社員カードの配置（EmployeeListPage.tsx）
-            map() を使用して、employees の各要素に対して EmployeeCard を1つずつ配置してください。
-            各カードに社員番号・氏名・部署をPropsとして渡します。
-            key には社員番号を指定してください。 */}
+      <div
+        /* f. 社員カードの配置（EmployeeListPage.tsx）
+         * map() を使用して、employees の各要素に対して EmployeeCard を1つずつ配置してください。
+         * 各カードに社員番号・氏名・部署をPropsとして渡します。
+         * key には社員番号を指定してください。
+         */
+        className="row g-3"
+      >
       </div>
     </main>
   )

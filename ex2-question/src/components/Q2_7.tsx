@@ -27,9 +27,10 @@ export default function Q2_7() {
 
       <div className="mb-3">
         <label htmlFor="employeeName" className="form-label">氏名</label>
-        {/* b. 氏名入力
-            氏名の input に value と onChange を設定し、入力欄と name を連動させてください。 */}
         <input
+          /* b. 氏名入力
+           * 氏名の input に value と onChange を設定し、入力欄と name を連動させてください。
+           */
           id="employeeName"
           type="text"
           className="form-control"
@@ -38,9 +39,10 @@ export default function Q2_7() {
 
       <div className="mb-3">
         <label htmlFor="department" className="form-label">部署</label>
-        {/* c. 部署選択
-            部署の select に value と onChange を設定し、選択値と department を連動させてください。 */}
         <select
+          /* c. 部署選択
+           * 部署の select に value と onChange を設定し、選択値と department を連動させてください。
+           */
           id="department"
           className="form-select"
         >
@@ -52,9 +54,10 @@ export default function Q2_7() {
       </div>
 
       <div className="form-check mb-3">
-        {/* d. チェックボックス
-            Reactの経験を選ぶ input に checked と onChange を設定し、チェックの有無と hasReactExperience を連動させてください。 */}
         <input
+          /* d. チェックボックス
+           * Reactの経験を選ぶ input に checked と onChange を設定し、チェックの有無と hasReactExperience を連動させてください。
+           */
           id="hasReactExperience"
           type="checkbox"
           className="form-check-input"
@@ -62,18 +65,24 @@ export default function Q2_7() {
         <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
 
-      {/* e. 入力内容のクリア処理
-          引数のない clearForm 関数を作成し、3つのstateをそれぞれaの初期値に戻してください。
-          ［入力をクリア］ボタンをクリックしたときに、この関数が実行されるようにしてください。 */}
-      <button type="button" className="btn btn-secondary mb-3">
+      <button
+        /* e. 入力内容のクリア処理
+         * 引数のない clearForm 関数を作成し、3つのstateをそれぞれaの初期値に戻してください。
+         * ［入力をクリア］ボタンをクリックしたときに、この関数が実行されるようにしてください。
+         */
+        type="button" className="btn btn-secondary mb-3"
+      >
         入力をクリア
       </button>
 
-      <h2 className="h5">入力内容の確認</h2>
-      {/* f. 確認欄の表示
-          氏名と部署を確認欄に表示してください。
-          氏名が空文字列の場合は「未入力」と表示します。
-          Reactの経験は三項演算子で「あり」と「なし」を切り替えてください。 */}
+      <h2
+        /* f. 確認欄の表示
+         * 氏名と部署を確認欄に表示してください。
+         * 氏名が空文字列の場合は「未入力」と表示します。
+         * Reactの経験は三項演算子で「あり」と「なし」を切り替えてください。
+         */
+        className="h5"
+      >入力内容の確認</h2>
       <p>氏名：</p>
       <p>部署：</p>
       <p>Reactの経験：</p>

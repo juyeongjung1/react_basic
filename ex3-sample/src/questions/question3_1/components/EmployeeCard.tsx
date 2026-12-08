@@ -18,10 +18,13 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
   return (
     <div className="col-12 col-sm-6 col-lg-4">
       <div className="card h-100">
-        <div className="card-body">
-          {/* c. 社員カードの表示（EmployeeCard.tsx）
-              カード内の氏名、部署、社員番号の「未設定」を、受け取ったPropsの値に置き換えてください。
-              解説：1枚のカードが親から受け取った社員の値を表示します。 */}
+        <div
+          /* c. 社員カードの表示（EmployeeCard.tsx）
+           * カード内の氏名、部署、社員番号の「未設定」を、受け取ったPropsの値に置き換えてください。
+           * 解説：1枚のカードが親から受け取った社員の値を表示します。
+           */
+          className="card-body"
+        >
           <h2 className="h5 card-title">{name}</h2>
           <p className="card-text">部署：{department}</p>
           <p className="card-text">社員番号：{id}</p>
