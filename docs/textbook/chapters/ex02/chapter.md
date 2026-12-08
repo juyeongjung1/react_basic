@@ -166,19 +166,26 @@ npm install
 作業手順
 :::
 
-::: {#ex02-21-step-a .paragraph keep-lines="true"}
+::: {#ex02-21-step-a .paragraph keep-lines="true" keep-next="1"}
 **a. 表示する値の定義**<br>
-定数 `systemName` と `guideMessage` を宣言し、それぞれ「社員管理システム」、「社員情報と勤怠状況を確認できます。」で初期化してください。
+システム名（`systemName`）の定数を文字列 `'社員管理システム'`、案内文（`guideMessage`）の定数を文字列 `'社員情報と勤怠状況を確認できます。'` で初期化してください。
+:::
+
+::: {#ex02-21-definitions .table}
+| 定数名 | 意味 | 初期値 |
+| --- | --- | --- |
+| `systemName` | システム名 | `'社員管理システム'` |
+| `guideMessage` | 案内文 | `'社員情報と勤怠状況を確認できます。'` |
 :::
 
 ::: {#ex02-21-step-b .paragraph keep-lines="true"}
 **b. システム名の表示**<br>
-`<main>` の中に `<h1>` 要素を作成し、`systemName` の値を表示してください。
+`<main>` の中に `<h1>` 要素を作成し、システム名（`systemName`）の値をJSXの式で表示してください。
 :::
 
 ::: {#ex02-21-step-c .paragraph keep-lines="true"}
 **c. 案内文の表示**<br>
-`<h1>` 要素の下に `<p>` 要素を作成し、`guideMessage` の値を表示してください。
+`<h1>` の下に `<p>` 要素を作成し、案内文（`guideMessage`）の値をJSXの式で表示してください。
 :::
 
 ::: {#ex02-21-check-title .heading level="minor"}
@@ -229,28 +236,30 @@ npm install
 :::
 
 ::: {#ex02-22-employee-data .table}
-| プロパティ名 | 値 |
-|---|---|
-| `name` | 田中 太郎 |
-| `department` | 開発部 |
-| `workLocation` | 新宿オフィス |
-| `photoUrl` | `/images/photo2.png` |
-| `workLocationClass` | `text-primary fw-bold` |
+| プロパティ名 | 意味 | 値 |
+| --- | --- | --- |
+| `name` | 氏名 | `'田中 太郎'` |
+| `department` | 部署 | `'開発部'` |
+| `workLocation` | 出勤場所 | `'新宿オフィス'` |
+| `photoUrl` | プロフィール画像のパス | `'/images/photo2.png'` |
+| `workLocationClass` | 出勤場所の文字色・太さを指定するクラス | `'text-primary fw-bold'` |
 :::
 
 ::: {#ex02-22-step-b .paragraph keep-lines="true"}
 **b. プロフィール画像の設定**<br>
-`<img>` の `src` に `employee` の画像のパス、`alt` に氏名を指定してください。
+`<img>` の `src` に画像のパス（`employee.photoUrl`）、`alt` に氏名（`employee.name`）を、JSXの式を使って指定してください。
 :::
 
 ::: {#ex02-22-step-c .paragraph keep-lines="true"}
-**c. 社員情報の表示**<br>
-氏名・部署・出勤場所の「未設定」を、それぞれ `employee` の対応するプロパティの値に置き換えてください。
+**c. 氏名と部署の表示**<br>
+氏名（`employee.name`）と部署（`employee.department`）の2つの `<p>` 要素について、仮の文字列 `'未設定'` を、それぞれのプロパティの値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-22-step-d .paragraph keep-lines="true"}
-**d. 出勤場所の文字色の設定**<br>
-出勤場所を表示する `<p>` の `className` に、`employee` の文字色のクラスを指定してください。
+**d. 出勤場所の表示と文字色の設定**<br>
+出勤場所を表示する `<p>` 要素に、次の2つの処理を記述してください。<br>
+① 出勤場所（`employee.workLocation`）を表示するため、`'未設定'` をそのプロパティの値を表示するJSXの式に置き換えてください。<br>
+② `className` に文字色のクラス（`employee.workLocationClass`）の値を、JSXの式を使って指定してください。
 :::
 
 ::: {#ex02-22-check-title .heading level="minor"}
@@ -307,37 +316,39 @@ Reactから `useState` をインポートしてください。
 次の3つのstateを定義してください。
 :::
 
-::: {#ex02-23-data-b .table}
-| state名 | 更新用関数名 | 初期値 |
-| --- | --- | --- |
-| workLocation | setWorkLocation | 未設定 |
-| photoUrl | setPhotoUrl | /images/photo1.png |
-| workLocationClass | setWorkLocationClass | 空文字列 |
+::: {#ex02-23-data-b .table column-widths="24 21 30 25"}
+| state名 | 意味 | 更新用関数名 | 初期値 |
+| --- | --- | --- | --- |
+| `workLocation` | 出勤場所 | `setWorkLocation` | `'未設定'` |
+| `photoUrl` | プロフィール画像のパス | `setPhotoUrl` | `'/images/photo1.png'` |
+| `workLocationClass` | 出勤場所の文字色・太さを指定するクラス | `setWorkLocationClass` | `''` |
 :::
 
 ::: {#ex02-23-step-c .paragraph keep-lines="true"}
 **c. オフィス勤務への切り替え**<br>
-`changeOfficeWork` 関数内で、出勤場所を「新宿オフィス」、画像のパスを `/images/photo2.png`、文字色のクラスを `text-primary fw-bold` に更新してください。
+`changeOfficeWork` 関数内で、各stateの更新用関数を使用し、出勤場所（`workLocation`）を `'新宿オフィス'`、画像のパス（`photoUrl`）を `'/images/photo2.png'`、文字色のクラス（`workLocationClass`）を `'text-primary fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-d .paragraph keep-lines="true"}
 **d. リモートワークへの切り替え**<br>
-`changeRemoteWork` 関数内で、出勤場所を「在宅勤務」、画像のパスを `/images/photo3.png`、文字色のクラスを `text-danger fw-bold` に更新してください。
+`changeRemoteWork` 関数内で、各stateの更新用関数を使用し、出勤場所（`workLocation`）を `'在宅勤務'`、画像のパス（`photoUrl`）を `'/images/photo3.png'`、文字色のクラス（`workLocationClass`）を `'text-danger fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-e .paragraph keep-lines="true"}
 **e. プロフィール画像の表示**<br>
-`<img>` の `src` に `photoUrl` の値、`alt` に「田中 太郎」を指定してください。
+`<img>` の `src` に画像のパス（`photoUrl`）の値をJSXの式で指定し、`alt` に固定の文字列 `'田中 太郎'` を指定してください。
 :::
 
 ::: {#ex02-23-step-f .paragraph keep-lines="true"}
-**f. 出勤場所と文字色の表示**<br>
-出勤場所欄の「未設定」を `workLocation` の値に置き換え、`className` に `workLocationClass` の値を指定してください。
+**f. 出勤場所の表示と文字色の設定**<br>
+出勤場所を表示する `<p>` 要素に、次の2つの処理を記述してください。<br>
+① 仮の文字列 `'未設定'` を、出勤場所（`workLocation`）の値を表示するJSXの式に置き換えてください。<br>
+② `className` に文字色のクラス（`workLocationClass`）の値をJSXの式で指定してください。
 :::
 
 ::: {#ex02-23-step-g .paragraph keep-lines="true"}
 **g. ボタンと関数の対応の確認**<br>
-［オフィス］で `changeOfficeWork`、［リモートワーク］で `changeRemoteWork` が実行されるように設定されています。各ボタンと関数の対応を確認してください。イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
+［オフィス］の `onClick` に `changeOfficeWork`、［リモートワーク］の `onClick` に `changeRemoteWork` が指定されていることを確認してください。イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
 :::
 
 ::: {#ex02-23-check-title .heading level="minor"}
@@ -394,36 +405,38 @@ Reactから `useState` をインポートしてください。
 次の2つのstateを定義してください。
 :::
 
-::: {#ex02-24-data-b .table}
-| state名 | 更新用関数名 | 初期値 |
-| --- | --- | --- |
-| selectedName | setSelectedName | 未選択 |
-| selectedDepartment | setSelectedDepartment | 未設定 |
+::: {#ex02-24-data-b .table column-widths="24 24 32 20"}
+| state名 | 意味 | 更新用関数名 | 初期値 |
+| --- | --- | --- | --- |
+| `selectedName` | 選択中の氏名 | `setSelectedName` | `'未選択'` |
+| `selectedDepartment` | 選択中の部署 | `setSelectedDepartment` | `'未設定'` |
 :::
 
 ::: {#ex02-24-step-c .paragraph keep-lines="true"}
 **c. 選択用の関数の作成**<br>
-文字列型の引数 `name` と `department` を受け取る `selectEmployee` 関数を作成し、受け取った氏名と部署でそれぞれのstateを更新してください。
+氏名（`name`）と部署（`department`）を文字列型の引数として受け取る `selectEmployee` 関数を作成してください。氏名（`name`）で選択中の氏名（`selectedName`）を、部署（`department`）で選択中の部署（`selectedDepartment`）を更新してください。
 :::
 
 ::: {#ex02-24-step-d .paragraph keep-lines="true"}
 **d. 選択解除用の関数の作成**<br>
-引数のない `clearSelection` 関数を作成し、氏名と部署のstateをbの初期値に戻してください。
+引数のない `clearSelection` 関数を作成してください。選択中の氏名（`selectedName`）を `'未選択'`、選択中の部署（`selectedDepartment`）を `'未設定'` に戻してください。
 :::
 
 ::: {#ex02-24-step-e .paragraph keep-lines="true"}
 **e. 選択中の社員情報の表示**<br>
-「選択中の社員：未選択」と「部署：未設定」の値を、それぞれ対応するstateの値に置き換えてください。
+選択中の社員名の仮の文字列 `'未選択'` を、選択中の氏名（`selectedName`）の値を表示するJSXの式に置き換えてください。部署欄の仮の文字列 `'未設定'` も、選択中の部署（`selectedDepartment`）の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-24-step-f .paragraph keep-lines="true"}
 **f. 各社員の選択ボタンの設定**<br>
-田中 太郎（開発部）と鈴木 花子（総務部）の各行の［選択］をクリックすると、`selectEmployee` にその行の氏名と部署を渡して実行するように、`onClick` を設定してください。
+各行の［選択］ボタンの `onClick` に、クリック時に `selectEmployee` を実行するアロー関数を指定してください。引数は氏名（`name`）、部署（`department`）の順に、次の値を渡してください。<br><br>
+● 田中 太郎の行: `'田中 太郎'`、`'開発部'`<br>
+● 鈴木 花子の行: `'鈴木 花子'`、`'総務部'`
 :::
 
 ::: {#ex02-24-step-g .paragraph keep-lines="true"}
 **g. 選択解除ボタンの設定**<br>
-［選択を解除］をクリックすると `clearSelection` が実行されるように、`onClick` を設定してください。
+［選択を解除］をクリックすると `clearSelection` が実行されるよう、`onClick` に関数を指定してください。
 :::
 
 ::: {#ex02-24-check-title .heading level="minor"}
@@ -481,35 +494,37 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-25-data-b .table}
-| state名 | 更新用関数名 | 初期値 |
-| --- | --- | --- |
-| isAtDesk | setIsAtDesk | true（在席中） |
-| awayCount | setAwayCount | 0 |
+| state名 | 意味 | 更新用関数名 | 初期値 |
+| --- | --- | --- | --- |
+| `isAtDesk` | 在席状況（true: 在席中、false: 離席中） | `setIsAtDesk` | `true` |
+| `awayCount` | 本日の離席回数 | `setAwayCount` | `0` |
 :::
 
 ::: {#ex02-25-step-c .paragraph keep-lines="true"}
 **c. 離席処理の作成**<br>
-引数のない `markAway` 関数を作成してください。if文を使用して、在席中の場合に限り `isAtDesk` を `false` に更新し、`awayCount` を1増やしてください。
+引数のない `markAway` 関数を作成してください。if文で在席状況（`isAtDesk`）が `true` かどうかを判定し、在席中の場合だけ `false` に更新してください。同じif文の中で離席回数（`awayCount`）を1増やしてください。
 :::
 
 ::: {#ex02-25-step-d .paragraph keep-lines="true"}
 **d. 復席処理の作成**<br>
-引数のない `returnToDesk` 関数を作成し、`isAtDesk` を `true` に更新してください。離席回数は変更しません。
+引数のない `returnToDesk` 関数を作成し、在席状況（`isAtDesk`）を `true` に更新してください。離席回数（`awayCount`）は変更しません。
 :::
 
 ::: {#ex02-25-step-e .paragraph keep-lines="true"}
-**e. 在席状況の表示**<br>
-三項演算子を使用し、在席中は「在席中」、離席中は「離席中」と表示してください。出力する `<p>` の `className` も三項演算子で `text-success fw-bold`（在席中）、`text-danger fw-bold`（離席中）に切り替えてください。
+**e. 在席状況の表示と文字色の設定**<br>
+在席状況を表示する `<p>` 要素で、在席状況（`isAtDesk`）を条件にした三項演算子を使用し、次の2つを切り替えてください。<br>
+① 仮の文字列 `'未設定'` を、`true` の場合は `'在席中'`、`false` の場合は `'離席中'` と表示するJSXの式に置き換えてください。<br>
+② `className` の値を、`true` の場合は `'text-success fw-bold'`、`false` の場合は `'text-danger fw-bold'` にしてください。
 :::
 
 ::: {#ex02-25-step-f .paragraph keep-lines="true"}
 **f. 離席回数の表示**<br>
-「本日の離席回数：未設定」の「未設定」を、`awayCount` の値と単位「回」が表示されるように置き換えてください。
+本日の離席回数の仮の文字列 `'未設定'` を、離席回数（`awayCount`）の値を表示するJSXの式に置き換え、その後ろに単位 `'回'` を表示してください。
 :::
 
 ::: {#ex02-25-step-g .paragraph keep-lines="true"}
 **g. 離席中の案内の表示**<br>
-離席回数欄と操作ボタンの間に、論理AND演算子（`&&`）を使用して離席中だけ「緊急の連絡は電話でお願いします。」を `<p>` 要素で表示してください。文字色には `text-danger` を指定してください。
+離席回数欄の `<p>` 要素の直後、操作ボタンの前に、論理AND演算子（`&&`）を使用して、在席状況（`isAtDesk`）が `false` の場合だけ表示する `<p>` 要素を追加してください。表示する文字列は `'緊急の連絡は電話でお願いします。'`、`className` は `'text-danger'` とします。
 :::
 
 ::: {#ex02-25-step-h .paragraph keep-lines="true"}
@@ -519,7 +534,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-25-step-i .paragraph keep-lines="true"}
 **i. ボタンの有効・無効の切り替え**<br>
-`disabled` 属性を使用し、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
+在席状況（`isAtDesk`）の値を使い、`disabled` 属性に真偽値を指定してください。［離席する］は `false`（離席中）のとき、［在席に戻る］は `true`（在席中）のときに無効になるようにしてください。
 :::
 
 ::: {#ex02-25-check-title .heading level="minor"}
@@ -573,41 +588,53 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-26-step-b .paragraph keep-lines="true"}
 **b. 社員データの定義**<br>
-定数 `employees` を宣言し、次の4件の社員情報をオブジェクトの配列として定義してください。`id` は数値、`name` と `department` は文字列、`isAtDesk` は真偽値とします。
+定数 `employees` を宣言し、次のプロパティを持つ4件の社員情報をオブジェクトの配列として定義してください。
+:::
+
+::: {#ex02-26-schema-b .table}
+| プロパティ名 | 意味 | 型 |
+| --- | --- | --- |
+| `id` | 社員番号 | `number` |
+| `name` | 氏名 | `string` |
+| `department` | 部署 | `string` |
+| `isAtDesk` | 在席中かどうか（true: 在席中、false: 離席中） | `boolean` |
 :::
 
 ::: {#ex02-26-data-b .table}
-| id | name | department | isAtDesk |
+| 社員番号（`id`） | 氏名（`name`） | 部署（`department`） | 在席状況（`isAtDesk`） |
 | --- | --- | --- | --- |
-| 101 | 田中 太郎 | 開発部 | true |
-| 102 | 鈴木 花子 | 総務部 | false |
-| 103 | 佐藤 健一 | 営業部 | true |
-| 104 | 伊藤 美咲 | 開発部 | false |
+| `101` | `'田中 太郎'` | `'開発部'` | `true` |
+| `102` | `'鈴木 花子'` | `'総務部'` | `false` |
+| `103` | `'佐藤 健一'` | `'営業部'` | `true` |
+| `104` | `'伊藤 美咲'` | `'開発部'` | `false` |
 :::
 
 ::: {#ex02-26-step-c .paragraph keep-lines="true"}
 **c. 選択中の社員名と選択処理の定義**<br>
-`selectedName` を初期値「未選択」、更新用関数名 `setSelectedName` のstateとして定義してください。文字列型の引数 `name` を受け取る `selectEmployee` 関数を作成し、その値で `selectedName` を更新してください。
+選択中の氏名（`selectedName`）をstateとして定義してください。初期値は `'未選択'`、更新用関数名は `setSelectedName` とします。氏名（`name`）を文字列型の引数として受け取る `selectEmployee` 関数を作成し、その値で選択中の氏名（`selectedName`）を更新してください。
 :::
 
 ::: {#ex02-26-step-d .paragraph keep-lines="true"}
 **d. 選択中の社員名の表示**<br>
-「選択中の社員：未選択」の「未選択」を `selectedName` の値に置き換えてください。
+選択中の社員名の仮の文字列 `'未選択'` を、選択中の氏名（`selectedName`）の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex02-26-step-e .paragraph keep-lines="true"}
 **e. 社員ごとの行の生成**<br>
-`<tbody>` 内の仮の1行を、`employees` を `map()` で処理して社員1件につき1行の `<tr>` を生成する記述に置き換えてください。1件分の変数名を `employee` とし、各行の `key` には社員番号を指定してください。
+`<tbody>` 内の仮の1行を、`employees` を `map()` で処理して社員1件につき1行の `<tr>` 要素を生成する記述に置き換えてください。1件分の社員情報を受け取る変数名は `employee` とし、各 `<tr>` の `key` に社員番号（`employee.id`）を指定してください。
 :::
 
 ::: {#ex02-26-step-f .paragraph keep-lines="true"}
 **f. 社員情報と在席状況の表示**<br>
-各行に社員番号・氏名・部署・在席状況を表示してください。在席状況は三項演算子で「在席中」と「離席中」を切り替え、在席状況の `<td>` に `text-success fw-bold` または `text-danger fw-bold` を指定してください。
+各行に次の4つの `<td>` 要素を作成してください。<br>
+① 社員番号（`employee.id`）、氏名（`employee.name`）、部署（`employee.department`）を、それぞれのセルにJSXの式で表示してください。<br>
+② 在席状況（`employee.isAtDesk`）が `true` のときは `'在席中'`、`false` のときは `'離席中'` を表示するよう、4列目のセルに三項演算子を記述してください。<br>
+③ 4列目の `<td>` の `className` も三項演算子で切り替え、`true` のときは `'text-success fw-bold'`、`false` のときは `'text-danger fw-bold'` を指定してください。
 :::
 
 ::: {#ex02-26-step-g .paragraph keep-lines="true"}
 **g. 社員ごとの選択ボタンの設定**<br>
-各行の操作列に［選択］ボタンを配置し、クリック時に `selectEmployee` へその行の社員名を渡してください。ボタンには `btn btn-outline-primary btn-sm` を指定します。
+各行の5列目（操作列）の `<td>` に［選択］ボタンを作成してください。`type` は `'button'`、`className` は `'btn btn-outline-primary btn-sm'` とします。`onClick` に、クリック時に `selectEmployee` を呼び出してその行の氏名（`employee.name`）を渡すアロー関数を指定してください。
 :::
 
 ::: {#ex02-26-check-title .heading level="minor"}
@@ -664,43 +691,47 @@ Reactから `useState` をインポートしてください。
 次の4つのstateを定義してください。
 :::
 
-::: {#ex02-27-data-b .table}
-| state名 | 更新用関数名 | 初期値 |
-| --- | --- | --- |
-| name | setName | 空文字列 |
-| department | setDepartment | 未設定 |
-| workLocation | setWorkLocation | 新宿オフィス |
-| hasReactExperience | setHasReactExperience | false |
+::: {#ex02-27-data-b .table column-widths="25 24 31 20"}
+| state名 | 意味 | 更新用関数名 | 初期値 |
+| --- | --- | --- | --- |
+| `name` | 氏名 | `setName` | `''` |
+| `department` | 部署 | `setDepartment` | `'未設定'` |
+| `workLocation` | 勤務先 | `setWorkLocation` | `'新宿オフィス'` |
+| `hasReactExperience` | Reactの経験の有無 | `setHasReactExperience` | `false` |
 :::
 
 ::: {#ex02-27-step-c .paragraph keep-lines="true"}
 **c. 氏名入力欄との連動**<br>
-氏名の `input` に `value` と `onChange` を指定し、入力値と `name` を連動させてください。
+氏名入力欄の `<input>` に `value` と `onChange` を指定してください。`value` に氏名（`name`）の値を設定し、入力時にはイベントオブジェクトの `target.value` から取得した値で氏名（`name`）を更新してください。
 :::
 
 ::: {#ex02-27-step-d .paragraph keep-lines="true"}
 **d. 部署選択欄との連動**<br>
-部署の `select` に `value` と `onChange` を指定し、選択値と `department` を連動させてください。
+部署の `<select>` に `value` と `onChange` を指定してください。`value` に部署（`department`）の値を設定し、選択時にはイベントオブジェクトの `target.value` から取得した値で部署（`department`）を更新してください。
 :::
 
 ::: {#ex02-27-step-e .paragraph keep-lines="true"}
 **e. 勤務先のラジオボタンとの連動**<br>
-2つのラジオボタンの `checked` と `onChange` を指定してください。`workLocation` がそれぞれの選択肢（新宿オフィス・在宅勤務）と一致するときだけチェックされるようにし、選択された値で `workLocation` を更新してください。
+2つのラジオボタンの `checked` と `onChange` を指定してください。勤務先（`workLocation`）が、各ラジオボタンの `value`（`'新宿オフィス'` または `'在宅勤務'`）と一致するときだけチェックされるようにしてください。選択時にはイベントオブジェクトの `target.value` から取得した値で勤務先（`workLocation`）を更新してください。
 :::
 
 ::: {#ex02-27-step-f .paragraph keep-lines="true"}
 **f. チェックボックスとの連動**<br>
-［Reactの経験あり］の `input` に `checked` と `onChange` を指定し、チェックの有無と `hasReactExperience` を連動させてください。
+［Reactの経験あり］の `<input>` の `checked` にReactの経験の有無（`hasReactExperience`）の値を指定してください。`onChange` で、イベントオブジェクトの `target.checked` から取得した真偽値を使ってReactの経験の有無（`hasReactExperience`）を更新してください。
 :::
 
 ::: {#ex02-27-step-g .paragraph keep-lines="true"}
 **g. 入力内容のクリア処理**<br>
-引数のない `clearForm` 関数を作成し、4つのstateをbの初期値に戻してください。［入力をクリア］の `onClick` にこの関数を指定してください。
+引数のない `clearForm` 関数を作成し、氏名（`name`）を `''`（空文字列）、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻してください。［入力をクリア］の `onClick` にこの関数を指定してください。
 :::
 
 ::: {#ex02-27-step-h .paragraph keep-lines="true"}
 **h. 確認欄の表示**<br>
-氏名・部署・勤務先・Reactの経験を対応するstateから表示してください。氏名が空文字列の場合は「未入力」と表示し、Reactの経験は三項演算子で「あり」と「なし」を切り替えてください。勤務先の文字色には三項演算子を使用し、新宿オフィスは `text-primary fw-bold`、在宅勤務は `text-danger fw-bold` としてください。
+「入力内容の確認」の下にある4つの `<p>` 要素に、以下の内容を表示してください。<br>
+① 氏名（`name`）をJSXの式で表示してください。空文字列 `''` の場合は、論理OR演算子（`||`）を使って `'未入力'` と表示してください。<br>
+② 部署（`department`）の値をJSXの式で表示してください。<br>
+③ 勤務先（`workLocation`）の値をJSXの式で表示してください。さらに、その `<p>` の `className` に三項演算子を使い、勤務先（`workLocation`）が `'新宿オフィス'` の場合は `'text-primary fw-bold'`、`'在宅勤務'` の場合は `'text-danger fw-bold'` を指定してください。<br>
+④ Reactの経験の有無（`hasReactExperience`）を条件にした三項演算子で、`true` の場合は `'あり'`、`false` の場合は `'なし'` を表示してください。
 :::
 
 ::: {#ex02-27-check-title .heading level="minor"}

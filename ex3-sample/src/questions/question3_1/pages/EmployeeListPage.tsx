@@ -1,21 +1,22 @@
 // 演習 3.1. 社員カードをコンポーネントに分割する
 // 社員データをカード形式で並べる画面
 
-// d. 子コンポーネントの読み込み（EmployeeListPage.tsx）
-// components フォルダーにある EmployeeCard.tsx から EmployeeCard をインポートしてください。
-// 解説：一覧で社員カードを使うため、そのファイルのデフォルトエクスポートを読み込みます。
+/* d. 子コンポーネントの読み込み（EmployeeListPage.tsx）
+   components フォルダーにある EmployeeCard.tsx から EmployeeCard をインポートしてください。
+   解説: 一覧で社員カードを使うため、そのファイルのデフォルトエクスポートを読み込みます。
+ */
 import EmployeeCard from '../components/EmployeeCard'
 
-// e. 社員データの定義（EmployeeListPage.tsx）
-// 演習2.6と同じ形式で、定数 employees に次の4名分の社員情報を配列として定義してください。
-// プロパティ名は id、name、department とします。
-// | 社員番号 | 氏名 | 部署 |
-// | --- | --- | --- |
-// | 101 | 田中 太郎 | 開発部 |
-// | 102 | 鈴木 花子 | 総務部 |
-// | 103 | 佐藤 健一 | 営業部 |
-// | 104 | 伊藤 美咲 | 開発部 |
-// 解説：配列の各オブジェクトは、カードに渡す社員1名分の値を持ちます。
+/* e. 社員データの定義（EmployeeListPage.tsx）
+   定数 employees を、aの定義表のプロパティを持つ4名分のオブジェクトの配列で初期化してください。
+   各オブジェクトには、下表に示した社員番号（id）、氏名（name）、部署（department）を指定してください。
+   社員番号（id） / 氏名（name） / 部署（department）
+   101 / '田中 太郎' / '開発部'
+   102 / '鈴木 花子' / '総務部'
+   103 / '佐藤 健一' / '営業部'
+   104 / '伊藤 美咲' / '開発部'
+   解説: 配列の各オブジェクトは、カードに渡す社員1名分の値を持ちます。
+ */
 const employees = [
   { id: 101, name: '田中 太郎', department: '開発部' },
   { id: 102, name: '鈴木 花子', department: '総務部' },
@@ -29,10 +30,11 @@ export default function EmployeeListPage() {
       <h1>社員一覧</h1>
       <div
         /* f. 社員カードの配置（EmployeeListPage.tsx）
-         * map() を使用して、employees の各要素に対して EmployeeCard を1つずつ配置してください。
-         * 各カードに社員番号・氏名・部署をPropsとして渡します。
-         * key には社員番号を指定してください。
-         * 解説：社員番号はkeyとしてReactがカードを識別するために使います。カード内に表示する番号は別途idというPropsで渡します。
+           map() を使用し、社員データ（employees）の各要素に対して EmployeeCard を1つずつ配置してください。
+           1件分の社員情報を受け取る変数名は employee とします。
+           社員番号（employee.id）をProps id、氏名（employee.name）をProps name、部署（employee.department）をProps department に渡してください。
+           key にも社員番号（employee.id）を指定してください。
+           解説: 社員番号はkeyとしてReactがカードを識別するために使います。カード内に表示する番号は別途idというPropsで渡します。
          */
         className="row g-3"
       >

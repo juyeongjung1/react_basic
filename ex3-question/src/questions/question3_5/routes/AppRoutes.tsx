@@ -6,17 +6,16 @@ import HomePage from '../pages/HomePage'
 import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
 import MainLayout from '../layouts/MainLayout'
-// a. 詳細画面のルート設定（AppRoutes.tsx）
-// EmployeeDetailPage をインポートし、共通レイアウトの子ルートとして社員詳細画面のルートを追加してください。
-// パスは employees/:id とします。
+/* a. 詳細画面のルート設定（AppRoutes.tsx）
+   EmployeeDetailPage をインポートし、共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
+ */
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route
         /* a. 詳細画面のルート設定（AppRoutes.tsx）
-         * EmployeeDetailPage をインポートし、共通レイアウトの子ルートとして社員詳細画面のルートを追加してください。
-         * パスは employees/:id とします。
+           EmployeeDetailPage をインポートし、共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
          */
         element={<MainLayout />}
       >

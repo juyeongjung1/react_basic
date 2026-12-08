@@ -7,17 +7,16 @@ import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
 import MainLayout from '../layouts/MainLayout'
 import EmployeeDetailPage from '../pages/EmployeeDetailPage'
-// a. 社員登録画面のルート設定（AppRoutes.tsx）
-// EmployeeRegisterPage をインポートし、共通レイアウトの子ルートとして社員登録画面のルートを追加してください。
-// パスは employees/new とします。
+/* a. 社員登録画面のルート設定（AppRoutes.tsx）
+   EmployeeRegisterPage をインポートし、共通レイアウトの子ルートの path に 'employees/new'、element に社員登録画面（EmployeeRegisterPage）のReact要素を指定してください。
+ */
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route
         /* a. 社員登録画面のルート設定（AppRoutes.tsx）
-         * EmployeeRegisterPage をインポートし、共通レイアウトの子ルートとして社員登録画面のルートを追加してください。
-         * パスは employees/new とします。
+           EmployeeRegisterPage をインポートし、共通レイアウトの子ルートの path に 'employees/new'、element に社員登録画面（EmployeeRegisterPage）のReact要素を指定してください。
          */
         element={<MainLayout />}
       >

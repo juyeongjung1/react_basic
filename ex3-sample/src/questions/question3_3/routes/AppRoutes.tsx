@@ -5,23 +5,24 @@ import { Route, Routes } from 'react-router'
 import HomePage from '../pages/HomePage'
 import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
-// b. 共通レイアウトの読み込み（AppRoutes.tsx）
-// layouts フォルダーにある MainLayout をインポートしてください。
-// 解説：共通レイアウトを読み込み、親ルートのelementとして使います。
+/* b. 共通レイアウトの読み込み（AppRoutes.tsx）
+   layouts フォルダーにある MainLayout をインポートしてください。
+   解説: 共通レイアウトを読み込み、親ルートのelementとして使います。
+ */
 import MainLayout from '../layouts/MainLayout'
 
 export default function AppRoutes() {
   return (
     /* c. 親ルートの設定（AppRoutes.tsx）
-     * MainLayout を表示する親ルートを定義してください。
-     * この親ルートにURLのパスを指定する必要はありません。
-     * 解説：パスを持たない親ルートは、URLを変えずに子画面へ共通レイアウトを適用します。
+       Route の element に共通レイアウト（MainLayout）のReact要素を指定してください。
+       親ルートには path を指定しません。
+       解説: パスを持たない親ルートは、URLを変えずに子画面へ共通レイアウトを適用します。
      */
     /* d. 子ルートの設定（AppRoutes.tsx）
-     * 既存のホーム、社員一覧、ご利用案内のルートを、cで定義した親ルートの内側に移動してください。
-     * ホームのルートは index を使用するように変更し、社員一覧とご利用案内のパスはそのまま使用してください。
-     * 未設定のパスを表示するためのルートも同じ親ルートの内側に移動します。
-     * 解説：indexは親と同じURLに一致します。相対パスと未設定用の子ルートも同じOutletに表示されます。
+       既存のホーム、社員一覧、ご利用案内のルートを、cで定義した親ルートの内側に移動してください。
+       ホーム画面（HomePage）には index を指定し、社員一覧画面（EmployeeListPage）の path は 'employees'、ご利用案内画面（GuidePage）の path は 'guide' のままとします。
+       未設定のパスを表示する path が '*' のルートも同じ親ルートの内側に移動してください。
+       解説: indexは親と同じURLに一致します。相対パスと未設定用の子ルートも同じOutletに表示されます。
      */
     <Routes>
       <Route element={<MainLayout />}>

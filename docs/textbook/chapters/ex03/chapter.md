@@ -182,19 +182,27 @@ Propsの型定義と受け取り方、親コンポーネントから配列の値
 作業手順
 :::
 
-::: {#ex03-31-step-a .paragraph keep-lines="true"}
+::: {#ex03-31-step-a .paragraph keep-lines="true" keep-next="1"}
 **a. Propsの型の定義（EmployeeCard.tsx）**<br>
-型エイリアス `EmployeeCardProps` を定義してください。プロパティは `id`（number型）、`name`（string型）、`department`（string型）とします。
+型エイリアス `EmployeeCardProps` を定義してください。受け取るプロパティは次のとおりです。
+:::
+
+::: {#ex03-31-props .table}
+| プロパティ名 | 意味 | 型 |
+| --- | --- | --- |
+| `id` | 社員番号 | `number` |
+| `name` | 氏名 | `string` |
+| `department` | 部署 | `string` |
 :::
 
 ::: {#ex03-31-step-b .paragraph keep-lines="true"}
 **b. Propsの受け取り（EmployeeCard.tsx）**<br>
-関数 `EmployeeCard` の引数で `EmployeeCardProps` 型のPropsを受け取り、分割代入で3つのプロパティの値を取り出してください。
+`EmployeeCard` の引数で `EmployeeCardProps` 型のPropsを受け取り、分割代入で社員番号（`id`）、氏名（`name`）、部署（`department`）を取り出してください。
 :::
 
 ::: {#ex03-31-step-c .paragraph keep-lines="true"}
 **c. 社員カードの表示（EmployeeCard.tsx）**<br>
-カード内の氏名、部署、社員番号の「未設定」を、受け取ったPropsの値に置き換えてください。
+氏名（`name`）、部署（`department`）、社員番号（`id`）の3項目を、それぞれ仮の文字列 `'未設定'` に代えてJSXの式で表示してください。
 :::
 
 ::: {#ex03-31-step-d .paragraph keep-lines="true"}
@@ -204,21 +212,21 @@ Propsの型定義と受け取り方、親コンポーネントから配列の値
 
 ::: {#ex03-31-step-e .paragraph keep-lines="true" keep-next="1"}
 **e. 社員データの定義（EmployeeListPage.tsx）**<br>
-演習2.6と同じ形式で、定数 `employees` に次の4名分の社員情報を配列として定義してください。プロパティ名は `id`、`name`、`department` とします。
+定数 `employees` を、aの定義表のプロパティを持つ4名分のオブジェクトの配列で初期化してください。各オブジェクトには、下表に示した社員番号（`id`）、氏名（`name`）、部署（`department`）を指定してください。
 :::
 
 ::: {#ex03-31-step-e-table .table}
-| 社員番号 | 氏名 | 部署 |
+| 社員番号（`id`） | 氏名（`name`） | 部署（`department`） |
 | --- | --- | --- |
-| 101 | 田中 太郎 | 開発部 |
-| 102 | 鈴木 花子 | 総務部 |
-| 103 | 佐藤 健一 | 営業部 |
-| 104 | 伊藤 美咲 | 開発部 |
+| `101` | `'田中 太郎'` | `'開発部'` |
+| `102` | `'鈴木 花子'` | `'総務部'` |
+| `103` | `'佐藤 健一'` | `'営業部'` |
+| `104` | `'伊藤 美咲'` | `'開発部'` |
 :::
 
 ::: {#ex03-31-step-f .paragraph keep-lines="true"}
 **f. 社員カードの配置（EmployeeListPage.tsx）**<br>
-`map()` を使用して、`employees` の各要素に対して `EmployeeCard` を1つずつ配置してください。各カードに社員番号・氏名・部署をPropsとして渡します。`key` には社員番号を指定してください。
+`map()` を使用し、社員データ（`employees`）の各要素に対して `EmployeeCard` を1つずつ配置してください。1件分の社員情報を受け取る変数名は `employee` とします。社員番号（`employee.id`）をProps `id`、氏名（`employee.name`）をProps `name`、部署（`employee.department`）をProps `department` に渡してください。`key` にも社員番号（`employee.id`）を指定してください。
 :::
 
 ::: {#ex03-31-check-title .heading level="minor"}
@@ -274,19 +282,19 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 
 ::: {#ex03-32-step-b .paragraph keep-lines="true"}
 **b. ホーム画面のルート設定**<br>
-`Routes` の中に、この演習の入口のパス（空文字列）と `HomePage` を対応付けるルートを定義してください。
+`Routes` の中に、`path` が空文字列 `''`、`element` がホーム画面（`HomePage`）のReact要素となる `Route` を定義してください。
 :::
 
 ::: {#ex03-32-step-c .paragraph keep-lines="true" keep-next="1"}
 **c. 社員一覧・ご利用案内のルート設定**<br>
-`Routes` の中に、次の2つのパスと画面コンポーネントを対応付けるルートを定義してください。
+`Routes` の中に2つの `Route` を定義し、`path` と `element` に次の対応関係を指定してください。`element` には、表に示す画面コンポーネントのReact要素を指定してください。
 :::
 
 ::: {#ex03-32-step-c-table .table}
-| path | 表示するコンポーネント |
-| --- | --- |
-| employees | EmployeeListPage |
-| guide | GuidePage |
+| `path` の値 | 意味 | `element` に指定するコンポーネント |
+| --- | --- | --- |
+| `'employees'` | 社員一覧画面 | `EmployeeListPage` |
+| `'guide'` | ご利用案内画面 | `GuidePage` |
 :::
 
 ::: {#ex03-32-step-c-note .paragraph}
@@ -359,7 +367,7 @@ URLと表示画面の対応
 
 ::: {#ex03-33-step-a .paragraph keep-lines="true"}
 **a. 画面の表示位置の指定（MainLayout.tsx）**<br>
-React Routerから `Outlet` をインポートし、メニューとフッターの間に配置してください。
+React Routerから `Outlet` をインポートし、メニューとフッターの間にJSX要素として配置してください。
 :::
 
 ::: {#ex03-33-step-b .paragraph keep-lines="true"}
@@ -369,12 +377,12 @@ React Routerから `Outlet` をインポートし、メニューとフッター�
 
 ::: {#ex03-33-step-c .paragraph keep-lines="true"}
 **c. 親ルートの設定（AppRoutes.tsx）**<br>
-`MainLayout` を表示する親ルートを定義してください。この親ルートにURLのパスを指定する必要はありません。
+`Route` の `element` に共通レイアウト（`MainLayout`）のReact要素を指定してください。親ルートには `path` を指定しません。
 :::
 
 ::: {#ex03-33-step-d .paragraph keep-lines="true"}
 **d. 子ルートの設定（AppRoutes.tsx）**<br>
-既存のホーム、社員一覧、ご利用案内のルートを、cで定義した親ルートの内側に移動してください。ホームのルートは `index` を使用するように変更し、社員一覧とご利用案内のパスはそのまま使用してください。未設定のパスを表示するためのルートも同じ親ルートの内側に移動します。
+既存のホーム、社員一覧、ご利用案内のルートを、cで定義した親ルートの内側に移動してください。ホーム画面（`HomePage`）には `index` を指定し、社員一覧画面（`EmployeeListPage`）の `path` は `'employees'`、ご利用案内画面（`GuidePage`）の `path` は `'guide'` のままとします。未設定のパスを表示する `path` が `'*'` のルートも同じ親ルートの内側に移動してください。
 :::
 
 ::: {#ex03-33-check-title .heading level="minor"}
@@ -436,25 +444,25 @@ React Routerから `Link` と `NavLink` をインポートしてください。
 
 ::: {#ex03-34-step-b .paragraph keep-lines="true"}
 **b. ヘッダーからホームへのリンク**<br>
-ヘッダーの「社員管理システム」を `Link` で表示し、移動先を `/exercise-3-4` にしてください。既存のヘッダーと同じ文字色で下線なしにするため、クラス名 `text-reset text-decoration-none` を指定してください。
+ヘッダーの表示文字列を `Link` で表示してください。`to` に `'/exercise-3-4'`、`className` に `'text-reset text-decoration-none'` を指定し、リンクの表示文字列は `'社員管理システム'` としてください。
 :::
 
 ::: {#ex03-34-step-c .paragraph keep-lines="true" keep-next="1"}
 **c. メニューのリンク化**<br>
-3つのメニュー項目を `NavLink` に変更し、`className` に `nav-link` を指定してください。移動先は次のとおりです。
+3つのメニュー項目を `NavLink` に変更し、各 `NavLink` の `className` に `'nav-link'` を指定してください。表示文字列と `to` の値は次のとおりです。
 :::
 
 ::: {#ex03-34-step-c-table .table}
-| メニュー | 移動先 |
-| --- | --- |
-| ホーム | /exercise-3-4 |
-| 社員一覧 | /exercise-3-4/employees |
-| ご利用案内 | /exercise-3-4/guide |
+| 表示文字列 | 意味 | `to` の値 |
+| --- | --- | --- |
+| `'ホーム'` | ホーム画面へ移動 | `'/exercise-3-4'` |
+| `'社員一覧'` | 社員一覧画面へ移動 | `'/exercise-3-4/employees'` |
+| `'ご利用案内'` | ご利用案内画面へ移動 | `'/exercise-3-4/guide'` |
 :::
 
 ::: {#ex03-34-step-d .paragraph keep-lines="true"}
 **d. ホームの一致条件**<br>
-社員一覧やご利用案内の表示中にホームのメニューが強調されないよう、ホームの `NavLink` にパスの完全一致を指定してください。
+表示文字列が `'ホーム'` の `NavLink` に `end` 属性を指定してください。社員一覧・ご利用案内の画面でホームが強調されないようにします。
 :::
 
 ::: {#ex03-34-check-title .heading level="minor"}
@@ -519,27 +527,27 @@ React Routerから `Link` と `NavLink` をインポートしてください。
 
 ::: {#ex03-35-step-a .paragraph keep-lines="true"}
 **a. 詳細画面のルート設定（AppRoutes.tsx）**<br>
-`EmployeeDetailPage` をインポートし、共通レイアウトの子ルートとして社員詳細画面のルートを追加してください。パスは `employees/:id` とします。
+`EmployeeDetailPage` をインポートし、共通レイアウトの子ルートの `path` に `'employees/:id'`、`element` に社員詳細画面（`EmployeeDetailPage`）のReact要素を指定してください。
 :::
 
 ::: {#ex03-35-step-b .paragraph keep-lines="true"}
 **b. 詳細リンクの設定（EmployeeCard.tsx）**<br>
-React Routerから `Link` をインポートし、カードの［詳細］ボタンをリンクに変更してください。Propsで受け取った `id` を使い、移動先が `/exercise-3-5/employees/社員番号` となるようにしてください。既存の装飾クラスを維持します。
+React Routerから `Link` をインポートし、カードの［詳細］ボタンをリンクに変更してください。`to` には、Propsで受け取った社員番号（`id`）を含むURLをテンプレートリテラルで設定してください。移動先は `/exercise-3-5/employees/社員番号` の形式です（例 `'/exercise-3-5/employees/101'`）。表示文字列 `'詳細'` と既存の装飾クラスを維持してください。
 :::
 
 ::: {#ex03-35-step-c .paragraph keep-lines="true"}
 **c. URLパラメータの取得（EmployeeDetailPage.tsx）**<br>
-React Routerから `useParams` をインポートし、関数コンポーネント内で呼び出してください。戻り値から分割代入で `id` を取得します。
+React Routerから `useParams` をインポートし、関数コンポーネント内で `useParams()` を呼び出してください。戻り値から分割代入で社員番号（`id`）を取得してください。
 :::
 
 ::: {#ex03-35-step-d .paragraph keep-lines="true"}
 **d. 社員番号の表示（EmployeeDetailPage.tsx）**<br>
-「社員番号：未設定」の「未設定」を、取得した `id` の値に置き換えてください。
+社員番号欄の仮の文字列 `'未設定'` を、取得した社員番号（`id`）の値を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex03-35-step-e .paragraph keep-lines="true"}
 **e. 社員一覧へ戻るリンク（EmployeeDetailPage.tsx）**<br>
-React Routerから `Link` をインポートし、［社員一覧へ戻る］を `/exercise-3-5/employees` へ移動するリンクに変更してください。既存の装飾クラスを維持します。
+React Routerから `Link` をインポートし、［社員一覧へ戻る］ボタンをリンクに変更してください。`to` に `'/exercise-3-5/employees'` を指定し、表示文字列 `'社員一覧へ戻る'` と既存の装飾クラスを維持してください。
 :::
 
 ::: {#ex03-35-check-title .heading level="minor"}
@@ -604,27 +612,27 @@ React Routerから `Link` をインポートし、［社員一覧へ戻る］を
 
 ::: {#ex03-36-step-a .paragraph keep-lines="true"}
 **a. 社員登録画面のルート設定（AppRoutes.tsx）**<br>
-`EmployeeRegisterPage` をインポートし、共通レイアウトの子ルートとして社員登録画面のルートを追加してください。パスは `employees/new` とします。
+`EmployeeRegisterPage` をインポートし、共通レイアウトの子ルートの `path` に `'employees/new'`、`element` に社員登録画面（`EmployeeRegisterPage`）のReact要素を指定してください。
 :::
 
 ::: {#ex03-36-step-b .paragraph keep-lines="true"}
 **b. 社員登録画面へのリンク（EmployeeListPage.tsx）**<br>
-React Routerから `Link` をインポートし、［社員登録］ボタンを `/exercise-3-6/employees/new` へ移動するリンクに変更してください。既存の装飾クラスを維持します。
+React Routerから `Link` をインポートし、［社員登録］ボタンをリンクに変更してください。`to` に `'/exercise-3-6/employees/new'` を指定し、表示文字列 `'社員登録'` と既存の装飾クラスを維持してください。
 :::
 
 ::: {#ex03-36-step-c .paragraph keep-lines="true"}
 **c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）**<br>
-React Routerから `useNavigate` をインポートし、関数コンポーネント内で呼び出してください。戻り値は変数 `navigate` に格納します。
+React Routerから `useNavigate` をインポートしてください。関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
 :::
 
 ::: {#ex03-36-step-d .paragraph keep-lines="true"}
 **d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）**<br>
-引数のない `handleRegister` 関数を作成してください。`navigate` を使用して `/exercise-3-6/employees` へ移動します。［登録］ボタンがクリックされたときにこの関数を実行するようにしてください。
+引数のない `handleRegister` 関数を作成してください。その中で画面遷移用の関数（`navigate`）に文字列 `'/exercise-3-6/employees'` を渡して呼び出してください。［登録］ボタンの `onClick` に `handleRegister` を指定してください。
 :::
 
 ::: {#ex03-36-step-e .paragraph keep-lines="true"}
 **e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）**<br>
-React Routerから `Link` をインポートし、［キャンセル］を `/exercise-3-6/employees` へ移動するリンクに変更してください。既存の装飾クラスを維持します。
+React Routerから `Link` をインポートし、［キャンセル］ボタンをリンクに変更してください。`to` に `'/exercise-3-6/employees'` を指定し、表示文字列 `'キャンセル'` と既存の装飾クラスを維持してください。
 :::
 
 ::: {#ex03-36-check-title .heading level="minor"}

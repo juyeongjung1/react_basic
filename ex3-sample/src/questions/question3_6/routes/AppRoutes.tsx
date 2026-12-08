@@ -7,10 +7,10 @@ import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
 import MainLayout from '../layouts/MainLayout'
 import EmployeeDetailPage from '../pages/EmployeeDetailPage'
-// a. 社員登録画面のルート設定（AppRoutes.tsx）
-// EmployeeRegisterPage をインポートし、共通レイアウトの子ルートとして社員登録画面のルートを追加してください。
-// パスは employees/new とします。
-// 解説：登録画面を読み込み、共通レイアウト内の子ルートから参照します。
+/* a. 社員登録画面のルート設定（AppRoutes.tsx）
+   EmployeeRegisterPage をインポートし、共通レイアウトの子ルートの path に 'employees/new'、element に社員登録画面（EmployeeRegisterPage）のReact要素を指定してください。
+   解説: 登録画面を読み込み、共通レイアウト内の子ルートから参照します。
+ */
 import EmployeeRegisterPage from '../pages/EmployeeRegisterPage'
 
 export default function AppRoutes() {
@@ -18,9 +18,8 @@ export default function AppRoutes() {
     <Routes>
       <Route
         /* a. 社員登録画面のルート設定（AppRoutes.tsx）
-         * EmployeeRegisterPage をインポートし、共通レイアウトの子ルートとして社員登録画面のルートを追加してください。
-         * パスは employees/new とします。
-         * 解説：newの静的なルートが社員番号用の動的ルートより優先して一致します。
+           EmployeeRegisterPage をインポートし、共通レイアウトの子ルートの path に 'employees/new'、element に社員登録画面（EmployeeRegisterPage）のReact要素を指定してください。
+           解説: newの静的なルートが社員番号用の動的ルートより優先して一致します。
          */
         element={<MainLayout />}
       >

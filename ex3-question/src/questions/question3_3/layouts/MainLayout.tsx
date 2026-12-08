@@ -1,13 +1,14 @@
 // 演習 3.3. 共通レイアウトを作成する
 // ヘッダー、メニュー、フッターを共有するレイアウト
 
-// a. 画面の表示位置の指定（MainLayout.tsx）
-// React Routerから Outlet をインポートし、メニューとフッターの間に配置してください。
+/* a. 画面の表示位置の指定（MainLayout.tsx）
+   React Routerから Outlet をインポートし、メニューとフッターの間にJSX要素として配置してください。
+ */
 
 export default function MainLayout() {
   return (
     /* a. 画面の表示位置の指定（MainLayout.tsx）
-     * React Routerから Outlet をインポートし、メニューとフッターの間に配置してください。
+       React Routerから Outlet をインポートし、メニューとフッターの間にJSX要素として配置してください。
      */
     <>
       <header className="bg-dark text-white p-3">

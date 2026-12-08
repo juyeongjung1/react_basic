@@ -245,7 +245,7 @@ npm run dev
 :::
 
 ::: {#ex01-15-step-03 .paragraph numbered="true"}
-3．VS Codeで `ex01/src/App.tsx` を開き、`<h1>` 内の `Vite + React` を `はじめてのReact` に書き換えて保存してください。
+3．VS Codeで `ex01/src/App.tsx` を開き、`<h1>` の開始タグと終了タグの間にある表示テキストを `Vite + React` から `はじめてのReact` に書き換えて保存してください。
 :::
 
 ::: {#ex01-15-check-title .heading level="minor"}

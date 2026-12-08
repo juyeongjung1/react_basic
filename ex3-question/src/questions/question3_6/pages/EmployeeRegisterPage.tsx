@@ -1,22 +1,26 @@
 // 演習 3.6. 登録ボタンから社員一覧へ移動する
 // イベントハンドラーから一覧へ戻る操作を確認する画面
 
-// c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-// React Routerから useNavigate をインポートし、関数コンポーネント内で呼び出してください。
-// 戻り値は変数 navigate に格納します。
-// e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）
-// React Routerから Link をインポートし、［キャンセル］を /exercise-3-6/employees へ移動するリンクに変更してください。
-// 既存の装飾クラスを維持します。
+/* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
+   React Routerから useNavigate をインポートしてください。
+   関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
+ */
+/* e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）
+   React Routerから Link をインポートし、［キャンセル］ボタンをリンクに変更してください。
+   to に '/exercise-3-6/employees' を指定し、表示文字列 'キャンセル' と既存の装飾クラスを維持してください。
+ */
 
 export default function EmployeeRegisterPage() {
-  // c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-  // React Routerから useNavigate をインポートし、関数コンポーネント内で呼び出してください。
-  // 戻り値は変数 navigate に格納します。
+  /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
+     React Routerから useNavigate をインポートしてください。
+     関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
+   */
 
-  // d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）
-  // 引数のない handleRegister 関数を作成してください。
-  // navigate を使用して /exercise-3-6/employees へ移動します。
-  // ［登録］ボタンがクリックされたときにこの関数を実行するようにしてください。
+  /* d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）
+     引数のない handleRegister 関数を作成してください。
+     その中で画面遷移用の関数（navigate）に文字列 '/exercise-3-6/employees' を渡して呼び出してください。
+     ［登録］ボタンの onClick に handleRegister を指定してください。
+   */
 
   return (
     <main className="container mt-4">
@@ -25,16 +29,16 @@ export default function EmployeeRegisterPage() {
       <div className="d-flex gap-2">
         <button
           /* d. 登録処理の関数の作成（EmployeeRegisterPage.tsx）
-           * 引数のない handleRegister 関数を作成してください。
-           * navigate を使用して /exercise-3-6/employees へ移動します。
-           * ［登録］ボタンがクリックされたときにこの関数を実行するようにしてください。
+             引数のない handleRegister 関数を作成してください。
+             その中で画面遷移用の関数（navigate）に文字列 '/exercise-3-6/employees' を渡して呼び出してください。
+             ［登録］ボタンの onClick に handleRegister を指定してください。
            */
           type="button" className="btn btn-primary"
         >登録</button>
         <button
           /* e. キャンセル用リンクの設定（EmployeeRegisterPage.tsx）
-           * React Routerから Link をインポートし、［キャンセル］を /exercise-3-6/employees へ移動するリンクに変更してください。
-           * 既存の装飾クラスを維持します。
+             React Routerから Link をインポートし、［キャンセル］ボタンをリンクに変更してください。
+             to に '/exercise-3-6/employees' を指定し、表示文字列 'キャンセル' と既存の装飾クラスを維持してください。
            */
           type="button" className="btn btn-secondary"
         >キャンセル</button>
