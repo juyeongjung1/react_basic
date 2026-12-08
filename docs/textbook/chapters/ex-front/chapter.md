@@ -77,23 +77,23 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-contents-ex02-23 .contents-entry target="ex02:ex02-23-title"}
-演習 2.3. 出勤・退勤に応じて勤怠状況を更新する
+演習 2.3. 出勤場所に応じてプロフィールを切り替える
 :::
 
 ::: {#ex-front-contents-ex02-24 .contents-entry target="ex02:ex02-24-title"}
-演習 2.4. 社員の選択ボタンを実装する
+演習 2.4. 社員の選択ボタンで社員情報を表示する
 :::
 
 ::: {#ex-front-contents-ex02-25 .contents-entry target="ex02:ex02-25-title"}
-演習 2.5. 在席状況に応じて案内とボタンを切り替える
+演習 2.5. 在席状況に応じて表示と操作を切り替える
 :::
 
 ::: {#ex-front-contents-ex02-26 .contents-entry target="ex02:ex02-26-title"}
-演習 2.6. 社員一覧を表で表示する
+演習 2.6. 社員一覧を表で表示し、社員を選択する
 :::
 
 ::: {#ex-front-contents-ex02-27 .contents-entry target="ex02:ex02-27-title"}
-演習 2.7. 社員登録フォームと確認欄を作る
+演習 2.7. 社員登録フォームと入力内容の確認欄を作る
 :::
 
 ::: {#ex-front-contents-ex03 .contents-entry target="ex03"}

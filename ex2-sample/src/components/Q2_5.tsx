@@ -1,90 +1,85 @@
-// 演習 2.5. 在席状況に応じて案内とボタンを切り替える
+/* 演習 2.5. 在席状況に応じて表示と操作を切り替える */
 
-// a. 在席状況の定義
-// Reactから useState をインポートし、在席中かどうかを管理するstate isAtDesk を定義してください。
-// 初期値は true（在席中）、更新用関数名は setIsAtDesk とします。
-// 解説：真偽値の状態をReactで管理するためのHookを読み込みます。
+/* a. Hookの読み込み
+   Reactから useState をインポートしてください。
+   解説：在席状況と離席回数をstateで管理するために読み込みます。 */
 import { useState } from 'react'
 
 export default function Q2_5() {
-  // a. 在席状況の定義
-  // Reactから useState をインポートし、在席中かどうかを管理するstate isAtDesk を定義してください。
-  // 初期値は true（在席中）、更新用関数名は setIsAtDesk とします。
-  // 解説：初期値trueが在席中、falseが離席中を表します。
+  /* b. 在席状況と離席回数の定義
+     次の2つのstateを定義してください。
+     state名 / 更新用関数名 / 初期値
+     isAtDesk / setIsAtDesk / true（在席中）
+     awayCount / setAwayCount / 0
+     解説：真偽値のstateで在席状況を、数値のstateで離席回数を保持します。 */
   const [isAtDesk, setIsAtDesk] = useState(true)
+  const [awayCount, setAwayCount] = useState(0)
 
-  // b. 離席処理の実装
-  // 引数のない markAway 関数を作成してください。
-  // if文を使用し、在席中の場合に限り isAtDesk を false に更新してください。
-  // 解説：ifで現在の状態を調べてから離席中に更新します。
+  /* c. 離席処理の作成
+     引数のない markAway 関数を作成してください。if文を使用して、在席中の場合に限り isAtDesk を false に更新し、awayCount を1増やしてください。
+     解説：在席中だけ状態と回数を変更するため、同じ離席状態で回数が増えることを防げます。 */
   const markAway = () => {
     if (isAtDesk) {
       setIsAtDesk(false)
+      setAwayCount(awayCount + 1)
     }
   }
 
-  // c. 復席処理の実装
-  // 引数のない returnToDesk 関数を作成してください。
-  // isAtDesk を true に更新します。
-  // 解説：復席では同じstateをtrueに戻します。
+  /* d. 復席処理の作成
+     引数のない returnToDesk 関数を作成し、isAtDesk を true に更新してください。離席回数は変更しません。
+     解説：復席時に変更するのは在席状況だけで、累積回数は保持します。 */
   const returnToDesk = () => {
     setIsAtDesk(true)
   }
 
   return (
-    /* d. 在席状況の表示
-     * 在席状況欄の「未設定」を置き換え、三項演算子を使って在席中は「在席中」、離席中は「離席中」と表示してください。
-     * 在席中は text-success fw-bold、離席中は text-danger fw-bold が適用されるよう、文字色のクラスも切り替えてください。
-     * 解説：2つの三項演算子で同じ状態から表示文言と文字色を選びます。
-     */
-    /* e. 離席中の案内
-     * 論理AND演算子（&&）を使用し、離席中だけ「緊急の連絡は電話でお願いします。」という案内文を <p> 要素で赤字表示してください。
-     * 文字色のクラスは text-danger とします。
-     * 解説：論理ANDの左辺がtrueになる離席中にだけ、右辺の段落が描画されます。
-     */
-    <main className="container mt-4">
+    <main
+      /* g. 離席中の案内の表示
+         離席回数欄と操作ボタンの間に、論理AND演算子（&&）を使用して離席中だけ「緊急の連絡は電話でお願いします。」を <p> 要素で表示してください。文字色には text-danger を指定してください。
+         解説：左側の条件がtrueのときだけ、右側のJSXが表示されます。 */
+      className="container mt-4"
+    >
       <h1>社員の在席状況</h1>
-
-      <p className={isAtDesk ? 'text-success fw-bold' : 'text-danger fw-bold'}>
-        在席状況：{isAtDesk ? '在席中' : '離席中'}
-      </p>
+      <p
+        /* e. 在席状況の表示
+           三項演算子を使用し、在席中は「在席中」、離席中は「離席中」と表示してください。出力する <p> の className も三項演算子で text-success fw-bold（在席中）、text-danger fw-bold（離席中）に切り替えてください。
+           解説：同じ真偽値をもとに、文字列と文字色の両方を決定します。 */
+        className={isAtDesk ? 'text-success fw-bold' : 'text-danger fw-bold'}
+      >在席状況：{isAtDesk ? '在席中' : '離席中'}</p>
+      <p
+        /* f. 離席回数の表示
+           「本日の離席回数：未設定」の「未設定」を、awayCount の値と単位「回」が表示されるように置き換えてください。
+           解説：数値stateをJSXに表示すると離席操作のたびに更新されます。 */
+      >本日の離席回数：{awayCount}回</p>
 
       {!isAtDesk && (
         <p className="text-danger">緊急の連絡は電話でお願いします。</p>
       )}
 
       <button
-        /* f. ボタンのイベント設定
-         * ［離席する］をクリックすると markAway、［在席に戻る］をクリックすると returnToDesk が実行されるようにしてください。
-         * 解説：離席ボタンから離席処理を呼び出します。
-         */
-        /* g. ボタンの有効・無効
-         * disabled を使用し、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
-         * 解説：離席中は同じ状態への操作を無効にします。
-         */
+        /* h. ボタンのイベント設定
+           ［離席する］の onClick に markAway、［在席に戻る］の onClick に returnToDesk を指定してください。
+           解説：関数そのものを渡すことでクリック時に実行します。 */
+        /* i. ボタンの有効・無効の切り替え
+           disabled 属性を使用し、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
+           解説：ボタンの有効・無効は表示時にstateから決定します。関数内のif文による処理の制御とは役割が異なります。 */
         type="button"
         className="btn btn-outline-primary me-2"
         onClick={markAway}
         disabled={!isAtDesk}
-      >
-        離席する
-      </button>
+      >離席する</button>
       <button
-        /* f. ボタンのイベント設定
-         * ［離席する］をクリックすると markAway、［在席に戻る］をクリックすると returnToDesk が実行されるようにしてください。
-         * 解説：復席ボタンには復席処理の関数を渡します。
-         */
-        /* g. ボタンの有効・無効
-         * disabled を使用し、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
-         * 解説：在席中は復席する操作を無効にします。
-         */
+        /* h. ボタンのイベント設定
+           ［離席する］の onClick に markAway、［在席に戻る］の onClick に returnToDesk を指定してください。
+           解説：関数そのものを渡すことでクリック時に実行します。 */
+        /* i. ボタンの有効・無効の切り替え
+           disabled 属性を使用し、離席中は［離席する］、在席中は［在席に戻る］を無効にしてください。
+           解説：ボタンの有効・無効は表示時にstateから決定します。関数内のif文による処理の制御とは役割が異なります。 */
         type="button"
         className="btn btn-outline-primary"
         onClick={returnToDesk}
         disabled={isAtDesk}
-      >
-        在席に戻る
-      </button>
+      >在席に戻る</button>
     </main>
   )
 }

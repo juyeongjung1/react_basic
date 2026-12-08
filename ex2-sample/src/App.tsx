@@ -10,11 +10,11 @@ import Q2_7 from './components/Q2_7'
 const lessons = [
   { label: '2.1 社員管理システムのトップ画面を作る', component: Q2_1 },
   { label: '2.2 プロフィール画面に社員情報を表示する', component: Q2_2 },
-  { label: '2.3 出勤・退勤に応じて勤怠状況を更新する', component: Q2_3 },
-  { label: '2.4 社員の選択ボタンを実装する', component: Q2_4 },
-  { label: '2.5 在席状況に応じて案内とボタンを切り替える', component: Q2_5 },
-  { label: '2.6 社員一覧を表で表示する', component: Q2_6 },
-  { label: '2.7 社員登録フォームと確認欄を作る', component: Q2_7 },
+  { label: '2.3 出勤場所に応じてプロフィールを切り替える', component: Q2_3 },
+  { label: '2.4 社員の選択ボタンで社員情報を表示する', component: Q2_4 },
+  { label: '2.5 在席状況に応じて表示と操作を切り替える', component: Q2_5 },
+  { label: '2.6 社員一覧を表で表示し、社員を選択する', component: Q2_6 },
+  { label: '2.7 社員登録フォームと入力内容の確認欄を作る', component: Q2_7 },
 ]
 
 export default function App() {
