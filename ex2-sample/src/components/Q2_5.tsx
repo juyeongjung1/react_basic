@@ -41,14 +41,7 @@ export default function Q2_5() {
   }
 
   return (
-    <main
-      /* g. 離席中の案内の表示
-         離席回数欄の <p> 要素の直後、操作ボタンの前に、論理AND演算子（&&）を使用して、在席状況（isAtDesk）が false の場合だけ表示する <p> 要素を追加してください。
-         表示する文字列は '緊急の連絡は電話でお願いします。'、className は 'text-danger' とします。
-         解説: 左側の条件がtrueのときだけ、右側のJSXが表示されます。
-       */
-      className="container mt-4"
-    >
+    <main className="container mt-4">
       <h1>社員の在席状況</h1>
       <p
         /* e. 在席状況の表示と文字色の設定
@@ -67,7 +60,14 @@ export default function Q2_5() {
       >本日の離席回数：{awayCount}回</p>
 
       {!isAtDesk && (
-        <p className="text-danger">緊急の連絡は電話でお願いします。</p>
+        <p
+          /* g. 離席中の案内の表示
+             離席回数欄の <p> 要素の直後、操作ボタンの前に、論理AND演算子（&&）を使用して、在席状況（isAtDesk）が false の場合だけ表示する <p> 要素を追加してください。
+             表示する文字列は '緊急の連絡は電話でお願いします。'、className は 'text-danger' とします。
+             解説: 左側の条件がtrueのときだけ、右側のJSXが表示されます。
+           */
+          className="text-danger"
+        >緊急の連絡は電話でお願いします。</p>
       )}
 
       <button
