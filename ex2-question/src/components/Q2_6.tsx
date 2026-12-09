@@ -45,34 +45,30 @@ export default function Q2_6() {
             <th scope="col">操作</th>
           </tr>
         </thead>
-        <tbody
-          /* e. 社員ごとの行の生成
-             <tbody> の開始タグを閉じる > の次の行に、社員データ（employees）を map() で処理するJSXの式を記述してください。
-             仮の <tr> をひな形に、社員1件につき1行を返してください。
-             1件分の変数名は employee とし、各 <tr> の開始タグの key に社員番号（employee.id）を指定してください。
-           */
-        >
+        {/* e. 社員ごとの行の生成
+            <tbody> の直後、仮の <tr> の直前に、社員データ（employees）を map() で処理するJSXの式を書き始め、仮の行の </tr> の直後で式を閉じてください。
+            仮の行をひな形に、社員1件につき1行を返してください。
+            1件分の変数名は employee とし、各 <tr> の key に社員番号（employee.id）を指定してください。
+        */}
+        <tbody>
           <tr>
-            <td
-              /* f. 社員情報と在席状況の表示
-                 1〜4列目では、<td> の開始タグを閉じる > と </td> の間の '未設定' を置き換えてください。
-                 1. 1〜3列目には、社員番号（employee.id）、氏名（employee.name）、部署（employee.department）をJSXの式で表示してください。
-                 2. 4列目には、在席状況（employee.isAtDesk）が true なら '在席中'、false なら '離席中' と表示する三項演算子を記述してください。
-                 3. 4列目の開始タグを閉じる > より前に className を追加してください。
-                 同じ条件の三項演算子で true なら 'text-success fw-bold'、false なら 'text-danger fw-bold' を指定してください。
-               */
-            >
-              未設定
-            </td>
+            {/* f. 社員情報と在席状況の表示
+                1〜4列目では、<td> の開始タグを閉じる > と </td> の間の '未設定' を置き換えてください。
+                1. 1〜3列目には、社員番号（employee.id）、氏名（employee.name）、部署（employee.department）をJSXの式で表示してください。
+                2. 4列目には、在席状況（employee.isAtDesk）が true なら '在席中'、false なら '離席中' と表示する三項演算子を記述してください。
+                3. 4列目の開始タグを閉じる > より前に className を追加してください。
+                同じ条件の三項演算子で true なら 'text-success fw-bold'、false なら 'text-danger fw-bold' を指定してください。
+            */}
+            <td>未設定</td>
             <td>未設定</td>
             <td>未設定</td>
             <td>未設定</td>
             <td>
+              {/* g. 社員ごとの選択ボタンの設定
+                  5列目の［選択］ボタンの開始タグを閉じる > より前に onClick を追加してください。
+                  クリック時に、選択した社員の氏名を記録する関数（selectEmployee）に、その行の氏名（employee.name）を渡すアロー関数を指定してください。
+              */}
               <button
-                /* g. 社員ごとの選択ボタンの設定
-                   5列目の［選択］ボタンの開始タグを閉じる > より前に onClick を追加してください。
-                   クリック時に、選択した社員の氏名を記録する関数（selectEmployee）に、その行の氏名（employee.name）を渡すアロー関数を指定してください。
-                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
               >選択</button>

@@ -625,7 +625,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-26-step-e .paragraph keep-lines="true"}
 **e. 社員ごとの行の生成**<br>
-`<tbody>` の開始タグを閉じる `>` の次の行に、社員データ（`employees`）を `map()` で処理するJSXの式を記述してください。仮の `<tr>` をひな形に、社員1件につき1行を返してください。1件分の変数名は `employee` とし、各 `<tr>` の開始タグの `key` に社員番号（`employee.id`）を指定してください。
+`<tbody>` の直後、仮の `<tr>` の直前に、社員データ（`employees`）を `map()` で処理するJSXの式を書き始め、仮の行の `</tr>` の直後で式を閉じてください。仮の行をひな形に、社員1件につき1行を返してください。1件分の変数名は `employee` とし、各 `<tr>` の `key` に社員番号（`employee.id`）を指定してください。
 :::
 
 ::: {#ex02-26-step-f .paragraph keep-lines="true"}
