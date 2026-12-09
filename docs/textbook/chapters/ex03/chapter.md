@@ -282,12 +282,12 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 
 ::: {#ex03-32-step-b .paragraph keep-lines="true"}
 **b. ホーム画面のルート設定**<br>
-`Routes` の中に、`path` が空文字列 `''`、`element` がホーム画面（`HomePage`）のReact要素となる `Route` を定義してください。
+`<Routes>` 内のコメント b の直後に、ホーム画面の `Route` を追加してください。`path` に空文字列 `''`、`element` にホーム画面（`HomePage`）のReact要素を指定してください。
 :::
 
 ::: {#ex03-32-step-c .paragraph keep-lines="true" keep-next="1"}
 **c. 社員一覧・ご利用案内のルート設定**<br>
-`Routes` の中に2つの `Route` を定義し、`path` と `element` に次の対応関係を指定してください。`element` には、表に示す画面コンポーネントのReact要素を指定してください。
+コメント c の直後、ホーム画面の `Route` と既存の `path="*"` の `Route` の間に、社員一覧、ご利用案内の順で `Route` を1つずつ追加してください。次の表に従い、各 `Route` の `path` にパスを、`element` に対応する画面コンポーネントのReact要素を指定してください。
 :::
 
 ::: {#ex03-32-step-c-table .table}
@@ -298,7 +298,7 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-step-c-note .paragraph}
-※演習の入口となるURLのパス `/exercise-3-2` はあらかじめ設定されています。未設定のパスを開いたときのメッセージを表示するためのルートも用意されています。これらは変更する必要はありません。
+`path="*"` の `Route` は、未設定のURLに案内を表示します。`</Routes>` の直前に、中のメッセージも含めてそのまま残してください。演習の入口 `/exercise-3-2` は設定済みです。
 :::
 
 ::: {#ex03-32-check-title .heading level="minor"}
@@ -306,7 +306,7 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-check .paragraph}
-ブラウザーの演習選択メニューで［3.2］を選択してください。アドレスバーを使用し、次の3つのパスを直接開いてください。ホスト名とポート番号は、穴埋め問題の開発サーバーに表示されたものを使用します。
+ブラウザーの演習選択メニューで［3.2］を選択してください。アドレスバーで次の表の各パスを開き、表示を確認してください。ホスト名とポート番号は、穴埋め問題の開発サーバーに表示されたものを使用します。
 :::
 
 ::: {#ex03-32-check-table .table}
@@ -315,6 +315,7 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 | /exercise-3-2 | ホーム |
 | /exercise-3-2/employees | 社員一覧（4名分のカード） |
 | /exercise-3-2/guide | ご利用案内 |
+| /exercise-3-2/unknown | 対象の画面はまだ設定されていません。 |
 :::
 
 ![同じURLを開いたときの修正前後](assets/ex03-32-compare.png){#ex03-32-compare}
