@@ -47,28 +47,31 @@ export default function Q2_6() {
         </thead>
         <tbody
           /* e. 社員ごとの行の生成
-             <tbody> 内の仮の1行を、employees を map() で処理して社員1件につき1行の <tr> 要素を生成する記述に置き換えてください。
-             1件分の社員情報を受け取る変数名は employee とし、各 <tr> の key に社員番号（employee.id）を指定してください。
+             <tbody> の開始タグを閉じる > の次の行に、社員データ（employees）を map() で処理するJSXの式を記述してください。
+             仮の <tr> をひな形に、社員1件につき1行を返してください。
+             1件分の変数名は employee とし、各 <tr> の開始タグの key に社員番号（employee.id）を指定してください。
            */
         >
           <tr>
             <td
               /* f. 社員情報と在席状況の表示
-                 各行に次の4つの <td> 要素を作成してください。
-                 1. 社員番号（employee.id）、氏名（employee.name）、部署（employee.department）を、それぞれのセルにJSXの式で表示してください。
-                 2. 在席状況（employee.isAtDesk）が true のときは '在席中'、false のときは '離席中' を表示するよう、4列目のセルに三項演算子を記述してください。
-                 3. 4列目の <td> の className も三項演算子で切り替え、true のときは 'text-success fw-bold'、false のときは 'text-danger fw-bold' を指定してください。
+                 1〜4列目では、<td> の開始タグを閉じる > と </td> の間の '未設定' を置き換えてください。
+                 1. 1〜3列目には、社員番号（employee.id）、氏名（employee.name）、部署（employee.department）をJSXの式で表示してください。
+                 2. 4列目には、在席状況（employee.isAtDesk）が true なら '在席中'、false なら '離席中' と表示する三項演算子を記述してください。
+                 3. 4列目の開始タグを閉じる > より前に className を追加してください。
+                 同じ条件の三項演算子で true なら 'text-success fw-bold'、false なら 'text-danger fw-bold' を指定してください。
                */
-            >未設定</td>
+            >
+              未設定
+            </td>
             <td>未設定</td>
             <td>未設定</td>
             <td>未設定</td>
             <td>
               <button
                 /* g. 社員ごとの選択ボタンの設定
-                   各行の5列目（操作列）の <td> に［選択］ボタンを作成してください。
-                   type は 'button'、className は 'btn btn-outline-primary btn-sm' とします。
-                   onClick に、クリック時に selectEmployee を呼び出してその行の氏名（employee.name）を渡すアロー関数を指定してください。
+                   5列目の［選択］ボタンの開始タグを閉じる > より前に onClick を追加してください。
+                   クリック時に、選択した社員の氏名を記録する関数（selectEmployee）に、その行の氏名（employee.name）を渡すアロー関数を指定してください。
                  */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
