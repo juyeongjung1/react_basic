@@ -55,23 +55,18 @@ export default function Q2_6() {
              1件分の社員情報を受け取る変数名は employee とし、各 <tr> の key に社員番号（employee.id）を指定してください。
              解説: map()に渡す関数が、社員ごとに1つの行を生成します。keyには一意な社員番号を使用します。
            */
-          /* f. 社員情報と在席状況の表示
-             各行に次の4つの <td> 要素を作成してください。
-             1. 社員番号（employee.id）、氏名（employee.name）、部署（employee.department）を、それぞれのセルにJSXの式で表示してください。
-             2. 在席状況（employee.isAtDesk）が true のときは '在席中'、false のときは '離席中' を表示するよう、4列目のセルに三項演算子を記述してください。
-             3. 4列目の <td> の className も三項演算子で切り替え、true のときは 'text-success fw-bold'、false のときは 'text-danger fw-bold' を指定してください。
-             解説: 配列の各オブジェクトの値を参照し、真偽値に応じて行内の表示と文字色を決定します。
-           */
-          /* g. 社員ごとの選択ボタンの設定
-             各行の5列目（操作列）の <td> に［選択］ボタンを作成してください。
-             type は 'button'、className は 'btn btn-outline-primary btn-sm' とします。
-             onClick に、クリック時に selectEmployee を呼び出してその行の氏名（employee.name）を渡すアロー関数を指定してください。
-             解説: map()で生成する各ボタンに、その時点のemployee.nameを渡すイベントハンドラーを設定します。
-           */
         >
           {employees.map((employee) => (
             <tr key={employee.id}>
-              <td>{employee.id}</td>
+              <td
+                /* f. 社員情報と在席状況の表示
+                   各行に次の4つの <td> 要素を作成してください。
+                   1. 社員番号（employee.id）、氏名（employee.name）、部署（employee.department）を、それぞれのセルにJSXの式で表示してください。
+                   2. 在席状況（employee.isAtDesk）が true のときは '在席中'、false のときは '離席中' を表示するよう、4列目のセルに三項演算子を記述してください。
+                   3. 4列目の <td> の className も三項演算子で切り替え、true のときは 'text-success fw-bold'、false のときは 'text-danger fw-bold' を指定してください。
+                   解説: 配列の各オブジェクトの値を参照し、真偽値に応じて行内の表示と文字色を決定します。
+                 */
+              >{employee.id}</td>
               <td>{employee.name}</td>
               <td>{employee.department}</td>
               <td className={employee.isAtDesk ? 'text-success fw-bold' : 'text-danger fw-bold'}>
@@ -79,6 +74,12 @@ export default function Q2_6() {
               </td>
               <td>
                 <button
+                  /* g. 社員ごとの選択ボタンの設定
+                     各行の5列目（操作列）の <td> に［選択］ボタンを作成してください。
+                     type は 'button'、className は 'btn btn-outline-primary btn-sm' とします。
+                     onClick に、クリック時に selectEmployee を呼び出してその行の氏名（employee.name）を渡すアロー関数を指定してください。
+                     解説: map()で生成する各ボタンに、その時点のemployee.nameを渡すイベントハンドラーを設定します。
+                   */
                   type="button"
                   className="btn btn-outline-primary btn-sm"
                   onClick={() => selectEmployee(employee.name)}
