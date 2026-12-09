@@ -2,11 +2,8 @@
 // 社員1名分の情報を表示するコンポーネント
 
 /* a. Propsの型の定義（EmployeeCard.tsx）
-   型エイリアス EmployeeCardProps を定義してください。
-   受け取るプロパティは次のとおりです。
-   id: number  // 社員番号
-   name: string  // 氏名
-   department: string  // 部署
+   社員カードが受け取るPropsの型（EmployeeCardProps）を型エイリアスで定義してください。
+   詳細は、演習ガイドの演習3.1（手順 a）の表を参照してください。
  */
 
 /* b. Propsの受け取り（EmployeeCard.tsx）

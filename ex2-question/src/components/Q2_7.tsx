@@ -10,6 +10,7 @@ export default function Q2_7() {
   /* b. フォームのstateの確認
      各入力項目の値を保持する4つのstateは定義済みです。
      各stateがどの入力項目に対応し、どの初期値と更新用関数を持つかを確認してください。
+     詳細は、演習ガイドの演習2.7（手順 b）の表を参照してください。
    */
   const [name, setName] = useState('')
   const [department, setDepartment] = useState('未設定')

@@ -15,11 +15,9 @@ export default function AppRoutes() {
        Routes の中に、path が空文字列 ''、element がホーム画面（HomePage）のReact要素となる Route を定義してください。
      */
     /* c. 社員一覧・ご利用案内のルート設定
-       Routes の中に2つの Route を定義し、path と element に次の対応関係を指定してください。
-       element には、表に示す画面コンポーネントのReact要素を指定してください。
-       path の値 / 意味 / element に指定するコンポーネント
-       'employees' / 社員一覧画面 / EmployeeListPage
-       'guide' / ご利用案内画面 / GuidePage
+       Routes の中に、社員一覧とご利用案内の Route を1つずつ定義してください。
+       各 Route の path にパスを、element に対応する画面コンポーネントのReact要素を指定してください。
+       詳細は、演習ガイドの演習3.2（手順 c）の表を参照してください。
        ※演習の入口となるURLのパス /exercise-3-2 はあらかじめ設定されています。
        未設定のパスを開いたときのメッセージを表示するためのルートも用意されています。これらは変更する必要はありません。
      */

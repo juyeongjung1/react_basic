@@ -24,11 +24,8 @@ export default function MainLayout() {
       <nav
         /* c. メニューのリンク化
            3つのメニュー項目を NavLink に変更し、各 NavLink の className に 'nav-link' を指定してください。
-           表示文字列と to の値は次のとおりです。
-           表示文字列 / 意味 / to の値
-           'ホーム' / ホーム画面へ移動 / '/exercise-3-4'
-           '社員一覧' / 社員一覧画面へ移動 / '/exercise-3-4/employees'
-           'ご利用案内' / ご利用案内画面へ移動 / '/exercise-3-4/guide'
+           各リンクに表示文字列と移動先（to）を設定してください。
+           詳細は、演習ガイドの演習3.4（手順 c）の表を参照してください。
            解説: NavLinkには一致する項目だけにactiveが付き、Bootstrapのメニューが強調されます。
          */
         /* d. ホームの一致条件

@@ -6,10 +6,8 @@
 
 export default function Q2_5() {
   /* b. 在席状況と離席回数の定義
-     次の2つのstateを定義してください。
-     state名（意味） / 更新用関数名 / 初期値
-     isAtDesk（在席状況（true: 在席中、false: 離席中）） / setIsAtDesk / true
-     awayCount（本日の離席回数） / setAwayCount / 0
+     在席状況と本日の離席回数を管理する2つのstateを定義してください。
+     詳細は、演習ガイドの演習2.5（手順 b）の表を参照してください。
    */
 
   /* c. 離席中に切り替えて離席回数を増やす関数（markAway）の作成

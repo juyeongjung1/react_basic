@@ -11,6 +11,7 @@ import EmployeeCard from '../components/EmployeeCard'
 /* e. 社員データの確認（EmployeeListPage.tsx）
    カードに渡す4名分の社員データ（employees）は配列で用意してあります。
    各要素の社員番号（id）、氏名（name）、部署（department）を確認してください。
+   詳細は、演習ガイドの演習3.1（手順 e）の表を参照してください。
    解説: 配列の各オブジェクトは、カードに渡す社員1名分の値を持ちます。
  */
 const employees = [

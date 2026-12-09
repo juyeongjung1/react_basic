@@ -6,10 +6,8 @@
 
 export default function Q2_4() {
   /* b. 選択中の社員情報の定義
-     次の2つのstateを定義してください。
-     state名（意味） / 更新用関数名 / 初期値
-     selectedName（選択中の氏名） / setSelectedName / '未選択'
-     selectedDepartment（選択中の部署） / setSelectedDepartment / '未設定'
+     選択中の社員の氏名と部署を管理する2つのstateを定義してください。
+     詳細は、演習ガイドの演習2.4（手順 b）の表を参照してください。
    */
 
   /* c. 選択用の関数の作成

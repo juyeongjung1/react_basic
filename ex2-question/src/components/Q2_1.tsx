@@ -2,9 +2,8 @@
 
 export default function Q2_1() {
   /* a. 表示する値の定義
-     システム名（systemName）の定数を文字列 '社員管理システム'、案内文（guideMessage）の定数を文字列 '社員情報と勤怠状況を確認できます。' で初期化してください。
-     systemName = '社員管理システム'  // システム名
-     guideMessage = '社員情報と勤怠状況を確認できます。'  // 案内文
+     システム名（systemName）と案内文（guideMessage）を、それぞれ文字列の定数として定義してください。
+     詳細は、演習ガイドの演習2.1（手順 a）の表を参照してください。
    */
 
   return (

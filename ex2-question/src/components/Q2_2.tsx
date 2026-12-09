@@ -2,12 +2,8 @@
 
 export default function Q2_2() {
   /* a. 社員情報の定義
-     定数 employee を宣言し、次のプロパティを持つオブジェクトで初期化してください。
-     name: '田中 太郎',  // 氏名
-     department: '開発部',  // 部署
-     workLocation: '新宿オフィス',  // 出勤場所
-     photoUrl: '/images/photo2.png',  // プロフィール画像のパス
-     workLocationClass: 'text-primary fw-bold'  // 出勤場所の文字色・太さを指定するクラス
+     定数 employee を宣言し、社員1名分の情報を持つオブジェクトで初期化してください。
+     詳細は、演習ガイドの演習2.2（手順 a）の表を参照してください。
    */
 
 

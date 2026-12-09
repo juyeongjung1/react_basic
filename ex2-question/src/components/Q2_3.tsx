@@ -6,11 +6,8 @@
 
 export default function Q2_3() {
   /* b. 出勤場所・写真・文字色のstateの定義
-     次の3つのstateを定義してください。
-     state名（意味） / 更新用関数名 / 初期値
-     workLocation（出勤場所） / setWorkLocation / '未設定'
-     photoUrl（プロフィール画像のパス） / setPhotoUrl / '/images/photo1.png'
-     workLocationClass（出勤場所の文字色・太さを指定するクラス） / setWorkLocationClass / ''
+     出勤場所、プロフィール画像のパス、文字色のクラスを管理する3つのstateを定義してください。
+     詳細は、演習ガイドの演習2.3（手順 b）の表を参照してください。
    */
 
   const changeOfficeWork = () => {
