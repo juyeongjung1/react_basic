@@ -18,7 +18,8 @@ export default function AppRoutes() {
      */
     /* d. 子ルートの設定（AppRoutes.tsx）
        既存のホーム、社員一覧、ご利用案内のルートを、cで定義した親ルートの内側に移動してください。
-       ホーム画面（HomePage）には index を指定し、社員一覧画面（EmployeeListPage）の path は 'employees'、ご利用案内画面（GuidePage）の path は 'guide' のままとします。
+       ホーム画面（HomePage）の path は空文字列（path=""）のままにしてください。
+       社員一覧画面（EmployeeListPage）の path は 'employees'、ご利用案内画面（GuidePage）の path は 'guide' のままとします。
        未設定のパスを表示する path が '*' のルートも同じ親ルートの内側に移動してください。
      */
     <Routes>
