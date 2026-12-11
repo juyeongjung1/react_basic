@@ -2,18 +2,16 @@
 // イベントハンドラーから一覧へ戻る操作を確認する画面
 
 /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-   React Routerの useNavigate は読み込み済みです。
-   関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
+   既存の 'react-router' のインポート文に、イベント処理から画面を移動するためのフック（useNavigate）を名前付きインポートとして追加してください。
  */
 /* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
    登録を取り消して一覧に戻れるよう、［キャンセル］を Link で用意してあります。
    to に '/exercise-3-6/employees' が指定されていることを確認してください。
  */
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 
 export default function EmployeeRegisterPage() {
   /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-     React Routerの useNavigate は読み込み済みです。
      関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
    */
 

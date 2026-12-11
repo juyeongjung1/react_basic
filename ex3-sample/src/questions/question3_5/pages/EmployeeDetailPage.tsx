@@ -2,8 +2,7 @@
 // URLから受け取る社員番号を表示する画面
 
 /* c. URLパラメータの取得（EmployeeDetailPage.tsx）
-   URLパラメータを取り出すフック（useParams）は読み込み済みです。
-   関数コンポーネント内で useParams() を呼び出し、戻り値から分割代入で社員番号（id）を取得してください。
+   既存の 'react-router' のインポート文に、URLパラメータを取得するフック（useParams）を名前付きインポートとして追加してください。
    解説: useParamsで一致したURLのパラメータを取得できます。
  */
 /* e. 社員一覧へ戻るリンクの確認（EmployeeDetailPage.tsx）
@@ -15,7 +14,6 @@ import { Link, useParams } from 'react-router'
 
 export default function EmployeeDetailPage() {
   /* c. URLパラメータの取得（EmployeeDetailPage.tsx）
-     URLパラメータを取り出すフック（useParams）は読み込み済みです。
      関数コンポーネント内で useParams() を呼び出し、戻り値から分割代入で社員番号（id）を取得してください。
      解説: URLから取得したidは文字列のまま表示に利用できます。
    */

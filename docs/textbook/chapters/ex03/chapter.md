@@ -441,8 +441,8 @@ URLと表示画面の対応
 :::
 
 ::: {#ex03-34-step-a .paragraph keep-lines="true"}
-**a. LinkとNavLinkの読み込みの確認**<br>
-React Routerから、画面を移動する `Link` と、現在の画面に対応する項目を強調できる `NavLink` を読み込んでいます。ヘッダーとメニューで使う2つのコンポーネントを確認してください。
+**a. LinkとNavLinkのインポート（MainLayout.tsx）**<br>
+既存の `'react-router'` のインポート文に、ヘッダーからホームへ移動する `Link` と、現在の画面に対応するメニュー項目を強調する `NavLink` を名前付きインポートとして追加してください。`Outlet` はそのまま残してください。
 :::
 
 ::: {#ex03-34-step-b .paragraph keep-lines="true"}
@@ -540,7 +540,7 @@ React Routerの `Link` は読み込み済みです。カードの［詳細］ボ
 
 ::: {#ex03-35-step-c .paragraph keep-lines="true"}
 **c. URLパラメータの取得（EmployeeDetailPage.tsx）**<br>
-URLパラメータを取り出すフック（`useParams`）は読み込み済みです。関数コンポーネント内で `useParams()` を呼び出し、戻り値から分割代入で社員番号（`id`）を取得してください。
+既存の `'react-router'` のインポート文に、URLパラメータを取得するフック（`useParams`）を名前付きインポートとして追加してください。関数コンポーネント内で `useParams()` を呼び出し、戻り値から分割代入で社員番号（`id`）を取得してください。
 :::
 
 ::: {#ex03-35-step-d .paragraph keep-lines="true"}
@@ -625,7 +625,7 @@ URLパラメータを取り出すフック（`useParams`）は読み込み済み
 
 ::: {#ex03-36-step-c .paragraph keep-lines="true"}
 **c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）**<br>
-React Routerの `useNavigate` は読み込み済みです。関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
+既存の `'react-router'` のインポート文に、イベント処理から画面を移動するためのフック（`useNavigate`）を名前付きインポートとして追加してください。関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
 :::
 
 ::: {#ex03-36-step-d .paragraph keep-lines="true"}

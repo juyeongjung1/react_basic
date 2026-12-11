@@ -2,8 +2,7 @@
 // イベントハンドラーから一覧へ戻る操作を確認する画面
 
 /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-   React Routerの useNavigate は読み込み済みです。
-   関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
+   既存の 'react-router' のインポート文に、イベント処理から画面を移動するためのフック（useNavigate）を名前付きインポートとして追加してください。
    解説: useNavigateでイベント処理からURLを変更できます。
  */
 /* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
@@ -15,7 +14,6 @@ import { Link, useNavigate } from 'react-router'
 
 export default function EmployeeRegisterPage() {
   /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
-     React Routerの useNavigate は読み込み済みです。
      関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
      解説: Hookはコンポーネントの先頭で呼び出し、取得した移動用の関数を後で使用します。
    */
