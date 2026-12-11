@@ -22,10 +22,10 @@ function cards(n, action, marked) {
     ${n >= 5 ? button('詳細', 'small-outline', { pressed: action === id }) : ''}</div>`).join('')}</div>`;
 }
 
-function layout(active, { linked, markLayout, action }) {
+function layout(active, { linked, showLinkColor, markLayout, action }) {
   const outlined = markLayout ? ' route-region-change' : '';
   const nav = ['home', 'list', 'guide'].map(view => {
-    const classes = [linked ? 'route-link' : '', linked && active === view ? 'active' : '', action === view ? 'changed' : ''];
+    const classes = [showLinkColor ? 'route-link' : '', linked && active === view ? 'active' : '', action === view ? 'changed' : ''];
     return `<span class="${classes.filter(Boolean).join(' ')}">${pages[view].title}</span>`;
   }).join('');
   return {
@@ -43,7 +43,7 @@ function screen(n, view, {
   const address = markAddress && !id ? `<span class="changed">${base}</span>` : base;
   const markedId = markAddress && id ? `<span class="changed">${id}</span>` : id;
   const active = ['register', 'detail'].includes(view) ? 'list' : view;
-  const Chrome = shell ? layout(active, { linked, markLayout, action }) : {};
+  const Chrome = shell ? layout(active, { linked, showLinkColor: n >= 4, markLayout, action }) : {};
   let body = data.body ? `<p>${data.body}</p>` : '';
   if (view === 'list' && !empty) {
     body = (n === 6 ? `<div class="button-row">${button('社員登録', 'primary', { pressed: action === 'register' })}</div>` : '') + cards(n, action, markCards);

@@ -28,9 +28,9 @@ export default function MainLayout() {
             表示文字列が 'ホーム' の NavLink に end 属性を指定してください。
             社員一覧・ご利用案内の画面でホームが強調されないようにします。
         */}
-        <span className="nav-link text-dark">ホーム</span>
-        <span className="nav-link text-dark">社員一覧</span>
-        <span className="nav-link text-dark">ご利用案内</span>
+        <span className="nav-link">ホーム</span>
+        <span className="nav-link">社員一覧</span>
+        <span className="nav-link">ご利用案内</span>
       </nav>
 
       <Outlet />
