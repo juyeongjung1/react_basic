@@ -25,6 +25,29 @@ body { margin: 0; background: #fff; }
 .panel { display: flex; flex-direction: column; min-width: 0; }
 .panel-label { padding-bottom: 6px; color: var(--accent); font-size: 18px; font-weight: 700; }
 .panel .window { flex: 1; }
+.panel > .figure-callout {
+  position: relative;
+  margin: 10px 3px 1px;
+  padding: 6px 9px;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  background: #eef5fa;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.figure-callout::before {
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid var(--frame);
+  border-left: 1px solid var(--frame);
+  background: inherit;
+  transform: rotate(45deg);
+  content: '';
+}
 
 .connector {
   display: flex;
@@ -68,8 +91,6 @@ body { margin: 0; background: #fff; }
 .operation-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
 .operation-screens .panel { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .operation-screens .screen h3 { font-size: 23px; }
-.cycle { display: grid; grid-template-columns: minmax(0, 1fr) 108px minmax(0, 1fr); }
-.cycle-arrows { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 
 .window { border: 1px solid var(--frame); border-radius: 6px; background: #fff; color: #212529; }
 .browser-bar {
@@ -215,6 +236,25 @@ body { margin: 0; background: #fff; }
 .employee-card p + p { margin-top: 2px; }
 .employee-card .button-wrap { margin-top: 5px; }
 .route-alert { padding: 6px 8px; border: 1px solid #9eeaf9; border-radius: 5px; color: #055160; background: #cff4fc; font-size: 17px; }
+.route-alert-preview { position: relative; display: flex; flex: 1; flex-direction: column; }
+.route-alert-layer {
+  position: absolute;
+  inset: 48px 1px 1px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 0 0 5px 5px;
+  background: rgb(23 33 43 / 32%);
+}
+.route-alert-box {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--frame);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 18px;
+}
+.route-alert-box .button-row { justify-content: flex-end; margin-top: 10px; }
 .route-direct { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .route-direct > :nth-child(2) { grid-row: span 2; }
 .route-turn { width: calc((100% - 112px) / 2); margin-left: auto; padding: 4px; color: var(--accent); text-align: center; font-weight: 600; font-size: 17px; }

@@ -121,7 +121,9 @@ function recoverySequence() {
 
 module.exports = {
   'ex04-41-comparison': apiView(),
-  'ex04-42-comparison': diagram(comparison(fetchScreen(false), fetchScreen(true)),
+  'ex04-42-comparison': diagram(comparison(fetchScreen(false), fetchScreen(true), {
+    beforeCallout: '［社員一覧を取得］を押した後も、コンソールに取得結果は表示されません。',
+  }),
     `${excerpt}<br>コンソールの記録をクリアし、［社員一覧を取得］を1回クリック。Afterは配列を展開した例。`),
   'ex04-43-comparison': diagram(comparison(
     employeeList(3, { pressed: true, count: '未設定' }),
@@ -140,6 +142,10 @@ module.exports = {
   'ex04-45-comparison': diagram(comparison(
     employeeList(5, { loaded: true, pressed: true }),
     employeeList(5, { error: true, pressed: true, mark: true }),
+    {
+      beforeCallout: '再取得は失敗しています。先に取得した4件が表示されたままです。',
+      afterCallout: '失敗の案内を表示し、一覧を0件にします。',
+    },
   ), `${excerpt}<br>両方とも4件表示させた後、ex4-apiを停止して［再取得］を1回クリック。`),
   'ex04-45-states': recoverySequence(),
 };

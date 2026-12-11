@@ -1,6 +1,7 @@
 // 演習ガイドの静的な比較図に使うHTML部品。
-function panel(label, body) {
-  return `<section class="panel"><h2 class="panel-label">${label}</h2>${body}</section>`;
+function panel(label, body, callout = '') {
+  const explanation = callout ? `<p class="figure-callout">${callout}</p>` : '';
+  return `<section class="panel"><h2 class="panel-label">${label}</h2>${body}${explanation}</section>`;
 }
 
 function arrow(action = '', reverse = false) {
@@ -10,10 +11,11 @@ function arrow(action = '', reverse = false) {
 
 function comparison(before, after, {
   beforeLabel = 'Before（修正前）', afterLabel = 'After（修正後）', action = '', note = '',
+  beforeCallout = '', afterCallout = '',
 } = {}) {
   return `${note ? `<p class="figure-note">${note}</p>` : ''}
     <div class="comparison${action ? ' with-action' : ''}">
-      ${panel(beforeLabel, before)}${arrow(action)}${panel(afterLabel, after)}
+      ${panel(beforeLabel, before, beforeCallout)}${arrow(action)}${panel(afterLabel, after, afterCallout)}
     </div>`;
 }
 

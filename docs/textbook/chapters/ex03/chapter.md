@@ -600,7 +600,7 @@ URLと表示画面の対応
 :::
 
 ::: {#ex03-36-task .paragraph}
-社員一覧の［社員登録］から登録画面を開けるようにしてあります。登録画面の［登録］ボタンを押したときに、`useNavigate()` を使って社員一覧へ戻る処理を実装してください。今回は登録処理は行わず、画面遷移のみを実装します。
+登録画面の［登録］を押すと、`'(仮)登録処理が行われました'` というアラートが表示されます。実装前に「動作確認」の修正前の手順を試し、`useNavigate()` を使って、アラートを閉じた後に社員一覧へ戻る処理を追加してください。
 :::
 
 ::: {#ex03-36-target .exercise-target}
@@ -652,13 +652,13 @@ URLと表示画面の対応
 :::
 
 ::: {#ex03-36-step-e .paragraph keep-lines="true"}
-**e. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）**<br>
-社員一覧へ戻る関数（`handleRegister`）を引数なしで作成してください。関数内で画面遷移用の関数（`navigate`）に `'/exercise-3-6/employees'` を渡して呼び出してください。
+**e. アラートを閉じた後の画面遷移（EmployeeRegisterPage.tsx）**<br>
+登録ボタンの処理を行う関数（`handleRegister`）で、既存の `alert()` に続けて、画面遷移用の関数（`navigate`）を呼び出してください。引数に `'/exercise-3-6/employees'` を指定してください。
 :::
 
 ::: {#ex03-36-step-f .paragraph keep-lines="true"}
-**f. 登録ボタンのイベント設定（EmployeeRegisterPage.tsx）**<br>
-［登録］ボタンをクリックしたときに社員一覧へ戻るよう、`onClick` に `handleRegister` を指定してください。
+**f. 登録ボタンのイベント設定の確認（EmployeeRegisterPage.tsx）**<br>
+［登録］ボタンの `onClick` に、登録ボタンの処理を行う関数（`handleRegister`）が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-g .paragraph keep-lines="true"}
@@ -666,24 +666,30 @@ URLと表示画面の対応
 登録を取り消して一覧に戻れるよう、［キャンセル］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees'` が指定されていることを確認してください。
 :::
 
-::: {#ex03-36-check-title .heading level="minor" keep-next="1"}
+::: {#ex03-36-check-title .heading level="minor" keep-next="2"}
 動作確認
 :::
 
-::: {#ex03-36-check .paragraph}
-ブラウザーの演習選択メニューで［3.6］を選択し、システム内の［社員一覧］を開いてください。［社員登録］をクリックすると `/exercise-3-6/employees/new` に移動し、社員登録画面が表示されることを確認してください。［登録］を押すと `/exercise-3-6/employees` に戻ります。再度［社員登録］を開き、［キャンセル］を押した場合も同じ社員一覧に戻ることを確認してください。社員登録処理は行っていないため、社員数は4件のままです。
+::: {#ex03-36-check .paragraph keep-lines="true"}
+**修正前**<br>
+演習選択メニューで［3.6］を選び、［社員一覧］の［社員登録］から登録画面を開いてください。［登録］を押してアラートを表示し、［OK］で閉じてください。登録画面（`/exercise-3-6/employees/new`）のままであることを確認します。
 :::
 
-![登録ボタンを押したときの修正前後](assets/ex03-36-compare.png){#ex03-36-compare}
+::: {#ex03-36-check-after .paragraph keep-lines="true"}
+**修正後**<br>
+同じ操作を行い、アラートを閉じた後に社員一覧（`/exercise-3-6/employees`）に戻ることを確認してください。仮の登録なので、社員数は4件のままです。再度［社員登録］を開き、［キャンセル］を押すとアラートを表示せずに社員一覧へ戻ることも確認します。
+:::
+
+![登録ボタンのアラートを閉じた後の修正前後](assets/ex03-36-compare.png){#ex03-36-compare}
 
 ::: {#ex03-36-compare-caption .caption}
-登録ボタンを押したときの修正前後
+登録ボタンのアラートを閉じた後の修正前後
 :::
 
-![登録・キャンセルによる画面遷移](assets/ex03-36-states.png){#ex03-36-states}
+![登録時のアラートとキャンセルによる画面遷移](assets/ex03-36-states.png){#ex03-36-states}
 
 ::: {#ex03-36-states-caption .caption}
-登録・キャンセルによる画面遷移
+登録時のアラートとキャンセルによる画面遷移
 :::
 
 ::::

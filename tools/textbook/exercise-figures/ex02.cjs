@@ -131,13 +131,16 @@ module.exports = {
   'ex02-21-comparison': comparison(
     browser('', ''),
     browser('社員管理システム', '<p class="changed component-change">社員情報と勤怠状況を確認できます。</p>', 'changed top-title'),
-    { note: excerpt },
+    { note: excerpt, beforeCallout: 'アプリは起動しています。見出しと案内文は実装前なので空白です。' },
   ),
   'ex02-22-comparison': profileComparison(),
   'ex02-23-comparison': comparison(
     workplaceProfile(null, { action: 'office' }),
     workplaceProfile(workplaces.office, { changed: true, action: 'office' }),
-    { note: `${excerpt}／両方で［オフィス］をクリックした直後` },
+    {
+      note: `${excerpt}／両方で［オフィス］をクリックした直後`,
+      beforeCallout: '［オフィス］を押した後も写真は空欄で、出勤場所は「未設定」です。',
+    },
   ),
   'ex02-23-states': fourStepFlow([
     ['初期表示', workplaceProfile(workplaces.initial)],
@@ -182,7 +185,11 @@ module.exports = {
   'ex02-27-comparison': comparison(
     registration(filledForm, { before: true }),
     registration(filledForm, { action: 'fill' }),
-    { note: `${excerpt}／両方に同じ値を入力した状態` },
+    {
+      note: `${excerpt}／両方に同じ値を入力した状態`,
+      beforeCallout: '入力欄は操作できます。下の確認欄は空欄のままです。',
+      afterCallout: '入力した値が下の確認欄に反映されます。',
+    },
   ),
   'ex02-27-states': fourStepFlow([
     ['初期表示', registration(emptyForm)],
