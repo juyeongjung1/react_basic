@@ -367,8 +367,10 @@ URLと表示画面の対応
 :::
 
 ::: {#ex03-33-step-a .paragraph keep-lines="true"}
-**a. 画面の表示位置の指定（MainLayout.tsx）**<br>
-子ルートの画面を表示するための `Outlet` はReact Routerから読み込み済みです。メニューとフッターの間に `Outlet` をJSX要素として配置してください。
+**a. Outletのインポートと配置（MainLayout.tsx）**<br>
+ファイルの先頭で、`'react-router'` から `Outlet` を名前付きインポートしてください。<br>
+メニューの終了タグ（`</nav>`）の後に、`Outlet` をJSX要素として配置してください。<br>
+子ルートの画面が、メニューとフッターの間に表示されます。
 :::
 
 ::: {#ex03-33-step-b .paragraph keep-lines="true"}
