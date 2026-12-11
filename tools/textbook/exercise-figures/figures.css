@@ -221,3 +221,64 @@ body { margin: 0; background: #fff; }
 .route-return { display: flex; justify-content: center; padding-top: 8px; }
 .route-return .connector { flex-direction: row; gap: 8px; }
 .route-return .arrow { width: 40px; }
+
+/* 第4章の通信結果、開発者ツール、ターミナルの再現図 */
+.api-exercises .screen { padding: 10px 9px; }
+.api-exercises .screen h3 { font-size: 24px; }
+.api-exercises .screen > .button-row + p { margin-top: 10px; }
+.api-exercises .data-table { font-size: 17.5px; }
+.api-exercises .data-table :is(th, td) { padding: 4px; }
+.api-exercises .panel > .window { flex: 0 0 auto; }
+.api-exercises .panel > .api-console { flex: 1; }
+.api-exercises .changed { outline-offset: 2px; }
+.api-exercises .api-alert {
+  padding: 7px;
+  border: 1px solid #f1aeb5;
+  border-radius: 5px;
+  color: #58151c;
+  background: #f8d7da;
+  font-size: 17px;
+}
+.api-empty-table { display: table; margin-top: 9px; }
+.api-exercises .api-operation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  align-items: start;
+  gap: 12px;
+}
+.api-operation > .window + .window { margin-top: 0; }
+.api-exercises .api-follow-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.api-follow-up { margin-top: 12px; }
+.api-follow-up .connector { padding-top: 10px; }
+.api-follow-up .arrow { width: 32px; }
+.api-repeat { width: calc((100% - 42px) / 2); margin-left: auto; }
+.api-repeat .connector { flex-direction: row-reverse; min-height: 39px; }
+.api-repeat .arrow { width: 25px; transform: rotate(90deg); }
+.api-tool > h3 {
+  padding: 4px 9px;
+  border-bottom: 1px solid #c8d5df;
+  border-radius: 5px 5px 0 0;
+  background: #eef3f7;
+  color: var(--ink);
+  font-size: 17px;
+}
+.api-tool-body { padding: 9px 10px; font-size: 17px; }
+.api-tool-body > p + p { margin-top: 10px; }
+.api-tool :is(code, kbd, pre), .api-json {
+  font: 16.5px/1.42 Consolas, "MS Gothic", monospace;
+  overflow-wrap: anywhere;
+}
+.api-tool-body pre, .api-json { margin: 0; white-space: pre-wrap; }
+.api-start-output { padding: 1px 2px; }
+.api-console-result { padding: 3px 4px; }
+.api-console-result > pre { margin: 4px 0; }
+.api-console-result > p:last-child { border-top: 1px solid #dee2e6; padding-top: 3px; }
+.api-network { margin-top: 10px; }
+.api-network-fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 3px 5px;
+}
+.api-network-fields dd { margin: 0; }

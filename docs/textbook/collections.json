@@ -10,10 +10,10 @@
   },
   "exercise": {
     "title": "React 開発入門 演習ガイド",
-    "flow_filename": "chapter-01-03-exercise-guide.pdf",
+    "flow_filename": "chapter-01-04-exercise-guide.pdf",
     "print_layout": {
       "chapter_start": "odd"
     },
-    "parts": ["ex-front", "ex01", "ex02", "ex03"]
+    "parts": ["ex-front", "ex01", "ex02", "ex03", "ex04"]
   }
 }

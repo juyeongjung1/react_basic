@@ -30,6 +30,6 @@ def package(ref, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', default='HEAD', help='配布するコミットまたはタグ')
-    parser.add_argument('--output', type=Path, default=ROOT / 'output/exercise/chapter-01-03-projects.zip')
+    parser.add_argument('--output', type=Path, default=ROOT / 'output/exercise/chapter-01-04-projects.zip')
     args = parser.parse_args()
     package(args.ref, args.output)

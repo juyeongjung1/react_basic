@@ -87,7 +87,7 @@ def read_table(value, attrs):
     return rows, has_header
 
 
-def read_markdown(path, *, figure_captions=False):
+def read_markdown(path, *, figure_captions=False, inline_code=False):
     run = subprocess.run(["pandoc", str(path), "-f", "markdown-smart-citations-implicit_figures-tex_math_dollars", "--preserve-tabs", "-t", "json"], check=True, capture_output=True, encoding="utf-8")
     doc = json.loads(run.stdout)
     nodes, figures, order, alternate_captions = {}, {}, [], {}
@@ -170,7 +170,7 @@ def read_markdown(path, *, figure_captions=False):
                     elif child["t"] in ("Para", "Plain"):
                         if parts:
                             parts.append(("\n\n", None))
-                        parts += flatten(child["c"], preserve_code=exercise_file)
+                        parts += flatten(child["c"], preserve_code=exercise_file or inline_code)
                     else:
                         raise ValueError(f"未対応のブロック: {child['t']}")
                 nodes[attrs[0]] = {"kind": attrs[1][0], "parts": parts, "text": "".join(p[0] for p in parts), "language": language, "attrs": dict(attrs[2])}
@@ -328,6 +328,8 @@ def inline(parts, typography=True, heading=False, keep_lines=False, preserve_pun
         for modifier in reversed(fields[:-1]):
             if modifier.startswith('link%'):
                 content = f'#link({q(unquote(modifier[5:]))})[{content}]'
+            elif modifier == "code":
+                content = f'#box[#text(font: ("Courier New", "MS Gothic"))[{content}]]'
             else:
                 content = f'#{modifier}[{content}]'
         result.append(content)
@@ -1105,7 +1107,8 @@ def build(chapter="01", mode="all", markdown=None, output=None):
     config = json.loads((folder / "source.json").read_text(encoding="utf-8"))
     explicit_markdown=markdown is not None
     markdown = Path(markdown) if markdown else folder / "chapter.md"
-    nodes, figures, order = read_markdown(markdown, figure_captions=config.get('kind') == 'exercise')
+    nodes, figures, order = read_markdown(markdown, figure_captions=config.get('kind') == 'exercise',
+                                         inline_code=config.get('inline_code', False))
     layout_path = folder / 'source-layout.json'
     if layout_path.is_file() or config.get('pdf'):
         layout = json.loads(layout_path.read_text(encoding='utf-8'))

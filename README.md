@@ -48,7 +48,7 @@
 
 研修開始時に `react-basic.code-workspace` を開きます。第1章の演習では、登録済みの空フォルダー `ex01` に `npm create vite@8.0.0 . -- --template react-ts` でひな形を作り、その直下でライブラリの導入、起動、表示の変更を行います。[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
 
-第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。
+第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。第4章は練習用REST APIから社員情報を取得し、一覧表示、画面表示時の自動取得、通信エラーからの再取得を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。
 
 演習ガイドは本編の確認演習より一段階だけ難しく設定します。各節までに学習した構文を組み合わせ、定数の定義、関数の作成、イベントの設定などを受講者が一まとまりで実装します。未学習の処理は演習の成立に必要な場合だけ用意し、役割と使用するデータを示します。その節の学習目的に不要な処理は演習の構成から外します。第4章以降にもこの方針を適用します。
 
@@ -56,10 +56,13 @@
 | --- | --- | --- | --- |
 | 第2章 | [ex2-question](ex2-question/) | [ex2-sample](ex2-sample/) | [第2章](docs/textbook/chapters/ex02/chapter.md) |
 | 第3章 | [ex3-question](ex3-question/) | [ex3-sample](ex3-sample/) | [第3章](docs/textbook/chapters/ex03/chapter.md) |
+| 第4章 | [ex4-question](ex4-question/) | [ex4-sample](ex4-sample/) | [第4章](docs/textbook/chapters/ex04/chapter.md) |
 
 初回は、起動するプロジェクトの `package.json` があるフォルダーで `npm install` を実行します。第1章はひな形を生成した `ex01` で実行します。VS Codeの［Npm スクリプト］で対象プロジェクトの `dev` の［▷］をクリックし、ターミナルの `Local` に表示されたURLを開きます。同じ起動処理をターミナルで行う場合は、同じフォルダーで `npm run dev` を実行します。
 
-前付と各章を合冊するには、次のコマンドを実行します。第1〜3章版のPDFは `output/pdf/textbook/exercise/chapter-01-03-exercise-guide.pdf` に出力されます。
+第4章では、起動中の講義用APIを停止し、[ex4-api](ex4-api/) の `package.json` があるフォルダーで初回に `npm install`、続けて `npm start` を実行します。起動後、`http://127.0.0.1:3000/api/employees` を開いて4件の社員情報を確認します。別のターミナルで `ex4-question` または `ex4-sample` を開き、各フォルダーで初回に `npm install` を実行し、対象の `dev` を起動します。
+
+前付と各章を合冊するには、次のコマンドを実行します。第1〜4章版のPDFは `output/pdf/textbook/exercise/chapter-01-04-exercise-guide.pdf` に出力されます。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise --mode flow
@@ -74,7 +77,7 @@
 
 ### 配布用ZIPの作成
 
-リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版と解答版を `output/exercise/chapter-01-03-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
+リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版・解答版・練習用REST APIを `output/exercise/chapter-01-04-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/package_exercises.py

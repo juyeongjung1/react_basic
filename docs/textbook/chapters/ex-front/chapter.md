@@ -5,7 +5,7 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-cover-number .paragraph}
-第1〜3章版
+第1〜4章版
 :::
 
 ::: {#ex-front-cover-subtitle .paragraph}
@@ -122,6 +122,30 @@ React 開発入門 演習ガイド
 
 ::: {#ex-front-contents-ex03-36 .contents-entry target="ex03:ex03-36-title"}
 演習 3.6. 登録ボタンから社員一覧へ移動する
+:::
+
+::: {#ex-front-contents-ex04 .contents-entry target="ex04"}
+第4章 REST APIとの連携
+:::
+
+::: {#ex-front-contents-ex04-41 .contents-entry target="ex04:ex04-41-title"}
+演習 4.1. REST APIのURLとHTTPメソッドを確認する
+:::
+
+::: {#ex-front-contents-ex04-42 .contents-entry target="ex04:ex04-42-title"}
+演習 4.2. Axiosで社員一覧を取得する
+:::
+
+::: {#ex-front-contents-ex04-43 .contents-entry target="ex04:ex04-43-title"}
+演習 4.3. 取得した社員情報を一覧表示する
+:::
+
+::: {#ex-front-contents-ex04-44 .contents-entry target="ex04:ex04-44-title"}
+演習 4.4. 社員一覧を自動的に表示する
+:::
+
+::: {#ex-front-contents-ex04-45 .contents-entry target="ex04:ex04-45-title"}
+演習 4.5. 通信エラーを表示し、再取得できるようにする
 :::
 
 ::::
