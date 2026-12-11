@@ -34,12 +34,11 @@ export default function Q2_6() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      <p
-        /* d. 選択中の社員名の表示の確認
-           ［選択］の結果を表の上に反映するため、選択中の氏名（selectedName）を表示欄のJSXの式で参照していることを確認してください。
-           解説: stateを表示することで、選択した社員名が即座に画面に反映されます。
-         */
-      >選択中の社員：{selectedName}</p>
+      {/* d. 選択中の社員名の表示の確認
+          ［選択］の結果を表の上に反映するため、選択中の氏名（selectedName）を表示欄のJSXの式で参照していることを確認してください。
+          解説: stateを表示することで、選択した社員名が即座に画面に反映されます。
+      */}
+      <p>選択中の社員：{selectedName}</p>
       <table className="table table-bordered w-auto">
         <thead className="table-light">
           <tr>

@@ -19,13 +19,11 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      <Link
-        /* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
-           社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
-           to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
-         */
-        className="btn btn-primary mb-3" to="/exercise-3-6/employees/new"
-      >社員登録</Link>
+      {/* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
+          社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
+          to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
+      */}
+      <Link className="btn btn-primary mb-3" to="/exercise-3-6/employees/new">社員登録</Link>
       <div className="row g-3">
         {employees.map((employee) => (
           <EmployeeCard

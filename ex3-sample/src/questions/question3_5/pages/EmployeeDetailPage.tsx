@@ -20,22 +20,20 @@ export default function EmployeeDetailPage() {
   const { id } = useParams()
 
   return (
-    /* d. 社員番号の表示（EmployeeDetailPage.tsx）
-       社員番号欄の仮の文字列 '未設定' を、取得した社員番号（id）の値を表示するJSXの式に置き換えてください。
-       解説: JSXでidを参照すると、選んだ社員によって表示する番号が変わります。
-     */
     <main className="container mt-4">
       <h1>社員詳細</h1>
+      {/* d. 社員番号の表示（EmployeeDetailPage.tsx）
+          社員番号欄の仮の文字列 '未設定' を、取得した社員番号（id）の値を表示するJSXの式に置き換えてください。
+          解説: JSXでidを参照すると、選んだ社員によって表示する番号が変わります。
+      */}
       <p>社員番号：{id}</p>
       <p className="alert alert-info">この演習では、URLから社員番号を取得する処理を確認します。</p>
-      <Link
-        /* e. 社員一覧へ戻るリンクの確認（EmployeeDetailPage.tsx）
-           詳細画面から一覧に戻れるよう、［社員一覧へ戻る］を Link で用意してあります。
-           to に '/exercise-3-5/employees' が指定されていることを確認してください。
-           解説: 固定の一覧パスを指定するので、どの社員の詳細からも同じ一覧に戻れます。
-         */
-        className="btn btn-secondary" to="/exercise-3-5/employees"
-      >社員一覧へ戻る</Link>
+      {/* e. 社員一覧へ戻るリンクの確認（EmployeeDetailPage.tsx）
+          詳細画面から一覧に戻れるよう、［社員一覧へ戻る］を Link で用意してあります。
+          to に '/exercise-3-5/employees' が指定されていることを確認してください。
+          解説: 固定の一覧パスを指定するので、どの社員の詳細からも同じ一覧に戻れます。
+      */}
+      <Link className="btn btn-secondary" to="/exercise-3-5/employees">社員一覧へ戻る</Link>
     </main>
   )
 }

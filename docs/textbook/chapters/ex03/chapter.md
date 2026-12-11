@@ -447,7 +447,7 @@ URLと表示画面の対応
 
 ::: {#ex03-34-step-b .paragraph keep-lines="true"}
 **b. ヘッダーからホームへのリンク**<br>
-ヘッダーの表示文字列を `Link` で表示してください。`to` に `'/exercise-3-4'`、`className` に `'text-reset text-decoration-none'` を指定し、リンクの表示文字列は `'社員管理システム'` としてください。
+ヘッダーの表示文字列 `'社員管理システム'` を `Link` 要素で囲ってください。`Link` の `to` に `'/exercise-3-4'`、`className` に `'text-reset text-decoration-none'` を指定してください。
 :::
 
 ::: {#ex03-34-step-c .paragraph keep-lines="true" keep-next="1"}

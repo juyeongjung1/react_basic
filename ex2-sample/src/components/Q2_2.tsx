@@ -18,33 +18,30 @@ export default function Q2_2() {
     <main className="container mt-4">
       <h1>社員情報</h1>
 
+      {/* b. プロフィール画像の設定
+          <img> の src に画像のパス（employee.photoUrl）、alt に氏名（employee.name）を、JSXの式を使って指定してください。
+          解説: 固定の文字列を直接書く代わりに、波括弧で囲んだ JavaScriptの式を属性に指定できます。
+      */}
       <img
-        /* b. プロフィール画像の設定
-           <img> の src に画像のパス（employee.photoUrl）、alt に氏名（employee.name）を、JSXの式を使って指定してください。
-           解説: 固定の文字列を直接書く代わりに、波括弧で囲んだ JavaScriptの式を属性に指定できます。
-         */
         src={employee.photoUrl}
         alt={employee.name}
         width={140}
       />
 
-      <p
-        /* c. 氏名と部署の表示
-           氏名（employee.name）と部署（employee.department）の2つの <p> 要素について、仮の文字列 '未設定' を、それぞれのプロパティの値を表示するJSXの式に置き換えてください。
-           解説: オブジェクト名.プロパティ名で取得した値を、JSXに表示します。
-         */
-      >氏名：{employee.name}</p>
+      {/* c. 氏名と部署の表示
+          氏名（employee.name）と部署（employee.department）の2つの <p> 要素について、仮の文字列 '未設定' を、それぞれのプロパティの値を表示するJSXの式に置き換えてください。
+          解説: オブジェクト名.プロパティ名で取得した値を、JSXに表示します。
+      */}
+      <p>氏名：{employee.name}</p>
       <p>部署：{employee.department}</p>
 
-      <p
-        /* d. 出勤場所の表示と文字色の設定
-           出勤場所を表示する <p> 要素に、次の2つの処理を記述してください。
-           1. 出勤場所（employee.workLocation）を表示するため、'未設定' をそのプロパティの値を表示するJSXの式に置き換えてください。
-           2. className に文字色のクラス（employee.workLocationClass）の値を、JSXの式を使って指定してください。
-           解説: className にクラス名を格納したプロパティの値を指定すると、 Bootstrapの文字色（青色）と太字のスタイルが適用されます。
-         */
-        className={employee.workLocationClass}
-      >出勤場所：{employee.workLocation}</p>
+      {/* d. 出勤場所の表示と文字色の設定
+          出勤場所を表示する <p> 要素に、次の2つの処理を記述してください。
+          1. 出勤場所（employee.workLocation）を表示するため、'未設定' をそのプロパティの値を表示するJSXの式に置き換えてください。
+          2. className に文字色のクラス（employee.workLocationClass）の値を、JSXの式を使って指定してください。
+          解説: className にクラス名を格納したプロパティの値を指定すると、 Bootstrapの文字色（青色）と太字のスタイルが適用されます。
+      */}
+      <p className={employee.workLocationClass}>出勤場所：{employee.workLocation}</p>
     </main>
   )
 }

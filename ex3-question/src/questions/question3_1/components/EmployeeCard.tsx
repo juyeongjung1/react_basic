@@ -13,12 +13,10 @@ export default function EmployeeCard() {
   return (
     <div className="col-12 col-sm-6 col-lg-4">
       <div className="card h-100">
-        <div
-          /* c. 社員カードの表示（EmployeeCard.tsx）
-             氏名（name）、部署（department）、社員番号（id）の3項目を、それぞれ仮の文字列 '未設定' に代えてJSXの式で表示してください。
-           */
-          className="card-body"
-        >
+        <div className="card-body">
+          {/* c. 社員カードの表示（EmployeeCard.tsx）
+              氏名（name）、部署（department）、社員番号（id）の3項目を、それぞれ仮の文字列 '未設定' に代えてJSXの式で表示してください。
+          */}
           <h2 className="h5 card-title">未設定</h2>
           <p className="card-text">部署：未設定</p>
           <p className="card-text">社員番号：未設定</p>

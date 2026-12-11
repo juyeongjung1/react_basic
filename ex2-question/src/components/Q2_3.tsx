@@ -27,31 +27,26 @@ export default function Q2_3() {
   return (
     <main className="container mt-4">
       <h1>社員情報</h1>
-      <img
-        /* e. プロフィール画像の表示
-           <img> の src に画像のパス（photoUrl）の値をJSXの式で指定し、alt に固定の文字列 '田中 太郎' を指定してください。
-         */
-
-        width={140}
-      />
+      {/* e. プロフィール画像の表示
+          <img> の src に画像のパス（photoUrl）の値をJSXの式で指定し、alt に固定の文字列 '田中 太郎' を指定してください。
+      */}
+      <img width={140} />
       <p>氏名：田中 太郎</p>
       <p>部署：開発部</p>
-      <p
-        /* f. 出勤場所の表示と文字色の設定
-           出勤場所を表示する <p> 要素に、次の2つの処理を記述してください。
-           1. 仮の文字列 '未設定' を、出勤場所（workLocation）の値を表示するJSXの式に置き換えてください。
-           2. className に文字色のクラス（workLocationClass）の値をJSXの式で指定してください。
-         */
-
-      >出勤場所：未設定</p>
+      {/* f. 出勤場所の表示と文字色の設定
+          出勤場所を表示する <p> 要素に、次の2つの処理を記述してください。
+          1. 仮の文字列 '未設定' を、出勤場所（workLocation）の値を表示するJSXの式に置き換えてください。
+          2. className に文字色のクラス（workLocationClass）の値をJSXの式で指定してください。
+      */}
+      <p>出勤場所：未設定</p>
 
       <hr />
       <h2 className="h5">本日の出勤場所</h2>
+      {/* g. ボタンと関数の対応の確認
+          ［オフィス］の onClick に changeOfficeWork、［リモートワーク］の onClick に changeRemoteWork が指定されていることを確認してください。
+          イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
+      */}
       <button
-        /* g. ボタンと関数の対応の確認
-           ［オフィス］の onClick に changeOfficeWork、［リモートワーク］の onClick に changeRemoteWork が指定されていることを確認してください。
-           イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
-         */
         type="button"
         className="btn btn-outline-primary me-2"
         onClick={changeOfficeWork}

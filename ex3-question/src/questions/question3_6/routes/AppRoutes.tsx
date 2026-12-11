@@ -16,16 +16,14 @@ import EmployeeRegisterPage from '../pages/EmployeeRegisterPage'
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route
-        /* a. 社員登録画面のルートの確認（AppRoutes.tsx）
-           登録画面を開けるよう、共通レイアウトの子ルートを設定してあります。
-           path が 'employees/new' で、element に社員登録画面（EmployeeRegisterPage）のReact要素が指定されていることを確認してください。
-         */
-        element={<MainLayout />}
-      >
+      <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="guide" element={<GuidePage />} />
+        {/* a. 社員登録画面のルートの確認（AppRoutes.tsx）
+            登録画面を開けるよう、共通レイアウトの子ルートを設定してあります。
+            path が 'employees/new' で、element に社員登録画面（EmployeeRegisterPage）のReact要素が指定されていることを確認してください。
+        */}
         <Route path="employees/new" element={<EmployeeRegisterPage />} />
         <Route path="employees/:id" element={<EmployeeDetailPage />} />
         <Route path="*" element={

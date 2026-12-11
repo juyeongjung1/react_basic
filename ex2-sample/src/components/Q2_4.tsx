@@ -39,13 +39,12 @@ export default function Q2_4() {
   return (
     <main className="container mt-4">
       <h1>社員の選択</h1>
-      <p
-        /* e. 選択中の社員情報の表示
-           選択中の社員名の仮の文字列 '未選択' を、選択中の氏名（selectedName）の値を表示するJSXの式に置き換えてください。
-           部署欄の仮の文字列 '未設定' も、選択中の部署（selectedDepartment）の値を表示するJSXの式に置き換えてください。
-           解説: JSXでstateを参照するため、社員の選択と解除が画面へ反映されます。
-         */
-      >選択中の社員：{selectedName}</p>
+      {/* e. 選択中の社員情報の表示
+          選択中の社員名の仮の文字列 '未選択' を、選択中の氏名（selectedName）の値を表示するJSXの式に置き換えてください。
+          部署欄の仮の文字列 '未設定' も、選択中の部署（selectedDepartment）の値を表示するJSXの式に置き換えてください。
+          解説: JSXでstateを参照するため、社員の選択と解除が画面へ反映されます。
+      */}
+      <p>選択中の社員：{selectedName}</p>
       <p>部署：{selectedDepartment}</p>
 
       <table className="table table-bordered w-auto">
@@ -63,14 +62,14 @@ export default function Q2_4() {
             <td>田中 太郎</td>
             <td>開発部</td>
             <td>
+              {/* f. 各社員の選択ボタンの設定
+                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
+                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
+                  - 田中 太郎の行: '田中 太郎', '開発部'
+                  - 鈴木 花子の行: '鈴木 花子', '総務部'
+                  解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
+              */}
               <button
-                /* f. 各社員の選択ボタンの設定
-                   各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                   引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                   - 田中 太郎の行: '田中 太郎', '開発部'
-                   - 鈴木 花子の行: '鈴木 花子', '総務部'
-                   解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
-                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="田中 太郎を選択"
@@ -83,14 +82,14 @@ export default function Q2_4() {
             <td>鈴木 花子</td>
             <td>総務部</td>
             <td>
+              {/* f. 各社員の選択ボタンの設定
+                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
+                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
+                  - 田中 太郎の行: '田中 太郎', '開発部'
+                  - 鈴木 花子の行: '鈴木 花子', '総務部'
+                  解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
+              */}
               <button
-                /* f. 各社員の選択ボタンの設定
-                   各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                   引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                   - 田中 太郎の行: '田中 太郎', '開発部'
-                   - 鈴木 花子の行: '鈴木 花子', '総務部'
-                   解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
-                 */
                 type="button"
                 className="btn btn-outline-primary btn-sm"
                 aria-label="鈴木 花子を選択"
@@ -100,11 +99,11 @@ export default function Q2_4() {
           </tr>
         </tbody>
       </table>
+      {/* g. 選択解除ボタンの設定
+          ［選択を解除］をクリックすると clearSelection が実行されるよう、onClick に関数を指定してください。
+          解説: 引数が不要な場合は関数そのものをonClickに指定できます。
+      */}
       <button
-        /* g. 選択解除ボタンの設定
-           ［選択を解除］をクリックすると clearSelection が実行されるよう、onClick に関数を指定してください。
-           解説: 引数が不要な場合は関数そのものをonClickに指定できます。
-         */
         type="button"
         className="btn btn-secondary"
         onClick={clearSelection}

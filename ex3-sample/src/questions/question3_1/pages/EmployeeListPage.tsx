@@ -25,16 +25,14 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      <div
-        /* f. 社員カードの配置（EmployeeListPage.tsx）
-           map() を使用し、社員データ（employees）の各要素に対して EmployeeCard を1つずつ配置してください。
-           1件分の社員情報を受け取る変数名は employee とします。
-           社員番号（employee.id）をProps id、氏名（employee.name）をProps name、部署（employee.department）をProps department に渡してください。
-           key にも社員番号（employee.id）を指定してください。
-           解説: 社員番号はkeyとしてReactがカードを識別するために使います。カード内に表示する番号は別途idというPropsで渡します。
-         */
-        className="row g-3"
-      >
+      <div className="row g-3">
+        {/* f. 社員カードの配置（EmployeeListPage.tsx）
+            map() を使用し、社員データ（employees）の各要素に対して EmployeeCard を1つずつ配置してください。
+            1件分の社員情報を受け取る変数名は employee とします。
+            社員番号（employee.id）をProps id、氏名（employee.name）をProps name、部署（employee.department）をProps department に渡してください。
+            key にも社員番号（employee.id）を指定してください。
+            解説: 社員番号はkeyとしてReactがカードを識別するために使います。カード内に表示する番号は別途idというPropsで渡します。
+        */}
         {employees.map((employee) => (
           <EmployeeCard
             key={employee.id}

@@ -7,13 +7,13 @@ export default function Q2_1() {
    */
 
   return (
-    /* b. システム名の表示
-       <main> の中に <h1> 要素を作成し、システム名（systemName）の値をJSXの式で表示してください。
-     */
-    /* c. 案内文の表示
-       <h1> の下に <p> 要素を作成し、案内文（guideMessage）の値をJSXの式で表示してください。
-     */
     <main className="container mt-4">
+      {/* b. システム名の表示
+          <main> の中に <h1> 要素を作成し、システム名（systemName）の値をJSXの式で表示してください。
+      */}
+      {/* c. 案内文の表示
+          <h1> の下に <p> 要素を作成し、案内文（guideMessage）の値をJSXの式で表示してください。
+      */}
     </main>
   )
 }

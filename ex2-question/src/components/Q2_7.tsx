@@ -33,27 +33,25 @@ export default function Q2_7() {
       <h1>社員登録</h1>
       <div className="mb-3">
         <label htmlFor="employeeName" className="form-label">氏名</label>
+        {/* c. 氏名入力欄との連動
+            氏名入力欄の <input> に value と onChange を指定してください。
+            value に氏名（name）の値を設定し、入力時にはイベントオブジェクトの target.value から取得した値で氏名（name）を更新してください。
+        */}
         <input
-          /* c. 氏名入力欄との連動
-             氏名入力欄の <input> に value と onChange を指定してください。
-             value に氏名（name）の値を設定し、入力時にはイベントオブジェクトの target.value から取得した値で氏名（name）を更新してください。
-           */
           id="employeeName"
           type="text"
           className="form-control"
-
         />
       </div>
       <div className="mb-3">
         <label htmlFor="department" className="form-label">部署</label>
+        {/* d. 部署選択欄との連動
+            部署の <select> に value と onChange を指定してください。
+            value に部署（department）の値を設定し、選択時にはイベントオブジェクトの target.value から取得した値で部署（department）を更新してください。
+        */}
         <select
-          /* d. 部署選択欄との連動
-             部署の <select> に value と onChange を指定してください。
-             value に部署（department）の値を設定し、選択時にはイベントオブジェクトの target.value から取得した値で部署（department）を更新してください。
-           */
           id="department"
           className="form-select"
-
         >
           <option value="未設定">未設定</option>
           <option value="営業部">営業部</option>
@@ -64,71 +62,66 @@ export default function Q2_7() {
       <div className="mb-3">
         <p className="form-label">勤務先</p>
         <div className="form-check form-check-inline">
+          {/* e. 勤務先のラジオボタンとの連動
+              2つのラジオボタンの checked と onChange を指定してください。
+              勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
+              選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
+          */}
           <input
-            /* e. 勤務先のラジオボタンとの連動
-               2つのラジオボタンの checked と onChange を指定してください。
-               勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
-               選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
-             */
             id="office"
             type="radio"
             name="workLocation"
             value="新宿オフィス"
             className="form-check-input"
-
           />
           <label htmlFor="office" className="form-check-label">新宿オフィス</label>
         </div>
         <div className="form-check form-check-inline">
+          {/* e. 勤務先のラジオボタンとの連動
+              2つのラジオボタンの checked と onChange を指定してください。
+              勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
+              選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
+          */}
           <input
-            /* e. 勤務先のラジオボタンとの連動
-               2つのラジオボタンの checked と onChange を指定してください。
-               勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
-               選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
-             */
             id="remote"
             type="radio"
             name="workLocation"
             value="在宅勤務"
             className="form-check-input"
-
           />
           <label htmlFor="remote" className="form-check-label">在宅勤務</label>
         </div>
       </div>
       <div className="form-check mb-3">
+        {/* f. チェックボックスとの連動
+            ［Reactの経験あり］の <input> の checked にReactの経験の有無（hasReactExperience）の値を指定してください。
+            onChange で、イベントオブジェクトの target.checked から取得した真偽値を使ってReactの経験の有無（hasReactExperience）を更新してください。
+        */}
         <input
-          /* f. チェックボックスとの連動
-             ［Reactの経験あり］の <input> の checked にReactの経験の有無（hasReactExperience）の値を指定してください。
-             onChange で、イベントオブジェクトの target.checked から取得した真偽値を使ってReactの経験の有無（hasReactExperience）を更新してください。
-           */
           id="hasReactExperience"
           type="checkbox"
           className="form-check-input"
-
         />
         <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
+      {/* g. 入力内容のクリア処理の確認
+          ［入力をクリア］の onClick には、フォームの入力内容を初期値に戻す関数（clearForm）を設定してあります。
+          氏名（name）を ''、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻す処理を確認してください。
+      */}
       <button
-        /* g. 入力内容のクリア処理の確認
-           ［入力をクリア］の onClick には、フォームの入力内容を初期値に戻す関数（clearForm）を設定してあります。
-           氏名（name）を ''、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻す処理を確認してください。
-         */
         type="button"
         className="btn btn-secondary mb-3"
         onClick={clearForm}
       >入力をクリア</button>
-      <h2
-        /* h. 確認欄の表示
-           「入力内容の確認」の下にある4つの <p> 要素に、以下の内容を表示してください。
-           1. 氏名（name）をJSXの式で表示してください。空文字列 '' の場合は、論理OR演算子（||）を使って '未入力' と表示してください。
-           2. 部署（department）の値をJSXの式で表示してください。
-           3. 勤務先（workLocation）の値をJSXの式で表示してください。
-           さらに、その <p> の className に三項演算子を使い、勤務先（workLocation）が '新宿オフィス' の場合は 'text-primary fw-bold'、'在宅勤務' の場合は 'text-danger fw-bold' を指定してください。
-           4. Reactの経験の有無（hasReactExperience）を条件にした三項演算子で、true の場合は 'あり'、false の場合は 'なし' を表示してください。
-         */
-        className="h5"
-      >入力内容の確認</h2>
+      <h2 className="h5">入力内容の確認</h2>
+      {/* h. 確認欄の表示
+          「入力内容の確認」の下にある4つの <p> 要素に、以下の内容を表示してください。
+          1. 氏名（name）をJSXの式で表示してください。空文字列 '' の場合は、論理OR演算子（||）を使って '未入力' と表示してください。
+          2. 部署（department）の値をJSXの式で表示してください。
+          3. 勤務先（workLocation）の値をJSXの式で表示してください。
+          さらに、その <p> の className に三項演算子を使い、勤務先（workLocation）が '新宿オフィス' の場合は 'text-primary fw-bold'、'在宅勤務' の場合は 'text-danger fw-bold' を指定してください。
+          4. Reactの経験の有無（hasReactExperience）を条件にした三項演算子で、true の場合は 'あり'、false の場合は 'なし' を表示してください。
+      */}
       <p>氏名：</p>
       <p>部署：</p>
       <p

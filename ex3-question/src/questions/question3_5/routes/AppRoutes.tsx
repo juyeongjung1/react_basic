@@ -15,16 +15,15 @@ import EmployeeDetailPage from '../pages/EmployeeDetailPage'
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route
-        /* a. 詳細画面のルート設定（AppRoutes.tsx）
-           社員詳細画面（EmployeeDetailPage）は読み込み済みです。
-           共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
-         */
-        element={<MainLayout />}
-      >
+      <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="guide" element={<GuidePage />} />
+        {/* a. 詳細画面のルート設定（AppRoutes.tsx）
+            社員詳細画面（EmployeeDetailPage）は読み込み済みです。
+            共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
+        */}
+
         <Route path="*" element={
           <main className="container mt-4"><p>対象の画面はまだ設定されていません。</p></main>
         } />
