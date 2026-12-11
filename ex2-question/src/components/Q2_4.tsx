@@ -40,18 +40,18 @@ export default function Q2_4() {
             <th scope="col">操作</th>
           </tr>
         </thead>
+        {/* f. 各社員の選択ボタンの設定
+            各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
+            引数は氏名（name）、部署（department）の順に、次の値を渡してください。
+            - 田中 太郎の行: '田中 太郎', '開発部'
+            - 鈴木 花子の行: '鈴木 花子', '総務部'
+        */}
         <tbody>
           <tr>
             <td>101</td>
             <td>田中 太郎</td>
             <td>開発部</td>
             <td>
-              {/* f. 各社員の選択ボタンの設定
-                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                  - 田中 太郎の行: '田中 太郎', '開発部'
-                  - 鈴木 花子の行: '鈴木 花子', '総務部'
-              */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"
@@ -64,12 +64,6 @@ export default function Q2_4() {
             <td>鈴木 花子</td>
             <td>総務部</td>
             <td>
-              {/* f. 各社員の選択ボタンの設定
-                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                  - 田中 太郎の行: '田中 太郎', '開発部'
-                  - 鈴木 花子の行: '鈴木 花子', '総務部'
-              */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"

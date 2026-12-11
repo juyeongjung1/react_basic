@@ -1,10 +1,6 @@
 // 演習 3.6. 登録ボタンから社員一覧へ移動する
 // 社員データをカード形式で並べる画面
 
-/* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
-   社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
-   to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
- */
 import { Link } from 'react-router'
 import EmployeeCard from '../components/EmployeeCard'
 

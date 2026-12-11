@@ -46,9 +46,9 @@ export default function Q4_5() {
     }
   }
 
-  /* f. 自動取得と再取得の確認
-      useEffect が画面表示時に非同期関数（loadEmployees）を呼び出すことと、［再取得］の onClick に同じ関数が指定されていることを確認してください。これらは変更する必要がありません。
-      解説: 画面を開く場合も、再取得ボタンを押す場合も、同じ例外処理を通ります。
+  /* f. 画面表示時の自動取得の確認
+     useEffect が、画面を表示したときに社員一覧を取得する非同期関数（loadEmployees）を呼び出していることを確認してください。
+     解説: 依存配列を空にして、取得結果の更新に伴う再レンダリングで自動取得を繰り返さないようにします。
    */
   useEffect(() => {
     loadEmployees()
@@ -64,8 +64,8 @@ export default function Q4_5() {
       {errorMessage !== '' && (
         <p className="alert alert-danger" role="alert">{errorMessage}</p>
       )}
-      {/* f. 自動取得と再取得の確認
-          useEffect が画面表示時に非同期関数（loadEmployees）を呼び出すことと、［再取得］の onClick に同じ関数が指定されていることを確認してください。これらは変更する必要がありません。
+      {/* g. 再取得ボタンの確認
+          ［再取得］ボタンの onClick に、社員一覧を取得する非同期関数（loadEmployees）が指定されていることを確認してください。
           解説: 画面を開く場合も、再取得ボタンを押す場合も、同じ例外処理を通ります。
        */}
       <button type="button" className="btn btn-primary mb-3" onClick={loadEmployees}>

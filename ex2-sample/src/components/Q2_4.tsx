@@ -56,19 +56,19 @@ export default function Q2_4() {
             <th scope="col">操作</th>
           </tr>
         </thead>
+        {/* f. 各社員の選択ボタンの設定
+            各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
+            引数は氏名（name）、部署（department）の順に、次の値を渡してください。
+            - 田中 太郎の行: '田中 太郎', '開発部'
+            - 鈴木 花子の行: '鈴木 花子', '総務部'
+            解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
+        */}
         <tbody>
           <tr>
             <td>101</td>
             <td>田中 太郎</td>
             <td>開発部</td>
             <td>
-              {/* f. 各社員の選択ボタンの設定
-                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                  - 田中 太郎の行: '田中 太郎', '開発部'
-                  - 鈴木 花子の行: '鈴木 花子', '総務部'
-                  解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
-              */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"
@@ -82,13 +82,6 @@ export default function Q2_4() {
             <td>鈴木 花子</td>
             <td>総務部</td>
             <td>
-              {/* f. 各社員の選択ボタンの設定
-                  各行の［選択］ボタンの onClick に、クリック時に selectEmployee を実行するアロー関数を指定してください。
-                  引数は氏名（name）、部署（department）の順に、次の値を渡してください。
-                  - 田中 太郎の行: '田中 太郎', '開発部'
-                  - 鈴木 花子の行: '鈴木 花子', '総務部'
-                  解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。表示時に関数を呼び出さないようにします。
-              */}
               <button
                 type="button"
                 className="btn btn-outline-primary btn-sm"

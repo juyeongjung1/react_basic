@@ -7,10 +7,6 @@ import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
 import MainLayout from '../layouts/MainLayout'
 import EmployeeDetailPage from '../pages/EmployeeDetailPage'
-/* a. 社員登録画面のルートの確認（AppRoutes.tsx）
-   登録画面を開けるよう、共通レイアウトの子ルートを設定してあります。
-   path が 'employees/new' で、element に社員登録画面（EmployeeRegisterPage）のReact要素が指定されていることを確認してください。
- */
 import EmployeeRegisterPage from '../pages/EmployeeRegisterPage'
 
 export default function AppRoutes() {

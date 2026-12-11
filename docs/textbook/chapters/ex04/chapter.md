@@ -568,8 +568,13 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 :::
 
 ::: {#ex04-45-step-f .paragraph keep-lines="true"}
-**f. 自動取得と再取得の確認**<br>
-`useEffect` が画面表示時に非同期関数（`loadEmployees`）を呼び出すことと、［再取得］の `onClick` に同じ関数が指定されていることを確認してください。これらは変更する必要がありません。
+**f. 画面表示時の自動取得の確認**<br>
+`useEffect` が、画面を表示したときに社員一覧を取得する非同期関数（`loadEmployees`）を呼び出していることを確認してください。
+:::
+
+::: {#ex04-45-step-g .paragraph keep-lines="true"}
+**g. 再取得ボタンの確認**<br>
+［再取得］ボタンの `onClick` に、社員一覧を取得する非同期関数（`loadEmployees`）が指定されていることを確認してください。
 :::
 
 ::: {#ex04-45-check-title .heading level="minor"}

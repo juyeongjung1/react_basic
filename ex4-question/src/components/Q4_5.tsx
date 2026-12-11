@@ -35,8 +35,8 @@ export default function Q4_5() {
      */
   }
 
-  /* f. 自動取得と再取得の確認
-      useEffect が画面表示時に非同期関数（loadEmployees）を呼び出すことと、［再取得］の onClick に同じ関数が指定されていることを確認してください。これらは変更する必要がありません。
+  /* f. 画面表示時の自動取得の確認
+     useEffect が、画面を表示したときに社員一覧を取得する非同期関数（loadEmployees）を呼び出していることを確認してください。
    */
   useEffect(() => {
     loadEmployees()
@@ -48,8 +48,8 @@ export default function Q4_5() {
       {/* e. エラーメッセージの表示
           return 内のコメント e の直後、<h1> の終了タグと［再取得］ボタンの間に、エラーメッセージ（errorMessage）が空文字列 '' ではない場合だけ表示する <p> 要素を追加してください。論理AND演算子（&&）を使用し、<p> の内容には errorMessage の値をJSXの式で表示してください。className に 'alert alert-danger'、role に 'alert' を指定してください。
        */}
-      {/* f. 自動取得と再取得の確認
-          useEffect が画面表示時に非同期関数（loadEmployees）を呼び出すことと、［再取得］の onClick に同じ関数が指定されていることを確認してください。これらは変更する必要がありません。
+      {/* g. 再取得ボタンの確認
+          ［再取得］ボタンの onClick に、社員一覧を取得する非同期関数（loadEmployees）が指定されていることを確認してください。
        */}
       <button type="button" className="btn btn-primary mb-3" onClick={loadEmployees}>
         再取得

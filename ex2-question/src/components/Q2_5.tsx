@@ -54,15 +54,6 @@ export default function Q2_5() {
         type="button"
         className="btn btn-outline-primary me-2"
       >離席する</button>
-      {/* h. ボタンから呼び出す関数の設定
-          各ボタンの onClick に、クリック時に実行する関数を指定してください。
-          1. ［離席する］には、離席中に切り替えて離席回数を増やす関数（markAway）を指定してください。
-          2. ［在席に戻る］には、在席中に戻す関数（returnToDesk）を指定してください。
-      */}
-      {/* i. ボタンの有効・無効の切り替え
-          在席状況（isAtDesk）の値を使い、disabled 属性に真偽値を指定してください。
-          ［離席する］は false（離席中）のとき、［在席に戻る］は true（在席中）のときに無効になるようにしてください。
-      */}
       <button
         type="button"
         className="btn btn-outline-primary"

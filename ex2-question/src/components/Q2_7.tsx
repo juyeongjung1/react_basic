@@ -61,12 +61,12 @@ export default function Q2_7() {
       </div>
       <div className="mb-3">
         <p className="form-label">勤務先</p>
+        {/* e. 勤務先のラジオボタンとの連動
+            2つのラジオボタンの checked と onChange を指定してください。
+            勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
+            選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
+        */}
         <div className="form-check form-check-inline">
-          {/* e. 勤務先のラジオボタンとの連動
-              2つのラジオボタンの checked と onChange を指定してください。
-              勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
-              選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
-          */}
           <input
             id="office"
             type="radio"
@@ -77,11 +77,6 @@ export default function Q2_7() {
           <label htmlFor="office" className="form-check-label">新宿オフィス</label>
         </div>
         <div className="form-check form-check-inline">
-          {/* e. 勤務先のラジオボタンとの連動
-              2つのラジオボタンの checked と onChange を指定してください。
-              勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と一致するときだけチェックされるようにしてください。
-              選択時にはイベントオブジェクトの target.value から取得した値で勤務先（workLocation）を更新してください。
-          */}
           <input
             id="remote"
             type="radio"
@@ -104,10 +99,6 @@ export default function Q2_7() {
         />
         <label htmlFor="hasReactExperience" className="form-check-label">Reactの経験あり</label>
       </div>
-      {/* g. 入力内容のクリア処理の確認
-          ［入力をクリア］の onClick には、フォームの入力内容を初期値に戻す関数（clearForm）を設定してあります。
-          氏名（name）を ''、部署（department）を '未設定'、勤務先（workLocation）を '新宿オフィス'、Reactの経験の有無（hasReactExperience）を false に戻す処理を確認してください。
-      */}
       <button
         type="button"
         className="btn btn-secondary mb-3"

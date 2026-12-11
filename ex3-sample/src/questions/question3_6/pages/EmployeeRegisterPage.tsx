@@ -1,28 +1,22 @@
 // 演習 3.6. 登録ボタンから社員一覧へ移動する
 // イベントハンドラーから一覧へ戻る操作を確認する画面
 
-/* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
+/* c. useNavigateのインポート（EmployeeRegisterPage.tsx）
    既存の 'react-router' のインポート文に、イベント処理から画面を移動するためのフック（useNavigate）を名前付きインポートとして追加してください。
    解説: useNavigateでイベント処理からURLを変更できます。
- */
-/* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
-   登録を取り消して一覧に戻れるよう、［キャンセル］を Link で用意してあります。
-   to に '/exercise-3-6/employees' が指定されていることを確認してください。
-   解説: キャンセルは移動先が決まっているため、Linkで表せます。
  */
 import { Link, useNavigate } from 'react-router'
 
 export default function EmployeeRegisterPage() {
-  /* c. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
+  /* d. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）
      関数コンポーネント内で useNavigate() を呼び出し、戻り値を画面遷移用の関数（navigate）として定数に格納してください。
      解説: Hookはコンポーネントの先頭で呼び出し、取得した移動用の関数を後で使用します。
    */
   const navigate = useNavigate()
 
-  /* d. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）
+  /* e. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）
      社員一覧へ戻る関数（handleRegister）を引数なしで作成してください。
      関数内で画面遷移用の関数（navigate）に '/exercise-3-6/employees' を渡して呼び出してください。
-     ［登録］ボタンの onClick に handleRegister を指定してください。
      解説: クリック時にnavigateへ一覧のURLを渡します。社員データは更新しないため件数は4件のままです。
    */
   const handleRegister = () => {
@@ -34,14 +28,12 @@ export default function EmployeeRegisterPage() {
       <h1>社員登録</h1>
       <p className="alert alert-info">この演習では、社員登録処理は行わず、画面遷移のみを確認します。</p>
       <div className="d-flex gap-2">
-        {/* d. 社員一覧へ戻る関数の作成（EmployeeRegisterPage.tsx）
-            社員一覧へ戻る関数（handleRegister）を引数なしで作成してください。
-            関数内で画面遷移用の関数（navigate）に '/exercise-3-6/employees' を渡して呼び出してください。
-            ［登録］ボタンの onClick に handleRegister を指定してください。
+        {/* f. 登録ボタンのイベント設定（EmployeeRegisterPage.tsx）
+            ［登録］ボタンをクリックしたときに社員一覧へ戻るよう、onClick に handleRegister を指定してください。
             解説: 関数参照を渡して、登録ボタンが押されたときに遷移させます。
         */}
         <button type="button" className="btn btn-primary" onClick={handleRegister}>登録</button>
-        {/* e. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
+        {/* g. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）
             登録を取り消して一覧に戻れるよう、［キャンセル］を Link で用意してあります。
             to に '/exercise-3-6/employees' が指定されていることを確認してください。
             解説: キャンセルではイベントハンドラーを経由せず、リンクをたどって一覧に戻ります。

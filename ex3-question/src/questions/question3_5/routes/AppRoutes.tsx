@@ -6,9 +6,8 @@ import HomePage from '../pages/HomePage'
 import EmployeeListPage from '../pages/EmployeeListPage'
 import GuidePage from '../pages/GuidePage'
 import MainLayout from '../layouts/MainLayout'
-/* a. 詳細画面のルート設定（AppRoutes.tsx）
-   社員詳細画面（EmployeeDetailPage）は読み込み済みです。
-   共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
+/* a. 社員詳細画面のインポートの確認（AppRoutes.tsx）
+   社員詳細画面（EmployeeDetailPage）が '../pages/EmployeeDetailPage' から読み込まれていることを確認してください。
  */
 import EmployeeDetailPage from '../pages/EmployeeDetailPage'
 
@@ -19,9 +18,9 @@ export default function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="guide" element={<GuidePage />} />
-        {/* a. 詳細画面のルート設定（AppRoutes.tsx）
-            社員詳細画面（EmployeeDetailPage）は読み込み済みです。
-            共通レイアウトの子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
+        {/* b. 詳細画面のルート設定（AppRoutes.tsx）
+            共通レイアウト内で path が '*' のルートの直前に、社員詳細画面の子ルートを追加してください。
+            追加する子ルートの path に 'employees/:id'、element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
         */}
 
         <Route path="*" element={
