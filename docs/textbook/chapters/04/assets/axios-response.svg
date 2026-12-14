@@ -40,6 +40,6 @@
 <text x="402" y="232" font-size="14.1" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">]</text>
 <rect x="8" y="265" width="644" height="46" rx="5" fill="#f3f7fa" stroke="#a7bdce" stroke-width="1"/>
 <text x="24" y="294" font-size="13.5" fill="#536d80" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">6</text>
-<text x="52" y="294" font-size="17.5" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">console.log(response.data)</text>
-<rect x="155.6" y="276.5" width="116.55" height="21.5" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
+<text x="52.00 61.40 70.80 80.20 89.60 99.00 108.40 117.80 127.20 136.60 146.00 155.40 170.80 180.20 189.60 199.00 208.40 217.80 227.20 236.60 246.00 255.40 264.80 274.20 283.60 299.00" y="294" font-size="17.5" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">console.log(response.data)</text>
+<rect x="167.8" y="275.5" width="128.2" height="23.5" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
 </svg>

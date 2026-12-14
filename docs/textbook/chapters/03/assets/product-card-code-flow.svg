@@ -19,8 +19,8 @@
   <text x="559" y="307" fill="#183449" text-anchor="start" font-size="21" font-family="Meiryo, MS Gothic, sans-serif" font-weight="400">単価：250円</text>
   <polyline points="241,76 515,76 515,129 557,129" fill="none" stroke="#205b84" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="548,124 557,129 548,134" fill="none" stroke="#205b84" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
-  <polyline points="161,187 490,187 490,279 553,279" fill="none" stroke="#226757" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="210,187 490,187 490,279 553,279" fill="none" stroke="#226757" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="544,274 553,279 544,284" fill="none" stroke="#226757" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <polyline points="240,250 471,250 471,303 553,303" fill="none" stroke="#934317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="270,250 471,250 471,303 553,303" fill="none" stroke="#934317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="544,298 553,303 544,308" fill="none" stroke="#934317" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

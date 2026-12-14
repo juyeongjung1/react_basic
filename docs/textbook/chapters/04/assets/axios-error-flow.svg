@@ -20,7 +20,7 @@
 <text x="359" y="166" font-size="17.8" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">} </text>
 <text x="379" y="166" font-size="17.8" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">catch (error)</text>
 <text x="509" y="166" font-size="17.8" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve"> {</text>
-<rect x="376" y="151" width="132" height="20" rx="0" fill="none" stroke="#b42331" stroke-width="1.8"/>
+<rect x="376" y="148" width="132" height="24" rx="0" fill="none" stroke="#b42331" stroke-width="1.8"/>
 <text x="327" y="192" font-size="16" fill="#4d6475" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">20</text>
 <text x="359" y="192" font-size="17.8" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">  console.error(error)</text>
 <text x="327" y="215" font-size="16" fill="#4d6475" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">21</text>

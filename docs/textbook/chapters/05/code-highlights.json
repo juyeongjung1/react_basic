@@ -208,7 +208,7 @@
       "line": 43
     },
     {
-      "text": "{product.name}</h2>",
+      "text": "{product.name}",
       "line": 47
     },
     {

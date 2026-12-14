@@ -413,12 +413,9 @@ return (
 :::
 
 ::: {#ch02-21-paragraph-47 .paragraph}
-これで、`<main>` を親要素として、その中に見出しと案内文を配置できました。
+先ほどの `App.tsx` と同様に、見出しと段落を `<main>` で囲みます。
 :::
 
-::: {#ch02-21-paragraph-48 .paragraph}
-先ほどの `App.tsx` でも、見出しと2つの段落を `<main>` で囲んでいます。
-:::
 ::::
 
 :::: {#page-8 .source-page}

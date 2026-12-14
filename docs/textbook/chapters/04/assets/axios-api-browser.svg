@@ -6,9 +6,9 @@
 <rect x="37" y="14" width="484" height="23" rx="4" fill="#fff" stroke="#a7bdce" stroke-width="1"/>
 <text x="46" y="31" font-size="14.2" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">http://127.0.0.1:3000/api/products</text>
 <rect x="42" y="15" width="249.4" height="21" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
-<rect x="23" y="68" width="396" height="104" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
-<text x="30" y="63" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">[</text>
-<text x="30" y="80" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">  {</text>
+<rect x="23" y="66" width="396" height="106" rx="0" fill="none" stroke="#b42331" stroke-width="1.7"/>
+<text x="30" y="61" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">[</text>
+<text x="30" y="81" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">  {</text>
 <text x="30" y="97" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;id&quot;: 101,</text>
 <text x="30" y="114" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;name&quot;: &quot;ノート&quot;,</text>
 <text x="30" y="131" font-size="14.3" fill="#18364e" text-anchor="start" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">    &quot;price&quot;: 250,</text>

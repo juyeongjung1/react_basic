@@ -5,7 +5,7 @@ export default function Q2_1() {
 
   return (
     <main className="container mt-4">
-      {/* ➁ 実装：見出しの「未設定」の部分は、systemNameのデータ に置き換えてください。 */}
+      {/* ➁ 実装：見出しの「未設定」の部分は、systemNameのデータに置き換えてください。 */}
       <h1>未設定</h1>
       {/* ➂ 実装：案内文の「未設定」の部分は、guideMessageのデータに置き換えてください。 */}
       <p>未設定</p>

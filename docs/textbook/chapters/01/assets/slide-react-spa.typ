@@ -1,5 +1,5 @@
 #set text(font: "Meiryo UI", lang: "ja", fill: rgb("172D42"), size: 10pt)
-#set par(leading: 1.4pt, spacing: 0pt, first-line-indent: 0pt)
+#set par(leading: 4.2pt, spacing: 0pt, first-line-indent: 0pt)
 
 #let blue = rgb("164D5A")
 #let light-blue = rgb("EDF6F7")

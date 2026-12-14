@@ -441,7 +441,7 @@ Windowsのエクスプローラーを開き、Cドライブの直下に `work` �
 :::
 
 ::: {#ch01-folder-parent-3 .paragraph keep-lines="true"}
-保存先：`C:\work\react_basic`
+保存先：`C:\work\react_basic`（作成できない場合は、書き込み可能な別の場所）
 :::
 
 ::: {#ch01-folder-chapters .step}
@@ -464,10 +464,6 @@ Windowsのエクスプローラーを開き、Cドライブの直下に `work` �
 
 ::: {#ch01-folder-state .paragraph}
 `ch01-setup` には、配布時点で `src`、`package.json`、`package-lock.json` があります。1.3節では、別に用意する空の `vite-demo` にひな形を作り、`src` と `package.json` を確認します。新規プロジェクトの `package-lock.json` は、依存ライブラリをインストールすると作成されます。1.4節では、配布済みの `ch01-setup` に戻ります。
-:::
-
-::: {#ch01-folder-location-note .paragraph}
-なお、社内PCなどの制限によって `C:\work` にフォルダーを作成できない場合は、書き込み可能な別の場所を使用してください。
 :::
 
 ::::

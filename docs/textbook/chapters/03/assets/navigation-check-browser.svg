@@ -27,8 +27,8 @@
   <rect x="446" y="115" width="3.5" height="3.5" rx="2" fill="#91a9b8" stroke="none" stroke-width="1.3"/>
   <rect x="451" y="115" width="3.5" height="3.5" rx="2" fill="#91a9b8" stroke="none" stroke-width="1.3"/>
   <rect x="462" y="107" width="381" height="19" rx="4" fill="white" stroke="#c6d4de" stroke-width="1"/>
-  <text x="469" y="122" font-family="Meiryo, MS Gothic, sans-serif" font-size="17.2901" fill="#425a6b" font-weight="400" text-anchor="start">http://127.0.0.1:5174/sample-3-4/products</text>
-  <rect x="648.613" y="107" width="189.387" height="19" rx="0" fill="none" stroke="#b42331" stroke-width="2.25"/>
+  <text x="469.00 477.78 486.56 495.34 504.12 512.90 521.68 530.46 539.24 548.02 556.80 565.58 574.36 583.14 591.92 600.70 609.48 618.26 627.04 635.82 644.60 660.38 669.16 677.94 686.72 695.50 704.28 713.06 721.84 730.62 739.40 748.18 756.96 765.74 774.52 783.30 792.08 800.86 809.64 818.42 827.20" y="122" font-family="Consolas, MS Gothic, monospace" font-size="15.9" fill="#425a6b" font-weight="400" text-anchor="start">http://127.0.0.1:5174/sample-3-4/products</text>
+  <rect x="656.85" y="105" width="182.7" height="23" rx="0" fill="none" stroke="#b42331" stroke-width="2.25"/>
   <rect x="434" y="131" width="414" height="33" rx="0" fill="#212529" stroke="none" stroke-width="1.3"/>
   <text x="445" y="155" font-family="Meiryo, MS Gothic, sans-serif" font-size="20" fill="white" font-weight="700" text-anchor="start">商品管理システム</text>
   <rect x="434" y="164" width="414" height="37" rx="0" fill="#f8f9fa" stroke="none" stroke-width="1.3"/>

@@ -87,7 +87,7 @@
 <text x="253.5" y="161" font-size="10.6" fill="#18364e" text-anchor="middle" font-family="Consolas, MS Gothic, monospace">navigate(&#x27;/products&#x27;)</text>
 <path d="M152 169L164 163M158.19 162.55L164 163L160.87 167.92" fill="none" stroke="#b42331" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M341 158L353 153M347.23 152.15L353 153L349.54 157.69" fill="none" stroke="#b42331" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="4" y="240" width="502" height="34" rx="4" fill="#e6f4ee" stroke="#a0c6b5" stroke-width="1"/>
-<text x="255" y="261" font-size="15" fill="#1a6650" text-anchor="middle" font-weight="700">useNavigate()で取得した関数を使って画面遷移する</text>
-<text x="498" y="236" font-size="9.5" fill="#255977" text-anchor="end" font-weight="400">画面の一部</text>
+<rect x="4" y="244" width="502" height="30" rx="4" fill="#e6f4ee" stroke="#a0c6b5" stroke-width="1"/>
+<text x="255" y="264" font-size="15" fill="#1a6650" text-anchor="middle" font-weight="700">useNavigate()で取得した関数を使って画面遷移する</text>
+<text x="498" y="240" font-size="9.5" fill="#255977" text-anchor="end" font-weight="400">画面の一部</text>
 </svg>

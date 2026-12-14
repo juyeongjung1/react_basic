@@ -7,7 +7,7 @@
 <path d="M14 80V65a6 6 0 0 1 6-6h292a6 6 0 0 1 6 6v15Z" fill="#eaf2f7"/>
 <circle cx="22" cy="69.5" r="1.8" fill="#8ba5b8"/><circle cx="29" cy="69.5" r="1.8" fill="#8ba5b8"/>
 <rect x="36" y="62" width="276" height="15" rx="3" fill="#fff" stroke="#b2c6d4" stroke-width="0.8"/>
-<text x="41.00 46.93 52.87 58.80 64.73 70.66 76.60 82.53 88.46 94.39 100.33 106.26 112.19 118.13 124.06 129.99 135.92 141.86 147.79 153.72 159.66 165.59 171.52 177.45 183.39 189.32 195.25 201.18 207.12 213.05 218.98 224.92 230.85 236.78" y="73.2" font-family="Consolas, MS Gothic, monospace" font-size="10.74" fill="#18364e" xml:space="preserve">http://localhost:5173/products/101</text><rect x="223.35" y="61.46" width="20.79" height="15.24" rx="2" fill="none" stroke="#b42331" stroke-width="1.65"/>
+<text x="41.00 46.93 52.87 58.80 64.73 70.66 76.60 82.53 88.46 94.39 100.33 106.26 112.19 118.13 124.06 129.99 135.92 141.86 147.79 153.72 159.66 165.59 171.52 177.45 183.39 189.32 195.25 201.18 207.12 213.05 218.98 229.32 235.25 241.18" y="73.2" font-family="Consolas, MS Gothic, monospace" font-size="10.74" fill="#18364e" xml:space="preserve">http://localhost:5173/products/101</text><rect x="227.17" y="61.46" width="22.10" height="15.24" rx="2" fill="none" stroke="#b42331" stroke-width="1.65"/>
 <rect x="14.5" y="80" width="303" height="19" rx="0" fill="#212529"/>
 <text x="24" y="93.3" font-size="11.3" fill="#fff" text-anchor="start">商品管理システム</text>
 <rect x="14.5" y="99" width="303" height="22" rx="0" fill="#f8f9fa"/>

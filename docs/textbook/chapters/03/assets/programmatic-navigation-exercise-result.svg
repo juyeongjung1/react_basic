@@ -28,7 +28,7 @@
 <rect x="10" y="256" width="440" height="21" rx="4" fill="#eaf2f7"/>
 <circle cx="17" cy="266.5" r="1.6" fill="#8ba5b8"/><circle cx="23" cy="266.5" r="1.6" fill="#8ba5b8"/>
 <rect x="28" y="259" width="417" height="15" rx="3" fill="#fff" stroke="#b2c6d4" stroke-width="0.8"/>
-<text x="32.00 38.19 44.37 50.56 56.75 62.93 69.12 75.31 81.50 87.68 93.87 100.06 106.24 112.43 118.62 124.80 130.99 137.18 143.36 149.55 155.74 161.92 168.11 174.30 180.49 186.67 192.86 199.05 205.23 211.42 217.61 223.79 229.98 236.17" y="270.3" font-size="11.2" fill="#18364e" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">127.0.0.1:5174/sample-3-6/products</text><rect x="117.59" y="258.1" width="125.7" height="15.7" rx="2" fill="none" stroke="#b42331" stroke-width="1.6"/>
+<text x="32.00 38.19 44.37 50.56 56.75 62.93 69.12 75.31 81.50 87.68 93.87 100.06 106.24 112.43 123.02 129.20 135.39 141.58 147.76 153.95 160.14 166.32 172.51 178.70 184.89 191.07 197.26 203.45 209.63 215.82 222.01 228.19 234.38 240.57" y="270.3" font-size="11.2" fill="#18364e" font-family="Consolas, MS Gothic, monospace" xml:space="preserve">127.0.0.1:5174/sample-3-6/products</text><rect x="120.87" y="258.1" width="128.04" height="15.7" rx="2" fill="none" stroke="#b42331" stroke-width="1.6"/>
 <rect x="10.6" y="277" width="438.8" height="19" rx="0" fill="#212529"/>
 <text x="19" y="290.3" font-size="11.2" fill="#fff" text-anchor="start">商品管理システム</text>
 <rect x="10.6" y="296" width="438.8" height="22" rx="0" fill="#f8f9fa"/>

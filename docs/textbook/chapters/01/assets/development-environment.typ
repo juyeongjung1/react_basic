@@ -90,8 +90,8 @@
   #label(33, 31, 85, [ch01-setup], size: 12pt, weight: "bold", color: blue)
   #label(15, 54, 99, [配布済みのサンプル], size: 10pt, weight: "bold")
   #label(15, 78, 99, [1.4節で\ 依存ライブラリを導入], size: 9.5pt, color: muted)
-  #at(116, 30, image("explorer-chapter-files.png", width: 248pt))
-  #label(220, 37, 132, [ファイルは配布物に含まれる], size: 9.8pt, weight: "bold", color: blue, position: right)
+  #at(116, 42, image("explorer-chapter-files.png", width: 176pt))
+  #label(298, 60, 71, [配布物に含まれる\ フォルダーと\ ファイルの例], size: 9.5pt, weight: "bold", color: blue, position: center)
 
   #plate(7, 127, 366, 67, orange-tint, stroke: 0.55pt + rgb("D8A47E"))
   #folder-icon(14, 136)
