@@ -147,3 +147,5 @@ Windows、Node.js 24.7.0、npm 11.5.1で実施。検証用コピーでロック�
 - 別冊は本編との接点であるZIP・ワークスペースのみを対象とした。どのZIPが最終配布物に採用されるか、正式な教材番号は未確定。
 - 開始時は `main`、HEAD `6e170d383e4757687c67c922872e158247d123a1`。追跡済み33ファイルに未ステージ変更があり、内訳は本編18・別冊15。未追跡の表示は `docs/vue_textbook/`、`ex4-api/node_modules/`、`ex4-question/node_modules/`、`output/`。ステージ済み変更なし。全パスは[開始記録](evidence/checks.txt)に記載した。
 - 終了時はレビューの2文書と `evidence/` のみをコミット対象にした。対象外の開始時差分は保持した。作業中に `2120795` と `966718a` が入り、開始時にSHA-256を記録した800ファイルのうち796件は一致、4件は別作業で更新された。変更は `docs/textbook/chapters/ex04/chapter.md`、`docs/textbook/templates/exercise-guide-rules.md`、`docs/textbook/templates/exercise-guide.md`、`tools/textbook/build.py`。いずれも `966718a` の内容と一致し、本編の原稿・配布プロジェクト・DB・正式PDFの差は0件。別冊用の `ex4-question` と `ex4-sample` にもコミット済みの変更があり、レビューでは触れていない。
+- レビュー結果を追跡対象にした後も、開始時の未コミット変更33件のパスと状態は一致した。Gitで従来 `output/` にまとめて表示された未追跡分は、`output/exercise/`・`output/html/`・`output/pdf/` に分かれて表示される。終了時に別途見つかった `output/pdf/textbook/textbook/flow - コピー.pdf` は正式版とSHA-256が一致する。レビューで作成したファイルではなく、作成経緯は不明のためそのまま保持した。
+- 検証用のプロジェクト、DBコピー、ページ描画は `tmp/pdfs/react1214/` と `%TEMP%/react1214-review-cz_akvqc/` に分離した。検証後の一括削除は実行環境のポリシーで拒否されたためローカルに残っている。どちらもGitのコミット・配布物には含めていない。
