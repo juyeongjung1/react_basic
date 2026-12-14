@@ -1,6 +1,6 @@
 /* 演習 4.4. 社員一覧を自動的に表示する */
 
-/* a. useEffectの読み込み
+/* a. useEffectの読み込み（Q4_4.tsx）
     ファイルの先頭にある react からの既存のインポート文に useEffect を追加してください。すでに読み込んでいる useState はそのまま残してください。
  */
 import { useState } from 'react'
@@ -14,7 +14,7 @@ type Employee = {
 }
 
 export default function Q4_4() {
-  /* b. 社員データの取得処理の確認
+  /* b. 社員データの取得処理の確認（Q4_4.tsx）
       社員データの配列（employees）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（loadEmployees）が用意されていることを確認してください。関数内では axios.get() の結果を await で受け取り、response.data を setEmployees に渡しています。関数の定義は変更しないでください。
    */
   const [employees, setEmployees] = useState<Employee[]>([])
@@ -24,14 +24,14 @@ export default function Q4_4() {
     setEmployees(response.data)
   }
 
-  /* c. 画面表示時の自動取得
+  /* c. 画面表示時の自動取得（Q4_4.tsx）
       非同期関数（loadEmployees）の定義の後、return の前にあるコメント c の直後に useEffect を記述してください。第1引数には、社員一覧を取得する関数（loadEmployees）を呼び出す引数のないアロー関数を指定してください。第2引数には空配列 [] を指定してください。
    */
 
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* d. 再取得ボタンの設定
+      {/* d. 再取得ボタンの設定（Q4_4.tsx）
           ［再取得］ボタンの開始タグを閉じる > より前に onClick を追加し、クリック時に社員一覧を取得する関数（loadEmployees）が実行されるようにしてください。
        */}
       <button type="button" className="btn btn-primary mb-3">

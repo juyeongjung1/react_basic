@@ -11,7 +11,7 @@ type Employee = {
 }
 
 export default function Q4_5() {
-  /* a. エラーメッセージを管理するstateの確認
+  /* a. エラーメッセージを管理するstateの確認（Q4_5.tsx）
       社員データの配列（employees）とエラーメッセージ（errorMessage）を管理するstateが用意されています。エラーメッセージの初期値が空文字列 '' であり、更新用関数が setErrorMessage であることを確認してください。
       詳細は、演習ガイドの演習4.5（手順 a）のstateの定義表を参照してください。
    */
@@ -19,15 +19,15 @@ export default function Q4_5() {
   const [errorMessage, setErrorMessage] = useState('')
 
   async function loadEmployees() {
-    /* b. 通信処理をtryとcatchで囲む
+    /* b. 通信処理をtryとcatchで囲む（Q4_5.tsx）
         社員一覧を取得する非同期関数（loadEmployees）の中で、既存のGETリクエストと社員データの更新処理を try ブロックの中に移動してください。続けて catch ブロックを記述し、例外情報を変数 error で受け取ってください。
      */
     const response = await axios.get<Employee[]>('/api/employees')
     setEmployees(response.data)
-    /* c. 通信が成功したときの処理
+    /* c. 通信が成功したときの処理（Q4_5.tsx）
         try ブロック内で、社員データ（response.data）を setEmployees に渡す処理の直後に、エラーメッセージ（errorMessage）を空文字列 '' に戻す処理を追加してください。
      */
-    /* d. 通信に失敗したときの処理
+    /* d. 通信に失敗したときの処理（Q4_5.tsx）
         catch ブロック内で次の3つの処理を記述してください。
         1. console.error() に例外情報（error）を渡して、ブラウザーのコンソールに出力してください。
         2. 社員データの配列（employees）を空配列 [] に更新してください。
@@ -35,7 +35,7 @@ export default function Q4_5() {
      */
   }
 
-  /* f. 画面表示時の自動取得の確認
+  /* f. 画面表示時の自動取得の確認（Q4_5.tsx）
      useEffect が、画面を表示したときに社員一覧を取得する非同期関数（loadEmployees）を呼び出していることを確認してください。
    */
   useEffect(() => {
@@ -45,10 +45,10 @@ export default function Q4_5() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* e. エラーメッセージの表示
+      {/* e. エラーメッセージの表示（Q4_5.tsx）
           return 内のコメント e の直後、<h1> の終了タグと［再取得］ボタンの間に、エラーメッセージ（errorMessage）が空文字列 '' ではない場合だけ表示する <p> 要素を追加してください。論理AND演算子（&&）を使用し、<p> の内容には errorMessage の値をJSXの式で表示してください。className に 'alert alert-danger'、role に 'alert' を指定してください。
        */}
-      {/* g. 再取得ボタンの確認
+      {/* g. 再取得ボタンの確認（Q4_5.tsx）
           ［再取得］ボタンの onClick に、社員一覧を取得する非同期関数（loadEmployees）が指定されていることを確認してください。
        */}
       <button type="button" className="btn btn-primary mb-3" onClick={loadEmployees}>
