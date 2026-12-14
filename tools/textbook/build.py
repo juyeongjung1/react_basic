@@ -880,7 +880,9 @@ footer: context if {footer_condition} {{align(center, text(font: "Times New Roma
                 return f'#paragraph({q(ident)}, [{body}], indent: {size}pt, end-id: {q(following)})'
             if keep_lines:
                 breakable = ', breakable: false' if config.get('kind') == 'exercise' else ''
-                return f'#paragraph({q(ident)}, [{inline(parts, keep_lines=True)}], indent: 0pt, left: {size}pt{breakable})'
+                body = inline(parts, keep_lines=True,
+                              preserve_punctuation_font=node['attrs'].get('punctuation-font') == 'inherit')
+                return f'#paragraph({q(ident)}, [{body}], indent: 0pt, left: {size}pt{breakable})'
             if size != 11.04:
                 return f'#paragraph({q(ident)}, [{inline(parts)}], indent: {size}pt)'
         if node['kind'] == 'step' and config['chapter'] == 'front':

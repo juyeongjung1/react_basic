@@ -356,7 +356,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-a .paragraph keep-lines="true" keep-next="1"}
-**a. 型定義とインポートの確認**<br>
+**a. 型定義とインポートの確認（Q4_3.tsx）**<br>
 ファイルの先頭で `useState` と `axios` が読み込まれていること、社員1名分のデータの型（`Employee`）が定義されていることを確認してください。型の各プロパティは、APIから取得する社員情報に対応しています。
 :::
 
@@ -370,7 +370,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-b .paragraph keep-lines="true" keep-next="1"}
-**b. 社員データを管理するstateの定義**<br>
+**b. 社員データを管理するstateの定義（Q4_3.tsx）**<br>
 関数コンポーネント内の仮の空配列の宣言を削除し、`useState` を使って、取得した社員データの配列（`employees`）を管理するstateを定義してください。配列の型を明示してください。
 :::
 
@@ -380,8 +380,8 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 | `employees` | 取得した社員情報の配列 | `Employee[]` | `setEmployees` | `[]` |
 :::
 
-::: {#ex04-43-step-c .paragraph keep-lines="true" keep-next="1"}
-**c. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成**<br>
+::: {#ex04-43-step-c .paragraph keep-lines="true" keep-next="1" punctuation-font="inherit"}
+**c. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）**<br>
 コメント c の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。<br>
 1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）を指定し、社員一覧の取得先へGETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. レスポンスに含まれる社員データ（`response.data`）を更新用関数（`setEmployees`）に渡してください。
@@ -394,17 +394,17 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-d .paragraph keep-lines="true"}
-**d. ボタンのイベント設定**<br>
+**d. ボタンのイベント設定（Q4_3.tsx）**<br>
 ［社員一覧を取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員データを取得する関数（`handleGetEmployees`）が実行されるようにしてください。
 :::
 
 ::: {#ex04-43-step-e .paragraph keep-lines="true"}
-**e. 取得件数の表示**<br>
+**e. 取得件数の表示（Q4_3.tsx）**<br>
 取得件数を表示する `<p>` の開始タグを閉じる `>` と `</p>` の間にある仮の文字列 `'未設定'` を、社員データの配列（`employees`）の要素数（`employees.length`）を表示するJSXの式と単位「件」に置き換えてください。
 :::
 
 ::: {#ex04-43-step-f .paragraph keep-lines="true"}
-**f. 社員一覧の表示処理の確認**<br>
+**f. 社員一覧の表示処理の確認（Q4_3.tsx）**<br>
 `<tbody>` 内に用意した `map()` の処理を確認してください。社員データ（`employees`）の各要素を社員1名分の情報（`employee`）として受け取り、社員番号（`employee.id`）、氏名（`employee.name`）、部署（`employee.department`）、在席状況（`employee.isAtDesk`）を表示します。各行の `key` は社員番号（`employee.id`）です。既存の一覧表示処理は変更しないでください。
 :::
 
