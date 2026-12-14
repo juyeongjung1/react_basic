@@ -15,7 +15,7 @@ type Employee = {
 
 export default function Q4_4() {
   /* b. 社員データの取得処理の確認（Q4_4.tsx）
-      社員データの配列（employees）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（loadEmployees）が用意されていることを確認してください。関数内では axios.get() の結果を await で受け取り、response.data を setEmployees に渡しています。関数の定義は変更しないでください。
+      社員データの配列（employees）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（loadEmployees）が用意されていることを確認してください。関数内では axios.get() の第1引数に '/api/employees' を指定してGETリクエストを送信しています。await でレスポンスを受け取り、社員データの配列（response.data）を setEmployees に渡しています。関数の定義は変更しないでください。
    */
   const [employees, setEmployees] = useState<Employee[]>([])
 

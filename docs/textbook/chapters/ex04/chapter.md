@@ -291,7 +291,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ::: {#ex04-42-step-b .paragraph keep-lines="true" keep-next="1"}
 **b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx）**<br>
 関数コンポーネント内のコメント b の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。`async` を使用し、次の処理を関数内に記述してください。<br>
-1. `axios.get()` を使って社員一覧の取得先へGETリクエストを送信し、`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
+1. `axios.get()` の第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。ホスト名やポート番号は付けません。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. `console.log()` で社員データの配列（`response.data`）を出力してください。<br>
 3. 続けて、`console.log()` に文字列 `'取得件数：'` と配列の要素数（`response.data.length`）を引数として渡し、取得件数を出力してください。
 :::
@@ -383,7 +383,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ::: {#ex04-43-step-c .paragraph keep-lines="true" keep-next="1" punctuation-font="inherit"}
 **c. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）**<br>
 コメント c の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。<br>
-1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）を指定し、社員一覧の取得先へGETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
+1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）、第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. レスポンスに含まれる社員データ（`response.data`）を更新用関数（`setEmployees`）に渡してください。
 :::
 
@@ -465,7 +465,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-44-step-b .paragraph keep-lines="true"}
 **b. 社員データの取得処理の確認（Q4_4.tsx）**<br>
-社員データの配列（`employees`）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（`loadEmployees`）が用意されていることを確認してください。関数内では `axios.get()` の結果を `await` で受け取り、`response.data` を `setEmployees` に渡しています。関数の定義は変更しないでください。
+社員データの配列（`employees`）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（`loadEmployees`）が用意されていることを確認してください。関数内では `axios.get()` の第1引数に `'/api/employees'` を指定してGETリクエストを送信しています。`await` でレスポンスを受け取り、社員データの配列（`response.data`）を `setEmployees` に渡しています。関数の定義は変更しないでください。
 :::
 
 ::: {#ex04-44-step-c .paragraph keep-lines="true"}
@@ -546,7 +546,7 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 
 ::: {#ex04-45-step-b .paragraph keep-lines="true"}
 **b. 通信処理をtryとcatchで囲む（Q4_5.tsx）**<br>
-社員一覧を取得する非同期関数（`loadEmployees`）の中で、既存のGETリクエストと社員データの更新処理を `try` ブロックの中に移動してください。続けて `catch` ブロックを記述し、例外情報を変数 `error` で受け取ってください。
+社員一覧を取得する非同期関数（`loadEmployees`）の中で、既存のGETリクエストと社員データの更新処理を `try` ブロックの中に移動してください。`axios.get()` の第1引数は `'/api/employees'` のままにします。続けて `catch` ブロックを記述し、例外情報を変数 `error` で受け取ってください。
 :::
 
 ::: {#ex04-45-step-c .paragraph keep-lines="true"}

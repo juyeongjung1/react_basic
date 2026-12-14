@@ -25,7 +25,7 @@ export default function Q4_3() {
 
   /* c. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）
       コメント c の直後に、引数のない非同期関数（handleGetEmployees）を作成してください。
-      1. axios.get() の型引数に社員データの配列の型（Employee[]）を指定し、社員一覧の取得先へGETリクエストを送信してください。await で受け取ったレスポンスを定数 response に格納してください。
+      1. axios.get() の型引数に社員データの配列の型（Employee[]）、第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。await で受け取ったレスポンスを定数 response に格納してください。
       2. レスポンスに含まれる社員データ（response.data）を更新用関数（setEmployees）に渡してください。
       詳細は、演習ガイドの演習4.3（手順 c）のAPIの表を参照してください。
       解説: 取得した配列でstateを更新すると、一覧のレンダリングに新しいデータが使用されます。

@@ -20,7 +20,7 @@ export default function Q4_5() {
 
   async function loadEmployees() {
     /* b. 通信処理をtryとcatchで囲む（Q4_5.tsx）
-        社員一覧を取得する非同期関数（loadEmployees）の中で、既存のGETリクエストと社員データの更新処理を try ブロックの中に移動してください。続けて catch ブロックを記述し、例外情報を変数 error で受け取ってください。
+        社員一覧を取得する非同期関数（loadEmployees）の中で、既存のGETリクエストと社員データの更新処理を try ブロックの中に移動してください。axios.get() の第1引数は '/api/employees' のままにします。続けて catch ブロックを記述し、例外情報を変数 error で受け取ってください。
      */
     const response = await axios.get<Employee[]>('/api/employees')
     setEmployees(response.data)

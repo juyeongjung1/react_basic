@@ -7,7 +7,7 @@
 export default function Q4_2() {
   /* b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx）
       関数コンポーネント内のコメント b の直後に、引数のない非同期関数（handleGetEmployees）を作成してください。async を使用し、次の処理を関数内に記述してください。
-      1. axios.get() を使って社員一覧の取得先へGETリクエストを送信し、await で受け取ったレスポンスを定数 response に格納してください。
+      1. axios.get() の第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。ホスト名やポート番号は付けません。await で受け取ったレスポンスを定数 response に格納してください。
       2. console.log() で社員データの配列（response.data）を出力してください。
       3. 続けて、console.log() に文字列 '取得件数：' と配列の要素数（response.data.length）を引数として渡し、取得件数を出力してください。
       詳細は、演習ガイドの演習4.2（手順 b）のAPIの表を参照してください。
