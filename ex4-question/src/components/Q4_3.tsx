@@ -25,7 +25,6 @@ export default function Q4_3() {
       コメント c の直後に、引数のない非同期関数（handleGetEmployees）を作成してください。
       1. axios.get() の型引数に社員データの配列の型（Employee[]）、第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。await で受け取ったレスポンスを定数 response に格納してください。
       2. レスポンスに含まれる社員データ（response.data）を更新用関数（setEmployees）に渡してください。
-      詳細は、演習ガイドの演習4.3（手順 c）のAPIの表を参照してください。
    */
 
   return (

@@ -10,7 +10,6 @@ export default function Q4_2() {
       1. axios.get() の第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。ホスト名やポート番号は付けません。await で受け取ったレスポンスを定数 response に格納してください。
       2. console.log() で社員データの配列（response.data）を出力してください。
       3. 続けて、console.log() に文字列 '取得件数：' と配列の要素数（response.data.length）を引数として渡し、取得件数を出力してください。
-      詳細は、演習ガイドの演習4.2（手順 b）のAPIの表を参照してください。
    */
 
   return (

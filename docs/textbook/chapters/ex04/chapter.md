@@ -288,7 +288,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ファイルの先頭のコメント a の直後に、パッケージ `axios` から `axios` をインポートしてください。
 :::
 
-::: {#ex04-42-step-b .paragraph keep-lines="true" keep-next="1"}
+::: {#ex04-42-step-b .paragraph keep-lines="true"}
 **b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx）**<br>
 関数コンポーネント内のコメント b の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。`async` を使用し、次の処理を関数内に記述してください。<br>
 1. `axios.get()` の第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。ホスト名やポート番号は付けません。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
@@ -296,23 +296,24 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 3. 続けて、`console.log()` に文字列 `'取得件数：'` と配列の要素数（`response.data.length`）を引数として渡し、取得件数を出力してください。
 :::
 
-::: {#ex04-42-step-b-table .table}
-| HTTPメソッド | URLのパス | 意味 |
-| --- | --- | --- |
-| GET | `'/api/employees'` | 社員一覧の取得 |
-:::
-
 ::: {#ex04-42-step-c .paragraph keep-lines="true"}
 **c. ボタンのイベント設定（Q4_2.tsx）**<br>
 ［社員一覧を取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員情報を取得する関数（`handleGetEmployees`）が実行されるようにしてください。
 :::
 
-::: {#ex04-42-check-title .heading level="minor"}
+::: {#ex04-42-check-title .heading level="minor" keep-next="1"}
 動作確認
 :::
 
-::: {#ex04-42-check .paragraph}
-ブラウザーで `http://127.0.0.1:3001/api/employees` を開き、4名分の社員情報がJSON形式で表示されることを確認してください。別のタブで `ex4-question` の開発サーバーの `Local` に表示されたURLを開きます。メニューから［4.2 Axiosで社員一覧を取得する］を選択し、［F12］で開発者ツールの［コンソール］を開いてください。コンソールをクリアした後、［社員一覧を取得］を1回クリックします。
+::: {#ex04-42-check-servers .paragraph keep-lines="true"}
+演習4.1で nodemon が起動したAPIサーバー（`ex4-api`）は停止しないでください。<br>
+**別のターミナルで ex4-question のReact開発サーバー（Vite）も起動してください。**
+:::
+
+::: {#ex04-42-check .paragraph keep-lines="true"}
+1．Viteがまだ起動していない場合は、`ex4-question` で初回のみ `npm install` を実行し、続けて `npm run dev` を実行してください。<br>
+2．ブラウザーで `http://127.0.0.1:3001/api/employees` を開き、4名分の社員情報がJSON形式で表示されることを確認してください。<br>
+3．別のタブでViteの `Local` に表示されたURLを開き、［4.2 Axiosで社員一覧を取得する］を選択します。［F12］で開発者ツールの［コンソール］を開き、クリアしてから［社員一覧を取得］を1回クリックします。
 :::
 
 ![同じボタン操作によるコンソールの修正前と修正後](assets/ex04-42-comparison.png){#ex04-42-comparison}
@@ -380,17 +381,11 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 | `employees` | 取得した社員情報の配列 | `Employee[]` | `setEmployees` | `[]` |
 :::
 
-::: {#ex04-43-step-c .paragraph keep-lines="true" keep-next="1" punctuation-font="inherit"}
+::: {#ex04-43-step-c .paragraph keep-lines="true" punctuation-font="inherit"}
 **c. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）**<br>
 コメント c の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。<br>
 1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）、第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. レスポンスに含まれる社員データ（`response.data`）を更新用関数（`setEmployees`）に渡してください。
-:::
-
-::: {#ex04-43-step-c-table .table}
-| HTTPメソッド | URLのパス | 意味 |
-| --- | --- | --- |
-| GET | `'/api/employees'` | 社員一覧の取得 |
 :::
 
 ::: {#ex04-43-step-d .paragraph keep-lines="true"}
