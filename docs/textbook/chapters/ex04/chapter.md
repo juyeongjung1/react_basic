@@ -307,11 +307,13 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-42-check-servers .paragraph keep-lines="true"}
 演習4.1で nodemon が起動したAPIサーバー（`ex4-api`）は停止しないでください。<br>
-**別のターミナルで ex4-question のReact開発サーバー（Vite）も起動してください。**
+**別のターミナルで ex4-question のReact開発サーバー（Vite）も起動してください。**<br>
+初回のみ、`ex4-question` の統合ターミナルで `npm install` を実行してください。
 :::
 
 ::: {#ex04-42-check .paragraph keep-lines="true"}
-1．Viteがまだ起動していない場合は、`ex4-question` で初回のみ `npm install` を実行し、続けて `npm run dev` を実行してください。<br>
+1．Viteがまだ起動していない場合は、VS Codeの［Npm スクリプト］で `ex4-question` の `package.json` を展開し、`dev` の実行ボタン［▷］をクリックしてください。<br>
+※［▷］で起動できない場合のみ、`ex4-question` で `npm run dev` を実行します。<br>
 2．ブラウザーで `http://127.0.0.1:3001/api/employees` を開き、4名分の社員情報がJSON形式で表示されることを確認してください。<br>
 3．別のタブでViteの `Local` に表示されたURLを開き、［4.2 Axiosで社員一覧を取得する］を選択します。［F12］で開発者ツールの［コンソール］を開き、クリアしてから［社員一覧を取得］を1回クリックします。
 :::
