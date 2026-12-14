@@ -60,7 +60,9 @@
 
 初回は、起動するプロジェクトの `package.json` があるフォルダーで `npm install` を実行します。第1章はひな形を生成した `ex01` で実行します。VS Codeの［Npm スクリプト］で対象プロジェクトの `dev` の［▷］をクリックし、ターミナルの `Local` に表示されたURLを開きます。同じ起動処理をターミナルで行う場合は、同じフォルダーで `npm run dev` を実行します。
 
-第4章では、起動中の講義用APIを停止し、[ex4-api](ex4-api/) の `package.json` があるフォルダーで初回に `npm install`、続けて `npm start` を実行します。起動後、`http://127.0.0.1:3000/api/employees` を開いて4件の社員情報を確認します。別のターミナルで `ex4-question` または `ex4-sample` を開き、各フォルダーで初回に `npm install` を実行し、対象の `dev` を起動します。
+第4章では、起動中の講義用APIを停止し、[ex4-api](ex4-api/) の `package.json` があるフォルダーで初回に `npm install`、続けて `npm start` を実行します。nodemon が練習用REST APIをポート3001で起動し、`server.cjs` を保存すると自動で再起動します。[社員一覧のURL](http://127.0.0.1:3001/api/employees) をブラウザーで開き、4件の社員情報を確認します。
+
+別のターミナルで `ex4-question` または `ex4-sample` を開き、各フォルダーで初回に `npm install` を実行し、対象の `dev` を起動します。演習画面は `Local` に表示されたURLから開きます。
 
 前付と各章を合冊するには、次のコマンドを実行します。第1〜4章版のPDFは `output/pdf/textbook/exercise/chapter-01-04-exercise-guide.pdf` に出力されます。
 

@@ -1,6 +1,6 @@
 const { arrow, browser, button, comparison, panel, table } = require('./components.cjs');
 
-const apiAddress = 'http://127.0.0.1:3000';
+const apiAddress = 'http://127.0.0.1:3001';
 const apiPath = '/api/employees';
 const endpoint = apiAddress + apiPath;
 const excerpt = '画面イメージ（対象画面のみ抜粋）';
@@ -37,7 +37,7 @@ function apiTerminal(content) {
 
 function startTerminal() {
   return apiTerminal(`<p><code class="changed">npm start</code></p>
-    <p class="api-start-output changed"><code>REST API: ${apiAddress}</code></p>`);
+    <p class="api-start-output changed"><code>REST API:<br>${apiAddress}<wbr>${apiPath}</code></p>`);
 }
 
 function employeeList(exercise, { loaded = false, count, error = false, pressed = false, mark = false } = {}) {
