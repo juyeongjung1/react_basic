@@ -1,0 +1,139 @@
+﻿章,図の番号,PDF物理ページ,原稿行,図のID,ファイル名,キャプション
+01,図1.1.1,16,158,ch01-spa-js-result,assets/quantity-change.png,［1個追加］を1回押したときの数量と合計金額
+01,図1.1.2,18,218,ch01-spa-react-result,assets/quantity-change.png,［1個追加］を1回押したときの数量と合計金額
+01,図1.1.3,20,286,ch01-spa-routing-figure,assets/spa-navigation-comparison.png,商品一覧から商品詳細への切り替え
+01,図1.2.1,23,401,ch01-tools-workflow,assets/environment-workflow.png,Reactの開発時に使うツールと画面表示までの流れ
+01,図1.2.2,24,459,ch01-folder-files,assets/development-folders.png,配布済みのサンプルとViteのひな形を作るフォルダー
+01,図1.2.3,27,549,ch01-workspace-menu,assets/vscode-workspace-menu.png,章フォルダーをワークスペースに追加するメニュー
+01,図1.2.4,28,579,ch01-workspace-roots,assets/vscode-workspace-roots.png,複数の章フォルダーを追加した場合の表示例
+01,図1.2.5,29,637,ch01-typescript-feature,assets/vscode-typescript-feature.png,VS Codeに組み込まれたJavaScriptとTypeScriptの言語機能
+01,図1.2.6,31,727,ch01-node-installer,assets/nodejs-windows-installer.png,Node.js公式サイトで24系のWindowsインストーラー（.msi）を選ぶ画面（画面の一部）
+01,図1.2.7,32,753,ch01-workspace-terminal,assets/vscode-workspace-terminal.png,新しいターミナルを開く章フォルダーを選択
+01,図1.2.8,33,818,ch01-terminal-versions,assets/vscode-node-versions.png,Node.jsとnpmのバージョン番号の表示例
+01,図1.3.1,35,934,ch01-vite-before-after,assets/vite-before-after.png,ひな形を作成する前と作成した後のvite-demo
+01,図1.3.2,38,1088,ch01-vite-command-callouts,assets/vite-command-callouts.png,実行するフォルダーとReact・TypeScriptのひな形を指定する部分
+01,図1.3.3,41,1258,ch01-vite-tree,assets/vscode-vite-tree.png,VS Codeのエクスプローラーで確認するReactの初期ファイル
+01,図1.3.4,42,1308,ch01-vite-file-relations,assets/vite-file-relations.png,Reactの画面表示に関わる3つのファイル
+01,図1.4.1,45,1502,ch01-install-manifest,assets/vscode-install-manifest.png,配布サンプルの package.json に記載されたライブラリ（画面の一部）
+01,図1.4.2,46,1558,ch01-install-result,assets/vscode-npm-install-complete.png,npm install が完了したときの表示例（先頭行を抜粋）
+01,図1.4.3,47,1580,ch01-install-modules,assets/vscode-install-modules.png,npm install 後の node_modules（確認するフォルダーを抜粋）
+01,図1.4.4,49,1668,ch01-install-bootstrap-result,assets/vscode-bootstrap-install.png,Bootstrapの追加コマンドと、登録・配置の確認箇所
+01,図1.5.1,51,1809,ch01-npm-menu,assets/vscode-npm-panel-menu.png,エクスプローラーの［…］メニューにある［Npm スクリプト］
+01,図1.5.2,52,1851,ch01-npm-dev,assets/vscode-npm-dev.png,devの行の右端に表示される実行ボタン（画面の一部）
+01,図1.5.3,53,1879,ch01-start-terminal,assets/vscode-vite-server.png,Localの行に表示された接続先
+01,図1.5.4,56,2032,ch01-app-variables,assets/vite-app-variables.svg,App.tsxの変数とブラウザーの初期表示の対応
+01,図1.5.5,59,2168,ch01-app-update,assets/vite-app-update.svg,messageの値を変更して保存すると、ブラウザーの表示に反映される
+01,図1.5.6,60,2218,ch01-stop-terminal,assets/vscode-stop-server.png,開発サーバーを起動したターミナルの終了ボタン
+02,図2.1.1,69,335,ch02-component-code,assets/components-code.svg,App.tsxの3つの部分と、ブラウザーの表示内容
+02,図2.1.2,74,564,ch02-app-exercise-result,assets/jsx-exercise-app.svg,確認演習の実装後に表示される社員管理システムの画面
+02,図2.2.1,77,703,ch02-product-display,assets/product-browser.svg,商品情報を表示する完成サンプル
+02,図2.2.2,79,826,ch02-calculation-diagram,assets/jsx-calculation.svg,単価と数量から合計金額を計算して表示する
+02,図2.2.3,81,933,ch02-image-path-result,assets/jsx-image-path.svg,オブジェクトに格納した画像のパスをsrc属性に設定する流れ
+02,図2.2.4,84,1085,ch02-product-exercise-result,assets/jsx-exercise-product.svg,確認演習の実装後に表示される商品情報
+02,図2.3.1,89,1309,ch02-state-plain-screen,assets/plain-variable.svg,通常の変数とstateを使用した場合の画面更新の違い
+02,図2.3.2,90,1369,ch02-state-pair,assets/state-structure.svg,useStateの初期値・現在の値・更新用の関数
+02,図2.3.3,93,1494,ch02-state-update-flow,assets/state-update-flow.svg,ボタンのクリックから数量と合計金額が更新されるまでの流れ
+02,図2.3.4,96,1607,ch02-state-exercise-result,assets/state-exercise-result.svg,［1個追加］を2回クリックしたときの数量と合計金額
+02,図2.4.1,101,1765,ch02-events-sample-initial,assets/event-selection-browser.svg,商品の選択画面の初期状態
+02,図2.4.2,103,1872,ch02-events-handler-timing,assets/event-handler-compare.svg,括弧の有無による関数の実行タイミングの違い
+02,図2.4.3,106,2039,ch02-events-handler-arguments,assets/event-handler-arguments.svg,ボタンごとに異なる商品名を同じ関数に渡す
+02,図2.4.4,107,2106,ch02-events-selection-flow,assets/event-selection-flow.svg,クリックイベントから選択中の商品名が画面に反映されるまでの流れ
+02,図2.4.5,109,2185,ch02-events-exercise-result,assets/event-exercise-result.svg,クリックしたボタンに応じて選択中の商品名が切り替わる
+02,図2.5.1,113,2374,ch02-stock-if-flow,assets/stock-if-flow.svg,if文で在庫数を更新する処理の実行可否を判断する
+02,図2.5.2,115,2482,ch02-stock-ternary,assets/stock-ternary.svg,三項演算子の構文と条件に応じて選択される値
+02,図2.5.3,117,2554,ch02-stock-message-color,assets/stock-message-color.svg,三項演算子による文字色とメッセージの切り替え
+02,図2.5.4,118,2632,ch02-stock-and-screens,assets/stock-and-screens.svg,在庫数が1個のときだけ注意メッセージが表示される（画面の一部）
+02,図2.5.5,121,2729,ch02-stock-display-flow,assets/stock-display-flow.svg,在庫数の更新によって、条件に応じた表示とボタンの状態が変わる仕組み
+02,図2.5.6,123,2795,ch02-stock-purchase-states,assets/stock-purchase-screens.svg,購入ボタンを2回クリックし、在庫数・注意メッセージ・ボタンの状態が変わることを確認する
+02,図2.6.1,127,2925,ch02-list-table-match,assets/array-table-match.svg,完成サンプルの商品一覧（3件）
+02,図2.6.2,130,3035,ch02-list-map-anatomy,assets/array-map-anatomy.svg,map()の構文と各部分の役割
+02,図2.6.3,133,3177,ch02-list-table-flow,assets/array-table-flow.svg,配列の各商品から1行分のJSXを生成し、一覧表示する仕組み
+02,図2.6.4,134,3239,ch02-list-key-rows,assets/array-key-rows.svg,商品番号をkeyに指定すると、一覧の変更後も同じ商品を識別できる
+02,図2.6.5,136,3317,ch02-list-exercise-result,assets/array-exercise-result.svg,map()によって4件の商品データが4行に表示されることを確認する
+02,図2.7.1,141,3516,ch02-form-product-browser,assets/form-product-browser.svg,フォームで入力・選択した内容が画面下部の確認エリアに表示される
+02,図2.7.2,145,3682,ch02-form-onchange-parts,assets/form-onchange-parts.svg,onChangeに指定した関数で入力値を取得し、stateを更新する
+02,図2.7.3,147,3779,ch02-form-controlled-compare,assets/form-controlled-compare.svg,valueとonChangeを組み合わせることで、入力欄とstateを連動させる
+02,図2.7.4,148,3842,ch02-form-category-states,assets/form-category-states.svg,セレクトボックスで選択した値をstateに保存し、確認エリアにも反映する
+02,図2.7.5,150,3919,ch02-form-available-states,assets/form-available-states.svg,チェックの有無を真偽値で管理し、販売状態を表示する
+02,図2.7.6,153,4025,ch02-form-render-flow,assets/form-render-flow.svg,プログラム側からstateを変更すると、フォームと確認エリアの表示も更新される
+02,図2.7.7,155,4110,ch02-form-radio-states,assets/form-radio-states.svg,選択中の値をstateで管理し、一致するラジオボタンに選択状態を反映する
+02,図2.7.8,157,4187,ch02-form-exercise-entry,assets/form-exercise-entry.svg,フォームの入力・選択・チェックの切り替えが確認エリアに反映されることを確認する
+02,図2.7.9,158,4206,ch02-form-exercise-clear,assets/form-exercise-clear.svg,クリア操作によって、すべての入力項目と確認エリアが初期状態に戻ることを確認する
+03,図3.1.1,164,137,ch03-card-division,assets/product-card-division.svg,商品一覧と商品カードを別々のコンポーネントとして管理する
+03,図3.1.2,165,163,ch03-preview,assets/product-card-browser.svg,完成サンプルの表示結果（6枚の商品カード）
+03,図3.1.3,169,308,ch03-files,assets/product-card-files.svg,別のファイルに定義した子コンポーネントを親コンポーネントから使用する
+03,図3.1.4,170,376,ch03-transfer,assets/product-card-props.svg,親コンポーネントから渡されたPropsを使用して商品カードを表示する
+03,図3.1.5,173,502,ch03-type-relations,assets/product-card-types.svg,Propsのオブジェクトから必要な値を取り出し、受け取るデータの型を指定する
+03,図3.1.6,174,534,ch03-code-flow,assets/product-card-code-flow.svg,子コンポーネントで受け取った値とカードの表示内容の対応
+03,図3.1.7,176,636,ch03-map-flow,assets/product-card-map.svg,6件の商品データからmap()とPropsを使って6枚の商品カードを表示する
+03,図3.1.8,178,722,ch03-props-practice-result,assets/product-card-practice.svg,確認演習の6件の商品画像・商品名・単価が正しく表示されることを確認する
+03,図3.2.1,182,841,ch03-router-figure-path,assets/router-path.svg,URLのパスに対応する画面のコンポーネントを表示する
+03,図3.2.2,187,1088,ch03-router-figure-nesting,assets/router-nesting.svg,起動処理、ルーティングの設定、画面のコンポーネントを分けて管理する
+03,図3.2.3,189,1169,ch03-router-figure-imports,assets/router-imports.svg,役割ごとに分けたファイルをimportで読み込む
+03,図3.2.4,190,1230,ch03-router-figure-attributes,assets/router-attributes.svg,pathとelementでURLのパスと画面を対応付ける
+03,図3.2.5,192,1274,ch03-router-figure-flow,assets/router-flow.svg,通常のアプリケーションでURLに応じた画面を表示する流れ
+03,図3.2.6,193,1307,ch03-router-figure-relative-path,assets/router-relative-path.svg,配布サンプルでは、節ごとにURLの入口を設けている
+03,図3.2.7,195,1408,ch03-router-figure-screens,assets/router-screens.svg,アドレスバーに入力したURLに応じて表示する画面が変わることを確認する
+03,図3.3.1,198,1498,ch03-layout-product-screen,assets/layout-product-screen.svg,共通レイアウトの中に商品一覧画面を表示する
+03,図3.3.2,203,1738,ch03-layout-route-flow,assets/layout-route-flow.svg,親ルートに指定した共通レイアウトのOutletに子ルートの画面を表示する
+03,図3.3.3,206,1854,ch03-layout-relative-path,assets/layout-relative-path.svg,親ルートで共通レイアウトを指定し、子ルートで中央に表示する画面を決定する
+03,図3.3.4,209,1985,ch03-layout-check-browser,assets/layout-check-browser.svg,3つの画面で共通部分が同じであり、中央に異なる画面が表示されることを確認する
+03,図3.4.1,212,2093,ch03-navigation-browser,assets/navigation-browser.svg,商品一覧を表示し、現在の画面に対応するメニューを強調する
+03,図3.4.2,213,2107,ch03-navigation-folder-structure,assets/navigation-folder-structure.svg,3.4では共通レイアウトの変更に集中する
+03,図3.4.3,219,2384,ch03-navigation-route-flow,assets/navigation-route-flow.svg,LinkやNavLinkによるURLの変更と、ルートの選択・Outletへの画面表示の関係
+03,図3.4.4,221,2492,ch03-navigation-check-browser,assets/navigation-check-browser.svg,商品一覧のメニューをクリックし、画面とメニューの強調表示が切り替わることを確認する
+03,図3.4.5,222,2498,ch03-navigation-return,assets/navigation-return-browser.svg,ご利用案内へ移動し、ヘッダーのリンクからホーム画面へ戻ることを確認する
+03,図3.5.1,226,2624,ch03-params-folder-structure,assets/url-parameters-folder-structure.svg,商品詳細画面の追加に伴い変更するファイルと、新たに作成するファイル
+03,図3.5.2,230,2804,ch03-params-figure-1,assets/url-parameters-route.svg,商品番号が異なるURLでも、同じ商品詳細コンポーネントを表示できる
+03,図3.5.3,232,2899,ch03-params-figure-2,assets/url-parameters-links.svg,同じLinkの記述でも、商品番号によって移動先が変わる
+03,図3.5.4,233,2959,ch03-params-figure-3,assets/url-parameters-useparams.svg,ルートで定義したidの値をuseParams()で取得する
+03,図3.5.5,235,3034,ch03-params-figure-4,assets/url-parameters-api.svg,取得した商品番号を使ってREST APIから商品情報を取得する流れ（後続の章で実装）
+03,図3.5.6,238,3156,ch03-params-figure-5,assets/url-parameters-check-201.svg,商品「ファイル」の［詳細］をクリックし、URLと取得した商品番号を確認する
+03,図3.6.1,241,3242,ch03-programmatic-figure-1,assets/programmatic-navigation-background.svg,実際の開発では、登録処理の結果に応じて画面遷移を行う
+03,図3.6.2,242,3296,ch03-programmatic-folder-structure,assets/programmatic-navigation-folder-structure.svg,商品登録画面の追加に伴い変更するファイルと、新たに作成するファイル
+03,図3.6.3,246,3430,ch03-programmatic-figure-2,assets/programmatic-navigation-listing-to-register.svg,Linkを使用して商品登録画面へ移動する
+03,図3.6.4,249,3528,ch03-programmatic-figure-3,assets/programmatic-navigation-hook.svg,useNavigate()で関数を取得し、navigate()で画面遷移を実行する
+03,図3.6.5,250,3575,ch03-programmatic-figure-4,assets/programmatic-navigation-register-event.svg,イベントハンドラー内でnavigate()を呼び出すと、商品一覧画面へ移動する
+03,図3.6.6,253,3725,ch03-programmatic-figure-5,assets/programmatic-navigation-exercise-result.svg,登録ボタンのイベント処理から商品一覧画面へ移動する
+03,図3.6.7,254,3735,ch03-programmatic-exercise-cancel,assets/programmatic-navigation-exercise-cancel.svg,キャンセルのLinkからも商品一覧画面へ戻ることを確認する
+04,図4.1.1,260,129,ch04-rest-figure-1,assets/rest-database-access.svg,データベースを操作する処理をサーバー側に用意する
+04,図4.1.2,262,261,ch04-rest-figure-2,assets/rest-url-methods.svg,同じURLでも、HTTPメソッドによって操作内容を区別する
+04,図4.1.3,264,336,ch04-rest-figure-3,assets/rest-technology-stack.svg,REST APIを利用する側と作成する側に分けて学習する
+04,図4.2.1,267,468,ch04-42-figure-1,assets/axios-api-browser.svg,練習用REST APIから返された商品情報をブラウザーで確認する
+04,図4.2.2,269,536,ch04-axios-figure-1,assets/axios-list-result.svg,ボタンをクリックすると、取得した6件の商品情報がコンソールに出力される
+04,図4.2.3,272,703,ch04-axios-figure-3,assets/axios-response.svg,response.dataから商品情報を取り出す
+04,図4.2.4,274,769,ch04-axios-figure-4,assets/axios-exercise-result.svg,取得した6件の商品情報がコンソールに出力されることを確認する
+04,図4.3.1,277,920,ch04-43-figure-1,assets/axios-state-sample.svg,ボタンをクリックすると、取得した商品情報が一覧表示される
+04,図4.3.2,280,1037,ch04-43-figure-2,assets/axios-state-flow.svg,REST APIから取得したデータをstateに格納すると、一覧の表示が更新される
+04,図4.3.3,281,1087,ch04-43-figure-3,assets/axios-state-exercise.svg,取得した商品データをstateに格納し、6件の商品を一覧表示する
+04,図4.4.1,284,1232,ch04-44-figure-1,assets/useeffect-sample.svg,画面を表示すると、商品情報が自動的に取得・表示される
+04,図4.4.2,285,1276,ch04-44-figure-2,assets/useeffect-arguments.svg,useEffectの第1引数と第2引数
+04,図4.4.3,287,1351,ch04-44-figure-3,assets/useeffect-flow.svg,useEffectによるデータ取得から一覧表示までの流れ
+04,図4.4.4,288,1405,ch04-44-figure-4,assets/useeffect-exercise.svg,商品一覧画面を表示すると、6件の商品情報が自動的に表示されることを確認する
+04,図4.5.1,293,1570,ch04-45-figure-1,assets/axios-error-comparison.svg,通信の成否に応じて商品一覧またはエラーメッセージを表示する
+04,図4.5.2,295,1642,ch04-45-figure-2,assets/axios-error-flow.svg,tryブロック内で例外が発生した場合はcatchブロックの処理を実行する
+04,図4.5.3,296,1724,ch04-45-figure-3,assets/axios-error-exercise.svg,REST APIを停止した状態で画面を再読み込みすると、エラーメッセージが表示される
+05,図5.1.1,302,113,ch05-51-figure-1,assets/ch05-api-workspace.png,REST API用のプロジェクトを確認する
+05,図5.1.2,304,205,ch05-51-figure-extensions,assets/extensions.png,SQLite（alexcvzz）のインストール状態を確認する
+05,図5.1.3,304,211,ch05-51-figure-editor-extension,assets/sqlite3-editor-extension.png,SQLite3 Editor（yy0931）のインストール状態を確認する
+05,図5.1.4,305,225,ch05-51-figure-db-editor,assets/db-editor.png,SQLite3 Editorでproductsテーブルの内容を確認する
+05,図5.1.5,306,258,ch05-51-figure-open-command,assets/open-command.png,SQLite: Open Databaseを選択する
+05,図5.1.6,306,262,ch05-51-figure-open-db,assets/open-db.png,SQL文の実行先となるデータベースを開く
+05,図5.1.7,307,305,ch05-51-figure-use-db,assets/use-db.png,SQLite: Use Databaseで実行先を指定する
+05,図5.1.8,307,309,ch05-51-figure-run-query,assets/run-query.png,SQL文を実行してテーブルと初期データを作成する
+05,図5.2.1,315,662,ch05-52-figure-1,assets/products-query.svg,データベースから取得した検索結果をJSON形式でReactに返す
+05,図5.2.2,316,721,ch05-52-figure-npm-run,assets/npm-api-run.png,NPMスクリプトから5.2のREST APIを起動する
+05,図5.2.3,317,753,ch05-52-figure-2,assets/products-json.png,データベースから取得した商品情報がJSON形式で返される
+05,図5.2.4,318,767,ch05-52-figure-npm-stop,assets/npm-api-stop.png,起動中のREST APIを停止する
+05,図5.2.5,321,879,ch05-52-figure-3,assets/products-sample.png,データベースから取得した商品情報を商品カードに表示する
+05,図5.2.6,323,963,ch05-52-figure-4,assets/products-exercise.png,REST APIを利用して6件の商品情報を一覧表示できることを確認する
+05,図5.3.1,326,1028,ch05-53-figure-sample,assets/keyword-sample-mock.png,キーワード検索後の商品一覧（画面イメージ）
+05,図5.3.2,329,1149,ch05-53-figure-params,assets/keyword-flow.svg,ReactからREST APIへ検索条件を渡す流れ
+05,図5.3.3,330,1207,ch05-53-figure-bind,assets/keyword-bind.svg,プレースホルダーと検索条件の対応
+05,図5.4.1,335,1420,ch05-54-figure-screen,assets/detail-screen-mock.png,商品一覧から商品詳細画面へ移動する（画面イメージ）
+05,図5.4.2,339,1575,ch05-54-figure-path,assets/detail-path.svg,画面のURLから取得した商品番号をAPIへ渡す流れ
+06,図6.1.1,348,99,ch06-61-figure-screen,assets/register-screen-mock.png,商品登録画面と登録後の商品一覧（画面イメージ）
+06,図6.1.2,352,303,ch06-61-figure-body,assets/register-body.svg,Axiosの第2引数とExpressのreq.bodyの対応
+06,図6.1.3,353,344,ch06-61-figure-bind,assets/register-bind.svg,INSERT文のプレースホルダーとrun()の引数の対応
+06,図6.2.1,359,612,ch06-62-figure-screen,assets/update-screen.png,商品編集画面の初期表示と更新後の商品詳細（画面イメージ）
+06,図6.2.2,364,865,ch06-62-figure-request,assets/update-request.svg,更新対象の商品番号と変更後のデータの受け渡し

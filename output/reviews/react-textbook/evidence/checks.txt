@@ -1,0 +1,318 @@
+2026年12月14日　照合記録（要点の抜粋）
+開始時の git status --short --branch
+## main...origin/main
+ M ch01-setup/src/product.ts
+ M ch02-basic-q/src/components/Q2_5.tsx
+ M ch02-basic-q/src/components/Q2_6.tsx
+ M ch02-basic-q/src/components/Q2_7.tsx
+ M ch03-basic-q/src/components/ProductCardQ.tsx
+ M ch03-basic-q/src/components/Q3_1.tsx
+ M ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx
+ M ch03-basic-q/src/exercises/q3_3/layouts/MainLayout.tsx
+ M ch03-basic-q/src/exercises/q3_3/routes/AppRoutes.tsx
+ M ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx
+ M ch03-basic-q/src/exercises/q3_5/components/ProductCard.tsx
+ M ch03-basic-q/src/exercises/q3_5/pages/ProductDetailPage.tsx
+ M ch03-basic-q/src/exercises/q3_5/routes/AppRoutes.tsx
+ M ch03-basic-q/src/exercises/q3_6/pages/ProductRegisterPage.tsx
+ M ch04-basic-q/src/components/Q4_4.tsx
+ M ch04-basic-q/src/components/Q4_5.tsx
+ M ch05-api-q/server5_2.cjs
+ M ch05-basic-q/src/exercises/q5_2/pages/ProductListPage.tsx
+ M ex2-question/src/components/Q2_3.tsx
+ M ex2-question/src/components/Q2_4.tsx
+ M ex2-question/src/components/Q2_5.tsx
+ M ex2-question/src/components/Q2_6.tsx
+ M ex2-question/src/components/Q2_7.tsx
+ M ex3-question/src/questions/question3_1/components/EmployeeCard.tsx
+ M ex3-question/src/questions/question3_1/pages/EmployeeListPage.tsx
+ M ex3-question/src/questions/question3_2/routes/AppRoutes.tsx
+ M ex3-question/src/questions/question3_3/layouts/MainLayout.tsx
+ M ex3-question/src/questions/question3_3/routes/AppRoutes.tsx
+ M ex3-question/src/questions/question3_4/layouts/MainLayout.tsx
+ M ex3-question/src/questions/question3_5/components/EmployeeCard.tsx
+ M ex3-question/src/questions/question3_5/pages/EmployeeDetailPage.tsx
+ M ex3-question/src/questions/question3_5/routes/AppRoutes.tsx
+ M ex3-question/src/questions/question3_6/pages/EmployeeRegisterPage.tsx
+?? docs/vue_textbook/
+?? ex4-api/node_modules/
+?? ex4-question/node_modules/
+?? output/
+
+開始時の組版ツールによるPDF照合ログ
+物理ページごとの抽出文字、72dpiの描画、リンクの種類・位置・宛先を再生成版と比較。links-label は正式版の各リンクの印字ページと移動先の番号の差。空配列は該当なし。
+rebuilt e7569033f4e306d47214e4a8992428dc87a54818eb6fae89bff544f8d527d71f 18684515
+p 50 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 100 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 150 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 200 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 250 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 300 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 350 {'text': [], 'image': [], 'links': [], 'links-label': []}
+result 380 {'text': [], 'image': [], 'links': [], 'links-label': []}
+toc True
+front checks identical True
+01 checks identical True
+02 checks identical True
+03 checks identical True
+04 checks identical True
+05 checks identical True
+06 checks identical True
+textbook checks identical True
+末尾の /ID 配列を両方から除いた場合の共通SHA-256 c56219a03831b9b87836cd918fdf6a324174599d39e579afa235f97530d69427
+
+組版ツール更新後（966718a）のPDF照合ログ
+rebuilt 9da6ab78181354598ecd8cfb2de32c39731c8fd79105e8d6836d55e8a32af2c0 18684515
+p 50 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 100 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 150 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 200 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 250 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 300 {'text': [], 'image': [], 'links': [], 'links-label': []}
+p 350 {'text': [], 'image': [], 'links': [], 'links-label': []}
+result 380 {'text': [], 'image': [], 'links': [], 'links-label': []}
+toc True
+front checks identical True
+01 checks identical True
+02 checks identical True
+03 checks identical True
+04 checks identical True
+05 checks identical True
+06 checks identical True
+textbook checks identical True
+更新後も /ID 配列を除いて正式版とバイト単位で一致。
+
+第1章・第2章　ブラウザーおよび誤答例の型検査
+1.1 JS 商品：ノート（1個250円） 数量：2個 合計：500円 1個追加
+React開発入門 ソースコードの変更が反映されました！ 現在の学習：第1章
+React開発入門 ソースコードの変更が反映されました！ 現在の学習：第2章
+商品：ノート（1個250円） 数量：1個 合計：250円 1個追加
+商品：ノート（1個250円） 数量：2個 合計：500円 1個追加
+社員管理システム 社員情報を確認できます。
+商品情報 商品名：ノート 単価：250円 数量：2個 合計：500円
+商品購入数の確認 商品名：ノート 単価：250円 数量：1個 合計：250円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：2個 合計：500円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：3個 合計：750円 1個追加
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：ノート ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：ボールペン ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品情報 商品名：未設定 単価：未設定円 数量：未設定個 合計：未設定円
+商品購入数の確認 商品名：ノート 単価：250円 数量：xxx個 合計：yyy円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：xxx個 合計：yyy円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：xxx個 合計：yyy円 1個追加
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+社員管理システム 社員情報を確認できます。
+商品情報 商品名：ノート 単価：300円 数量：3個 合計：900円
+商品購入数の確認 商品名：ノート 単価：250円 数量：1個 合計：250円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：2個 合計：500円 1個追加
+商品購入数の確認 商品名：ノート 単価：250円 数量：3個 合計：750円 1個追加
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：ノート ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：ボールペン ノートを選択ボールペンを選択選択を解除
+商品の選択 選択中の商品：未選択 ノートを選択ボールペンを選択選択を解除
+pageerror []
+誤答を入力した検証専用ファイルで意図どおりに発生した型エラー
+mistakes.tsx(14,17): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+mistakes.tsx(16,12): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<number>'.
+mistakes.tsx(23,9): error TS2322: Type 'void' is not assignable to type 'MouseEventHandler<HTMLButtonElement> | undefined'.
+mistakes.tsx(31,9): error TS2322: Type 'void' is not assignable to type 'MouseEventHandler<HTMLButtonElement> | undefined'.
+
+第2章のブラウザー操作（ビルド結果、作業中の指示で解答）
+2章 講義 port 5328
+残り1個です ["alert alert-warning","rgb(102, 77, 3)","rgb(255, 243, 205)"]
+2.6 ["101ノート250円","102ボールペン120円","103消しゴム100円"]
+2.7 ["商品名：ノート","カテゴリ：事務用品","販売状態：販売中"]
+クリア後 ["","文房具",false,["商品名：未入力","カテゴリ：文房具","販売状態：販売停止"]]
+ブラウザーエラー等 []
+2章 作業ツリー演習 port 5328
+2.6 ["201ファイル600円","202クリップ180円","203付箋240円","204封筒100円"]
+2.7 ["商品名：","カテゴリ：","販売状態："]
+クリア後 ["","文房具",false,["商品名：","カテゴリ：","販売状態："]]
+ブラウザーエラー等 []
+2章 HEAD穴埋め演習 port 5328
+2.6 ["未設定未設定未設定円"]
+2.7 ["商品名：","カテゴリ：","販売状態："]
+クリア後 ["ノート","事務用品",true,["商品名：","カテゴリ：","販売状態："]]
+ブラウザーエラー等 []
+2章 解答後の演習 port 5328
+残り1個です ["text-warning fw-bold","rgb(255, 193, 7)","rgba(0, 0, 0, 0)"]
+2.6 ["201ファイル600円","202クリップ180円","203付箋240円","204封筒100円"]
+2.7 ["商品名：ノート","カテゴリ：事務用品","販売状態：販売中"]
+クリア後 ["","文房具",false,["商品名：未入力","カテゴリ：文房具","販売状態：販売停止"]]
+ブラウザーエラー等 []
+3章 講義 port 5328
+3章 作業ツリー演習 port 5328
+3章 HEAD穴埋め演習 port 5328
+3章 解答後の演習 port 5328
+3.1 ["ファイル","クリップ","付箋","ノート","ボールペン","消しゴム"] 有効な画像 6
+3.1 列数 1380/800/480 [3,2,1]
+/sample-3-2/abc 補助ルート 1
+ブラウザーエラー等 []
+
+第2〜3章のブラウザー操作（開発版、配布時の指示で解答）
+2章 解答後の演習 port 5329
+残り1個です ["alert alert-warning","rgb(102, 77, 3)","rgb(255, 243, 205)"]
+2.6 ["201ファイル600円","202クリップ180円","203付箋240円","204封筒100円"]
+2.7 ["商品名：ノート","カテゴリ：事務用品","販売状態：販売中"]
+クリア後 ["","文房具",false,["商品名：未入力","カテゴリ：文房具","販売状態：販売停止"]]
+ブラウザーエラー等 []
+3章 講義 port 5329
+3.1 ["ノート","ボールペン","消しゴム","ファイル","クリップ","付箋"] 有効な画像 6
+3.1 列数 1380/800/480 [3,2,1]
+/sample-3-2/abc 補助ルート 0
+ブラウザーエラー等 []
+3章 解答後の演習 port 5329
+3.1 ["ファイル","クリップ","付箋","ノート","ボールペン","消しゴム"] 有効な画像 6
+3.1 列数 1380/800/480 [3,2,1]
+/sample-3-2/abc 補助ルート 1
+ブラウザーエラー等 []
+2章 講義 port 5329
+残り1個です ["alert alert-warning","rgb(102, 77, 3)","rgb(255, 243, 205)"]
+2.6 ["101ノート250円","102ボールペン120円","103消しゴム100円"]
+2.7 ["商品名：ノート","カテゴリ：事務用品","販売状態：販売中"]
+クリア後 ["","文房具",false,["商品名：未入力","カテゴリ：文房具","販売状態：販売停止"]]
+ブラウザーエラー等 []
+2章 HEAD穴埋め演習 port 5329
+2.6 ["未設定未設定未設定円"]
+2.7 ["商品名：","カテゴリ：","販売状態："]
+クリア後 ["ノート","事務用品",true,["商品名：","カテゴリ：","販売状態："]]
+ブラウザーエラー等 []
+2章 作業ツリー演習 port 5329
+2.6 ["201ファイル600円","202クリップ180円","203付箋240円","204封筒100円"]
+2.7 ["商品名：","カテゴリ：","販売状態："]
+クリア後 ["","文房具",false,["商品名：","カテゴリ：","販売状態："]]
+ブラウザーエラー等 []
+3章 作業ツリー演習 port 5329
+3.1 ["ファイル","クリップ","付箋","ノート","ボールペン","消しゴム"] 有効な画像 6
+3.1 列数 1380/800/480 [3,2,1]
+/sample-3-2/abc 補助ルート 0
+ブラウザーエラー等 []
+3章 HEAD穴埋め演習 port 5329
+3.1 ["商品名","商品名","商品名","商品名","商品名","商品名"] 有効な画像 0
+3.1 列数 1380/800/480 [3,2,1]
+/sample-3-2/abc 補助ルート 1
+ブラウザーエラー等 []
+
+第3〜4章のブラウザー操作（開発版、APIは3000番）
+Vite開発モード Chromium 149.0.7827.55 Node v24.7.0 Playwright 1.62.1
+試験 講義 http://127.0.0.1:5331/
+初期 http://127.0.0.1:5331/
+選択 3.4 http://127.0.0.1:5331/sample-3-4
+3.4 講義 ホーム→一覧6件・画像→案内→ヘッダーでホーム、Activeは1件・再読込なし
+選択 3.5 http://127.0.0.1:5331/sample-3-5
+3.5 講義 101・102の詳細URL・商品番号、一覧へ戻る、商品一覧の強調、再読込なし
+選択 3.6 http://127.0.0.1:5331/sample-3-6
+3.6 講義 登録・キャンセルとも一覧へ、商品6件不変、詳細も表示、APIなし・再読込なし 通知 []
+試験 解答 http://127.0.0.1:5332/
+初期 http://127.0.0.1:5332/
+選択 3.4 http://127.0.0.1:5332/sample-3-4
+3.4 解答 ホーム→一覧6件・画像→案内→ヘッダーでホーム、Activeは1件・再読込なし
+選択 3.5 http://127.0.0.1:5332/sample-3-5
+3.5 解答 201・202の詳細URL・商品番号、一覧へ戻る、商品一覧の強調、再読込なし
+選択 3.6 http://127.0.0.1:5332/sample-3-6
+3.6 解答 登録・キャンセルとも一覧へ、商品6件不変、詳細も表示、APIなし・再読込なし 通知 []
+REST API: http://127.0.0.1:3000 商品6件・101の200・999の404を確認
+試験 講義 http://127.0.0.1:5333/
+初期 http://127.0.0.1:5333/
+選択 4.2 http://127.0.0.1:5333/sample-4-2
+4.2 講義 商品API [["GET",200]] コンソール出力件数 6
+選択 4.3 http://127.0.0.1:5333/sample-4-3
+4.3 講義 商品API [["GET",200]] 0件→ 6 件
+選択 4.4 http://127.0.0.1:5333/sample-4-4
+4.4 講義 商品API [["GET",200],["GET",200]] 自動 6 件
+選択 4.5 http://127.0.0.1:5333/sample-4-5
+REST API: http://127.0.0.1:3000 商品6件・101の200・999の404を確認
+4.5 講義 正常6件 [["GET",200],["GET",200]] API停止・再読込 [["GET",500],["GET",500]] エラー表示 true console.error(AxiosError) true 復帰6件 [["GET",200],["GET",200]]
+試験 解答 http://127.0.0.1:5334/
+初期 http://127.0.0.1:5334/
+選択 4.2 http://127.0.0.1:5334/sample-4-2
+4.2 解答 商品API [["GET",200]] コンソール出力件数 6
+選択 4.3 http://127.0.0.1:5334/sample-4-3
+4.3 解答 商品API [["GET",200]] 0件→ 6 件
+選択 4.4 http://127.0.0.1:5334/sample-4-4
+4.4 解答 商品API [["GET",200],["GET",200]] 自動 6 件
+選択 4.5 http://127.0.0.1:5334/sample-4-5
+REST API: http://127.0.0.1:3000 商品6件・101の200・999の404を確認
+4.5 解答 正常6件 [["GET",200],["GET",200]] API停止・再読込 [["GET",500],["GET",500]] エラー表示 true console.error(AxiosError) true 復帰6件 [["GET",200],["GET",200]]
+完了
+
+第3〜4章の未解答版・作業中の変更（プレビュー、APIは4330番）
+試験 現状 http://127.0.0.1:5332/
+3.4 現状 ホーム→一覧6件・画像→案内→ヘッダーでホーム、Activeは1件・再読込なし
+3.5 現状 201・202の詳細URL・商品番号、一覧へ戻る、商品一覧の強調、再読込なし
+3.6 現状 登録・キャンセルとも一覧へ、商品6件不変、詳細も表示、APIなし・再読込なし 通知 ["登録成功"]
+試験 ZIP相当 http://127.0.0.1:5333/
+3.4 ZIP相当 ホームの静的メニュー、一覧直接アクセス6件
+3.5 ZIP相当 詳細の仮リンクは一覧のまま
+3.6 ZIP相当 登録では移動せず、キャンセルで戻る 通知 []
+試験 現状 http://127.0.0.1:5336/
+4.2 現状 商品API [] コンソール出力件数 0
+4.3 現状 商品API [] 0件→ 0 件
+4.4 現状 商品API [["GET",200]] 自動 6 件
+4.5 現状 正常6件 [["GET",200]] API停止・再読込 [["GET",500]] エラー表示 true console.error(AxiosError) true 復帰6件 [["GET",200]]
+試験 ZIP相当 http://127.0.0.1:5337/
+4.2 ZIP相当 商品API [] コンソール出力件数 0
+4.3 ZIP相当 商品API [] 0件→ 0 件
+4.4 ZIP相当 商品API [] 自動 0 件
+4.5 ZIP相当 正常6件 [["GET",200]] API停止・再読込 [["GET",500]] エラー表示 false console.error(AxiosError) false 復帰6件 [["GET",200]]
+
+第5〜6章　初期DBとビルド（末尾の0は正常終了）
+ch06-api lecture db/sql/images: 6
+ch06-api-q live db/sql/images: 6
+ch06-api-q answers db/sql/images: 6
+ch05-api lecture db/sql/images: 6
+ch05-api-q live db/sql/images: 6
+ch05-api-q initial db/sql/images: 6
+ch05-api-q answers db/sql/images: 6
+ch06-basic lecture run build 0
+ch06-basic-q live run build 0
+ch05-basic-q live run build 0
+ch05-basic lecture run build 0
+ch05-basic-q initial run build 0
+解答後の講義ファイルとの比較。コメント・空行・行頭末尾の空白を除外。
+matched server5_2.cjs
+matched src/exercises/q5_2/pages/ProductListPage.tsx
+matched server5_3.cjs
+matched src/exercises/q5_3/pages/ProductListPage.tsx
+matched server5_4.cjs
+matched src/exercises/q5_4/pages/ProductDetailPage.tsx
+matched server6_1.cjs
+matched src/exercises/q6_1/pages/ProductRegisterPage.tsx
+matched server6_2.cjs
+matched src/exercises/q6_2/pages/ProductEditPage.tsx
+matched server6_3.cjs
+matched src/exercises/q6_3/pages/ProductDetailPage.tsx
+ch06-basic-q answers run build 0
+ch05-basic-q answers run build 0
+[0, 0]
+ブラウザーの通信を http.csv に集計。APIの単独試験は確認台帳を参照。
+同名商品の再試験
+chromium 149.0.7827.55
+start lecture 6.1
+Same name twice [
+  {
+    id: 107,
+    name: 'リングノート',
+    price: 350,
+    imagePath: '/images/products/notebook.svg'
+  },
+  {
+    id: 108,
+    name: 'リングノート',
+    price: 350,
+    imagePath: '/images/products/notebook.svg'
+  }
+]
+start lecture 6.3
+After DELETE 108 [
+  {
+    id: 107,
+    name: 'リングノート',
+    price: 350,
+    imagePath: '/images/products/notebook.svg'
+  }
+]
