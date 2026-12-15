@@ -1,0 +1,129 @@
+﻿章節,演習開始ページ,原稿見出し行,見出しID,番号,種別,演習ファイル,ZIPの行,現状の行,対応する講義ファイル,配布時のコメント内容,当該ファイルの作業版とZIPの比較
+2.1,70,524,ch02-21-heading-05,➀,確認,ch02-basic-q/src/components/Q2_1.tsx,1,1,ch02-basic/src/components/Sample2_1.tsx,確認：関数コンポーネントの宣言と、画面を返す return の位置を確認する。,一致
+2.1,70,524,ch02-21-heading-05,➁,実装,ch02-basic-q/src/components/Q2_1.tsx,8,8,ch02-basic/src/components/Sample2_1.tsx,実装：見出しの「未設定」の部分は、systemNameのデータに置き換えてください。,一致
+2.1,70,524,ch02-21-heading-05,➂,実装,ch02-basic-q/src/components/Q2_1.tsx,10,10,ch02-basic/src/components/Sample2_1.tsx,実装：案内文の「未設定」の部分は、guideMessageのデータに置き換えてください。,一致
+2.2,81,1043,ch02-22-heading-04,➀,実装,ch02-basic-q/src/components/Q2_2.tsx,14,14,ch02-basic/src/components/Sample2_2.tsx,実装：src には product の imagePath、alt には product の name を指定してください。,一致
+2.2,81,1043,ch02-22-heading-04,➁,実装,ch02-basic-q/src/components/Q2_2.tsx,17,17,ch02-basic/src/components/Sample2_2.tsx,実装：商品名・単価・数量の「未設定」を、順に {product.name}、{product.price}、{quantity} に置き換えてください。,一致
+2.2,81,1043,ch02-22-heading-04,➂,実装,ch02-basic-q/src/components/Q2_2.tsx,23,23,ch02-basic/src/components/Sample2_2.tsx,実装：合計の「未設定」を、product の price と quantity を掛けた結果に置き換えてください。,一致
+2.2,81,1043,ch02-22-heading-04,➃,実装,ch02-basic-q/src/components/Q2_2.tsx,24,24,ch02-basic/src/components/Sample2_2.tsx,実装：同じ <p> に、textClass で指定したクラスを適用してください。,一致
+2.3,92,1563,ch02-23-heading-04,➀,確認,ch02-basic-q/src/components/Q2_3.tsx,1,1,ch02-basic/src/components/Sample2_3.tsx,確認：useState を react からインポートしていることを確認してください。,一致
+2.3,92,1563,ch02-23-heading-04,➁,実装,ch02-basic-q/src/components/Q2_3.tsx,8,8,ch02-basic/src/components/Sample2_3.tsx,実装：次の宣言を、useState で数量を初期化するコードに書き換えてください。,一致
+2.3,92,1563,ch02-23-heading-04,➂,実装,ch02-basic-q/src/components/Q2_3.tsx,12,12,ch02-basic/src/components/Sample2_3.tsx,実装：次の代入を、setQuantity を使って quantity + 1 に更新するコードに書き換えてください。,一致
+2.3,92,1563,ch02-23-heading-04,➃,実装,ch02-basic-q/src/components/Q2_3.tsx,22,22,ch02-basic/src/components/Sample2_3.tsx,実装：数量欄の xxx に quantity の値を、 合計欄の yyy に price と quantity を掛けた結果を表示してください。,一致
+2.3,92,1563,ch02-23-heading-04,➄,確認,ch02-basic-q/src/components/Q2_3.tsx,26,26,ch02-basic/src/components/Sample2_3.tsx,確認：「1個追加」ボタンをクリックすると、 addOne 関数が呼ばれることを確認してください。,一致
+2.4,105,2141,ch02-24-heading-04,➀,確認,ch02-basic-q/src/components/Q2_4.tsx,6,6,ch02-basic/src/components/Sample2_4.tsx,確認：引数を受け取るイベントハンドラーの 定義を確認してください。,一致
+2.4,105,2141,ch02-24-heading-04,➁,確認,ch02-basic-q/src/components/Q2_4.tsx,12,12,ch02-basic/src/components/Sample2_4.tsx,確認：引数を受け取らないイベントハンドラーの 定義を確認してください。,一致
+2.4,105,2141,ch02-24-heading-04,➂,実装,ch02-basic-q/src/components/Q2_4.tsx,23,23,ch02-basic/src/components/Sample2_4.tsx,実装：開始タグに onClick 属性を追加し、 'ノート' を showSelection に渡してください。,一致
+2.4,105,2141,ch02-24-heading-04,➃,実装,ch02-basic-q/src/components/Q2_4.tsx,30,30,ch02-basic/src/components/Sample2_4.tsx,実装：開始タグに onClick 属性を追加し、 'ボールペン' を showSelection に渡してください。,一致
+2.4,105,2141,ch02-24-heading-04,➄,実装,ch02-basic-q/src/components/Q2_4.tsx,37,37,ch02-basic/src/components/Sample2_4.tsx,実装：開始タグに onClick 属性を追加し、 clearSelection をそのまま指定してください。,一致
+2.5,118,2737,ch02-25-heading-05,➀,確認,ch02-basic-q/src/components/Q2_5.tsx,4,4,ch02-basic/src/components/Sample2_5.tsx,確認：在庫数をstockというstateで管理し、 初期値が2になっていることを確認してください。,一致
+2.5,118,2737,ch02-25-heading-05,➁,実装,ch02-basic-q/src/components/Q2_5.tsx,9,9,ch02-basic/src/components/Sample2_5.tsx,実装：stockが0より大きい場合だけ、 setStockに現在の在庫数を1減らした値を渡す if文を記述してください。 下の仮の処理を修正してください。,一致
+2.5,118,2737,ch02-25-heading-05,➂,実装,ch02-basic-q/src/components/Q2_5.tsx,22,22,ch02-basic/src/components/Sample2_5.tsx,実装：三項演算子を使用し、在庫状況と 購入可否の表示を切り替えてください。 stockが0より大きい場合は「在庫あり」 「購入できます」、それ以外は「在庫切れ」 「購入できません」と表示してください。 購入可否のclassNameも、在庫がある場合は text-success fw-bold、ない場合は text-danger fw-boldに切り替えてください。,一致
+2.5,118,2737,ch02-25-heading-05,➃,実装,ch02-basic-q/src/components/Q2_5.tsx,33,33,ch02-basic/src/components/Sample2_5.tsx,実装：stockが1の場合だけ 「残り1個です」と表示するp要素を、 &&を使用してこの下に記述してください。 classNameにはalert alert-warningを 指定してください。,一致
+2.5,118,2737,ch02-25-heading-05,➄,実装,ch02-basic-q/src/components/Q2_5.tsx,40,40,ch02-basic/src/components/Sample2_5.tsx,実装：在庫が0個の場合に購入できないよう、 次のbutton要素にdisabled属性を追加してください。,一致
+2.6,132,3264,ch02-26-heading-04,➀,確認,ch02-basic-q/src/components/Q2_6.tsx,2,2,ch02-basic/src/components/Sample2_6.tsx,確認：4件の商品データがproducts配列に 格納されていることを確認してください。,差分あり
+2.6,132,3264,ch02-26-heading-04,➁,確認,ch02-basic-q/src/components/Q2_6.tsx,15,15,ch02-basic/src/components/Sample2_6.tsx,確認：商品番号・商品名・単価の 見出しを確認してください。,差分あり
+2.6,132,3264,ch02-26-heading-04,➂,実装,ch02-basic-q/src/components/Q2_6.tsx,25,25,ch02-basic/src/components/Sample2_6.tsx,実装：products配列をmap()で繰り返し、 下の<tr>を商品データの件数だけ 生成するようにしてください。 1件分の変数名はproductとしてください。,差分あり
+2.6,132,3264,ch02-26-heading-04,➃,実装,ch02-basic-q/src/components/Q2_6.tsx,30,30,ch02-basic/src/components/Sample2_6.tsx,実装：繰り返し生成する<tr>に、 product.idを使用したkey属性を 追加してください。,差分あり
+2.6,132,3264,ch02-26-heading-04,➄,実装,ch02-basic-q/src/components/Q2_6.tsx,34,34,ch02-basic/src/components/Sample2_6.tsx,実装：各<td>の「未設定」を、 productのid、name、priceに 置き換えて表示してください。,差分あり
+2.7,153,4127,ch02-form-practice,➀,確認,ch02-basic-q/src/components/Q2_7.tsx,4,4,ch02-basic/src/components/Sample2_7.tsx,確認：3つの入力項目に対応するstateと、それぞれの更新用関数を確認してください。,差分あり
+2.7,153,4127,ch02-form-practice,➁,実装,ch02-basic-q/src/components/Q2_7.tsx,23,23,ch02-basic/src/components/Sample2_7.tsx,実装：次のinput要素にvalue属性とonChange属性を追加してください。 productNameの値を表示し、入力値が変わるたびにsetProductNameで 商品名を更新するようにしてください。,差分あり
+2.7,153,4127,ch02-form-practice,➂,実装,ch02-basic-q/src/components/Q2_7.tsx,37,38,ch02-basic/src/components/Sample2_7.tsx,実装：次のselect要素にvalue属性とonChange属性を追加してください。 categoryの値を選択状態に反映し、選択を変えたときはsetCategoryで カテゴリを更新するようにしてください。,差分あり
+2.7,153,4127,ch02-form-practice,➃,実装,ch02-basic-q/src/components/Q2_7.tsx,51,54,ch02-basic/src/components/Sample2_7.tsx,実装：次のinput要素にchecked属性とonChange属性を追加してください。 isAvailableの値をチェックの有無に反映し、チェックを付けたり外したりしたら setIsAvailableで販売状態を更新するようにしてください。,差分あり
+2.7,153,4127,ch02-form-practice,➄,確認,ch02-basic-q/src/components/Q2_7.tsx,65,70,ch02-basic/src/components/Sample2_7.tsx,確認：「入力をクリア」を押すとclearInputs関数が実行され、 商品名・カテゴリ・販売状態のstateが初期値に戻ることを確認してください。,差分あり
+2.7,153,4127,ch02-form-practice,➅,実装,ch02-basic-q/src/components/Q2_7.tsx,73,78,ch02-basic/src/components/Sample2_7.tsx,実装：次の3つのp要素に、JSXの {} を使って入力内容を表示してください。 商品名にはproductNameの値を表示し、空文字列の場合は「未入力」と表示してください。 カテゴリにはcategoryの値を表示してください。 販売状態は三項演算子を使い、isAvailableがtrueの場合は「販売中」、 falseの場合は「販売停止」と表示してください。,差分あり
+3.1,175,664,ch03-props-line-492,➀,確認,ch03-basic-q/src/components/Q3_1.tsx,4,4,ch03-basic/src/components/Sample3_1.tsx,確認：productsに6件の商品データが定義されていることと、 下のmap()で1件につき1枚のProductCardQを生成していることを確認してください。,差分あり
+3.1,175,664,ch03-props-line-492,➁,実装,ch03-basic-q/src/components/ProductCardQ.tsx,1,1,ch03-basic/src/components/ProductCard.tsx,実装：ProductCardQPropsという名前のPropsの型を定義してください。 nameは文字列、priceは数値、imagePathは文字列として受け取れるようにしてください。,差分あり
+3.1,175,664,ch03-props-line-492,➂,実装,ch03-basic-q/src/components/ProductCardQ.tsx,4,9,ch03-basic/src/components/ProductCard.tsx,実装：次の関数の引数にProductCardQPropsの型を指定し、 分割代入でname・price・imagePathを受け取ってください。,差分あり
+3.1,175,664,ch03-props-line-492,➃,実装,ch03-basic-q/src/components/ProductCardQ.tsx,10,15,ch03-basic/src/components/ProductCard.tsx,実装：次のimg要素のsrcにimagePath、altにnameを設定してください。 見出しの「商品名」をnameの値で置き換え、単価欄の「単価：」と「円」の間に priceの値を表示してください。,差分あり
+3.1,175,664,ch03-props-line-492,➄,実装,ch03-basic-q/src/components/Q3_1.tsx,21,21,ch03-basic/src/components/Sample3_1.tsx,実装：次のProductCardQにname・price・imagePathのPropsを指定してください。 productの同名のプロパティの値を渡し、カードごとに対応する商品情報を表示してください。,差分あり
+3.2,192,1335,ch03-router-r501,➀,確認,ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx,1,1,ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx,確認：react-routerからRoutesとRouteをインポートしていることを確認してください。,差分あり
+3.2,192,1335,ch03-router-r501,➁,実装,ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx,3,3,ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx,実装：../pages/HomePage、../pages/ProductListPage、../pages/GuidePage から、 HomePage、ProductListPage、GuidePageをそれぞれデフォルトインポートしてください。,差分あり
+3.2,192,1335,ch03-router-r501,➂,実装,ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx,9,12,ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx,実装：入口のURL /sample-3-2 に対応するRouteを記述してください。pathは空文字列、elementはHomePageとします。,差分あり
+3.2,192,1335,ch03-router-r501,➃,実装,ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx,10,14,ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx,実装：/sample-3-2/products に対応するRouteを記述してください。相対パスproducts、elementはProductListPageとします。,差分あり
+3.2,192,1335,ch03-router-r501,➄,実装,ch03-basic-q/src/exercises/q3_2/routes/AppRoutes.tsx,11,16,ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx,実装：/sample-3-2/guide に対応するRouteを記述してください。相対パスguide、elementはGuidePageとします。,差分あり
+3.3,205,1907,ch03-layout-r321,➀,実装,ch03-basic-q/src/exercises/q3_3/layouts/MainLayout.tsx,1,1,ch03-basic/src/samples/sample3_3/layouts/MainLayout.tsx,実装：react-routerからOutletをインポートしてください。,差分あり
+3.3,205,1907,ch03-layout-r321,➁,確認,ch03-basic-q/src/exercises/q3_3/layouts/MainLayout.tsx,6,6,ch03-basic/src/samples/sample3_3/layouts/MainLayout.tsx,確認：ヘッダー・メニュー・フッターが用意されていることを確認してください。,差分あり
+3.3,205,1907,ch03-layout-r321,➂,実装,ch03-basic-q/src/exercises/q3_3/layouts/MainLayout.tsx,18,18,ch03-basic/src/samples/sample3_3/layouts/MainLayout.tsx,実装：メニューとフッターの間にOutletを配置してください。,差分あり
+3.3,205,1907,ch03-layout-r321,➃,実装,ch03-basic-q/src/exercises/q3_3/routes/AppRoutes.tsx,5,6,ch03-basic/src/samples/sample3_3/routes/AppRoutes.tsx,実装：../layouts/MainLayout からMainLayoutをデフォルトインポートしてください。,差分あり
+3.3,205,1907,ch03-layout-r321,➄,実装,ch03-basic-q/src/exercises/q3_3/routes/AppRoutes.tsx,10,12,ch03-basic/src/samples/sample3_3/routes/AppRoutes.tsx,実装：以下の3つのRouteを、MainLayoutを表示するpathなしの親Routeで囲んでください。,差分あり
+3.3,205,1907,ch03-layout-r321,➅,実装,ch03-basic-q/src/exercises/q3_3/routes/AppRoutes.tsx,11,14,ch03-basic/src/samples/sample3_3/routes/AppRoutes.tsx,"実装：ホームのRouteのpath=""""をindexに置き換えてください。HomePageの指定は維持してください。",差分あり
+3.4,218,2414,ch03-navigation-r788,➀,実装,ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx,1,1,ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx,実装：react-routerからLinkとNavLinkを追加でインポートしてください。Outletのインポートは残してください。,差分あり
+3.4,218,2414,ch03-navigation-r788,➁,実装,ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx,8,9,ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx,実装：次のシステム名をLinkに変更してください。toに/sample-3-4、classNameにtext-reset text-decoration-noneを指定します。,差分あり
+3.4,218,2414,ch03-navigation-r788,➂,実装,ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx,14,15,ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx,実装：次のspanをNavLinkに置き換えてください。toに/sample-3-4、classNameにnav-linkを指定します。 ホーム画面を表示している場合だけ強調されるようにendを指定してください。,差分あり
+3.4,218,2414,ch03-navigation-r788,➃,実装,ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx,16,17,ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx,実装：次のspanをNavLinkに置き換えてください。toに/sample-3-4/products、classNameにnav-linkを指定します。,差分あり
+3.4,218,2414,ch03-navigation-r788,➄,実装,ch03-basic-q/src/exercises/q3_4/layouts/MainLayout.tsx,18,19,ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx,実装：次のspanをNavLinkに置き換えてください。toに/sample-3-4/guide、classNameにnav-linkを指定します。,差分あり
+3.5,234,3075,ch03-params-r476,➀,実装,ch03-basic-q/src/exercises/q3_5/routes/AppRoutes.tsx,6,6,ch03-basic/src/samples/sample3_5/routes/AppRoutes.tsx,実装：../pages/ProductDetailPage からProductDetailPageをデフォルトインポートしてください。,差分あり
+3.5,234,3075,ch03-params-r476,➁,実装,ch03-basic-q/src/exercises/q3_5/routes/AppRoutes.tsx,14,15,ch03-basic/src/samples/sample3_5/routes/AppRoutes.tsx,実装：productsに続く1つのパスをidというURLパラメータとして定義し、ProductDetailPageを表示する子Routeを追加してください。,差分あり
+3.5,234,3075,ch03-params-r476,➂,実装,ch03-basic-q/src/exercises/q3_5/components/ProductCard.tsx,26,26,ch03-basic/src/samples/sample3_5/components/ProductCard.tsx,実装：/sample-3-5/products/ にidの値を続けたURLをテンプレートリテラルで組み立て、Linkのto属性に設定してください。次の仮のto属性を置き換えます。,差分あり
+3.5,234,3075,ch03-params-r476,➃,実装,ch03-basic-q/src/exercises/q3_5/pages/ProductDetailPage.tsx,1,1,ch03-basic/src/samples/sample3_5/pages/ProductDetailPage.tsx,実装：react-routerからuseParamsを追加でインポートしてください。Linkのインポートは残してください。,差分あり
+3.5,234,3075,ch03-params-r476,➄,実装,ch03-basic-q/src/exercises/q3_5/pages/ProductDetailPage.tsx,5,5,ch03-basic/src/samples/sample3_5/pages/ProductDetailPage.tsx,実装：次の仮の宣言を、useParams()の戻り値から分割代入でidを取得する宣言に置き換えてください。,差分あり
+3.6,250,3658,ch03-programmatic-r1001,➀,実装,ch03-basic-q/src/exercises/q3_6/pages/ProductRegisterPage.tsx,1,1,ch03-basic/src/samples/sample3_6/pages/ProductRegisterPage.tsx,実装：react-routerからuseNavigateを追加でインポートしてください。既存のLinkのインポートは残してください。,差分あり
+3.6,250,3658,ch03-programmatic-r1001,➁,実装,ch03-basic-q/src/exercises/q3_6/pages/ProductRegisterPage.tsx,5,5,ch03-basic/src/samples/sample3_6/pages/ProductRegisterPage.tsx,実装：useNavigate()の戻り値を、constで宣言したnavigateという変数に格納してください。,差分あり
+3.6,250,3658,ch03-programmatic-r1001,➂,実装,ch03-basic-q/src/exercises/q3_6/pages/ProductRegisterPage.tsx,9,11,ch03-basic/src/samples/sample3_6/pages/ProductRegisterPage.tsx,実装：navigateを呼び出し、商品一覧のURL /sample-3-6/products へ移動してください。,差分あり
+4.2,271,722,ch04-axios-practice,➀,実装,ch04-basic-q/src/components/Q4_2.tsx,1,1,ch04-basic/src/components/Sample4_2.tsx,実装：axiosパッケージからaxiosをインポートしてください。,一致
+4.2,271,722,ch04-axios-practice,➁,実装,ch04-basic-q/src/components/Q4_2.tsx,5,5,ch04-basic/src/components/Sample4_2.tsx,実装：awaitとaxios.get()を使用して、/api/products へ GETリクエストを送信し、レスポンスを定数responseに格納してください。,一致
+4.2,271,722,ch04-axios-practice,➂,実装,ch04-basic-q/src/components/Q4_2.tsx,8,8,ch04-basic/src/components/Sample4_2.tsx,実装：responseから商品一覧を取り出し、console.log()で ブラウザーのコンソールに出力してください。,一致
+4.3,278,1048,ch04-43-exercise,➀,確認,ch04-basic-q/src/components/Q4_3.tsx,12,12,ch04-basic/src/components/Sample4_3.tsx,確認：Product型の配列をstateで管理し、初期値に空配列を指定していることを確認してください。,一致
+4.3,278,1048,ch04-43-exercise,➁,実装,ch04-basic-q/src/components/Q4_3.tsx,16,16,ch04-basic/src/components/Sample4_3.tsx,実装：axios.get()の空欄に、商品一覧を取得するURLのパス /api/products を指定してください。,一致
+4.3,278,1048,ch04-43-exercise,➂,実装,ch04-basic-q/src/components/Q4_3.tsx,18,18,ch04-basic/src/components/Sample4_3.tsx,実装：次のコンソールへの出力を、取得したデータでstateを更新する処理に変更してください。,一致
+4.3,278,1048,ch04-43-exercise,➃,確認,ch04-basic-q/src/components/Q4_3.tsx,38,38,ch04-basic/src/components/Sample4_3.tsx,確認：アロー関数の引数 product に、 どの配列の要素が1件ずつ渡されるか確認してください。,一致
+4.4,286,1366,ch04-44-exercise,➀,実装,ch04-basic-q/src/components/Q4_4.tsx,1,1,ch04-basic/src/components/Sample4_4.tsx,実装：reactからuseEffectを追加でインポートしてください。,差分あり
+4.4,286,1366,ch04-44-exercise,➁,確認,ch04-basic-q/src/components/Q4_4.tsx,15,15,ch04-basic/src/components/Sample4_4.tsx,確認：商品一覧を取得する非同期関数の処理を確認してください。,差分あり
+4.4,286,1366,ch04-44-exercise,➂,実装,ch04-basic-q/src/components/Q4_4.tsx,21,21,ch04-basic/src/components/Sample4_4.tsx,実装：useEffect()を使用し、画面の表示時にloadProducts()を呼び出してください。 依存配列には空配列を指定してください。,差分あり
+4.5,294,1681,ch04-45-exercise,➀,確認,ch04-basic-q/src/components/Q4_5.tsx,13,13,ch04-basic/src/components/Sample4_5.tsx,確認：エラーメッセージを管理するstateの定義を確認してください。,差分あり
+4.5,294,1681,ch04-45-exercise,➁,実装,ch04-basic-q/src/components/Q4_5.tsx,17,17,ch04-basic/src/components/Sample4_5.tsx,実装：tryブロックの開始部分を記述してください。,差分あり
+4.5,294,1681,ch04-45-exercise,➂,実装,ch04-basic-q/src/components/Q4_5.tsx,20,27,ch04-basic/src/components/Sample4_5.tsx,実装：tryブロックを閉じ、例外をerrorで受け取るcatchブロックの開始部分を記述してください。,差分あり
+4.5,294,1681,ch04-45-exercise,➃,実装,ch04-basic-q/src/components/Q4_5.tsx,21,28,ch04-basic/src/components/Sample4_5.tsx,実装：console.error()でerrorを出力し、setErrorMessage()で 「商品情報の取得に失敗しました。」というメッセージを設定してください。,差分あり
+4.5,294,1681,ch04-45-exercise,➄,実装,ch04-basic-q/src/components/Q4_5.tsx,23,30,ch04-basic/src/components/Sample4_5.tsx,実装：catchブロックを閉じてください。,差分あり
+4.5,294,1681,ch04-45-exercise,➅,確認,ch04-basic-q/src/components/Q4_5.tsx,33,40,ch04-basic/src/components/Sample4_5.tsx,確認：エラーメッセージが空文字列でない場合に表示する処理を確認してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➀,確認,ch05-api-q/server5_2.cjs,7,7,ch05-api/server5_2.cjs,確認：GETリクエストを受け付けるURLのパスを確認してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➁,実装,ch05-api-q/server5_2.cjs,10,10,ch05-api/server5_2.cjs,実装：productsテーブルから全件を商品番号順に検索するSQL文を指定してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➂,実装,ch05-api-q/server5_2.cjs,12,12,ch05-api/server5_2.cjs,実装：次の空配列を、SQL文を実行して検索結果を取得する処理に変更してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➃,実装,ch05-api-q/server5_2.cjs,14,14,ch05-api/server5_2.cjs,実装：検索結果をJSON形式で返すように引数を変更してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➄,確認,ch05-basic-q/src/exercises/q5_2/pages/ProductListPage.tsx,17,17,ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx,確認：画面の表示時に呼び出される非同期関数を確認してください。,差分あり
+5.2,320,900,ch05-52-heading-12,➅,実装,ch05-basic-q/src/exercises/q5_2/pages/ProductListPage.tsx,21,21,ch05-basic/src/samples/sample5_2/pages/ProductListPage.tsx,実装：次のコンソールへの出力を、取得したデータでstateを更新する処理に変更してください。,差分あり
+5.3,330,1286,ch05-53-heading-03,➀,実装,ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx,48,48,ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx,実装：検索ボタンのクリック時に、入力されたキーワードをloadProducts()に渡すように変更してください。,一致
+5.3,330,1286,ch05-53-heading-03,➁,実装,ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx,22,22,ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx,実装：クエリパラメータkeywordの値に、関数の引数を指定してください。,一致
+5.3,330,1286,ch05-53-heading-03,➂,実装,ch05-api-q/server5_3.cjs,9,9,ch05-api/server5_3.cjs,実装：クエリパラメータkeywordの値を取得し、省略時は空文字列になるように変更してください。,一致
+5.3,330,1286,ch05-53-heading-03,➃,確認,ch05-api-q/server5_3.cjs,12,12,ch05-api/server5_3.cjs,確認：keywordが空文字列の場合に、全件検索を行っていることを確認してください。,一致
+5.3,330,1286,ch05-53-heading-03,➄,実装,ch05-api-q/server5_3.cjs,17,17,ch05-api/server5_3.cjs,実装：商品名を部分一致で検索する条件を追加してください。検索値はプレースホルダーで指定してください。,一致
+5.3,330,1286,ch05-53-heading-03,➅,実装,ch05-api-q/server5_3.cjs,19,19,ch05-api/server5_3.cjs,実装：keywordの前後に%を付けた値をall()の引数に指定してください。,一致
+5.3,330,1286,ch05-53-heading-03,➆,確認,ch05-api-q/server5_3.cjs,22,22,ch05-api/server5_3.cjs,確認：全件検索・キーワード検索のどちらでも、検索結果をJSON形式で返していることを確認してください。,一致
+5.3,330,1286,ch05-53-heading-03,➇,確認,ch05-basic-q/src/exercises/q5_3/pages/ProductListPage.tsx,25,25,ch05-basic/src/samples/sample5_3/pages/ProductListPage.tsx,確認：REST APIから受け取った検索結果でproductsのstateを更新していることを確認してください。,一致
+5.4,340,1711,ch05-54-heading-03,➀,確認,ch05-basic-q/src/exercises/q5_4/components/ProductCard.tsx,26,26,ch05-basic/src/samples/sample5_4/components/ProductCard.tsx,確認：詳細画面へ遷移するURLに商品番号を指定していることを確認してください。,一致
+5.4,340,1711,ch05-54-heading-03,➁,確認,ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx,13,13,ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx,確認：画面のURLから商品番号を取得していることを確認してください。,一致
+5.4,340,1711,ch05-54-heading-03,➂,確認,ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx,32,32,ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx,確認：画面表示時や商品番号の変更時に検索関数を呼び出していることを確認してください。,一致
+5.4,340,1711,ch05-54-heading-03,➃,実装,ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx,22,22,ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx,実装：取得する商品番号をAPIのURLのパスに指定するように変更してください。,一致
+5.4,340,1711,ch05-54-heading-03,➄,実装,ch05-api-q/server5_4.cjs,27,27,ch05-api/server5_4.cjs,実装：パスパラメータidの値を取得する処理に変更してください。,一致
+5.4,340,1711,ch05-54-heading-03,➅,実装,ch05-api-q/server5_4.cjs,29,29,ch05-api/server5_4.cjs,実装：商品番号で1件を検索する条件を追加してください。検索値にはプレースホルダーを使用してください。,一致
+5.4,340,1711,ch05-54-heading-03,➆,実装,ch05-api-q/server5_4.cjs,31,31,ch05-api/server5_4.cjs,実装：undefinedを、商品番号を指定して1件の検索結果を取得する処理に変更してください。,一致
+5.4,340,1711,ch05-54-heading-03,➇,確認,ch05-api-q/server5_4.cjs,33,33,ch05-api/server5_4.cjs,確認：商品が存在しない場合の404と、存在する場合のJSONの返却処理を確認してください。,一致
+5.4,340,1711,ch05-54-heading-03,➈,実装,ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx,24,24,ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx,実装：次のコンソールへの出力を、取得した商品情報でstateを更新する処理に変更してください。,一致
+5.4,340,1711,ch05-54-heading-03,➉,確認,ch05-basic-q/src/exercises/q5_4/pages/ProductDetailPage.tsx,45,45,ch05-basic/src/samples/sample5_4/pages/ProductDetailPage.tsx,確認：商品情報が取得できた場合に、その情報を画面に表示する処理を確認してください。,一致
+6.1,353,450,ch06-61-heading-03,➀,実装,ch06-basic-q/src/exercises/q6_1/pages/ProductRegisterPage.tsx,47,47,ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx,実装：フォームの送信時にhandleRegister()が呼び出されるようにonSubmitを変更してください。,一致
+6.1,353,450,ch06-61-heading-03,➁,実装,ch06-basic-q/src/exercises/q6_1/pages/ProductRegisterPage.tsx,30,30,ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx,実装：axios.post()の第2引数に、入力値をまとめた登録データを指定してください。,一致
+6.1,353,450,ch06-61-heading-03,➂,確認,ch06-api-q/server6_1.cjs,6,6,ch06-api/server6_1.cjs,確認：JSON形式のリクエストボディを解析する設定を確認してください。,一致
+6.1,353,450,ch06-61-heading-03,➃,実装,ch06-api-q/server6_1.cjs,45,45,ch06-api/server6_1.cjs,実装：リクエストボディから商品名・単価・商品画像のパスを取得してください。,一致
+6.1,353,450,ch06-61-heading-03,➄,実装,ch06-api-q/server6_1.cjs,57,57,ch06-api/server6_1.cjs,実装：3つの列にデータを登録するINSERT文を、プレースホルダーを使用して指定してください。,一致
+6.1,353,450,ch06-61-heading-03,➅,実装,ch06-api-q/server6_1.cjs,59,59,ch06-api/server6_1.cjs,実装：run()の引数に、INSERT文のプレースホルダーに対応する3つの値を順に指定してください。,一致
+6.1,353,450,ch06-61-heading-03,➆,確認,ch06-api-q/server6_1.cjs,61,61,ch06-api/server6_1.cjs,確認：登録成功時にHTTP 201と自動採番された商品番号を返していることを確認してください。,一致
+6.1,353,450,ch06-61-heading-03,➇,実装,ch06-basic-q/src/exercises/q6_1/pages/ProductRegisterPage.tsx,33,33,ch06-basic/src/samples/sample6_1/pages/ProductRegisterPage.tsx,実装：登録成功後に商品一覧画面へ移動するように、次の出力処理を変更してください。,一致
+6.2,365,990,ch06-62-heading-05,➀,確認,ch06-basic-q/src/exercises/q6_2/pages/ProductDetailPage.tsx,50,50,ch06-basic/src/samples/sample6_2/pages/ProductDetailPage.tsx,確認：［編集］のLinkに、表示中の商品番号が指定されていることを確認してください。,一致
+6.2,365,990,ch06-62-heading-05,➁,確認,ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx,22,22,ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx,確認：useParams()で取得した商品番号をuseEffectから受け取り、詳細検索APIを呼び出す処理を確認してください。,一致
+6.2,365,990,ch06-62-heading-05,➂,実装,ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx,29,29,ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx,実装：取得した商品情報を3つの入力用stateに設定してください。単価は文字列に変換してください。,一致
+6.2,365,990,ch06-62-heading-05,➃,確認,ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx,84,84,ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx,確認：フォームの送信時にhandleUpdate()が実行されることを確認してください。,一致
+6.2,365,990,ch06-62-heading-05,➄,実装,ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx,64,64,ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx,実装：PUTのURLに更新対象の商品番号を指定し、第2引数に変更後の商品情報を指定してください。,一致
+6.2,365,990,ch06-62-heading-05,➅,実装,ch06-api-q/server6_2.cjs,66,66,ch06-api/server6_2.cjs,実装：パスパラメータから更新対象の商品番号を、リクエストボディから変更後の3項目を取得してください。,一致
+6.2,365,990,ch06-62-heading-05,➆,実装,ch06-api-q/server6_2.cjs,79,79,ch06-api/server6_2.cjs,実装：3項目を更新し、商品番号で対象を限定するUPDATE文をプレースホルダーで指定してください。,一致
+6.2,365,990,ch06-62-heading-05,➇,実装,ch06-api-q/server6_2.cjs,81,81,ch06-api/server6_2.cjs,実装：run()の引数に、UPDATE文の4つのプレースホルダーに対応する値を順に指定してください。,一致
+6.2,365,990,ch06-62-heading-05,➈,確認,ch06-api-q/server6_2.cjs,83,83,ch06-api/server6_2.cjs,確認：更新件数が0件なら404を返し、更新成功時はHTTP 204を返す処理を確認してください。,一致
+6.2,365,990,ch06-62-heading-05,➉,実装,ch06-basic-q/src/exercises/q6_2/pages/ProductEditPage.tsx,67,67,ch06-basic/src/samples/sample6_2/pages/ProductEditPage.tsx,実装：取得済みの商品番号idを使用して、更新した商品の詳細画面へ移動する処理に変更してください。,一致
+6.3,370,1313,ch06-63-heading-03,➀,実装,ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx,74,74,ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx,実装：［削除］をクリックしたときに、表示中の商品番号をhandleDelete()の引数に渡すようにonClickを変更してください。,一致
+6.3,370,1313,ch06-63-heading-03,➁,確認,ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx,37,37,ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx,確認：確認ダイアログでキャンセルを選択した場合に、returnで削除処理を中止することを確認してください。,一致
+6.3,370,1313,ch06-63-heading-03,➂,実装,ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx,44,44,ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx,実装：axios.delete()のURLに、削除対象の商品番号をパスパラメータとして指定してください。,一致
+6.3,370,1313,ch06-63-heading-03,➃,実装,ch06-api-q/server6_3.cjs,93,93,ch06-api/server6_3.cjs,実装：パスパラメータから削除対象の商品番号を取得してください。,一致
+6.3,370,1313,ch06-63-heading-03,➄,実装,ch06-api-q/server6_3.cjs,95,95,ch06-api/server6_3.cjs,実装：商品番号で削除対象を限定するDELETE文を、プレースホルダーを使用して指定してください。,一致
+6.3,370,1313,ch06-63-heading-03,➅,実装,ch06-api-q/server6_3.cjs,97,97,ch06-api/server6_3.cjs,実装：run()の引数にプレースホルダーに対応する商品番号を指定してください。,一致
+6.3,370,1313,ch06-63-heading-03,➆,確認,ch06-api-q/server6_3.cjs,99,99,ch06-api/server6_3.cjs,確認：削除件数が0件の場合は404、成功時はHTTP 204を返すことを確認してください。,一致
+6.3,370,1313,ch06-63-heading-03,➇,実装,ch06-basic-q/src/exercises/q6_3/pages/ProductDetailPage.tsx,47,47,ch06-basic/src/samples/sample6_3/pages/ProductDetailPage.tsx,実装：削除成功後に商品一覧画面へ移動するように、次の出力処理を変更してください。,一致

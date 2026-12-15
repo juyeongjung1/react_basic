@@ -1,0 +1,170 @@
+﻿章,PDFページ,図番号・区分,原稿行,ブロックID,原図のパス（各章内）,キャプションまたは代替テキスト,形式,画像寸法（px）,掲載寸法（pt）,実効dpi（横／縦）
+01,15,スライド等,84,ch01-spa-slide,assets/slide-react-spa.png,同じ数量追加操作を行うJavaScriptとReactの比較,PNG,2053×1307,351.6×223.84,420.41／420.41
+01,16,図1.1.1,158,ch01-spa-js-result,assets/quantity-change.png,［1個追加］を1回押したときの数量と合計金額,PNG,2211×467,378.76×80.0,420.3／420.3
+01,18,図1.1.2,218,ch01-spa-react-result,assets/quantity-change.png,［1個追加］を1回押したときの数量と合計金額,PNG,2211×467,378.76×80.0,420.3／420.3
+01,20,図1.1.3,286,ch01-spa-routing-figure,assets/spa-navigation-comparison.png,商品一覧から商品詳細への切り替え,PNG,2275×1173,379.0×195.41,432.19／432.19
+01,22,スライド等,339,ch01-tools-slide,assets/slide-react-environment.png,VS Code、Node.js、npm、Webブラウザーの役割,PNG,1760×1120,351.6×223.75,360.41／360.41
+01,23,図1.2.1,401,ch01-tools-workflow,assets/environment-workflow.png,Reactの開発時に使うツールと画面表示までの流れ,PNG,1900×745,380.0×149.0,360.0／360.0
+01,24,図1.2.2,459,ch01-folder-files,assets/development-folders.png,配布済みのサンプルとViteのひな形を作るフォルダー,PNG,1900×1010,380.0×202.0,360.0／360.0
+01,26,図1.2.3,545,ch01-workspace-menu,assets/vscode-workspace-menu.png,章フォルダーをワークスペースに追加するメニュー,PNG,1440×1176,269.39×220.0,384.87／384.87
+01,27,図1.2.4,575,ch01-workspace-roots,assets/vscode-workspace-roots.png,複数の章フォルダーを追加した場合の表示例,PNG,1188×468,225.0×88.64,380.16／380.16
+01,28,図1.2.5,633,ch01-typescript-feature,assets/vscode-typescript-feature.png,VS Codeに組み込まれたJavaScriptとTypeScriptの言語機能,PNG,1011×370,240.0×87.83,303.3／303.3
+01,30,図1.2.6,723,ch01-node-installer,assets/nodejs-windows-installer.png,Node.js公式サイトで24系のWindowsインストーラー（.msi）を選ぶ画面（画面の一部）,PNG,1686×828,360.0×176.8,337.2／337.2
+01,31,図1.2.7,749,ch01-workspace-terminal,assets/vscode-workspace-terminal.png,新しいターミナルを開く章フォルダーを選択,PNG,1496×368,352.0×86.59,306.0／306.0
+01,32,図1.2.8,814,ch01-terminal-versions,assets/vscode-node-versions.png,Node.jsとnpmのバージョン番号の表示例,PNG,1290×456,305.0×107.81,304.52／304.52
+01,33,スライド等,851,ch01-vite-slide,assets/slide-vite-roles.png,create-viteによるひな形作成、Viteによる開発サーバーと本番用ビルド,PNG,1760×1120,351.6×223.75,360.41／360.41
+01,34,図1.3.1,930,ch01-vite-before-after,assets/vite-before-after.png,ひな形を作成する前と作成した後のvite-demo,PNG,1900×775,380.0×155.0,360.0／360.0
+01,37,図1.3.2,1084,ch01-vite-command-callouts,assets/vite-command-callouts.png,実行するフォルダーとReact・TypeScriptのひな形を指定する部分,PNG,1900×470,380.0×94.0,360.0／360.0
+01,40,図1.3.3,1254,ch01-vite-tree,assets/vscode-vite-tree.png,VS Codeのエクスプローラーで確認するReactの初期ファイル,PNG,1200×1240,232.0×239.73,372.41／372.41
+01,41,図1.3.4,1304,ch01-vite-file-relations,assets/vite-file-relations.png,Reactの画面表示に関わる3つのファイル,PNG,1900×515,380.0×103.0,360.0／360.0
+01,43,スライド等,1405,ch01-install-slide,assets/slide-dependency-order.png,npmをショッピングサイトに例え、package.jsonの注文書からnpm installで注文し、届いたライブラリをnode_modulesに保管する流れ,PNG,1760×1120,351.6×223.75,360.41／360.41
+01,44,図1.4.1,1498,ch01-install-manifest,assets/vscode-install-manifest.png,配布サンプルの package.json に記載されたライブラリ（画面の一部）,PNG,2375×784,380.0×125.44,450.0／450.0
+01,45,図1.4.2,1554,ch01-install-result,assets/vscode-npm-install-complete.png,npm install が完了したときの表示例（先頭行を抜粋）,PNG,2392×142,380.0×22.56,453.22／453.22
+01,46,図1.4.3,1576,ch01-install-modules,assets/vscode-install-modules.png,npm install 後の node_modules（確認するフォルダーを抜粋）,PNG,1395×579,280.0×116.22,358.71／358.71
+01,48,図1.4.4,1664,ch01-install-bootstrap-result,assets/vscode-bootstrap-install.png,Bootstrapの追加コマンドと、登録・配置の確認箇所,PNG,1900×943,380.0×188.6,360.0／360.0
+01,49,スライドの挿絵,1694,ch01-start-slide,assets/slide-dev-server.png,開発サーバーの起動と動作確認,PNG,1817×866,351.6×167.58,372.08／372.08
+01,50,図1.5.1,1805,ch01-npm-menu,assets/vscode-npm-panel-menu.png,エクスプローラーの［…］メニューにある［Npm スクリプト］,PNG,1956×644,304.0×100.09,463.26／463.26
+01,51,図1.5.2,1847,ch01-npm-dev,assets/vscode-npm-dev.png,devの行の右端に表示される実行ボタン（画面の一部）,PNG,1164×396,260.0×88.45,322.34／322.34
+01,52,図1.5.3,1875,ch01-start-terminal,assets/vscode-vite-server.png,Localの行に表示された接続先,PNG,1820×364,348.0×69.6,376.55／376.55
+01,54,スライド等,1947,ch01-initial-screen,assets/vite-app-initial.svg,ブラウザーに表示される「React開発入門」「Reactの動作確認をしています」「現在の学習：第1章」,SVG,―,―,―
+01,55,図1.5.4,2028,ch01-app-variables,assets/vite-app-variables.svg,App.tsxの変数とブラウザーの初期表示の対応,SVG,―,―,―
+01,58,図1.5.5,2164,ch01-app-update,assets/vite-app-update.svg,messageの値を変更して保存すると、ブラウザーの表示に反映される,SVG,―,―,―
+01,59,図1.5.6,2214,ch01-stop-terminal,assets/vscode-stop-server.png,開発サーバーを起動したターミナルの終了ボタン,PNG,1782×91,380.0×19.41,337.64／337.64
+02,63,スライド等,95,ch02-jsx-intro-slide,assets/components-slide.svg,ReactコンポーネントとJSXの基本の図解,SVG,―,―,―
+02,67,図2.1.1,335,ch02-component-code,assets/components-code.svg,App.tsxの3つの部分と、ブラウザーの表示内容,SVG,―,―,―
+02,71,図2.1.2,561,ch02-app-exercise-result,assets/jsx-exercise-app.svg,確認演習の実装後に表示される社員管理システムの画面,SVG,―,―,―
+02,72,スライド等,600,ch02-values-slide,assets/jsx-values-slide.svg,JSXによるデータ表示と属性の設定の図解,SVG,―,―,―
+02,74,図2.2.1,700,ch02-product-display,assets/product-browser.svg,商品情報を表示する完成サンプル,SVG,―,―,―
+02,76,図2.2.2,823,ch02-calculation-diagram,assets/jsx-calculation.svg,単価と数量から合計金額を計算して表示する,SVG,―,―,―
+02,78,図2.2.3,930,ch02-image-path-result,assets/jsx-image-path.svg,オブジェクトに格納した画像のパスをsrc属性に設定する流れ,SVG,―,―,―
+02,81,図2.2.4,1082,ch02-product-exercise-result,assets/jsx-exercise-product.svg,確認演習の実装後に表示される商品情報,SVG,―,―,―
+02,83,スライド等,1143,ch02-state-slide,assets/use-state-slide.svg,状態の管理（useState）の図解,SVG,―,―,―
+02,86,図2.3.1,1306,ch02-state-plain-screen,assets/plain-variable.svg,通常の変数とstateを使用した場合の画面更新の違い,SVG,―,―,―
+02,87,図2.3.2,1366,ch02-state-pair,assets/state-structure.svg,useStateの初期値・現在の値・更新用の関数,SVG,―,―,―
+02,90,図2.3.3,1491,ch02-state-update-flow,assets/state-update-flow.svg,ボタンのクリックから数量と合計金額が更新されるまでの流れ,SVG,―,―,―
+02,93,図2.3.4,1604,ch02-state-exercise-result,assets/state-exercise-result.svg,［1個追加］を2回クリックしたときの数量と合計金額,SVG,―,―,―
+02,95,スライド等,1651,ch02-events-slide,assets/event-slide.svg,イベント処理の図解,SVG,―,―,―
+02,98,図2.4.1,1762,ch02-events-sample-initial,assets/event-selection-browser.svg,商品の選択画面の初期状態,SVG,―,―,―
+02,100,図2.4.2,1869,ch02-events-handler-timing,assets/event-handler-compare.svg,括弧の有無による関数の実行タイミングの違い,SVG,―,―,―
+02,103,図2.4.3,2036,ch02-events-handler-arguments,assets/event-handler-arguments.svg,ボタンごとに異なる商品名を同じ関数に渡す,SVG,―,―,―
+02,104,図2.4.4,2103,ch02-events-selection-flow,assets/event-selection-flow.svg,クリックイベントから選択中の商品名が画面に反映されるまでの流れ,SVG,―,―,―
+02,106,図2.4.5,2182,ch02-events-exercise-result,assets/event-exercise-result.svg,クリックしたボタンに応じて選択中の商品名が切り替わる,SVG,―,―,―
+02,108,スライド等,2225,ch02-stock-slide,assets/stock-conditions-slide.svg,条件に応じた表示の図解,SVG,―,―,―
+02,110,図2.5.1,2371,ch02-stock-if-flow,assets/stock-if-flow.svg,if文で在庫数を更新する処理の実行可否を判断する,SVG,―,―,―
+02,112,図2.5.2,2479,ch02-stock-ternary,assets/stock-ternary.svg,三項演算子の構文と条件に応じて選択される値,SVG,―,―,―
+02,114,図2.5.3,2551,ch02-stock-message-color,assets/stock-message-color.svg,三項演算子による文字色とメッセージの切り替え,SVG,―,―,―
+02,115,図2.5.4,2629,ch02-stock-and-screens,assets/stock-and-screens.svg,在庫数が1個のときだけ注意メッセージが表示される（画面の一部）,SVG,―,―,―
+02,118,図2.5.5,2726,ch02-stock-display-flow,assets/stock-display-flow.svg,在庫数の更新によって、条件に応じた表示とボタンの状態が変わる仕組み,SVG,―,―,―
+02,120,図2.5.6,2792,ch02-stock-purchase-states,assets/stock-purchase-screens.svg,購入ボタンを2回クリックし、在庫数・注意メッセージ・ボタンの状態が変わることを確認する,SVG,―,―,―
+02,122,スライド等,2835,ch02-list-slide,assets/array-list-slide.svg,配列データの一覧表示の図解,SVG,―,―,―
+02,124,図2.6.1,2922,ch02-list-table-match,assets/array-table-match.svg,完成サンプルの商品一覧（3件）,SVG,―,―,―
+02,127,図2.6.2,3032,ch02-list-map-anatomy,assets/array-map-anatomy.svg,map()の構文と各部分の役割,SVG,―,―,―
+02,130,図2.6.3,3174,ch02-list-table-flow,assets/array-table-flow.svg,配列の各商品から1行分のJSXを生成し、一覧表示する仕組み,SVG,―,―,―
+02,131,図2.6.4,3236,ch02-list-key-rows,assets/array-key-rows.svg,商品番号をkeyに指定すると、一覧の変更後も同じ商品を識別できる,SVG,―,―,―
+02,133,図2.6.5,3314,ch02-list-exercise-result,assets/array-exercise-result.svg,map()によって4件の商品データが4行に表示されることを確認する,SVG,―,―,―
+02,135,スライド等,3358,ch02-form-slide,assets/form-state-slide.svg,入力内容をstateで管理し、フォームや画面の表示に反映する,SVG,―,―,―
+02,138,図2.7.1,3513,ch02-form-product-browser,assets/form-product-browser.svg,フォームで入力・選択した内容が画面下部の確認エリアに表示される,SVG,―,―,―
+02,142,図2.7.2,3679,ch02-form-onchange-parts,assets/form-onchange-parts.svg,onChangeに指定した関数で入力値を取得し、stateを更新する,SVG,―,―,―
+02,144,図2.7.3,3776,ch02-form-controlled-compare,assets/form-controlled-compare.svg,valueとonChangeを組み合わせることで、入力欄とstateを連動させる,SVG,―,―,―
+02,145,図2.7.4,3839,ch02-form-category-states,assets/form-category-states.svg,セレクトボックスで選択した値をstateに保存し、確認エリアにも反映する,SVG,―,―,―
+02,147,図2.7.5,3916,ch02-form-available-states,assets/form-available-states.svg,チェックの有無を真偽値で管理し、販売状態を表示する,SVG,―,―,―
+02,150,図2.7.6,4022,ch02-form-render-flow,assets/form-render-flow.svg,プログラム側からstateを変更すると、フォームと確認エリアの表示も更新される,SVG,―,―,―
+02,152,図2.7.7,4108,ch02-form-radio-states,assets/form-radio-states.svg,選択中の値をstateで管理し、一致するラジオボタンに選択状態を反映する,SVG,―,―,―
+02,154,図2.7.8,4184,ch02-form-exercise-entry,assets/form-exercise-entry.svg,フォームの入力・選択・チェックの切り替えが確認エリアに反映されることを確認する,SVG,―,―,―
+02,155,図2.7.9,4203,ch02-form-exercise-clear,assets/form-exercise-clear.svg,クリア操作によって、すべての入力項目と確認エリアが初期状態に戻ることを確認する,SVG,―,―,―
+03,161,スライド等,94,ch03-props-slide,assets/product-card-slide.svg,コンポーネントの分割とProps,SVG,―,―,―
+03,162,図3.1.1,137,ch03-card-division,assets/product-card-division.svg,商品一覧と商品カードを別々のコンポーネントとして管理する,SVG,―,―,―
+03,163,図3.1.2,163,ch03-preview,assets/product-card-browser.svg,完成サンプルの表示結果（6枚の商品カード）,SVG,―,―,―
+03,167,図3.1.3,308,ch03-files,assets/product-card-files.svg,別のファイルに定義した子コンポーネントを親コンポーネントから使用する,SVG,―,―,―
+03,168,図3.1.4,376,ch03-transfer,assets/product-card-props.svg,親コンポーネントから渡されたPropsを使用して商品カードを表示する,SVG,―,―,―
+03,171,図3.1.5,502,ch03-type-relations,assets/product-card-types.svg,Propsのオブジェクトから必要な値を取り出し、受け取るデータの型を指定する,SVG,―,―,―
+03,172,図3.1.6,534,ch03-code-flow,assets/product-card-code-flow.svg,子コンポーネントで受け取った値とカードの表示内容の対応,SVG,―,―,―
+03,174,図3.1.7,636,ch03-map-flow,assets/product-card-map.svg,6件の商品データからmap()とPropsを使って6枚の商品カードを表示する,SVG,―,―,―
+03,176,図3.1.8,722,ch03-props-practice-result,assets/product-card-practice.svg,確認演習の6件の商品画像・商品名・単価が正しく表示されることを確認する,SVG,―,―,―
+03,178,スライド等,761,ch03-router-slide,assets/router-slide.svg,React Routerによるルーティング,SVG,―,―,―
+03,180,図3.2.1,841,ch03-router-figure-path,assets/router-path.svg,URLのパスに対応する画面のコンポーネントを表示する,SVG,―,―,―
+03,185,図3.2.2,1088,ch03-router-figure-nesting,assets/router-nesting.svg,起動処理、ルーティングの設定、画面のコンポーネントを分けて管理する,SVG,―,―,―
+03,187,図3.2.3,1169,ch03-router-figure-imports,assets/router-imports.svg,役割ごとに分けたファイルをimportで読み込む,SVG,―,―,―
+03,188,図3.2.4,1230,ch03-router-figure-attributes,assets/router-attributes.svg,pathとelementでURLのパスと画面を対応付ける,SVG,―,―,―
+03,190,図3.2.5,1274,ch03-router-figure-flow,assets/router-flow.svg,通常のアプリケーションでURLに応じた画面を表示する流れ,SVG,―,―,―
+03,191,図3.2.6,1308,ch03-router-figure-relative-path,assets/router-relative-path.svg,配布サンプルでは、節ごとにURLの入口を設けている,SVG,―,―,―
+03,193,図3.2.7,1408,ch03-router-figure-screens,assets/router-screens.svg,アドレスバーに入力したURLに応じて表示する画面が変わることを確認する,SVG,―,―,―
+03,195,スライド等,1445,ch03-layout-slide,assets/layout-slide.svg,共通レイアウトの作成,SVG,―,―,―
+03,196,図3.3.1,1498,ch03-layout-product-screen,assets/layout-product-screen.svg,共通レイアウトの中に商品一覧画面を表示する,SVG,―,―,―
+03,201,図3.3.2,1738,ch03-layout-route-flow,assets/layout-route-flow.svg,親ルートに指定した共通レイアウトのOutletに子ルートの画面を表示する,SVG,―,―,―
+03,204,図3.3.3,1854,ch03-layout-relative-path,assets/layout-relative-path.svg,親ルートで共通レイアウトを指定し、子ルートで中央に表示する画面を決定する,SVG,―,―,―
+03,207,図3.3.4,1985,ch03-layout-check-browser,assets/layout-check-browser.svg,3つの画面で共通部分が同じであり、中央に異なる画面が表示されることを確認する,SVG,―,―,―
+03,209,スライド等,2034,ch03-navigation-slide,assets/navigation-slide.svg,SPAの画面遷移（LinkとNavLink）,SVG,―,―,―
+03,210,図3.4.1,2093,ch03-navigation-browser,assets/navigation-browser.svg,商品一覧を表示し、現在の画面に対応するメニューを強調する,SVG,―,―,―
+03,211,図3.4.2,2107,ch03-navigation-folder-structure,assets/navigation-folder-structure.svg,3.4では共通レイアウトの変更に集中する,SVG,―,―,―
+03,217,図3.4.3,2384,ch03-navigation-route-flow,assets/navigation-route-flow.svg,LinkやNavLinkによるURLの変更と、ルートの選択・Outletへの画面表示の関係,SVG,―,―,―
+03,219,図3.4.4,2492,ch03-navigation-check-browser,assets/navigation-check-browser.svg,商品一覧のメニューをクリックし、画面とメニューの強調表示が切り替わることを確認する,SVG,―,―,―
+03,220,図3.4.5,2498,ch03-navigation-return,assets/navigation-return-browser.svg,ご利用案内へ移動し、ヘッダーのリンクからホーム画面へ戻ることを確認する,SVG,―,―,―
+03,222,スライド等,2557,ch03-params-slide,assets/url-parameters-slide.svg,URLパラメータの取得,SVG,―,―,―
+03,224,図3.5.1,2624,ch03-params-folder-structure,assets/url-parameters-folder-structure.svg,商品詳細画面の追加に伴い変更するファイルと、新たに作成するファイル,SVG,―,―,―
+03,228,図3.5.2,2804,ch03-params-figure-1,assets/url-parameters-route.svg,商品番号が異なるURLでも、同じ商品詳細コンポーネントを表示できる,SVG,―,―,―
+03,230,図3.5.3,2899,ch03-params-figure-2,assets/url-parameters-links.svg,同じLinkの記述でも、商品番号によって移動先が変わる,SVG,―,―,―
+03,231,図3.5.4,2959,ch03-params-figure-3,assets/url-parameters-useparams.svg,ルートで定義したidの値をuseParams()で取得する,SVG,―,―,―
+03,233,図3.5.5,3035,ch03-params-figure-4,assets/url-parameters-api.svg,取得した商品番号を使ってREST APIから商品情報を取得する流れ（後続の章で実装）,SVG,―,―,―
+03,236,図3.5.6,3156,ch03-params-figure-5,assets/url-parameters-check-201.svg,商品「ファイル」の［詳細］をクリックし、URLと取得した商品番号を確認する,SVG,―,―,―
+03,238,スライド等,3207,ch03-programmatic-slide,assets/programmatic-navigation-slide.svg,プログラムによる画面遷移,SVG,―,―,―
+03,239,図3.6.1,3242,ch03-programmatic-figure-1,assets/programmatic-navigation-background.svg,実際の開発では、登録処理の結果に応じて画面遷移を行う,SVG,―,―,―
+03,240,図3.6.2,3296,ch03-programmatic-folder-structure,assets/programmatic-navigation-folder-structure.svg,商品登録画面の追加に伴い変更するファイルと、新たに作成するファイル,SVG,―,―,―
+03,244,図3.6.3,3430,ch03-programmatic-figure-2,assets/programmatic-navigation-listing-to-register.svg,Linkを使用して商品登録画面へ移動する,SVG,―,―,―
+03,247,図3.6.4,3528,ch03-programmatic-figure-3,assets/programmatic-navigation-hook.svg,useNavigate()で関数を取得し、navigate()で画面遷移を実行する,SVG,―,―,―
+03,248,図3.6.5,3575,ch03-programmatic-figure-4,assets/programmatic-navigation-register-event.svg,イベントハンドラー内でnavigate()を呼び出すと、商品一覧画面へ移動する,SVG,―,―,―
+03,251,図3.6.6,3725,ch03-programmatic-figure-5,assets/programmatic-navigation-exercise-result.svg,登録ボタンのイベント処理から商品一覧画面へ移動する,SVG,―,―,―
+03,252,図3.6.7,3735,ch03-programmatic-exercise-cancel,assets/programmatic-navigation-exercise-cancel.svg,キャンセルのLinkからも商品一覧画面へ戻ることを確認する,SVG,―,―,―
+04,257,スライド等,90,ch04-rest-slide,assets/rest-api-slide.svg,REST APIの役割と仕組み,SVG,―,―,―
+04,258,図4.1.1,129,ch04-rest-figure-1,assets/rest-database-access.svg,データベースを操作する処理をサーバー側に用意する,SVG,―,―,―
+04,260,図4.1.2,261,ch04-rest-figure-2,assets/rest-url-methods.svg,同じURLでも、HTTPメソッドによって操作内容を区別する,SVG,―,―,―
+04,262,図4.1.3,336,ch04-rest-figure-3,assets/rest-technology-stack.svg,REST APIを利用する側と作成する側に分けて学習する,SVG,―,―,―
+04,263,スライド等,373,ch04-axios-slide,assets/axios-slide.svg,AxiosによるHTTP通信,SVG,―,―,―
+04,265,図4.2.1,468,ch04-42-figure-1,assets/axios-api-browser.svg,練習用REST APIから返された商品情報をブラウザーで確認する,SVG,―,―,―
+04,267,図4.2.2,536,ch04-axios-figure-1,assets/axios-list-result.svg,ボタンをクリックすると、取得した6件の商品情報がコンソールに出力される,SVG,―,―,―
+04,270,図4.2.3,703,ch04-axios-figure-3,assets/axios-response.svg,response.dataから商品情報を取り出す,SVG,―,―,―
+04,272,図4.2.4,769,ch04-axios-figure-4,assets/axios-exercise-result.svg,取得した6件の商品情報がコンソールに出力されることを確認する,SVG,―,―,―
+04,273,スライド等,817,ch04-43-slide,assets/axios-state-slide.svg,取得したデータの画面表示,SVG,―,―,―
+04,275,図4.3.1,920,ch04-43-figure-1,assets/axios-state-sample.svg,ボタンをクリックすると、取得した商品情報が一覧表示される,SVG,―,―,―
+04,278,図4.3.2,1037,ch04-43-figure-2,assets/axios-state-flow.svg,REST APIから取得したデータをstateに格納すると、一覧の表示が更新される,SVG,―,―,―
+04,279,図4.3.3,1087,ch04-43-figure-3,assets/axios-state-exercise.svg,取得した商品データをstateに格納し、6件の商品を一覧表示する,SVG,―,―,―
+04,280,スライド等,1125,ch04-44-slide,assets/useeffect-slide.svg,useEffectによる処理の実行,SVG,―,―,―
+04,282,図4.4.1,1232,ch04-44-figure-1,assets/useeffect-sample.svg,画面を表示すると、商品情報が自動的に取得・表示される,SVG,―,―,―
+04,283,図4.4.2,1276,ch04-44-figure-2,assets/useeffect-arguments.svg,useEffectの第1引数と第2引数,SVG,―,―,―
+04,285,図4.4.3,1351,ch04-44-figure-3,assets/useeffect-flow.svg,useEffectによるデータ取得から一覧表示までの流れ,SVG,―,―,―
+04,286,図4.4.4,1405,ch04-44-figure-4,assets/useeffect-exercise.svg,商品一覧画面を表示すると、6件の商品情報が自動的に表示されることを確認する,SVG,―,―,―
+04,288,スライド等,1446,ch04-45-slide,assets/axios-error-slide.svg,通信エラーへの対応,SVG,―,―,―
+04,291,図4.5.1,1570,ch04-45-figure-1,assets/axios-error-comparison.svg,通信の成否に応じて商品一覧またはエラーメッセージを表示する,SVG,―,―,―
+04,293,図4.5.2,1642,ch04-45-figure-2,assets/axios-error-flow.svg,tryブロック内で例外が発生した場合はcatchブロックの処理を実行する,SVG,―,―,―
+04,294,図4.5.3,1724,ch04-45-figure-3,assets/axios-error-exercise.svg,REST APIを停止した状態で画面を再読み込みすると、エラーメッセージが表示される,SVG,―,―,―
+05,299,スライド等,86,ch05-51-slide,assets/rest-api-environment.svg,REST APIの開発環境,SVG,―,―,―
+05,300,図5.1.1,113,ch05-51-figure-1,assets/ch05-api-workspace.png,REST API用のプロジェクトを確認する,PNG,864×1204,155.0×216.0,401.34／401.34
+05,302,図5.1.2,205,ch05-51-figure-extensions,assets/extensions.png,SQLite（alexcvzz）のインストール状態を確認する,PNG,2624×636,345.0×83.62,547.62／547.62
+05,302,図5.1.3,211,ch05-51-figure-editor-extension,assets/sqlite3-editor-extension.png,SQLite3 Editor（yy0931）のインストール状態を確認する,PNG,2624×636,345.0×83.62,547.62／547.62
+05,303,図5.1.4,225,ch05-51-figure-db-editor,assets/db-editor.png,SQLite3 Editorでproductsテーブルの内容を確認する,PNG,2856×1108,405.0×157.12,507.73／507.73
+05,304,図5.1.5,259,ch05-51-figure-open-command,assets/open-command.png,SQLite: Open Databaseを選択する,PNG,1140×312,208.0×56.93,394.62／394.62
+05,304,図5.1.6,263,ch05-51-figure-open-db,assets/open-db.png,SQL文の実行先となるデータベースを開く,PNG,2148×420,359.0×70.2,430.8／430.8
+05,305,図5.1.7,306,ch05-51-figure-use-db,assets/use-db.png,SQLite: Use Databaseで実行先を指定する,PNG,1140×312,208.0×56.93,394.62／394.62
+05,305,図5.1.8,310,ch05-51-figure-run-query,assets/run-query.png,SQL文を実行してテーブルと初期データを作成する,PNG,1140×312,208.0×56.93,394.62／394.62
+05,309,スライド等,463,ch05-52-slide,assets/products-overview.svg,全件検索機能の実装,SVG,―,―,―
+05,313,図5.2.1,662,ch05-52-figure-1,assets/products-query.svg,データベースから取得した検索結果をJSON形式でReactに返す,SVG,―,―,―
+05,314,図5.2.2,721,ch05-52-figure-npm-run,assets/npm-api-run.png,NPMスクリプトから5.2のREST APIを起動する,PNG,2076×648,371.0×115.8,402.89／402.89
+05,315,図5.2.3,753,ch05-52-figure-2,assets/products-json.png,データベースから取得した商品情報がJSON形式で返される,PNG,1968×2768,297.0×417.73,477.09／477.09
+05,316,図5.2.4,767,ch05-52-figure-npm-stop,assets/npm-api-stop.png,起動中のREST APIを停止する,PNG,3516×472,407.0×54.64,622.0／622.0
+05,319,図5.2.5,879,ch05-52-figure-3,assets/products-sample.png,データベースから取得した商品情報を商品カードに表示する,PNG,3000×3519,397.0×465.68,544.08／544.08
+05,321,図5.2.6,963,ch05-52-figure-4,assets/products-exercise.png,REST APIを利用して6件の商品情報を一覧表示できることを確認する,PNG,3000×3519,397.0×465.68,544.08／544.08
+05,323,スライド等,1013,ch05-53-slide,assets/keyword-overview.svg,キーワード検索機能の実装,SVG,―,―,―
+05,324,図5.3.1,1028,ch05-53-figure-sample,assets/keyword-sample-mock.png,キーワード検索後の商品一覧（画面イメージ）,PNG,2880×3432,403.0×480.24,514.54／514.54
+05,327,図5.3.2,1149,ch05-53-figure-params,assets/keyword-flow.svg,ReactからREST APIへ検索条件を渡す流れ,SVG,―,―,―
+05,328,図5.3.3,1207,ch05-53-figure-bind,assets/keyword-bind.svg,プレースホルダーと検索条件の対応,SVG,―,―,―
+05,332,スライド等,1405,ch05-54-slide,assets/detail-overview.svg,詳細検索機能の実装,SVG,―,―,―
+05,333,図5.4.1,1420,ch05-54-figure-screen,assets/detail-screen-mock.png,商品一覧から商品詳細画面へ移動する（画面イメージ）,PNG,2880×3528,403.0×493.67,514.54／514.54
+05,337,図5.4.2,1575,ch05-54-figure-path,assets/detail-path.svg,画面のURLから取得した商品番号をAPIへ渡す流れ,SVG,―,―,―
+06,345,スライド等,80,ch06-61-slide,assets/register-overview.svg,登録機能の実装,SVG,―,―,―
+06,346,図6.1.1,99,ch06-61-figure-screen,assets/register-screen-mock.png,商品登録画面と登録後の商品一覧（画面イメージ）,PNG,3200×2780,403.0×350.11,571.71／571.71
+06,350,図6.1.2,303,ch06-61-figure-body,assets/register-body.svg,Axiosの第2引数とExpressのreq.bodyの対応,SVG,―,―,―
+06,351,図6.1.3,344,ch06-61-figure-bind,assets/register-bind.svg,INSERT文のプレースホルダーとrun()の引数の対応,SVG,―,―,―
+06,356,スライド等,578,ch06-62-slide,assets/update-overview.svg,更新機能の実装,SVG,―,―,―
+06,357,図6.2.1,612,ch06-62-figure-screen,assets/update-screen.png,商品編集画面の初期表示と更新後の商品詳細（画面イメージ）,PNG,3200×3292,403.0×414.59,571.71／571.71
+06,362,図6.2.2,865,ch06-62-figure-request,assets/update-request.svg,更新対象の商品番号と変更後のデータの受け渡し,SVG,―,―,―
+06,367,スライド等,1158,ch06-63-slide,assets/delete-overview-mock.png,削除機能の実装（画面イメージ）,PNG,3200×2540,282.2×224.0,816.43／816.43
