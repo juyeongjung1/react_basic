@@ -17,7 +17,7 @@ type Employee = {
 
 export default function Q4_3() {
   /* b. 社員データを管理するstateの定義（Q4_3.tsx）
-      関数コンポーネント内の仮の空配列の宣言を削除し、useState を使って、取得した社員データの配列（employees）を管理するstateを定義してください。配列の型を明示してください。
+      コメント b の直後の空欄に、useState を使って、APIから取得した社員データの配列（employees）を管理するstateを定義してください。useState の型引数に配列の型を指定してください。
       詳細は、演習ガイドの演習4.3（手順 b）のstateの定義表を参照してください。
       解説: 空配列を初期値にする場合は、格納する要素の型を明示します。
    */
@@ -58,9 +58,14 @@ export default function Q4_3() {
             <th scope="col">在席状況</th>
           </tr>
         </thead>
-        {/* f. 社員一覧の表示処理の確認（Q4_3.tsx）
-            <tbody> 内に用意した map() の処理を確認してください。社員データ（employees）の各要素を社員1名分の情報（employee）として受け取り、社員番号（employee.id）、氏名（employee.name）、部署（employee.department）、在席状況（employee.isAtDesk）を表示します。各行の key は社員番号（employee.id）です。既存の一覧表示処理は変更しないでください。
-            解説: 2.6節の一覧表示・条件に応じた表示を再利用します。取得した配列をstateに格納することが今回の主題です。
+        {/* f. APIから取得した社員データの一覧表示（Q4_3.tsx）
+            employees.map() が参照する社員データは、どこから来るのでしょうか。
+            employees は、APIから取得した社員データの配列を保持するstate変数です。
+            手順 b で指定した初期値は空配列（[]）です。手順 c で、APIから受け取った社員データの配列（response.data）を、useState が返す更新用関数（setEmployees）に渡します。次のレンダリングでは、employees の値がその配列に置き換わります。
+            <tbody> の直後にあるコメントの開始行と、</tbody> の直前にある終了行の2行だけを削除し、employees.map() を有効にしてください。
+            map() は配列の各要素を社員1名分の情報（employee）として受け取り、社員番号（employee.id）、氏名（employee.name）、部署（employee.department）、在席状況（employee.isAtDesk）を1行ずつ表示します。各行の key は社員番号（employee.id）です。
+            ［社員一覧を取得］を2回クリックしても同じ社員の行が増えない理由を、setEmployees の働きに着目して説明してください。
+            解説: setEmployees(response.data) で配列全体を置き換えるため、同じ4件を再取得しても表示は4件です。件数と一覧の行は同じ employees を参照します。
          */}
         <tbody>
           {employees.map((employee) => (
