@@ -276,31 +276,39 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-step-a .paragraph keep-lines="true"}
-**a. 画面コンポーネントの読み込みの確認**<br>
+**a. ホーム画面のインポートの確認（AppRoutes.tsx）**<br>
 各ルートの `element` で使う画面を `pages` フォルダーから読み込んでいます。<br>
-1. ホーム画面（`HomePage`）のインポートを確認してください。<br>
-2. 社員一覧画面（`EmployeeListPage`）のインポートを確認してください。<br>
-3. ご利用案内画面（`GuidePage`）のインポートを確認してください。
+ホーム画面（`HomePage`）のインポートを確認してください。
 :::
 
 ::: {#ex03-32-step-b .paragraph keep-lines="true"}
-**b. ホーム画面のルート設定**<br>
-`<Routes>` 内のコメント b の直後に、ホーム画面の `Route` を追加してください。`path` に空文字列 `''`、`element` にホーム画面（`HomePage`）のReact要素を指定してください。
+**b. 社員一覧画面のインポートの確認（AppRoutes.tsx）**<br>
+社員一覧画面（`EmployeeListPage`）のインポートを確認してください。
 :::
 
-::: {#ex03-32-step-c .paragraph keep-lines="true" keep-next="1"}
-**c. 社員一覧・ご利用案内のルート設定**<br>
-コメント c の直後、ホーム画面の `Route` と既存の `path="*"` の `Route` の間に、社員一覧、ご利用案内の順で `Route` を1つずつ追加してください。次の表に従い、各 `Route` の `path` にパスを、`element` に対応する画面コンポーネントのReact要素を指定してください。
+::: {#ex03-32-step-c .paragraph keep-lines="true"}
+**c. ご利用案内画面のインポートの確認（AppRoutes.tsx）**<br>
+ご利用案内画面（`GuidePage`）のインポートを確認してください。
 :::
 
-::: {#ex03-32-step-c-table .table}
+::: {#ex03-32-step-d .paragraph keep-lines="true"}
+**d. ホーム画面のルート設定（AppRoutes.tsx）**<br>
+`<Routes>` 内のコメント d の直後に、ホーム画面の `Route` を追加してください。`path` に空文字列 `''`、`element` にホーム画面（`HomePage`）のReact要素を指定してください。
+:::
+
+::: {#ex03-32-step-e .paragraph keep-lines="true" keep-next="1"}
+**e. 社員一覧・ご利用案内のルート設定（AppRoutes.tsx）**<br>
+コメント e の直後、ホーム画面の `Route` と既存の `path="*"` の `Route` の間に、社員一覧、ご利用案内の順で `Route` を1つずつ追加してください。次の表に従い、各 `Route` の `path` にパスを、`element` に対応する画面コンポーネントのReact要素を指定してください。
+:::
+
+::: {#ex03-32-step-e-table .table}
 | `path` の値 | 意味 | `element` に指定するコンポーネント |
 | --- | --- | --- |
 | `'employees'` | 社員一覧画面 | `EmployeeListPage` |
 | `'guide'` | ご利用案内画面 | `GuidePage` |
 :::
 
-::: {#ex03-32-step-c-note .paragraph}
+::: {#ex03-32-step-e-note .paragraph}
 `path="*"` の `Route` は、未設定のURLに案内を表示します。`</Routes>` の直前に、中のメッセージも含めてそのまま残してください。演習の入口 `/exercise-3-2` は設定済みです。
 :::
 
@@ -635,38 +643,42 @@ URLと表示画面の対応
 :::
 
 ::: {#ex03-36-step-a .paragraph keep-lines="true"}
-**a. 社員登録画面のルートの確認（AppRoutes.tsx）**<br>
-1. 共通レイアウトの子ルートで、社員登録画面の `path` が `'employees/new'` であることを確認してください。<br>
-2. `element` に社員登録画面（`EmployeeRegisterPage`）のReact要素が指定されていることを確認してください。
+**a. 社員登録画面のパスの確認（AppRoutes.tsx）**<br>
+共通レイアウトの子ルートで、社員登録画面の `path` が `'employees/new'` であることを確認してください。
 :::
 
 ::: {#ex03-36-step-b .paragraph keep-lines="true"}
-**b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）**<br>
-社員一覧から登録画面を開けるよう、［社員登録］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees/new'` が指定されていることを確認してください。
+**b. 社員登録画面のコンポーネントの確認（AppRoutes.tsx）**<br>
+`element` に社員登録画面（`EmployeeRegisterPage`）のReact要素が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-c .paragraph keep-lines="true"}
-**c. useNavigateのインポート（EmployeeRegisterPage.tsx）**<br>
-既存の `'react-router'` のインポート文に、イベント処理から画面を移動するためのフック（`useNavigate`）を名前付きインポートとして追加してください。
+**c. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）**<br>
+社員一覧から登録画面を開けるよう、［社員登録］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees/new'` が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-d .paragraph keep-lines="true"}
-**d. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）**<br>
-関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
+**d. useNavigateのインポート（EmployeeRegisterPage.tsx）**<br>
+既存の `'react-router'` のインポート文に、イベント処理から画面を移動するためのフック（`useNavigate`）を名前付きインポートとして追加してください。
 :::
 
 ::: {#ex03-36-step-e .paragraph keep-lines="true"}
-**e. アラートを閉じた後の画面遷移（EmployeeRegisterPage.tsx）**<br>
-登録ボタンの処理を行う関数（`handleRegister`）で、既存の `alert()` に続けて、画面遷移用の関数（`navigate`）を呼び出してください。引数に `'/exercise-3-6/employees'` を指定してください。
+**e. 画面遷移用の関数の取得（EmployeeRegisterPage.tsx）**<br>
+関数コンポーネント内で `useNavigate()` を呼び出し、戻り値を画面遷移用の関数（`navigate`）として定数に格納してください。
 :::
 
 ::: {#ex03-36-step-f .paragraph keep-lines="true"}
-**f. 登録ボタンのイベント設定の確認（EmployeeRegisterPage.tsx）**<br>
-［登録］ボタンの `onClick` に、登録ボタンの処理を行う関数（`handleRegister`）が指定されていることを確認してください。
+**f. アラートを閉じた後の画面遷移（EmployeeRegisterPage.tsx）**<br>
+登録ボタンの処理を行う関数（`handleRegister`）で、既存の `alert()` に続けて、画面遷移用の関数（`navigate`）を呼び出してください。引数に `'/exercise-3-6/employees'` を指定してください。
 :::
 
 ::: {#ex03-36-step-g .paragraph keep-lines="true"}
-**g. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）**<br>
+**g. 登録ボタンのイベント設定の確認（EmployeeRegisterPage.tsx）**<br>
+［登録］ボタンの `onClick` に、登録ボタンの処理を行う関数（`handleRegister`）が指定されていることを確認してください。
+:::
+
+::: {#ex03-36-step-h .paragraph keep-lines="true"}
+**h. キャンセル用リンクの確認（EmployeeRegisterPage.tsx）**<br>
 登録を取り消して一覧に戻れるよう、［キャンセル］を `Link` で用意してあります。`to` に `'/exercise-3-6/employees'` が指定されていることを確認してください。
 :::
 

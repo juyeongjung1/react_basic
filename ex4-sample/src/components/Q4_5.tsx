@@ -11,19 +11,24 @@ type Employee = {
 }
 
 export default function Q4_5() {
-  /* a. エラーメッセージを管理するstateの確認（Q4_5.tsx）
-      1. 社員データの配列（employees）を管理するstateを確認してください。
+  /* a. 社員データを管理するstateの確認（Q4_5.tsx）
+      社員データの配列（employees）を管理するstateを確認してください。
+      詳細は、演習ガイドの演習4.5（手順 a〜c）のstateの定義表を参照してください。
+      解説: 社員一覧とエラーメッセージは別々のstateで管理します。
    */
   const [employees, setEmployees] = useState<Employee[]>([])
-  /* 2. エラーメッセージ（errorMessage）の初期値が空文字列 '' であることを確認してください。
-     3. エラーメッセージの更新用関数が setErrorMessage であることを確認してください。
-     詳細は、演習ガイドの演習4.5（手順 a）のstateの定義表を参照してください。
-     解説: エラーの有無を表示用の文字列として管理します。
+  /* b. エラーメッセージの初期値の確認（Q4_5.tsx）
+      エラーメッセージ（errorMessage）の初期値が空文字列 '' であることを確認してください。
+      解説: メッセージが空文字列のときは、エラーの案内を表示しません。
+   */
+  /* c. エラーメッセージの更新用関数の確認（Q4_5.tsx）
+      エラーメッセージの更新用関数が setErrorMessage であることを確認してください。
+      解説: エラーの有無を表示用の文字列として管理します。
    */
   const [errorMessage, setErrorMessage] = useState('')
 
   async function loadEmployees() {
-    /* b. 通信処理をtryとcatchで囲む（Q4_5.tsx）
+    /* d. 通信処理をtryとcatchで囲む（Q4_5.tsx）
         社員一覧を取得する非同期関数（loadEmployees）の中で、
         既存のGETリクエストと社員データの更新処理を try ブロックの中に移動してください。
         axios.get() の第1引数は '/api/employees' のままにします。
@@ -33,14 +38,14 @@ export default function Q4_5() {
     try {
       const response = await axios.get<Employee[]>('/api/employees')
       setEmployees(response.data)
-      /* c. 通信が成功したときの処理（Q4_5.tsx）
+      /* e. 通信が成功したときの処理（Q4_5.tsx）
           try ブロック内で、社員データ（response.data）を setEmployees に渡す処理の直後に、
           エラーメッセージ（errorMessage）を空文字列 '' に戻す処理を追加してください。
           解説: 再取得に成功したときは、前回のエラー表示を消します。
        */
       setErrorMessage('')
     } catch (error) {
-      /* d. 通信に失敗したときの処理（Q4_5.tsx）
+      /* f. 通信に失敗したときの処理（Q4_5.tsx）
           catch ブロック内で次の3つの処理を記述してください。
           1. console.error() に例外情報（error）を渡して、ブラウザーのコンソールに出力してください。
           2. 社員データの配列（employees）を空配列 [] に更新してください。
@@ -53,7 +58,7 @@ export default function Q4_5() {
     }
   }
 
-  /* f. 画面表示時の自動取得の確認（Q4_5.tsx）
+  /* g. 画面表示時の自動取得の確認（Q4_5.tsx）
      useEffect が、画面を表示したときに
      社員一覧を取得する非同期関数（loadEmployees）を呼び出していることを確認してください。
      解説: 依存配列を空にして、取得結果の更新に伴う再レンダリングで自動取得を繰り返さないようにします。
@@ -65,8 +70,8 @@ export default function Q4_5() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* e. エラーメッセージの表示（Q4_5.tsx）
-          return 内のコメント e の直後、<h1> の終了タグと［再取得］ボタンの間に、
+      {/* h. エラーメッセージの表示（Q4_5.tsx）
+          return 内のコメント h の直後、<h1> の終了タグと［再取得］ボタンの間に、
           エラーメッセージ（errorMessage）が空文字列 '' ではない場合だけ表示する <p> 要素を追加してください。
           論理AND演算子（&&）を使用し、<p> の内容には errorMessage の値をJSXの式で表示してください。
           className に 'alert alert-danger'、role に 'alert' を指定してください。
@@ -75,7 +80,7 @@ export default function Q4_5() {
       {errorMessage !== '' && (
         <p className="alert alert-danger" role="alert">{errorMessage}</p>
       )}
-      {/* g. 再取得ボタンの確認（Q4_5.tsx）
+      {/* i. 再取得ボタンの確認（Q4_5.tsx）
           ［再取得］ボタンの onClick に、
           社員一覧を取得する非同期関数（loadEmployees）が指定されていることを確認してください。
           解説: 画面を開く場合も、再取得ボタンを押す場合も、同じ例外処理を通ります。

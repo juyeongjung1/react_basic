@@ -1,6 +1,6 @@
 /* 演習 2.6. 社員一覧を表で表示し、社員を選択する */
 
-/* a. Hookの読み込みの確認
+/* a. Hookの読み込みの確認（Q2_6.tsx）
    選択中の氏名をstateで管理するため、Reactから useState を読み込んでいます。
    ファイルの先頭にあるインポートを確認してください。
    解説: 選択中の社員名は画面操作に応じて変わるため、stateで管理します。
@@ -8,7 +8,7 @@
 import { useState } from 'react'
 
 export default function Q2_6() {
-  /* b. 社員データの確認
+  /* b. 社員データの確認（Q2_6.tsx）
      表の各行の元になる社員データ（employees）には、4名分のオブジェクトを用意してあります。
      各要素にどのプロパティと値が含まれるかを確認してください。
      詳細は、演習ガイドの演習2.6（手順 b）にあるプロパティの定義表と社員データの一覧表を参照してください。
@@ -21,15 +21,19 @@ export default function Q2_6() {
     { id: 104, name: '伊藤 美咲', department: '開発部', isAtDesk: false }
   ]
 
-  /* c. 選択中の社員名と選択処理の確認
-     1. 選択中の氏名（selectedName）の初期値が '未選択' であることを確認してください。
+  /* c. 選択中の氏名の初期値の確認（Q2_6.tsx）
+     選択中の氏名（selectedName）の初期値が '未選択' であることを確認してください。
+     解説: 配列データと、ユーザーが選択した氏名のstateは別々に管理します。
    */
   const [selectedName, setSelectedName] = useState('未選択')
-  /* 2. 社員を選択する関数（selectEmployee）が、文字列型の引数（name）で氏名を受け取ることを確認してください。
+  /* d. 社員を選択する関数の引数の確認（Q2_6.tsx）
+     社員を選択する関数（selectEmployee）が、文字列型の引数（name）で氏名を受け取ることを確認してください。
+     解説: 選択した行の氏名を引数として受け取ります。
    */
   const selectEmployee = (name: string) => {
-    /* 3. 受け取った氏名（name）を更新用関数（setSelectedName）に渡していることを確認してください。
-       解説: 配列データと、ユーザーが選択した氏名のstateは別々に管理します。
+    /* e. 選択中の氏名の更新処理の確認（Q2_6.tsx）
+       受け取った氏名（name）を更新用関数（setSelectedName）に渡していることを確認してください。
+       解説: 選択中の氏名が変わると、表の上の表示も更新されます。
      */
     setSelectedName(name)
   }
@@ -37,7 +41,7 @@ export default function Q2_6() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* d. 選択中の社員名の表示の確認
+      {/* f. 選択中の社員名の表示の確認（Q2_6.tsx）
           ［選択］の結果を表の上に反映するため、
           選択中の氏名（selectedName）を表示欄のJSXの式で参照していることを確認してください。
           解説: stateを表示することで、選択した社員名が即座に画面に反映されます。
@@ -53,7 +57,7 @@ export default function Q2_6() {
             <th scope="col">操作</th>
           </tr>
         </thead>
-        {/* e. 社員ごとの行の生成
+        {/* g. 社員ごとの行の生成（Q2_6.tsx）
             <tbody> の直後、仮の <tr> の直前に、社員データ（employees）を map() で処理するJSXの式を書き始め、
             仮の行の </tr> の直後で式を閉じてください。
             仮の行をひな形に、社員1件につき1行を返してください。
@@ -63,7 +67,7 @@ export default function Q2_6() {
         <tbody>
           {employees.map((employee) => (
             <tr key={employee.id}>
-              {/* f. 社員情報と在席状況の表示
+              {/* h. 社員情報と在席状況の表示（Q2_6.tsx）
                   1〜4列目では、<td> の開始タグを閉じる > と </td> の間の '未設定' を置き換えてください。
                   1. 1〜3列目には、社員番号（employee.id）、氏名（employee.name）、
                      部署（employee.department）をJSXの式で表示してください。
@@ -81,7 +85,7 @@ export default function Q2_6() {
                 {employee.isAtDesk ? '在席中' : '離席中'}
               </td>
               <td>
-                {/* g. 社員ごとの選択ボタンの設定
+                {/* i. 社員ごとの選択ボタンの設定（Q2_6.tsx）
                     5列目の［選択］ボタンの開始タグを閉じる > より前に onClick を追加してください。
                     クリック時に、選択した社員の氏名を記録する関数（selectEmployee）に、
                     その行の氏名（employee.name）を渡すアロー関数を指定してください。

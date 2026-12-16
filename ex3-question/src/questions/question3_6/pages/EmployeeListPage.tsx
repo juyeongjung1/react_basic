@@ -15,7 +15,7 @@ export default function EmployeeListPage() {
   return (
     <main className="container mt-4">
       <h1>社員一覧</h1>
-      {/* b. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
+      {/* c. 社員登録画面へのリンクの確認（EmployeeListPage.tsx）
           社員一覧から登録画面を開けるよう、［社員登録］を Link で用意してあります。
           to に '/exercise-3-6/employees/new' が指定されていることを確認してください。
       */}

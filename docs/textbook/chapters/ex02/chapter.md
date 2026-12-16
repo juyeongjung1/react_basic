@@ -307,12 +307,12 @@ npm install
 :::
 
 ::: {#ex02-23-step-a .paragraph keep-lines="true"}
-**a. Hookの読み込み**<br>
+**a. Hookの読み込み（Q2_3.tsx）**<br>
 Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-23-step-b .paragraph keep-lines="true"}
-**b. 出勤場所・写真・文字色のstateの定義**<br>
+**b. 出勤場所・写真・文字色のstateの定義（Q2_3.tsx）**<br>
 次の3つのstateを定義してください。
 :::
 
@@ -325,31 +325,35 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-23-step-c .paragraph keep-lines="true"}
-**c. オフィス勤務への切り替え**<br>
+**c. オフィス勤務への切り替え（Q2_3.tsx）**<br>
 オフィス勤務の表示に切り替える関数（`changeOfficeWork`）の中で、各stateの更新用関数を使い、出勤場所（`workLocation`）を `'新宿オフィス'`、画像のパス（`photoUrl`）を `'/images/photo2.png'`、文字色のクラス（`workLocationClass`）を `'text-primary fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-d .paragraph keep-lines="true"}
-**d. リモートワークへの切り替え**<br>
+**d. リモートワークへの切り替え（Q2_3.tsx）**<br>
 リモートワークの表示に切り替える関数（`changeRemoteWork`）の中で、各stateの更新用関数を使い、出勤場所（`workLocation`）を `'在宅勤務'`、画像のパス（`photoUrl`）を `'/images/photo3.png'`、文字色のクラス（`workLocationClass`）を `'text-danger fw-bold'` に更新してください。
 :::
 
 ::: {#ex02-23-step-e .paragraph keep-lines="true"}
-**e. プロフィール画像の表示**<br>
+**e. プロフィール画像の表示（Q2_3.tsx）**<br>
 `<img>` の `src` に画像のパス（`photoUrl`）の値をJSXの式で指定し、`alt` に固定の文字列 `'田中 太郎'` を指定してください。
 :::
 
 ::: {#ex02-23-step-f .paragraph keep-lines="true"}
-**f. 出勤場所の表示と文字色の設定**<br>
+**f. 出勤場所の表示と文字色の設定（Q2_3.tsx）**<br>
 出勤場所を表示する `<p>` 要素に、次の2つの処理を記述してください。<br>
 ① 仮の文字列 `'未設定'` を、出勤場所（`workLocation`）の値を表示するJSXの式に置き換えてください。<br>
 ② `className` に文字色のクラス（`workLocationClass`）の値をJSXの式で指定してください。
 :::
 
 ::: {#ex02-23-step-g .paragraph keep-lines="true"}
-**g. ボタンと関数の対応の確認**<br>
-1. ［オフィス］の `onClick` に `changeOfficeWork` が指定されていることを確認してください。<br>
-2. ［リモートワーク］の `onClick` に `changeRemoteWork` が指定されていることを確認してください。<br>
+**g. ［オフィス］ボタンの確認（Q2_3.tsx）**<br>
+［オフィス］の `onClick` に `changeOfficeWork` が指定されていることを確認してください。
+:::
+
+::: {#ex02-23-step-h .paragraph keep-lines="true"}
+**h. ［リモートワーク］ボタンの確認（Q2_3.tsx）**<br>
+［リモートワーク］の `onClick` に `changeRemoteWork` が指定されていることを確認してください。<br>
 イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
 :::
 
@@ -588,12 +592,12 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-26-step-a .paragraph keep-lines="true"}
-**a. Hookの読み込みの確認**<br>
+**a. Hookの読み込みの確認（Q2_6.tsx）**<br>
 選択中の氏名をstateで管理するため、Reactから `useState` を読み込んでいます。ファイルの先頭にあるインポートを確認してください。
 :::
 
 ::: {#ex02-26-step-b .paragraph keep-lines="true"}
-**b. 社員データの確認**<br>
+**b. 社員データの確認（Q2_6.tsx）**<br>
 表の各行の元になる社員データ（`employees`）には、4名分のオブジェクトを用意してあります。各要素にどのプロパティと値が含まれるかを確認してください。
 :::
 
@@ -616,32 +620,40 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-26-step-c .paragraph keep-lines="true"}
-**c. 選択中の社員名と選択処理の確認**<br>
-1. 選択中の氏名（`selectedName`）の初期値が `'未選択'` であることを確認してください。<br>
-2. 社員を選択する関数（`selectEmployee`）が、文字列型の引数（`name`）で氏名を受け取ることを確認してください。<br>
-3. 受け取った氏名（`name`）を更新用関数（`setSelectedName`）に渡していることを確認してください。
+**c. 選択中の氏名の初期値の確認（Q2_6.tsx）**<br>
+選択中の氏名（`selectedName`）の初期値が `'未選択'` であることを確認してください。
 :::
 
 ::: {#ex02-26-step-d .paragraph keep-lines="true"}
-**d. 選択中の社員名の表示の確認**<br>
-［選択］の結果を表の上に反映するため、選択中の氏名（`selectedName`）を表示欄のJSXの式で参照していることを確認してください。
+**d. 社員を選択する関数の引数の確認（Q2_6.tsx）**<br>
+社員を選択する関数（`selectEmployee`）が、文字列型の引数（`name`）で氏名を受け取ることを確認してください。
 :::
 
 ::: {#ex02-26-step-e .paragraph keep-lines="true"}
-**e. 社員ごとの行の生成**<br>
-`<tbody>` の直後、仮の `<tr>` の直前に、社員データ（`employees`）を `map()` で処理するJSXの式を書き始め、仮の行の `</tr>` の直後で式を閉じてください。仮の行をひな形に、社員1件につき1行を返してください。1件分の変数名は `employee` とし、各 `<tr>` の `key` に社員番号（`employee.id`）を指定してください。
+**e. 選択中の氏名の更新処理の確認（Q2_6.tsx）**<br>
+受け取った氏名（`name`）を更新用関数（`setSelectedName`）に渡していることを確認してください。
 :::
 
 ::: {#ex02-26-step-f .paragraph keep-lines="true"}
-**f. 社員情報と在席状況の表示**<br>
+**f. 選択中の社員名の表示の確認（Q2_6.tsx）**<br>
+［選択］の結果を表の上に反映するため、選択中の氏名（`selectedName`）を表示欄のJSXの式で参照していることを確認してください。
+:::
+
+::: {#ex02-26-step-g .paragraph keep-lines="true"}
+**g. 社員ごとの行の生成（Q2_6.tsx）**<br>
+`<tbody>` の直後、仮の `<tr>` の直前に、社員データ（`employees`）を `map()` で処理するJSXの式を書き始め、仮の行の `</tr>` の直後で式を閉じてください。仮の行をひな形に、社員1件につき1行を返してください。1件分の変数名は `employee` とし、各 `<tr>` の `key` に社員番号（`employee.id`）を指定してください。
+:::
+
+::: {#ex02-26-step-h .paragraph keep-lines="true"}
+**h. 社員情報と在席状況の表示（Q2_6.tsx）**<br>
 1〜4列目では、`<td>` の開始タグを閉じる `>` と `</td>` の間の `'未設定'` を置き換えてください。<br>
 ① 1〜3列目には、社員番号（`employee.id`）、氏名（`employee.name`）、部署（`employee.department`）をJSXの式で表示してください。<br>
 ② 4列目には、在席状況（`employee.isAtDesk`）が `true` なら `'在席中'`、`false` なら `'離席中'` と表示する三項演算子を記述してください。<br>
 ③ 4列目の開始タグを閉じる `>` より前に `className` を追加してください。同じ条件の三項演算子で `true` なら `'text-success fw-bold'`、`false` なら `'text-danger fw-bold'` を指定してください。
 :::
 
-::: {#ex02-26-step-g .paragraph keep-lines="true"}
-**g. 社員ごとの選択ボタンの設定**<br>
+::: {#ex02-26-step-i .paragraph keep-lines="true"}
+**i. 社員ごとの選択ボタンの設定（Q2_6.tsx）**<br>
 5列目の［選択］ボタンの開始タグを閉じる `>` より前に `onClick` を追加してください。クリック時に、選択した社員の氏名を記録する関数（`selectEmployee`）に、その行の氏名（`employee.name`）を渡すアロー関数を指定してください。
 :::
 
@@ -690,19 +702,31 @@ Reactから `useState` をインポートしてください。
 :::
 
 ::: {#ex02-27-step-a .paragraph keep-lines="true"}
-**a. Hookの読み込みの確認**<br>
+**a. Hookの読み込みの確認（Q2_7.tsx）**<br>
 フォームの各入力値をstateで管理するため、Reactから `useState` を読み込んでいます。ファイルの先頭にあるインポートを確認してください。
 :::
 
 ::: {#ex02-27-step-b .paragraph keep-lines="true"}
-**b. フォームのstateの確認**<br>
-1. 氏名（`name`）の初期値と更新用関数を確認してください。<br>
-2. 部署（`department`）の初期値と更新用関数を確認してください。<br>
-3. 勤務先（`workLocation`）の初期値と更新用関数を確認してください。<br>
-4. Reactの経験の有無（`hasReactExperience`）の初期値と更新用関数を確認してください。
+**b. 氏名のstateの確認（Q2_7.tsx）**<br>
+氏名（`name`）の初期値と更新用関数を確認してください。
 :::
 
-::: {#ex02-27-data-b .table column-widths="25 24 31 20"}
+::: {#ex02-27-step-c .paragraph keep-lines="true"}
+**c. 部署のstateの確認（Q2_7.tsx）**<br>
+部署（`department`）の初期値と更新用関数を確認してください。
+:::
+
+::: {#ex02-27-step-d .paragraph keep-lines="true"}
+**d. 勤務先のstateの確認（Q2_7.tsx）**<br>
+勤務先（`workLocation`）の初期値と更新用関数を確認してください。
+:::
+
+::: {#ex02-27-step-e .paragraph keep-lines="true" keep-next="1"}
+**e. Reactの経験の有無を管理するstateの確認（Q2_7.tsx）**<br>
+Reactの経験の有無（`hasReactExperience`）の初期値と更新用関数を確認してください。
+:::
+
+::: {#ex02-27-data-b-e .table column-widths="25 24 31 20"}
 | state名 | 意味 | 更新用関数名 | 初期値 |
 | --- | --- | --- | --- |
 | `name` | 氏名 | `setName` | `''` |
@@ -711,37 +735,53 @@ Reactから `useState` をインポートしてください。
 | `hasReactExperience` | Reactの経験の有無 | `setHasReactExperience` | `false` |
 :::
 
-::: {#ex02-27-step-c .paragraph keep-lines="true"}
-**c. 氏名入力欄との連動**<br>
-氏名入力欄の `<input>` に `value` と `onChange` を指定してください。`value` に氏名（`name`）の値を設定し、入力時にはイベントオブジェクトの `target.value` から取得した値で氏名（`name`）を更新してください。
-:::
-
-::: {#ex02-27-step-d .paragraph keep-lines="true"}
-**d. 部署選択欄との連動**<br>
-部署の `<select>` に `value` と `onChange` を指定してください。`value` に部署（`department`）の値を設定し、選択時にはイベントオブジェクトの `target.value` から取得した値で部署（`department`）を更新してください。
-:::
-
-::: {#ex02-27-step-e .paragraph keep-lines="true"}
-**e. 勤務先のラジオボタンとの連動**<br>
-2つのラジオボタンの `checked` と `onChange` を指定してください。勤務先（`workLocation`）が、各ラジオボタンの `value`（`'新宿オフィス'` または `'在宅勤務'`）と一致するときだけチェックされるようにしてください。選択時にはイベントオブジェクトの `target.value` から取得した値で勤務先（`workLocation`）を更新してください。
-:::
-
 ::: {#ex02-27-step-f .paragraph keep-lines="true"}
-**f. チェックボックスとの連動**<br>
-［Reactの経験あり］の `<input>` の `checked` にReactの経験の有無（`hasReactExperience`）の値を指定してください。`onChange` で、イベントオブジェクトの `target.checked` から取得した真偽値を使ってReactの経験の有無（`hasReactExperience`）を更新してください。
+**f. 氏名のクリア処理の確認（Q2_7.tsx）**<br>
+`setName` で氏名（`name`）を `''` に戻すことを確認してください。
 :::
 
 ::: {#ex02-27-step-g .paragraph keep-lines="true"}
-**g. 入力内容のクリア処理の確認**<br>
-1. ［入力をクリア］の `onClick` に、入力内容を初期値に戻す関数（`clearForm`）が指定されていることを確認してください。<br>
-2. `setName` で氏名（`name`）を `''` に戻すことを確認してください。<br>
-3. `setDepartment` で部署（`department`）を `'未設定'` に戻すことを確認してください。<br>
-4. `setWorkLocation` で勤務先（`workLocation`）を `'新宿オフィス'` に戻すことを確認してください。<br>
-5. `setHasReactExperience` でReactの経験の有無（`hasReactExperience`）を `false` に戻すことを確認してください。
+**g. 部署の初期化処理の確認（Q2_7.tsx）**<br>
+`setDepartment` で部署（`department`）を `'未設定'` に戻すことを確認してください。
 :::
 
 ::: {#ex02-27-step-h .paragraph keep-lines="true"}
-**h. 確認欄の表示**<br>
+**h. 勤務先の初期化処理の確認（Q2_7.tsx）**<br>
+`setWorkLocation` で勤務先（`workLocation`）を `'新宿オフィス'` に戻すことを確認してください。
+:::
+
+::: {#ex02-27-step-i .paragraph keep-lines="true"}
+**i. Reactの経験の有無の初期化処理の確認（Q2_7.tsx）**<br>
+`setHasReactExperience` でReactの経験の有無（`hasReactExperience`）を `false` に戻すことを確認してください。
+:::
+
+::: {#ex02-27-step-j .paragraph keep-lines="true"}
+**j. 氏名入力欄との連動（Q2_7.tsx）**<br>
+氏名入力欄の `<input>` に `value` と `onChange` を指定してください。`value` に氏名（`name`）の値を設定し、入力時にはイベントオブジェクトの `target.value` から取得した値で氏名（`name`）を更新してください。
+:::
+
+::: {#ex02-27-step-k .paragraph keep-lines="true"}
+**k. 部署選択欄との連動（Q2_7.tsx）**<br>
+部署の `<select>` に `value` と `onChange` を指定してください。`value` に部署（`department`）の値を設定し、選択時にはイベントオブジェクトの `target.value` から取得した値で部署（`department`）を更新してください。
+:::
+
+::: {#ex02-27-step-l .paragraph keep-lines="true"}
+**l. 勤務先のラジオボタンとの連動（Q2_7.tsx）**<br>
+2つのラジオボタンの `checked` と `onChange` を指定してください。勤務先（`workLocation`）が、各ラジオボタンの `value`（`'新宿オフィス'` または `'在宅勤務'`）と一致するときだけチェックされるようにしてください。選択時にはイベントオブジェクトの `target.value` から取得した値で勤務先（`workLocation`）を更新してください。
+:::
+
+::: {#ex02-27-step-m .paragraph keep-lines="true"}
+**m. チェックボックスとの連動（Q2_7.tsx）**<br>
+［Reactの経験あり］の `<input>` の `checked` にReactの経験の有無（`hasReactExperience`）の値を指定してください。`onChange` で、イベントオブジェクトの `target.checked` から取得した真偽値を使ってReactの経験の有無（`hasReactExperience`）を更新してください。
+:::
+
+::: {#ex02-27-step-n .paragraph keep-lines="true"}
+**n. ［入力をクリア］ボタンの確認（Q2_7.tsx）**<br>
+［入力をクリア］の `onClick` に、入力内容を初期値に戻す関数（`clearForm`）が指定されていることを確認してください。
+:::
+
+::: {#ex02-27-step-o .paragraph keep-lines="true"}
+**o. 確認欄の表示（Q2_7.tsx）**<br>
 「入力内容の確認」の下にある4つの `<p>` 要素に、以下の内容を表示してください。<br>
 ① 氏名（`name`）をJSXの式で表示してください。空文字列 `''` の場合は、論理OR演算子（`||`）を使って `'未入力'` と表示してください。<br>
 ② 部署（`department`）の値をJSXの式で表示してください。<br>

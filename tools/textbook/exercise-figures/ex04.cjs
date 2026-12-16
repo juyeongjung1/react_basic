@@ -6,6 +6,7 @@ const endpoint = apiAddress + apiPath;
 const excerpt = '画面イメージ（対象画面のみ抜粋）';
 const fetchLabel = '社員一覧を取得';
 const retryLabel = '再取得';
+const resetLabel = '表示を初期化';
 const errorMessage = '社員情報の取得に失敗しました。';
 const employees = [
   { id: 101, name: '田中 太郎', department: '開発部', isAtDesk: true },
@@ -40,12 +41,13 @@ function startTerminal() {
     <p class="api-start-output changed"><code>REST API:<br>${apiAddress}<wbr>${apiPath}</code></p>`);
 }
 
-function employeeList(exercise, { loaded = false, count, error = false, pressed = false, mark = false } = {}) {
+function employeeList(exercise, { loaded = false, count, error = false, pressed = false, resetPressed = false, mark = false } = {}) {
   const data = loaded ? rows : [];
   const alert = error ? `<p class="api-alert changed" role="alert">${errorMessage}</p>` : '';
   const label = exercise === 3 ? fetchLabel : retryLabel;
+  const reset = exercise === 4 ? button(resetLabel, 'secondary', { pressed: resetPressed }) : '';
   const grid = table(headings, data, mark && loaded);
-  return browser('社員一覧', `${alert}<div class="button-row">${button(label, 'primary', { pressed })}</div>
+  return browser('社員一覧', `${alert}<div class="button-row">${reset}${button(label, 'primary', { pressed })}</div>
     <p><span${mark ? ' class="changed"' : ''}>取得件数：${count ?? data.length + '件'}</span></p>
     ${mark && !loaded ? `<div class="api-empty-table changed">${grid}</div>` : grid}`,
   '', { address: `/exercise-4-${exercise}` });
@@ -71,7 +73,7 @@ function fetchScreen(loaded) {
 const employeeJson = employees.map(({ id, name, department, isAtDesk }) =>
   `  {"id": ${id}, "name": ${JSON.stringify(name)},\n   "department": ${JSON.stringify(department)},\n   "isAtDesk": ${isAtDesk}}`).join(',\n');
 
-const network = tool('開発者ツール　ネットワーク（Network）', `
+const network = tool('ネットワーク（Network）', `
   <dl class="api-network-fields changed">
     <dt>Request URL</dt><dd>Reactの <code>Local</code> のURL + <code>${apiPath}</code></dd>
     <dt>Request Method</dt><dd><code>GET</code></dd>
@@ -135,10 +137,17 @@ module.exports = {
     employeeList(4, { loaded: true, mark: true }),
   ), `${excerpt}<br>画面を開く（ボタン操作なし）`),
   'ex04-44-states': diagram(`<div class="comparison">
-    ${panel('1. 自動取得後', employeeList(4, { loaded: true, pressed: true }))}
+    ${panel('1. 自動取得後', employeeList(4, { loaded: true, resetPressed: true }))}
     ${arrow()}
-    ${panel('2. 再取得後', employeeList(4, { loaded: true, mark: true }))}
-  </div>${network}`, `${excerpt}<br>画面を開くと自動取得。Networkの記録をクリアしてから［再取得］をクリック。`),
+    ${panel('2. 表示の初期化後', employeeList(4, { pressed: true, mark: true }),
+      '一覧を空にします。APIへの通信は発生しません。')}
+  </div>
+  <div class="api-repeat">${arrow('［再取得］をクリック')}</div>
+  <div class="comparison">
+    ${panel('再取得時の通信', network)}
+    ${arrow('', true)}
+    ${panel('3. 再取得後', employeeList(4, { loaded: true, mark: true }))}
+  </div>`, `${excerpt}<br>自動取得後、［表示を初期化］をクリック。続けて［再取得］をクリック。`),
   'ex04-45-comparison': diagram(comparison(
     employeeList(5, { loaded: true, pressed: true }),
     employeeList(5, { error: true, pressed: true, mark: true }),
