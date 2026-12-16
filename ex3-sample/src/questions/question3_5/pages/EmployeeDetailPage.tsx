@@ -2,14 +2,17 @@
 // URLから受け取る社員番号を表示する画面
 
 /* e. useParamsのインポート（EmployeeDetailPage.tsx）
-   既存の 'react-router' のインポート文に、URLパラメータを取得するフック（useParams）を名前付きインポートとして追加してください。
+   既存の 'react-router' のインポート文に、
+   URLパラメータを取得するフック（useParams）を
+   名前付きインポートとして追加してください。
    解説: useParamsで一致したURLのパラメータを取得できます。
  */
 import { Link, useParams } from 'react-router'
 
 export default function EmployeeDetailPage() {
   /* f. URLパラメータの取得（EmployeeDetailPage.tsx）
-     関数コンポーネント内で useParams() を呼び出し、戻り値から分割代入で社員番号（id）を取得してください。
+     関数コンポーネント内で useParams() を呼び出し、
+     戻り値から分割代入で社員番号（id）を取得してください。
      解説: URLから取得したidは文字列のまま表示に利用できます。
    */
   const { id } = useParams()
@@ -18,15 +21,20 @@ export default function EmployeeDetailPage() {
     <main className="container mt-4">
       <h1>社員詳細</h1>
       {/* g. 社員番号の表示（EmployeeDetailPage.tsx）
-          社員番号欄の仮の文字列 '未設定' を、取得した社員番号（id）の値を表示するJSXの式に置き換えてください。
-          解説: JSXでidを参照すると、選んだ社員によって表示する番号が変わります。
+          社員番号欄の仮の文字列 '未設定' を、
+          取得した社員番号（id）の値を表示するJSXの式に置き換えてください。
+          解説: JSXでidを参照すると、
+                選んだ社員によって表示する番号が変わります。
       */}
       <p>社員番号：{id}</p>
       <p className="alert alert-info">この演習では、URLから社員番号を取得する処理を確認します。</p>
       {/* h. 社員一覧へ戻るリンクの確認（EmployeeDetailPage.tsx）
-          詳細画面から一覧に戻れるよう、［社員一覧へ戻る］を Link で用意してあります。
-          to に '/exercise-3-5/employees' が指定されていることを確認してください。
-          解説: 固定の一覧パスを指定するので、どの社員の詳細からも同じ一覧に戻れます。
+          詳細画面から一覧に戻れるよう、
+          ［社員一覧へ戻る］を Link で用意してあります。
+          to に '/exercise-3-5/employees' が
+          指定されていることを確認してください。
+          解説: 固定の一覧パスを指定するので、
+                どの社員の詳細からも同じ一覧に戻れます。
       */}
       <Link className="btn btn-secondary" to="/exercise-3-5/employees">社員一覧へ戻る</Link>
     </main>

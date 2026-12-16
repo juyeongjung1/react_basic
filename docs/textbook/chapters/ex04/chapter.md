@@ -360,7 +360,9 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-43-step-a .paragraph keep-lines="true" keep-next="1"}
 **a. 型定義とインポートの確認（Q4_3.tsx）**<br>
-ファイルの先頭で `useState` と `axios` が読み込まれていること、社員1名分のデータの型（`Employee`）が定義されていることを確認してください。型の各プロパティは、APIから取得する社員情報に対応しています。
+1. `'react'` から `useState` を読み込んでいることを確認してください。<br>
+2. `'axios'` から `axios` を読み込んでいることを確認してください。<br>
+3. 社員1名分の型（`Employee`）の各プロパティが、APIから取得する社員情報に対応していることを確認してください。
 :::
 
 ::: {#ex04-43-step-a-table .table}
@@ -374,7 +376,8 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-43-step-b .paragraph keep-lines="true" keep-next="1"}
 **b. 社員データを管理するstateの定義（Q4_3.tsx）**<br>
-コメント b の直後の空欄に、`useState` を使って、APIから取得した社員データの配列（`employees`）を管理するstateを定義してください。`useState` の型引数に配列の型を指定してください。
+コメント b の直後の空欄に、`useState` を使って、APIから取得した社員データの配列（`employees`）を管理するstateを定義してください。`useState` の型引数に配列の型を指定してください。<br>
+定義後、`<tbody>` 内の `employees.map()` を囲むコメントの開始行と終了行だけを削除してください。
 :::
 
 ::: {#ex04-43-step-b-table .table}
@@ -401,13 +404,8 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-f .paragraph keep-lines="true"}
-**f. APIから取得した社員データの一覧表示（Q4_3.tsx）**<br>
-`employees.map()` が参照する社員データは、どこから来るのでしょうか。<br>
-**`employees` は、APIから取得した社員データの配列を保持するstate変数です。**<br>
-手順 b で指定した初期値は空配列（`[]`）です。手順 c で、APIから受け取った社員データの配列（`response.data`）を、`useState` が返す更新用関数（`setEmployees`）に渡します。次のレンダリングでは、`employees` の値がその配列に置き換わります。<br>
-`<tbody>` の直後にあるコメントの開始行と、`</tbody>` の直前にある終了行の2行だけを削除し、`employees.map()` を有効にしてください。<br>
-`map()` は配列の各要素を社員1名分の情報（`employee`）として受け取り、社員番号（`employee.id`）、氏名（`employee.name`）、部署（`employee.department`）、在席状況（`employee.isAtDesk`）を1行ずつ表示します。各行の `key` は社員番号（`employee.id`）です。<br>
-［社員一覧を取得］を2回クリックしても同じ社員の行が増えない理由を、`setEmployees` の働きに着目して説明してください。
+**f. 社員一覧の表示処理の確認（Q4_3.tsx）**<br>
+手順 c でAPIから取得した社員データ（`response.data`）が、`setEmployees` を通じて `employees.map()` の **`employees`** に反映されることを確認してください。
 :::
 
 ::: {#ex04-43-check-title .heading level="minor"}
@@ -467,7 +465,12 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-44-step-b .paragraph keep-lines="true"}
 **b. 社員データの取得処理の確認（Q4_4.tsx）**<br>
-社員データの配列（`employees`）を管理するstateと、社員一覧を取得してstateを更新する非同期関数（`loadEmployees`）が用意されていることを確認してください。関数内では `axios.get()` の第1引数に `'/api/employees'` を指定してGETリクエストを送信しています。`await` でレスポンスを受け取り、社員データの配列（`response.data`）を `setEmployees` に渡しています。関数の定義は変更しないでください。
+1. 社員データの配列（`employees`）を管理するstateを確認してください。<br>
+2. 社員一覧を取得する非同期関数（`loadEmployees`）の定義を確認してください。<br>
+3. `axios.get()` の第1引数に `'/api/employees'` を指定してGETリクエストを送信していることを確認してください。<br>
+4. `await` で受け取ったレスポンスを定数 `response` に格納していることを確認してください。<br>
+5. 取得した社員データ（`response.data`）を更新用関数（`setEmployees`）に渡していることを確認してください。<br>
+関数の定義は変更しないでください。
 :::
 
 ::: {#ex04-44-step-c .paragraph keep-lines="true"}
@@ -536,7 +539,9 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 
 ::: {#ex04-45-step-a .paragraph keep-lines="true" keep-next="1"}
 **a. エラーメッセージを管理するstateの確認（Q4_5.tsx）**<br>
-社員データの配列（`employees`）とエラーメッセージ（`errorMessage`）を管理するstateが用意されています。エラーメッセージの初期値が空文字列 `''` であり、更新用関数が `setErrorMessage` であることを確認してください。
+1. 社員データの配列（`employees`）を管理するstateを確認してください。<br>
+2. エラーメッセージ（`errorMessage`）の初期値が空文字列 `''` であることを確認してください。<br>
+3. エラーメッセージの更新用関数が `setErrorMessage` であることを確認してください。
 :::
 
 ::: {#ex04-45-step-a-table .table column-widths="20 28 17 24 11"}

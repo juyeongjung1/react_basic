@@ -277,7 +277,10 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 
 ::: {#ex03-32-step-a .paragraph keep-lines="true"}
 **a. 画面コンポーネントの読み込みの確認**<br>
-各ルートの `element` で使うホーム画面（`HomePage`）、社員一覧画面（`EmployeeListPage`）、ご利用案内画面（`GuidePage`）が、`pages` フォルダーから読み込まれていることを確認してください。
+各ルートの `element` で使う画面を `pages` フォルダーから読み込んでいます。<br>
+1. ホーム画面（`HomePage`）のインポートを確認してください。<br>
+2. 社員一覧画面（`EmployeeListPage`）のインポートを確認してください。<br>
+3. ご利用案内画面（`GuidePage`）のインポートを確認してください。
 :::
 
 ::: {#ex03-32-step-b .paragraph keep-lines="true"}
@@ -633,7 +636,8 @@ URLと表示画面の対応
 
 ::: {#ex03-36-step-a .paragraph keep-lines="true"}
 **a. 社員登録画面のルートの確認（AppRoutes.tsx）**<br>
-登録画面を開けるよう、共通レイアウトの子ルートを設定してあります。`path` が `'employees/new'` で、`element` に社員登録画面（`EmployeeRegisterPage`）のReact要素が指定されていることを確認してください。
+1. 共通レイアウトの子ルートで、社員登録画面の `path` が `'employees/new'` であることを確認してください。<br>
+2. `element` に社員登録画面（`EmployeeRegisterPage`）のReact要素が指定されていることを確認してください。
 :::
 
 ::: {#ex03-36-step-b .paragraph keep-lines="true"}

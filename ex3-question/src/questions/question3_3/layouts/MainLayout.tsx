@@ -2,7 +2,8 @@
 // ヘッダー、メニュー、フッターを共有するレイアウト
 
 /* a. Outletのインポート（MainLayout.tsx）
-   ファイルの先頭で、'react-router' から Outlet を名前付きインポートしてください。
+   ファイルの先頭で、'react-router' から
+   Outlet を名前付きインポートしてください。
  */
 
 export default function MainLayout() {
@@ -18,7 +19,8 @@ export default function MainLayout() {
       </nav>
 
       {/* b. Outletの配置（MainLayout.tsx）
-          メニューの終了タグ（</nav>）の後に、Outlet をJSX要素として配置してください。
+          メニューの終了タグ（</nav>）の後に、
+          Outlet をJSX要素として配置してください。
           子ルートの画面が、メニューとフッターの間に表示されます。
         */}
 

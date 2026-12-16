@@ -348,7 +348,9 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-23-step-g .paragraph keep-lines="true"}
 **g. ボタンと関数の対応の確認**<br>
-［オフィス］の `onClick` に `changeOfficeWork`、［リモートワーク］の `onClick` に `changeRemoteWork` が指定されていることを確認してください。イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
+1. ［オフィス］の `onClick` に `changeOfficeWork` が指定されていることを確認してください。<br>
+2. ［リモートワーク］の `onClick` に `changeRemoteWork` が指定されていることを確認してください。<br>
+イベントの詳しい指定方法は2.4節で学習するため、この箇所は修正不要です。
 :::
 
 ::: {#ex02-23-check-title .heading level="minor"}
@@ -615,7 +617,9 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-26-step-c .paragraph keep-lines="true"}
 **c. 選択中の社員名と選択処理の確認**<br>
-選択中の氏名（`selectedName`）の初期値は `'未選択'` です。選択した社員の氏名を記録する関数（`selectEmployee`）が、文字列型の引数で受け取った氏名（`name`）を氏名の更新用関数（`setSelectedName`）に渡すことを確認してください。
+1. 選択中の氏名（`selectedName`）の初期値が `'未選択'` であることを確認してください。<br>
+2. 社員を選択する関数（`selectEmployee`）が、文字列型の引数（`name`）で氏名を受け取ることを確認してください。<br>
+3. 受け取った氏名（`name`）を更新用関数（`setSelectedName`）に渡していることを確認してください。
 :::
 
 ::: {#ex02-26-step-d .paragraph keep-lines="true"}
@@ -692,7 +696,10 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-27-step-b .paragraph keep-lines="true"}
 **b. フォームのstateの確認**<br>
-各入力項目の値を保持する4つのstateは定義済みです。各stateがどの入力項目に対応し、どの初期値と更新用関数を持つかを確認してください。
+1. 氏名（`name`）の初期値と更新用関数を確認してください。<br>
+2. 部署（`department`）の初期値と更新用関数を確認してください。<br>
+3. 勤務先（`workLocation`）の初期値と更新用関数を確認してください。<br>
+4. Reactの経験の有無（`hasReactExperience`）の初期値と更新用関数を確認してください。
 :::
 
 ::: {#ex02-27-data-b .table column-widths="25 24 31 20"}
@@ -726,7 +733,11 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-27-step-g .paragraph keep-lines="true"}
 **g. 入力内容のクリア処理の確認**<br>
-［入力をクリア］の `onClick` には、フォームの入力内容を初期値に戻す関数（`clearForm`）を設定してあります。氏名（`name`）を `''`、部署（`department`）を `'未設定'`、勤務先（`workLocation`）を `'新宿オフィス'`、Reactの経験の有無（`hasReactExperience`）を `false` に戻す処理を確認してください。
+1. ［入力をクリア］の `onClick` に、入力内容を初期値に戻す関数（`clearForm`）が指定されていることを確認してください。<br>
+2. `setName` で氏名（`name`）を `''` に戻すことを確認してください。<br>
+3. `setDepartment` で部署（`department`）を `'未設定'` に戻すことを確認してください。<br>
+4. `setWorkLocation` で勤務先（`workLocation`）を `'新宿オフィス'` に戻すことを確認してください。<br>
+5. `setHasReactExperience` でReactの経験の有無（`hasReactExperience`）を `false` に戻すことを確認してください。
 :::
 
 ::: {#ex02-27-step-h .paragraph keep-lines="true"}
