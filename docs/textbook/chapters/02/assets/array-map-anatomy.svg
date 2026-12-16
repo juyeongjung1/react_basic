@@ -12,9 +12,9 @@
 <rect x="102.75" y="75" width="27" height="20" fill="#eef7f2" stroke="none" rx="2" stroke-width="0.9"/>
 <rect x="393" y="4" width="162" height="39" fill="#fff3e8" stroke="#b4c8d8" rx="5" stroke-width="0.9"/>
 <text x="474" y="28" font-size="13.4" font-family="Meiryo" fill="#8e522a" font-weight="700" text-anchor="middle" xml:space="preserve">商品1件分を受け取る</text>
-<polyline points="474,44 474,51 177,69 177,74" fill="none" stroke="#8e522a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="136.5" y="75" width="81" height="20" fill="#fff3e8" stroke="none" rx="2" stroke-width="0.9"/>
-<rect x="41" y="102" width="277" height="116" fill="#f6eef8" stroke="#cfafd7" rx="4" stroke-width="0.9"/>
+<polyline points="474,44 474,51 167,69 167,74" fill="none" stroke="#8e522a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="143" y="75" width="48" height="20" fill="#fff3e8" stroke="none" rx="2" stroke-width="0.9"/>
+<rect x="41" y="99" width="277" height="114" fill="#f6eef8" stroke="#cfafd7" rx="4" stroke-width="0.9"/>
 <text x="31" y="90" font-size="12.5" font-family="MS Gothic" fill="#566675" font-weight="400" text-anchor="end" xml:space="preserve">20</text>
 <text x="42" y="90" font-size="13.5" font-family="MS Gothic" fill="#183449" font-weight="400" text-anchor="start" xml:space="preserve">{products.map((product) =&gt; (</text>
 <text x="31" y="113" font-size="12.5" font-family="MS Gothic" fill="#566675" font-weight="400" text-anchor="end" xml:space="preserve">21</text>

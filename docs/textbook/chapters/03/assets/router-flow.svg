@@ -5,8 +5,9 @@
 <rect x="103" y="74" width="566" height="30" rx="7" fill="#fff" stroke="#a1bdcf" stroke-width="1.5"/>
 <rect x="88" y="87" width="5" height="5" rx="2.5" fill="#a1bdcf" stroke="none" stroke-width="1.5"/>
 <rect x="95" y="87" width="5" height="5" rx="2.5" fill="#a1bdcf" stroke="none" stroke-width="1.5"/>
-<text x="110.00 120.50 130.99 141.49 151.98 162.48 172.97 183.47 193.96 204.46 214.96 225.45 235.95 246.44 256.94 267.43 277.93 288.43 298.92 309.42 319.91 330.41 340.90 351.40 361.89 372.39 382.89 393.38 403.88 414.37" y="96" font-family="Consolas, MS Gothic, monospace" font-size="19" fill="#182f45" xml:space="preserve">http://localhost:5173/products</text>
-<rect x="328.21" y="75" width="98.96" height="29" rx="3" fill="none" stroke="#a32431" stroke-width="2"/>
+<text x="110.00 120.50 130.99 141.49 151.98 162.48 172.97 183.47 193.96 204.46 214.96 225.45 235.95 246.44 256.94 267.43 277.93 288.43 298.92 309.42 319.91" y="96" font-family="Consolas, MS Gothic, monospace" font-size="19" fill="#182f45" xml:space="preserve">http://localhost:5173</text>
+<text x="336.41 346.90 357.40 367.89 378.39 388.89 399.38 409.88 420.37" y="96" font-family="Consolas, MS Gothic, monospace" font-size="19" fill="#182f45" xml:space="preserve">/products</text>
+<rect x="330.8" y="75" width="105" height="29" rx="3" fill="none" stroke="#a32431" stroke-width="2"/>
 <polyline points="380,114 380,130 376.0,122.0 380,130 384.0,122.0" fill="none" stroke="#174e78" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="82" y="134" width="596" height="42" rx="7" fill="#eaf3fa" stroke="#a1bdcf" stroke-width="1.5"/>
 <text x="104" y="161" font-size="18" fill="#182f45" font-weight="700" text-anchor="start" font-family="Courier New, Meiryo UI, monospace">main.tsx</text>

@@ -13,8 +13,8 @@
   at(336.79, 546.19, [禁じられています。])
 
   at(67.22, 561.79, rect(width: 461pt, height: 0.48pt, stroke: none, fill: black))
-  at(72.14, 583.30, [2026 年 12月11 日])
-  at(198.89, 583.30, [第 1 版])
+  at(72.14, 583.30, text(cjk-latin-spacing: auto)[2026年12月11日])
+  at(198.89, 583.30, text(cjk-latin-spacing: auto)[第1版])
   at(239.57, 583.30, [発行])
 
   at(291.65, 597.58, [著])

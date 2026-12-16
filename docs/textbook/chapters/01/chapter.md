@@ -215,18 +215,18 @@ export default function Counter() {
 ```
 :::
 
+::::
+
+:::: {#page-6 .source-page}
+
 ![［1個追加］を1回押したときの数量と合計金額](assets/quantity-change.png){#ch01-spa-react-result}
 
 ::: {#ch01-spa-react-result-caption .paragraph}
 ［1個追加］を1回押したときの数量と合計金額
 :::
 
-::::
-
-:::: {#page-6 .source-page}
-
 ::: {#ch01-spa-react-quantity .paragraph}
-このコードでは、`useState(1)` を使って数量の初期値を1にしています。ボタンをクリックすると、`setQuantity(quantity + 1)` が数量を更新します。
+`Counter.tsx` では、`useState(1)` を使って数量の初期値を1にしています。ボタンをクリックすると、`setQuantity(quantity + 1)` が数量を更新します。
 :::
 
 ::: {#ch01-spa-react-display .paragraph}
@@ -522,6 +522,10 @@ VS Codeには、複数のフォルダーを1つの画面でまとめて管理で
 本研修では、章ごとにプロジェクトを分けるため、この機能を使用します。
 :::
 
+::: {#ch01-workspace-provided .paragraph}
+配布物に `react-basic.code-workspace` がある場合は、VS Codeでそのファイルを開きます。章フォルダーの追加とワークスペースの保存は省略し、【作業手順③】へ進んでください。
+:::
+
 ::::
 
 :::: {#page-13 .source-page}
@@ -553,23 +557,15 @@ VS Codeのメニューから、［ファイル］→［フォルダーをワー�
 :::
 
 ::: {#ch01-workspace-save-1 .paragraph}
-［ファイル］→［名前を付けてワークスペースを保存］を選択します。
-:::
-
-::: {#ch01-workspace-save-2 .paragraph}
-次の名前で保存してください。
+［ファイル］→［名前を付けてワークスペースを保存］を選び、次の名前で保存します。
 :::
 
 ::: {#ch01-workspace-save-3 .paragraph keep-lines="true"}
 `C:\work\react_basic\react-basic.code-workspace`
 :::
 
-::: {#ch01-workspace-save-4 .paragraph}
-これで、複数の章フォルダーを1つのVS Code画面で管理できるようになりました。
-:::
-
 ::: {#ch01-workspace-save-5 .paragraph}
-次回からは、保存した `react-basic.code-workspace` を開くだけで、登録した章フォルダーをまとめて表示できます。
+次回からは、保存した `react-basic.code-workspace` を開くと、登録した章フォルダーをまとめて表示できます。
 :::
 
 ![VS Codeでch01-setupを含む複数の章フォルダーが表示された画面](assets/vscode-workspace-roots.png){#ch01-workspace-roots}
@@ -677,11 +673,7 @@ Node.js（ノード・ジェイエス）は、JavaScriptをWebブラウザーの
 :::
 
 ::: {#ch01-node-definition-2 .paragraph}
-通常、JavaScriptはWebブラウザーの中で実行される言語として学習します。
-:::
-
-::: {#ch01-node-definition-3 .paragraph}
-しかし、Node.jsを使用すると、自分のPC上でJavaScriptのプログラムを実行できます。
+例えば、PCのターミナルから、Webブラウザーを使わずにJavaScriptを実行できます。
 :::
 
 ::: {#ch01-node-definition-4 .paragraph}
@@ -817,10 +809,6 @@ npmについても、バージョン番号が表示されれば問題ありま�
 Node.jsとnpmのバージョン番号の表示例
 :::
 
-::: {#ch01-tools-npm-ps .paragraph}
-※PowerShellの設定によっては、`npm.ps1` の実行が制限され、`npm -v` がエラーになる場合があります。その場合は、`npm.cmd -v` を使用して確認してください。
-:::
-
 ::: {#ch01-tools-next-title .heading level="minor"}
 開発環境の準備が完了したら
 :::
@@ -942,11 +930,7 @@ Reactプロジェクトのひな形とは
 :::
 
 ::: {#ch01-vite-scaffold-intro-1 .paragraph}
-それでは、実際に `create-vite` を使用して、Reactプロジェクトのひな形を作成してみましょう。
-:::
-
-::: {#ch01-vite-scaffold-intro-2 .paragraph}
-本研修では、完成済みのサンプルプロジェクトも配布していますが、ここではひな形が生成される仕組みを理解するため、別のフォルダーを使用して作成します。
+配布サンプルとは別のフォルダーで、`create-vite` を使ってひな形を作成します。
 :::
 
 ::: {#ch01-vite-folder .step}
@@ -978,7 +962,7 @@ VS Codeの［ファイル］→［新しいウィンドウ］を選択してく�
 :::
 
 ::: {#ch01-vite-open-folder-2 .paragraph}
-新しいウィンドウが開いたら、［ファイル］→［フォルダーを開く］から、先ほど作成した `vite-demo` フォルダーを指定します。
+新しいウィンドウで［ファイル］→［フォルダーを開く］を選び、`vite-demo` を指定します。
 :::
 
 ::: {#ch01-vite-open-folder-3 .paragraph}
@@ -1004,11 +988,7 @@ PS C:\work\react_basic\vite-demo>
 :::
 
 ::: {#ch01-vite-terminal-path-1 .paragraph}
-この部分は、**現在コマンドを実行しようとしているフォルダー**を表しています。
-:::
-
-::: {#ch01-vite-terminal-path-2 .paragraph}
-今回のコマンドでは、この場所にReactプロジェクトのファイルを生成するため、実行するフォルダーを間違えないようにしてください。
+ここが**作成先のフォルダー**です。`vite-demo` を開いていることを確認してください。
 :::
 
 ::: {#ch01-vite-scaffold .step}
@@ -1294,7 +1274,7 @@ VS Codeのエクスプローラーで確認するReactの初期ファイル
 :::
 
 ::: {#ch01-vite-file-display-3 .paragraph}
-しかし、**Reactでは、基本的に `App.tsx` などのコンポーネントに画面の内容を記述します。**
+**Reactでは、`App.tsx` などのファイルにコンポーネントを定義し、その中に画面の内容を記述します。**
 :::
 
 ::: {#ch01-vite-file-display-4 .paragraph}
@@ -1372,7 +1352,7 @@ ReactやViteなど、プログラムの実行に必要なライブラリを取�
 :::
 
 ::: {#ch01-vite-back-3 .paragraph keep-lines="true"}
-`vite-demo` を開いたVS Codeのウィンドウを閉じ、<br>1.2節で作成した `react-basic.code-workspace` に戻ってください。
+`vite-demo` を開いたVS Codeのウィンドウを閉じ、<br>1.2節で確認した `react-basic.code-workspace` に戻ってください。
 :::
 
 ::: {#ch01-vite-back-4 .paragraph}
@@ -1510,11 +1490,7 @@ npm create vite@8.0.0 . -- --template react-ts
 :::
 
 ::: {#ch01-install-first-intro-1 .paragraph}
-それでは、必要なライブラリを実際にインストールしてみましょう。
-:::
-
-::: {#ch01-install-first-intro-2 .paragraph}
-本研修では、あらかじめ用意された `ch01-setup` プロジェクトを使用します。
+配布サンプルの `ch01-setup` に必要なライブラリをインストールしましょう。
 :::
 
 ::: {#ch01-install-terminal-title .step}
@@ -1522,7 +1498,7 @@ npm create vite@8.0.0 . -- --template react-ts
 :::
 
 ::: {#ch01-install-terminal-1 .paragraph}
-VS Codeで `react-basic.code-workspace` を開き、`ch01-setup` のターミナルを起動してください。
+`react-basic.code-workspace` で `ch01-setup` のターミナルを開きます。
 :::
 
 ::: {#ch01-install-terminal-2 .paragraph}
@@ -1799,7 +1775,7 @@ VS Codeの左側にある［エクスプローラー］を開きます。
 :::
 
 ::: {#ch01-start-menu-14 .paragraph}
-見出しの右側にある［…］をクリックし、表示されたメニューから［Npm スクリプト］を選択してください。
+見出しの右側にある［…］をクリックし、［Npm スクリプト］にチェックがなければ選択します。すでにチェックがあれば、メニューを閉じて次へ進んでください。
 :::
 
 ![［…］メニューの［Npm スクリプト］](assets/vscode-npm-panel-menu.png){#ch01-npm-menu}
@@ -1855,11 +1831,7 @@ devの行の右端に表示される実行ボタン（画面の一部）
 :::
 
 ::: {#ch01-start-ready-2 .paragraph}
-実行ボタンをクリックすると、VS Codeの画面下部にターミナルが開き、Viteの開発サーバーが起動します。
-:::
-
-::: {#ch01-start-ready-3 .paragraph}
-正常に起動すると、次のようなURLが表示されます。
+実行ボタンをクリックすると、VS Codeの画面下部にターミナルが開き、開発サーバーのURLが表示されます。
 :::
 
 ::: {#ch01-start-ready-5 .code}

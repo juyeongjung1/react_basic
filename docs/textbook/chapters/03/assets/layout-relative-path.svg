@@ -12,7 +12,7 @@
 <text x="724" y="204" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="16" fill="#174e78" text-anchor="end" font-weight="400">pathなし／URLにパスを追加しない</text>
 <text x="37" y="238" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="17" fill="#174e78" text-anchor="start" font-weight="700">子ルート</text>
 <rect x="35" y="247" width="226" height="61" rx="7" fill="#fff" stroke="#a1bdcf" stroke-width="1.5"/>
-<text x="148" y="271" font-family="Courier New, Meiryo UI, monospace" font-size="17" fill="#182f45" text-anchor="middle" font-weight="700">index</text>
+<text x="148" y="271" font-family="Courier New, Meiryo UI, monospace" font-size="17" fill="#182f45" text-anchor="middle" font-weight="700">path=&quot;&quot;</text>
 <text x="148" y="295" font-family="Courier New, Meiryo UI, monospace" font-size="17" fill="#182f45" text-anchor="middle" font-weight="400">HomePage</text>
 <polyline points="148.00,312.00 148.00,326.00 144.00,318.00 148.00,326.00 152.00,318.00" stroke="#1a6657" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="35" y="329" width="226" height="34" rx="7" fill="#edf6f0" stroke="#87b4a4" stroke-width="1.5"/>

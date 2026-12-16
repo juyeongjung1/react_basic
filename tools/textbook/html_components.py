@@ -176,7 +176,7 @@ def code_highlight_spans(rows, targets):
                         return len(code[:offset].encode('utf-16-le')) // 2
                     row_start = starts[row_index]
                     spans[row_index].append((index, utf16(begin-row_start), utf16(end-row_start),
-                                             target.get('block', False)))
+                                             target.get('block', False), target.get('padding', {})))
                 start += len(line) + 1
     return spans
 

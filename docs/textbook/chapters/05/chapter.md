@@ -718,10 +718,10 @@ React側では、第4章で学習したtryとcatchによる通信エラーへの
 `ch05-api` のpackage.jsonを展開すると、起動用のスクリプトが表示されます。今回は、5.2のREST APIを起動するため、**dev:5.2の右側にある［▷］（実行ボタン）をクリックしてください。**
 :::
 
-![NPMスクリプトから5.2のREST APIを起動する](assets/npm-api-run.png){#ch05-52-figure-npm-run}
+![NPMスクリプトからdev:5.2を実行する（配布版ではこの下にdev:5.3とdev:5.4も表示されます）](assets/npm-api-run.png){#ch05-52-figure-npm-run}
 
 ::: {#ch05-52-figure-npm-run-caption .paragraph}
-NPMスクリプトから5.2のREST APIを起動する
+NPMスクリプトからdev:5.2を実行する（配布版ではこの下にdev:5.3とdev:5.4も表示されます）
 :::
 
 ::: {#ch05-52-npm-started .paragraph}
@@ -949,7 +949,7 @@ REST APIの基本構成、商品情報を登録済みのデータベース、商
 :::
 
 ::: {#ch05-52-par-46 .paragraph}
-8．ブラウザーで `http://127.0.0.1:3000/api/products` を開き、6件の商品情報がJSON形式で返されることを確認してください。
+8．➁のSQL文で商品番号の昇順を指定したことを確認してください。ブラウザーで `http://127.0.0.1:3000/api/products` を開きます。JSON形式で返された6件の商品情報が、商品番号の小さい順（101～106）に並んでいることを確認してください。
 :::
 
 ::: {#ch05-52-par-47 .paragraph}
@@ -957,7 +957,7 @@ REST APIの基本構成、商品情報を登録済みのデータベース、商
 :::
 
 ::: {#ch05-52-par-48 .paragraph}
-商品番号101～106の6件の商品情報が表示され、各商品の商品名と単価が正しければ、演習完了です。
+商品番号101～106の6件が表示され、商品名と単価が正しければ演習完了です。
 :::
 
 ![REST APIを利用して6件の商品情報を一覧表示できることを確認する](assets/products-exercise.png){#ch05-52-figure-4}

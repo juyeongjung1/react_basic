@@ -10,7 +10,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="products/new" element={<ProductRegisterPage />} />
         <Route path="products/:id" element={<ProductDetailPage />} />

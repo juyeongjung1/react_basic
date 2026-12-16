@@ -20,9 +20,9 @@ function placeCodeHighlights(root) {
       const lineHeight = Number.parseFloat(getComputedStyle(pre).lineHeight);
       const range = document.createRange();
       const source = pre.textContent ?? '';
-      for (const [id, first, last, block] of JSON.parse(pre.dataset.codeHighlights)) {
+      for (const [id, first, last, block, padding] of JSON.parse(pre.dataset.codeHighlights)) {
         if (last > offset) throw new Error('赤枠の文字位置が表示コードを超えています。');
-        const group = groups.get(id) || { block, lineHeight, boxes: [], tightLeft: false, tightRight: false };
+        const group = groups.get(id) || { block, padding, lineHeight, boxes: [], tightLeft: false, tightRight: false };
         group.tightLeft ||= first > 0 && /\S/.test(source.charAt(first - 1));
         group.tightRight ||= /\S/.test(source.charAt(last));
         groups.set(id, group);
@@ -40,7 +40,7 @@ function placeCodeHighlights(root) {
     }
 
     const frames = [];
-    for (const [id, { block, lineHeight, boxes, tightLeft, tightRight }] of groups) {
+    for (const [id, { block, padding, lineHeight, boxes, tightLeft, tightRight }] of groups) {
       if (!boxes.length) throw new Error('コードの赤枠に対応する文字がありません。');
       const visualLines = [];
       for (const box of boxes.sort((a, b) => a.top - b.top || a.left - b.left)) {
@@ -55,6 +55,7 @@ function placeCodeHighlights(root) {
       for (const box of rects) {
         frames.push({ id, box, pad: {
           left: tightLeft ? .45 : 1.55, top: 1.3, right: tightRight ? .45 : 1.55, bottom: 1.3,
+          ...padding,
         } });
       }
     }

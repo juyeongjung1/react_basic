@@ -125,14 +125,14 @@
   "ch03-layout-r132": [
     "import MainLayout from '../layouts/MainLayout'",
     {
-      "text": "<Route element={<MainLayout />}>\n        <Route index element={<HomePage />} />\n        <Route path=\"products\" element={<ProductListPage />} />\n        <Route path=\"guide\" element={<GuidePage />} />\n      </Route>",
+      "text": "<Route element={<MainLayout />}>\n        <Route path=\"\" element={<HomePage />} />\n        <Route path=\"products\" element={<ProductListPage />} />\n        <Route path=\"guide\" element={<GuidePage />} />\n      </Route>",
       "block": true
     }
   ],
   "ch03-layout-r165": [
     "<Route element={<MainLayout />}>",
     {
-      "text": "<Route index element={<HomePage />} />\n        <Route path=\"products\" element={<ProductListPage />} />\n        <Route path=\"guide\" element={<GuidePage />} />",
+      "text": "<Route path=\"\" element={<HomePage />} />\n        <Route path=\"products\" element={<ProductListPage />} />\n        <Route path=\"guide\" element={<GuidePage />} />",
       "block": true
     },
     "</Route>"
@@ -142,7 +142,7 @@
     "path=\"guide\""
   ],
   "ch03-layout-r267": [
-    "index",
+    "path=\"\"",
     "element={<HomePage />}"
   ],
   "ch03-navigation-r461": [
@@ -172,15 +172,24 @@
     "nav-pills",
     {
       "text": "nav-link",
-      "within": "<NavLink to=\"/\" className=\"nav-link\" end>"
+      "within": "<NavLink to=\"/\" className=\"nav-link\" end>",
+      "padding": {
+        "right": 1.15
+      }
     },
     {
       "text": "nav-link",
-      "within": "<NavLink to=\"/products\" className=\"nav-link\">"
+      "within": "<NavLink to=\"/products\" className=\"nav-link\">",
+      "padding": {
+        "right": 1.15
+      }
     },
     {
       "text": "nav-link",
-      "within": "<NavLink to=\"/guide\" className=\"nav-link\">"
+      "within": "<NavLink to=\"/guide\" className=\"nav-link\">",
+      "padding": {
+        "right": 1.15
+      }
     }
   ],
   "ch03-navigation-home-end-code": [

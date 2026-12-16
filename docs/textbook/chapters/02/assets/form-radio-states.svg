@@ -18,7 +18,7 @@
   <text x="25" y="240" font-family="Meiryo, MS Gothic, sans-serif" font-size="16.8" fill="#183449" font-weight="400" text-anchor="start">店頭販売</text>
   <text x="612" y="24" font-family="Meiryo, MS Gothic, sans-serif" font-size="23" fill="#205b84" font-weight="700" text-anchor="middle">選択後</text>
   <rect x="472" y="36" width="280" height="37" rx="6" fill="#edf6f3" stroke="#aabfcf" stroke-width="1.4"/>
-  <text x="612" y="61.045" font-family="Meiryo, MS Gothic, sans-serif" font-size="18.7" fill="#183449" font-weight="400" text-anchor="middle">salesMethod = &#x27;オンライン販売&#x27;</text>
+  <text x="612" y="61.045" font-family="Meiryo, MS Gothic, sans-serif" font-size="17" fill="#183449" font-weight="400" text-anchor="middle">salesMethod = &#x27;オンライン販売&#x27;</text>
   <rect x="472" y="84" width="280" height="175" rx="6" fill="white" stroke="#aabfcf" stroke-width="1.4"/>
   <rect x="472" y="84" width="280" height="26" rx="6" fill="#ebf2f6" stroke="#aabfcf" stroke-width="1.4"/>
   <circle cx="481" cy="97" r="1.8" fill="#91a9b8" stroke="none" stroke-width="1"/>

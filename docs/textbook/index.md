@@ -72,7 +72,6 @@
 | img |  | 02:ch02-21-table-02 |
 | import |  | 02:ch02-21-paragraph-22 |
 | import type |  | 06:ch06-61-form-event-type |
-| index |  | 03:ch03-layout-r271 |
 | input |  | 02:ch02-21-table-02 |
 | INSERT INTO |  | 06:ch06-61-insert |
 | INTEGER |  | 05:ch05-51-create-table |

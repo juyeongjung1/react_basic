@@ -1344,7 +1344,7 @@ SPAの特徴である、ページ全体を再読み込みせずに画面を切�
 :::
 
 ::: {#ch03-router-r507 .paragraph}
-この確認演習では、前の補足で確認した研修用のフォルダー構成とURLを使用します。ルートの定義には、入口以降の相対パスを指定してください。
+確認演習でも図3.2.6と同じ `/sample-3-2` が入口です。入口に続くパスから先頭の `/` を除き、`path` に指定します。
 :::
 
 ::: {#ch03-router-r509 .paragraph numbered="true"}
@@ -1611,7 +1611,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="guide" element={<GuidePage />} />
       </Route>
@@ -1651,7 +1651,7 @@ export default function AppRoutes() {
 ~~~tsx
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="guide" element={<GuidePage />} />
       </Route>
@@ -1810,33 +1810,25 @@ import { Outlet } from 'react-router'
 :::
 
 ::: {#ch03-layout-r262 .step}
-**④ indexで親ルートのURLに対応する画面を指定する**
+**④ ホーム画面の子ルートに空文字列を指定する**
 :::
 
 ::: {#ch03-layout-r264 .paragraph}
-ホーム画面のルートには、前節とは異なる記述を使用しています。
+前節の通常構成では、ホーム画面に `path="/"` を指定しました。今回は、ホーム画面も子ルートとして指定します。
 :::
 
 ::: {#ch03-layout-r267 .code code-label="TSXの記述例（通常構成・抜粋）" filename="src/routes/AppRoutes.tsx" example="true"}
 ~~~tsx
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
 ~~~
 :::
 
 ::: {#ch03-layout-r271 .paragraph}
-`index` は、親ルートに対応するURLにアクセスした場合に表示する、デフォルトの子ルートを指定するための属性です。
+ホーム画面では、親ルートのパスに何も付け加えないため、`path` に空文字列（`""`）を指定します。
 :::
 
 ::: {#ch03-layout-r273 .paragraph}
-今回の場合は、サイトのルートである `/` にアクセスすると、`MainLayout` の `Outlet` の位置に `HomePage` が表示されます。
-:::
-
-::: {#ch03-layout-r275 .paragraph}
-前節の通常構成では、ホーム画面のルートを `path="/"` で指定していました。今回は、共通レイアウトのデフォルトの子ルートとしてホーム画面を指定するため、`index` を使用しています。
-:::
-
-::: {#ch03-layout-r277 .paragraph}
-`index` を指定するルートには、`path` を指定しません。
+サイトのルート（`/`）にアクセスすると、`MainLayout` の `Outlet` の位置に `HomePage` が表示されます。
 :::
 
 ::: {#ch03-layout-r279 .paragraph}
@@ -1846,7 +1838,7 @@ import { Outlet } from 'react-router'
 ::: {#ch03-layout-r281 .table column-widths="26 26 48"}
 | URLのパス | 共通レイアウト | Outletに表示するコンポーネント |
 |---|---|---|
-| `/` | `MainLayout` | `HomePage`（index） |
+| `/` | `MainLayout` | `HomePage` |
 | `/products` | `MainLayout` | `ProductListPage` |
 | `/guide` | `MainLayout` | `GuidePage` |
 :::
@@ -1916,7 +1908,7 @@ import { Outlet } from 'react-router'
 :::
 
 ::: {#ch03-layout-r327 .paragraph}
-この確認演習では、上の補足で確認した研修用のフォルダーとURLを使用します。既存の相対パスを維持し、共通レイアウトを適用しましょう。
+確認演習では、講義用サンプルと同じURLのパスを使います。3つの画面の `path` はそのままにして、共通レイアウトを適用しましょう。
 :::
 
 ::: {#ch03-layout-r329 .paragraph numbered="true"}
@@ -1932,7 +1924,7 @@ import { Outlet } from 'react-router'
 :::
 
 ::: {#ch03-layout-r334 .paragraph numbered="true"}
-2．2つのファイルに記載された➀～➅の番号付きコメントを確認し、指示された箇所を実装してください。➁は既存コードの確認、それ以外は実装問題です。
+2．2つのファイルに記載された➀～➄の番号付きコメントを確認し、指示された箇所を実装してください。➁は既存コードの確認、それ以外は実装問題です。
 :::
 
 ::: {#ch03-layout-r336 .table column-widths="11 28 61"}
@@ -1943,7 +1935,6 @@ import { Outlet } from 'react-router'
 | ➂ | `MainLayout.tsx` | メニューとフッターの間にOutletを配置する。 |
 | ➃ | `AppRoutes.tsx` | layoutsフォルダーのMainLayoutを読み込む。 |
 | ➄ | `AppRoutes.tsx` | 既存の3つのRouteを、MainLayoutを表示する親Routeで囲む。親Routeにはpathを指定しない。 |
-| ➅ | `AppRoutes.tsx` | ホームのRouteを、indexを使用する記述に変更する。 |
 :::
 
 ::: {#ch03-layout-r345 .paragraph}
@@ -2019,7 +2010,7 @@ import { Outlet } from 'react-router'
 
 ● `path` を指定しない親ルートは、URLのパスを追加せず、子ルートに共通レイアウトを適用できる。
 
-● `index` は、親ルートのURLに対応するデフォルトの子ルートを指定する。
+● 親ルートと同じURLで表示する子ルートには、`path=""` を指定できる。
 :::
 :::::
 
@@ -2728,7 +2719,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="products/:id" element={<ProductDetailPage />} />
         <Route path="guide" element={<GuidePage />} />
@@ -3035,10 +3026,6 @@ REST APIとデータベースを連携させるアプリケーションでは、
 ![取得した商品番号を使ってREST APIから商品情報を取得する流れ（後続の章で実装）](assets/url-parameters-api.svg)
 :::
 
-~~~{#ch03-params-r426 .tsx code-label="TSXの記述例（通常構成・抜粋）" filename="src/pages/ProductDetailPage.tsx" example="true" wide-code-label="true"}
-  // 実際の開発では、idを使ってREST APIから商品情報を取得する。
-~~~
-
 ::::
 
 :::: {#ch03-params-r434 .training-note breakable="true"}
@@ -3088,7 +3075,7 @@ REST APIとデータベースを連携させるアプリケーションでは、
 :::
 
 ::: {#ch03-params-r484 .paragraph}
-この確認演習では、上の補足で確認した配布サンプルのURLを使用してください。商品詳細画面のルートは `products/:id` のまま、［詳細］のリンク先には `/sample-3-5/products/` に商品番号を続けたパスを指定します。
+この確認演習では、上の補足で確認した配布サンプルのURLを使用してください。商品詳細画面の子ルートには、通常構成と同じ `products/:id` を指定します。［詳細］のリンク先には `/sample-3-5/products/` に商品番号を続けたパスを指定します。
 :::
 
 ::: {#ch03-params-r486 .paragraph numbered="true"}
@@ -3397,7 +3384,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         <Route path="products/new" element={<ProductRegisterPage />} />
         <Route path="products/:id" element={<ProductDetailPage />} />
@@ -3536,7 +3523,7 @@ useNavigate()で関数を取得し、navigate()で画面遷移を実行する
 :::
 
 ::: {#ch03-programmatic-r858 .paragraph}
-次に、この関数をボタンのクリックイベントと結び付けます。
+次に、`handleRegister` をボタンのクリックイベントと結び付けます。
 :::
 
 ::: {#ch03-programmatic-r861 .code code-label="TSXの記述例（通常構成・抜粋）" filename="src/pages/ProductRegisterPage.tsx" example="true" wide-code-label="true"}

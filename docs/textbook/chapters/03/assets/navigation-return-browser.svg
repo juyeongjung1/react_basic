@@ -37,8 +37,9 @@
 <rect x="10" y="272" width="352" height="140" rx="7" fill="#fff" stroke="#a1bdcf" stroke-width="1.5"/>
 <rect x="11" y="273" width="350" height="21" rx="5" fill="#eaf3fa" stroke="none" stroke-width="1.5"/>
 <rect x="25" y="276" width="329" height="15" rx="3" fill="#fff" stroke="#a1bdcf" stroke-width="0.8"/>
-<text x="30.00 38.01 46.02 54.03 62.04 70.05 78.06 86.07 94.08 102.09 110.10 118.11 126.12 134.13 142.14 150.15 158.16 166.17 174.18 182.19 190.20 198.21 206.22 214.23 222.24 230.25 238.25 246.26 254.27 262.28 270.29 278.30 286.31 294.32 302.33 310.34 318.35 326.36" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">http://127.0.0.1:5174/sample-3-4/guide</text>
-<rect x="196.21" y="275" width="140.17" height="17" rx="3" fill="none" stroke="#a32431" stroke-width="1.6"/>
+<text x="30.00 38.01 46.02 54.03 62.04 70.05 78.06 86.07 94.08 102.09 110.10 118.11 126.12 134.13 142.14 150.15 158.16 166.17 174.18 182.19 190.20" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">http://127.0.0.1:5174</text>
+<text x="204.21 212.22 220.23 228.24 236.25 244.25 252.26 260.27 268.28 276.29 284.30 292.31 300.32 308.33 316.34 324.35 332.36" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">/sample-3-4/guide</text>
+<rect x="198.81" y="274" width="145.97" height="19" rx="3" fill="none" stroke="#a32431" stroke-width="1.6"/>
 <rect x="11" y="294" width="350" height="21" rx="0" fill="#212529" stroke="none" stroke-width="1.5"/>
 <text x="20" y="310" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="16" fill="#fff" text-anchor="start" font-weight="700">商品管理システム</text>
 <rect x="16" y="295" width="150" height="19" rx="3" fill="none" stroke="#a32431" stroke-width="1.7"/>
@@ -55,8 +56,9 @@
 <rect x="398" y="272" width="352" height="140" rx="7" fill="#fff" stroke="#a1bdcf" stroke-width="1.5"/>
 <rect x="399" y="273" width="350" height="21" rx="5" fill="#eaf3fa" stroke="none" stroke-width="1.5"/>
 <rect x="413" y="276" width="329" height="15" rx="3" fill="#fff" stroke="#a1bdcf" stroke-width="0.8"/>
-<text x="418.00 426.01 434.02 442.03 450.04 458.05 466.06 474.07 482.08 490.09 498.10 506.11 514.12 522.13 530.14 538.15 546.16 554.17 562.18 570.19 578.20 586.21 594.22 602.23 610.24 618.25 626.25 634.26 642.27 650.28 658.29 666.30" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">http://127.0.0.1:5174/sample-3-4</text>
-<rect x="584.21" y="275" width="92.11" height="17" rx="3" fill="none" stroke="#a32431" stroke-width="1.6"/>
+<text x="418.00 426.01 434.02 442.03 450.04 458.05 466.06 474.07 482.08 490.09 498.10 506.11 514.12 522.13 530.14 538.15 546.16 554.17 562.18 570.19 578.20" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">http://127.0.0.1:5174</text>
+<text x="592.21 600.22 608.23 616.24 624.25 632.25 640.26 648.27 656.28 664.29 672.30" y="288" font-family="Consolas, MS Gothic, monospace" font-size="14.5" fill="#182f45" xml:space="preserve">/sample-3-4</text>
+<rect x="586.81" y="274" width="97.91" height="19" rx="3" fill="none" stroke="#a32431" stroke-width="1.6"/>
 <rect x="399" y="294" width="350" height="21" rx="0" fill="#212529" stroke="none" stroke-width="1.5"/>
 <text x="408" y="310" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="16" fill="#fff" text-anchor="start" font-weight="700">商品管理システム</text>
 <rect x="399" y="315" width="350" height="23" rx="0" fill="#f8f9fa" stroke="none" stroke-width="1.5"/>
@@ -65,9 +67,9 @@
 <rect x="405" y="316" width="68" height="21" rx="3" fill="none" stroke="#a32431" stroke-width="1.7"/>
 <text x="516.5" y="332" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="16" fill="#0d6efd" text-anchor="middle" font-weight="400">商品一覧</text>
 <text x="614.0" y="332" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="16" fill="#0d6efd" text-anchor="middle" font-weight="400">ご利用案内</text>
-<text x="408" y="357" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="19" fill="#182f45" text-anchor="start" font-weight="700">ホーム</text>
-<rect x="404" y="341" width="66" height="21" rx="3" fill="none" stroke="#a32431" stroke-width="1.7"/>
-<text x="408" y="374" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="15" fill="#182f45" text-anchor="start" font-weight="400">商品管理システムへようこそ。</text>
+<text x="408" y="359" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="19" fill="#182f45" text-anchor="start" font-weight="700">ホーム</text>
+<rect x="404" y="340.5" width="66" height="24" rx="3" fill="none" stroke="#a32431" stroke-width="1.7"/>
+<text x="408" y="382" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="15" fill="#182f45" text-anchor="start" font-weight="400">商品管理システムへようこそ。</text>
 <rect x="399" y="395" width="350" height="16" rx="3" fill="#f8f9fa" stroke="none" stroke-width="1.5"/>
 <text x="574.0" y="408" font-family="Meiryo UI, MS PGothic, sans-serif" font-size="14" fill="#182f45" text-anchor="middle" font-weight="400">商品管理システム</text>
 <polyline points="367.00,304.00 393.00,304.00 385.00,308.00 393.00,304.00 385.00,300.00" stroke="#a32431" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>

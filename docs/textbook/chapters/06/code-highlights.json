@@ -83,11 +83,7 @@
   ],
   "ch06-62-detail-link": [
     {
-      "text": "/edit",
-      "line": 50
-    },
-    {
-      "text": "${product.id}",
+      "text": "/${product.id}/edit",
       "line": 50
     }
   ],
@@ -149,7 +145,7 @@
       "line": 62
     },
     {
-      "text": "${id}",
+      "text": "/${id}",
       "line": 62
     },
     {
@@ -196,7 +192,10 @@
   "ch06-62-return": [
     {
       "text": "result.changes === 0",
-      "line": 80
+      "line": 80,
+      "padding": {
+        "right": 1.2
+      }
     },
     {
       "text": "res.status(404)",
@@ -209,7 +208,7 @@
   ],
   "ch06-62-navigate": [
     {
-      "text": "${id}",
+      "text": "/${id}",
       "line": 64
     }
   ],

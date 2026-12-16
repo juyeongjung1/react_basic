@@ -32,7 +32,7 @@
   <rect x="11" y="290" width="166" height="46" rx="6" fill="#f0f5fa" stroke="#aabfcf" stroke-width="1.4"/>
   <text x="94" y="319.65" font-family="Meiryo, MS Gothic, sans-serif" font-size="19" fill="#183449" font-weight="400" text-anchor="middle">入力欄</text>
   <rect x="555" y="290" width="194" height="46" rx="6" fill="#edf6f3" stroke="#aabfcf" stroke-width="1.4"/>
-  <text x="652" y="319.3" font-family="Meiryo, MS Gothic, sans-serif" font-size="18" fill="#183449" font-weight="400" text-anchor="middle">productName（state）</text>
+  <text x="652" y="319.3" font-family="Meiryo, MS Gothic, sans-serif" font-size="16.5" fill="#183449" font-weight="400" text-anchor="middle">productName（state）</text>
   <polyline points="186,300 546,300" fill="none" stroke="#205b84" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="537,295 546,300 537,305" fill="none" stroke="#205b84" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <polyline points="546,324 186,324" fill="none" stroke="#226757" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>

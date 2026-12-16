@@ -369,7 +369,7 @@ React 開発入門<br>
 :::
 
 ::: {#front-course-audience .paragraph}
-本コースでは、SPA の画面遷移や通信の考え方を、React と TypeScript を使って実装します。画面遷移とデータベース連携を備えた SPA を構築したい方が対象です。
+本コースでは、React と TypeScript を使って、SPA の画面遷移や API との通信を実装します。画面遷移とデータベース連携を備えた SPA を構築したい方が対象です。
 :::
 
 ::: {#front-prerequisites .paragraph}

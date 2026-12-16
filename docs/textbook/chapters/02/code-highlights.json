@@ -38,6 +38,12 @@
       "block": true
     }
   ],
+  "ch02-21-code-09": [
+    "class"
+  ],
+  "ch02-21-code-10": [
+    "className"
+  ],
   "ch02-22-code-01": [
     {
       "text": "const product = {\n    name: 'ノート',\n    price: 250,\n    imagePath: '/images/notebook.png'\n  }",

@@ -130,7 +130,7 @@ Reactでは、コンポーネントをJavaScriptやTypeScriptの関数として�
 :::
 
 ::: {#ch02-21-paragraph-07 .paragraph}
-第1章で使用した `App.tsx` も、Reactのコンポーネントです。
+第1章で使用した `App.tsx` に定義されている `App` 関数も、Reactのコンポーネントです。
 :::
 
 ::: {#ch02-21-paragraph-08 .paragraph}
@@ -475,7 +475,7 @@ return (
 :::
 
 ::: {#ch02-21-paragraph-56 .paragraph}
-なお、`<h1>` や `<p>` のように内容を記述する要素は、通常のHTMLと同じように `</h1>` や `</p>` で閉じます。
+なお、`<h1>` や `<p>` は、HTMLと同じように `</h1>` や `</p>` で閉じます。
 :::
 ::::
 
@@ -492,7 +492,7 @@ JSXでは、一部のHTML属性の名前が異なります。代表的なもの�
 通常のHTMLでは、次のように記述します。
 :::
 
-::: {#ch02-21-code-09 .code example="true" highlight-tokens="class"}
+::: {#ch02-21-code-09 .code example="true"}
 ~~~html
 <p class="text-primary">こんにちは</p>
 ~~~
@@ -502,7 +502,7 @@ JSXでは、一部のHTML属性の名前が異なります。代表的なもの�
 同じCSSのクラスをJSXで指定する場合は、次のように記述します。
 :::
 
-::: {#ch02-21-code-10 .code example="true" highlight-tokens="className"}
+::: {#ch02-21-code-10 .code example="true"}
 ~~~tsx
 <p className="text-primary">こんにちは</p>
 ~~~
@@ -2955,12 +2955,13 @@ export default function Sample2_6() {
 ~~~
 :::
 
-::: {#ch02-26-paragraph-13 .paragraph}
-2.2節では、1件の商品情報をオブジェクトとして定義しました。今回は、同じ形式で複数の商品情報を用意し、それらを1つの配列 `products` に格納しています。
-:::
 ::::
 
 :::: {#page-63 .source-page}
+::: {#ch02-26-paragraph-13 .paragraph}
+2.2節では、1件の商品情報をオブジェクトとして定義しました。今回は、同じ形式で複数の商品情報を用意し、それらを1つの配列 `products` に格納しています。
+:::
+
 ::: {#ch02-26-paragraph-14 .paragraph}
 それぞれの商品オブジェクトは、次の3つのプロパティを持っています。
 :::
@@ -3321,10 +3322,6 @@ map()によって4件の商品データが4行に表示されることを確認�
 :::: {#page-72 .source-page}
 ::: {#ch02-26-paragraph-64 .paragraph}
 テーブルの見出しを除いて4行表示されており、それぞれの商品番号・商品名・単価が正しければ、一覧表示は完成です。
-:::
-
-::: {#ch02-26-paragraph-65 .paragraph}
-また、ブラウザーの開発者ツールのコンソールを開き、`key` に関する警告が表示されていないことも確認してください。
 :::
 
 ::: {#ch02-26-paragraph-66 .paragraph}
@@ -3736,7 +3733,7 @@ ReactのJSXでは、`for` の代わりに **htmlFor** を使用します。今�
 :::
 
 ::: {#ch02-form-line-318 .paragraph}
-しかし、ユーザーが「ノートPC」と入力しようとしても、stateを更新する処理がありません。Reactは `value` に指定されたstateの値を入力欄に反映するため、ユーザーが入力した変更を保持できません。
+しかし、ユーザーが「ノートPC」と入力しようとしても、stateを更新する処理がありません。Reactが `value` に指定されたstateの値を入力欄に反映するため、表示は「ノート」に戻ります。
 :::
 
 ::: {#ch02-form-line-320 .paragraph}
@@ -3927,7 +3924,7 @@ Reactでは、`select` 要素に指定した値と一致する `option` が選�
 :::
 
 ::: {#ch02-form-line-460 .paragraph}
-これまでの構文によって、フォームに入力・選択された値をstateとして管理できるようになりました。
+これまでの構文によって、フォームに入力した値や選択肢から選んだ値をstateとして管理できるようになりました。
 :::
 
 ::: {#ch02-form-line-462 .paragraph}
@@ -3966,6 +3963,10 @@ JavaScriptの `||` は、左側の値が真として扱われる場合はその�
 販売状態については、2.5節で学習した三項演算子を使用して、`isAvailable` が `true` の場合は「販売中」、`false` の場合は「販売停止」と表示しています。
 :::
 
+::::
+
+:::: {#page-84 .source-page}
+
 ::: {#ch02-form-line-485 .paragraph}
 ユーザーがフォームを操作するとstateが更新され、Reactがコンポーネントを再レンダリングします。その際、新しいstateの値がフォームと確認エリアの両方に使用されます。
 :::
@@ -3973,9 +3974,6 @@ JavaScriptの `||` は、左側の値が真として扱われる場合はその�
 ::: {#ch02-form-line-487 .paragraph}
 **入力欄と確認エリアで同じstateを使用しているため、確認エリアを個別に書き換える処理を記述する必要はありません。**
 :::
-::::
-
-:::: {#page-84 .source-page}
 
 ::: {#ch02-form-syntax-⑦ .step}
 **⑦ 入力内容をクリアする**

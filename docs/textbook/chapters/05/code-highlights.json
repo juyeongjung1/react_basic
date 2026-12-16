@@ -93,7 +93,10 @@
   "ch05-53-params": [
     {
       "text": "searchKeyword: string",
-      "line": 18
+      "line": 18,
+      "padding": {
+        "right": 1.25
+      }
     },
     {
       "text": "params: { keyword: searchKeyword }",
@@ -153,7 +156,10 @@
   "ch05-54-request": [
     {
       "text": "productId: string",
-      "line": 17
+      "line": 17,
+      "padding": {
+        "right": 1.25
+      }
     },
     {
       "text": "`/api/products/${productId}`",

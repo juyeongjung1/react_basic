@@ -9,7 +9,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="" element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
         {/* ➁ 実装：productsに続く1つのパスをidというURLパラメータとして定義し、ProductDetailPageを表示する子Routeを追加してください。 */}
         <Route path="guide" element={<GuidePage />} />
