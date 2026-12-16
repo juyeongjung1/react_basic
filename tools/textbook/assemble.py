@@ -199,7 +199,13 @@ def assemble_markdown(out, collection):
                 footerless.add(1)
             footer_pages.extend(page for i, page in enumerate(pages, 1) if i not in footerless)
         renumber_footers(flow,footer_pages)
-        bookmarks=[[1,chapter['title'],chapter['bookmark_page']] for chapter in chapters]
+        bookmarks=[]
+        for chapter in chapters:
+            bookmarks.append([1,chapter['title'],chapter['bookmark_page']])
+            for node,_ in entries:
+                target=node['attrs']['target']
+                if target.startswith(chapter['chapter']+':') and re.match(r'\d+\.\d+\.?\s',node['text']):
+                    bookmarks.append([2,node['text'],destinations[target]])
         if collection.get('index'):
             if print_layout:
                 pad_before_start(flow,blanks,even=False)
@@ -220,7 +226,7 @@ def assemble_markdown(out, collection):
             assert len(flow)%2==0,'奥付は偶数ページに置いてください'
         contents=link_markdown_contents(flow,entries,destinations)
         flow.set_metadata({'title':collection['title']})
-        flow.set_toc(bookmarks)
+        flow.set_toc(bookmarks,collapse=0)
         flow.subset_fonts()
         flow.save(out/filename,garbage=4,deflate=True)
         report={'title':collection['title'],'flow_pages':len(flow),
