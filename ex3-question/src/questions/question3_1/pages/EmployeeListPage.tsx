@@ -2,9 +2,7 @@
 // 社員データをカード形式で並べる画面
 
 /* d. 子コンポーネントの読み込みの確認（EmployeeListPage.tsx）
-   社員ごとにカードを表示できるよう、
-   社員カード（EmployeeCard）を
-   components フォルダーから読み込んでいます。
+   社員ごとにカードを表示できるよう、社員カード（EmployeeCard）を components フォルダーから読み込んでいます。
    ファイルの先頭にあるインポートを確認してください。
  */
 import EmployeeCard from '../components/EmployeeCard'
@@ -27,11 +25,9 @@ export default function EmployeeListPage() {
       <h1>社員一覧</h1>
       <div className="row g-3">
         {/* f. 社員カードの配置（EmployeeListPage.tsx）
-            map() を使用し、社員データ（employees）の各要素に対して
-            EmployeeCard を1つずつ配置してください。
+            map() を使用し、社員データ（employees）の各要素に対して EmployeeCard を1つずつ配置してください。
             1件分の社員情報を受け取る変数名は employee とします。
-            社員番号（employee.id）をProps id、
-            氏名（employee.name）をProps name、
+            社員番号（employee.id）をProps id、氏名（employee.name）をProps name、
             部署（employee.department）をProps department に渡してください。
             key にも社員番号（employee.id）を指定してください。
         */}

@@ -17,11 +17,8 @@ export default function AppRoutes() {
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="guide" element={<GuidePage />} />
         {/* a. 社員登録画面のルートの確認（AppRoutes.tsx）
-            1. 共通レイアウトの子ルートで、
-               社員登録画面の path が 'employees/new'
-               であることを確認してください。
-            2. element に社員登録画面（EmployeeRegisterPage）のReact要素が
-               指定されていることを確認してください。
+            1. 共通レイアウトの子ルートで、社員登録画面の path が 'employees/new' であることを確認してください。
+            2. element に社員登録画面（EmployeeRegisterPage）のReact要素が指定されていることを確認してください。
         */}
         <Route path="employees/new" element={<EmployeeRegisterPage />} />
         <Route path="employees/:id" element={<EmployeeDetailPage />} />

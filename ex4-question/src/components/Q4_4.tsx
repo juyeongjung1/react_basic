@@ -1,8 +1,7 @@
 /* 演習 4.4. 社員一覧を自動的に表示する */
 
 /* a. useEffectの読み込み（Q4_4.tsx）
-    ファイルの先頭にある react からの既存のインポート文に
-    useEffect を追加してください。
+    ファイルの先頭にある react からの既存のインポート文に useEffect を追加してください。
     すでに読み込んでいる useState はそのまま残してください。
  */
 import { useState } from 'react'
@@ -24,25 +23,19 @@ export default function Q4_4() {
   /* 2. 社員一覧を取得する非同期関数（loadEmployees）の定義を確認してください。
    */
   async function loadEmployees() {
-    /* 3. axios.get() の第1引数に '/api/employees' を指定して
-          GETリクエストを送信していることを確認してください。
-       4. await で受け取ったレスポンスを
-          定数 response に格納していることを確認してください。
+    /* 3. axios.get() の第1引数に '/api/employees' を指定してGETリクエストを送信していることを確認してください。
+       4. await で受け取ったレスポンスを定数 response に格納していることを確認してください。
      */
     const response = await axios.get<Employee[]>('/api/employees')
-    /* 5. 取得した社員データ（response.data）を
-          更新用関数（setEmployees）に渡していることを確認してください。
+    /* 5. 取得した社員データ（response.data）を更新用関数（setEmployees）に渡していることを確認してください。
        関数の定義は変更しないでください。
      */
     setEmployees(response.data)
   }
 
   /* c. 画面表示時の自動取得（Q4_4.tsx）
-      非同期関数（loadEmployees）の定義の後、
-      return の前にあるコメント c の直後に
-      useEffect を記述してください。
-      第1引数には、社員一覧を取得する関数（loadEmployees）を
-      呼び出す引数のないアロー関数を指定してください。
+      非同期関数（loadEmployees）の定義の後、return の前にあるコメント c の直後に useEffect を記述してください。
+      第1引数には、社員一覧を取得する関数（loadEmployees）を呼び出す引数のないアロー関数を指定してください。
       第2引数には空配列 [] を指定してください。
    */
 
@@ -50,10 +43,8 @@ export default function Q4_4() {
     <main className="container mt-4">
       <h1>社員一覧</h1>
       {/* d. 再取得ボタンの設定（Q4_4.tsx）
-          ［再取得］ボタンの開始タグを閉じる > より前に
-          onClick を追加し、
-          クリック時に社員一覧を取得する関数（loadEmployees）が
-          実行されるようにしてください。
+          ［再取得］ボタンの開始タグを閉じる > より前に onClick を追加し、
+          クリック時に社員一覧を取得する関数（loadEmployees）が実行されるようにしてください。
        */}
       <button type="button" className="btn btn-primary mb-3">
         再取得

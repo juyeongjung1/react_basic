@@ -1,8 +1,7 @@
 /* 演習 2.7. 社員登録フォームと入力内容の確認欄を作る */
 
 /* a. Hookの読み込みの確認
-   フォームの各入力値をstateで管理するため、
-   Reactから useState を読み込んでいます。
+   フォームの各入力値をstateで管理するため、Reactから useState を読み込んでいます。
    ファイルの先頭にあるインポートを確認してください。
    解説: フォームの各入力値をstateで管理するために読み込みます。
  */
@@ -13,11 +12,9 @@ export default function Q2_7() {
      1. 氏名（name）の初期値と更新用関数を確認してください。
      2. 部署（department）の初期値と更新用関数を確認してください。
      3. 勤務先（workLocation）の初期値と更新用関数を確認してください。
-     4. Reactの経験の有無（hasReactExperience）の
-        初期値と更新用関数を確認してください。
+     4. Reactの経験の有無（hasReactExperience）の初期値と更新用関数を確認してください。
      詳細は、演習ガイドの演習2.7（手順 b）の表を参照してください。
-     解説: 文字列で管理する3項目と、
-           真偽値で管理するチェックボックスを区別します。
+     解説: 文字列で管理する3項目と、真偽値で管理するチェックボックスを区別します。
    */
   const [name, setName] = useState('')
   const [department, setDepartment] = useState('未設定')
@@ -26,24 +23,19 @@ export default function Q2_7() {
 
   /* g. 入力内容のクリア処理の確認
      1. ［入力をクリア］の onClick に、
-        入力内容を初期値に戻す関数（clearForm）が
-        指定されていることを確認してください。
+        入力内容を初期値に戻す関数（clearForm）が指定されていることを確認してください。
    */
   const clearForm = () => {
     /* 2. setName で氏名（name）を '' に戻すことを確認してください。 */
     setName('')
-    /* 3. setDepartment で部署（department）を
-          '未設定' に戻すことを確認してください。
+    /* 3. setDepartment で部署（department）を '未設定' に戻すことを確認してください。
      */
     setDepartment('未設定')
-    /* 4. setWorkLocation で勤務先（workLocation）を
-          '新宿オフィス' に戻すことを確認してください。
+    /* 4. setWorkLocation で勤務先（workLocation）を '新宿オフィス' に戻すことを確認してください。
      */
     setWorkLocation('新宿オフィス')
-    /* 5. setHasReactExperience でReactの経験の有無（hasReactExperience）を
-          false に戻すことを確認してください。
-       解説: stateを初期値に戻すことで、
-             valueとcheckedを通じて入力欄も初期状態に戻ります。
+    /* 5. setHasReactExperience でReactの経験の有無（hasReactExperience）を false に戻すことを確認してください。
+       解説: stateを初期値に戻すことで、valueとcheckedを通じて入力欄も初期状態に戻ります。
      */
     setHasReactExperience(false)
   }
@@ -56,10 +48,8 @@ export default function Q2_7() {
         {/* c. 氏名入力欄との連動
             氏名入力欄の <input> に value と onChange を指定してください。
             value に氏名（name）の値を設定し、
-            入力時にはイベントオブジェクトの target.value から
-            取得した値で氏名（name）を更新してください。
-            解説: 入力値はイベントオブジェクトの
-                  target.valueから取得し、stateを更新します。
+            入力時にはイベントオブジェクトの target.value から取得した値で氏名（name）を更新してください。
+            解説: 入力値はイベントオブジェクトのtarget.valueから取得し、stateを更新します。
         */}
         <input
           id="employeeName"
@@ -74,10 +64,8 @@ export default function Q2_7() {
         {/* d. 部署選択欄との連動
             部署の <select> に value と onChange を指定してください。
             value に部署（department）の値を設定し、
-            選択時にはイベントオブジェクトの target.value から
-            取得した値で部署（department）を更新してください。
-            解説: valueで選択状態を制御し、
-                  target.valueで選択した部署を取得します。
+            選択時にはイベントオブジェクトの target.value から取得した値で部署（department）を更新してください。
+            解説: valueで選択状態を制御し、target.valueで選択した部署を取得します。
         */}
         <select
           id="department"
@@ -95,13 +83,11 @@ export default function Q2_7() {
         <p className="form-label">勤務先</p>
         {/* e. 勤務先のラジオボタンとの連動
             2つのラジオボタンの checked と onChange を指定してください。
-            勤務先（workLocation）が、
-            各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と
+            勤務先（workLocation）が、各ラジオボタンの value（'新宿オフィス' または '在宅勤務'）と
             一致するときだけチェックされるようにしてください。
             選択時にはイベントオブジェクトの target.value から
             取得した値で勤務先（workLocation）を更新してください。
-            解説: 同じstateと各選択肢のvalueを比較してcheckedを決定します。
-                  変更時はtarget.valueを使います。
+            解説: 同じstateと各選択肢のvalueを比較してcheckedを決定します。変更時はtarget.valueを使います。
         */}
         <div className="form-check form-check-inline">
           <input
@@ -132,11 +118,9 @@ export default function Q2_7() {
         {/* f. チェックボックスとの連動
             ［Reactの経験あり］の <input> の checked に
             Reactの経験の有無（hasReactExperience）の値を指定してください。
-            onChange で、イベントオブジェクトの target.checked から
-            取得した真偽値を使って
+            onChange で、イベントオブジェクトの target.checked から取得した真偽値を使って
             Reactの経験の有無（hasReactExperience）を更新してください。
-            解説: チェックボックスの状態は
-                  target.checkedから真偽値として取得します。
+            解説: チェックボックスの状態はtarget.checkedから真偽値として取得します。
         */}
         <input
           id="hasReactExperience"
@@ -154,23 +138,18 @@ export default function Q2_7() {
       >入力をクリア</button>
       <h2 className="h5">入力内容の確認</h2>
       {/* h. 確認欄の表示
-          「入力内容の確認」の下にある4つの <p> 要素に、
-          以下の内容を表示してください。
+          「入力内容の確認」の下にある4つの <p> 要素に、以下の内容を表示してください。
           1. 氏名（name）をJSXの式で表示してください。
-             空文字列 '' の場合は、論理OR演算子（||）を使って
-             '未入力' と表示してください。
+             空文字列 '' の場合は、論理OR演算子（||）を使って '未入力' と表示してください。
           2. 部署（department）の値をJSXの式で表示してください。
           3. 勤務先（workLocation）の値をJSXの式で表示してください。
           さらに、その <p> の className に三項演算子を使い、
-          勤務先（workLocation）が '新宿オフィス' の場合は
-          'text-primary fw-bold'、
+          勤務先（workLocation）が '新宿オフィス' の場合は 'text-primary fw-bold'、
           '在宅勤務' の場合は 'text-danger fw-bold' を指定してください。
           4. Reactの経験の有無（hasReactExperience）を条件にした
-             三項演算子で、true の場合は 'あり'、
-             false の場合は 'なし' を表示してください。
+             三項演算子で、true の場合は 'あり'、false の場合は 'なし' を表示してください。
           解説: 入力欄と確認欄は同じstateを使用します。
-                空文字列の表示と、
-                勤務先に応じた色・経験の文言を条件式で決定します。
+                空文字列の表示と、勤務先に応じた色・経験の文言を条件式で決定します。
       */}
       <p>氏名：{name || '未入力'}</p>
       <p>部署：{department}</p>

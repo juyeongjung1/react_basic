@@ -2,10 +2,8 @@
 // ヘッダー、メニュー、フッターを共有するレイアウト
 
 /* a. LinkとNavLinkのインポート（MainLayout.tsx）
-   既存の 'react-router' のインポート文に、
-   ヘッダーからホームへ移動する Link と、
-   現在の画面に対応するメニュー項目を強調する NavLink を
-   名前付きインポートとして追加してください。
+   既存の 'react-router' のインポート文に、ヘッダーからホームへ移動する Link と、
+   現在の画面に対応するメニュー項目を強調する NavLink を名前付きインポートとして追加してください。
    Outlet はそのまま残してください。
  */
 import { Outlet } from 'react-router'
@@ -15,15 +13,13 @@ export default function MainLayout() {
     <>
       {/* b. ヘッダーからホームへのリンク
           ヘッダーの表示文字列 '社員管理システム' を Link 要素で囲ってください。
-          Link の to に '/exercise-3-4'、
-          className に 'text-reset text-decoration-none' を指定してください。
+          Link の to に '/exercise-3-4'、className に 'text-reset text-decoration-none' を指定してください。
       */}
       <header className="bg-dark text-white p-3">
         社員管理システム
       </header>
       {/* c. メニューのリンク化
-          3つのメニュー項目を NavLink に変更し、
-          各 NavLink の className に 'nav-link' を指定してください。
+          3つのメニュー項目を NavLink に変更し、各 NavLink の className に 'nav-link' を指定してください。
           各リンクに表示文字列と移動先（to）を設定してください。
           詳細は、演習ガイドの演習3.4（手順 c）の表を参照してください。
       */}

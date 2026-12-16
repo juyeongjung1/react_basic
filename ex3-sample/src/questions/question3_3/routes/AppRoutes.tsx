@@ -16,22 +16,17 @@ export default function AppRoutes() {
   return (
     <Routes>
       {/* d. 親ルートの設定（AppRoutes.tsx）
-          Route の element に
-          共通レイアウト（MainLayout）のReact要素を指定してください。
+          Route の element に共通レイアウト（MainLayout）のReact要素を指定してください。
           親ルートには path を指定しません。
-          解説: パスを持たない親ルートは、
-                URLを変えずに子画面へ共通レイアウトを適用します。
+          解説: パスを持たない親ルートは、URLを変えずに子画面へ共通レイアウトを適用します。
       */}
       <Route element={<MainLayout />}>
         {/* e. 子ルートの設定（AppRoutes.tsx）
-            既存のホーム、社員一覧、ご利用案内のルートを、
-            手順 d で定義した親ルートの内側に移動してください。
-            ホーム画面（HomePage）の path は
-            空文字列（path=""）のままにしてください。
+            既存のホーム、社員一覧、ご利用案内のルートを、手順 d で定義した親ルートの内側に移動してください。
+            ホーム画面（HomePage）の path は空文字列（path=""）のままにしてください。
             社員一覧画面（EmployeeListPage）の path は 'employees'、
             ご利用案内画面（GuidePage）の path は 'guide' のままとします。
-            未設定のパスを表示する path が '*' のルートも
-            同じ親ルートの内側に移動してください。
+            未設定のパスを表示する path が '*' のルートも同じ親ルートの内側に移動してください。
             解説: 空のパスは親ルートと同じURLに対応します。
                   相対パスと未設定用の子ルートも同じOutletに表示されます。
         */}

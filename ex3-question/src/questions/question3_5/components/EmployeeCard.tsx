@@ -2,8 +2,7 @@
 // 社員1名分の情報を表示するコンポーネント
 
 /* c. Linkのインポートの確認（EmployeeCard.tsx）
-   詳細画面へのリンクに使う Link が 'react-router' から
-   名前付きインポートされていることを確認してください。
+   詳細画面へのリンクに使う Link が 'react-router' から名前付きインポートされていることを確認してください。
  */
 import { Link } from 'react-router'
 
@@ -23,10 +22,8 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
           <p className="card-text">社員番号：{id}</p>
           {/* d. 詳細リンクの設定（EmployeeCard.tsx）
               カードの［詳細］ボタンを Link 要素に置き換えてください。
-              to には、Propsで受け取った社員番号（id）を含むURLを
-              テンプレートリテラルで設定してください。
-              移動先は /exercise-3-5/employees/社員番号 の形式です
-              （例 '/exercise-3-5/employees/101'）。
+              to には、Propsで受け取った社員番号（id）を含むURLをテンプレートリテラルで設定してください。
+              移動先は /exercise-3-5/employees/社員番号 の形式です（例 '/exercise-3-5/employees/101'）。
               表示文字列 '詳細' と既存の装飾クラスを維持してください。
           */}
           <button type="button" className="btn btn-outline-primary btn-sm">詳細</button>

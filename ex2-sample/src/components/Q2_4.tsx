@@ -16,15 +16,11 @@ export default function Q2_4() {
   const [selectedDepartment, setSelectedDepartment] = useState('未設定')
 
   /* c. 選択用の関数の作成
-     選択した社員の氏名と部署をstateに反映する
-     関数（selectEmployee）を作成してください。
-     氏名（name）と部署（department）を、
-     この順に文字列型の引数として受け取ってください。
+     選択した社員の氏名と部署をstateに反映する関数（selectEmployee）を作成してください。
+     氏名（name）と部署（department）を、この順に文字列型の引数として受け取ってください。
      氏名（name）で選択中の氏名（selectedName）を、
-     部署（department）で選択中の部署（selectedDepartment）を
-     更新してください。
-     解説: 共通の関数に2つの引数を渡すことで、
-           選択した社員に応じて表示を更新できます。
+     部署（department）で選択中の部署（selectedDepartment）を更新してください。
+     解説: 共通の関数に2つの引数を渡すことで、選択した社員に応じて表示を更新できます。
    */
   const selectEmployee = (name: string, department: string) => {
     setSelectedName(name)
@@ -33,8 +29,7 @@ export default function Q2_4() {
 
   /* d. 選択解除用の関数の作成
      社員の選択を解除する関数（clearSelection）を引数なしで作成してください。
-     選択中の氏名（selectedName）を '未選択'、
-     選択中の部署（selectedDepartment）を '未設定' に戻してください。
+     選択中の氏名（selectedName）を '未選択'、選択中の部署（selectedDepartment）を '未設定' に戻してください。
      解説: 解除する場合には引数は不要です。更新用関数で初期値を再設定します。
    */
   const clearSelection = () => {
@@ -47,11 +42,9 @@ export default function Q2_4() {
       <h1>社員の選択</h1>
       {/* e. 選択中の社員情報の表示
           選択中の社員名の仮の文字列 '未選択' を、
-          選択中の氏名（selectedName）の値を表示する
-          JSXの式に置き換えてください。
+          選択中の氏名（selectedName）の値を表示するJSXの式に置き換えてください。
           部署欄の仮の文字列 '未設定' も、
-          選択中の部署（selectedDepartment）の値を表示する
-          JSXの式に置き換えてください。
+          選択中の部署（selectedDepartment）の値を表示するJSXの式に置き換えてください。
           解説: JSXでstateを参照するため、社員の選択と解除が画面へ反映されます。
       */}
       <p>選択中の社員：{selectedName}</p>
@@ -68,14 +61,11 @@ export default function Q2_4() {
         </thead>
         {/* f. 各社員の選択ボタンの設定
             各行の［選択］ボタンの onClick に、
-            クリック時に selectEmployee を実行する
-            アロー関数を指定してください。
-            引数は氏名（name）、部署（department）の順に、
-            次の値を渡してください。
+            クリック時に selectEmployee を実行するアロー関数を指定してください。
+            引数は氏名（name）、部署（department）の順に、次の値を渡してください。
             - 田中 太郎の行: '田中 太郎', '開発部'
             - 鈴木 花子の行: '鈴木 花子', '総務部'
-            解説: 引数付きの関数はアロー関数を渡すと
-                  クリック時に実行できます。
+            解説: 引数付きの関数はアロー関数を渡すとクリック時に実行できます。
                   表示時に関数を呼び出さないようにします。
         */}
         <tbody>
@@ -108,8 +98,7 @@ export default function Q2_4() {
         </tbody>
       </table>
       {/* g. 選択解除ボタンの設定
-          ［選択を解除］をクリックすると clearSelection が実行されるよう、
-          onClick に関数を指定してください。
+          ［選択を解除］をクリックすると clearSelection が実行されるよう、onClick に関数を指定してください。
           解説: 引数が不要な場合は関数そのものをonClickに指定できます。
       */}
       <button

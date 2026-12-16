@@ -21,11 +21,9 @@ export default function AppRoutes() {
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="guide" element={<GuidePage />} />
         {/* b. 詳細画面のルート設定（AppRoutes.tsx）
-            共通レイアウト内で path が '*' のルートの直前に、
-            社員詳細画面の子ルートを追加してください。
+            共通レイアウト内で path が '*' のルートの直前に、社員詳細画面の子ルートを追加してください。
             追加する子ルートの path に 'employees/:id'、
-            element に社員詳細画面（EmployeeDetailPage）の
-            React要素を指定してください。
+            element に社員詳細画面（EmployeeDetailPage）のReact要素を指定してください。
             解説: :idは社員番号で変わるURLの一部分を表します。
         */}
         <Route path="employees/:id" element={<EmployeeDetailPage />} />
