@@ -28,18 +28,18 @@ export default function Q4_4() {
       解説: 画面の初期表示と［再取得］で同じ関数を呼び出します。
    */
   async function loadEmployees() {
-    /* d. GETリクエストの送信先の確認（Q4_4.tsx）
-        axios.get() の第1引数に '/api/employees' を指定してGETリクエストを送信していることを確認してください。
-        解説: Viteが /api/employees へのリクエストを練習用REST APIに転送します。
+    /* d. 社員一覧の取得先の確認（Q4_4.tsx）
+        axios.get() の第1引数に '/api/employees' が指定されていることを確認してください。
+        解説: 社員一覧の取得先は演習4.3と同じです。
      */
-    /* e. レスポンスの受け取りの確認（Q4_4.tsx）
-        await で受け取ったレスポンスを定数 response に格納していることを確認してください。
-        解説: 取得した社員データはレスポンスの data プロパティに入っています。
+    /* e. 取得結果の受け取りの確認（Q4_4.tsx）
+        axios.get() の結果を await で受け取り、定数 response に格納していることを確認してください。
+        解説: response.data に社員データの配列が入っています。
      */
     const response = await axios.get<Employee[]>('/api/employees')
     /* f. 社員データの更新処理の確認（Q4_4.tsx）
         取得した社員データ（response.data）を更新用関数（setEmployees）に渡していることを確認してください。
-        解説: 前の演習で完成させたHTTP通信とstateの更新を再利用します。
+        解説: 取得件数と表の各行は、更新後の employees を参照します。
      */
     setEmployees(response.data)
   }
@@ -49,7 +49,7 @@ export default function Q4_4() {
       第1引数には、社員一覧を取得する関数（loadEmployees）を呼び出す引数のないアロー関数を指定してください。
       第2引数には空配列 [] を指定してください。
       解説: マウント時に取得処理を実行します。
-            通信を行う非同期関数はuseEffectの外側に定義し、コールバックから呼び出します。
+            非同期関数はuseEffectの外側に定義し、コールバックから呼び出します。
    */
   useEffect(() => {
     loadEmployees()
@@ -62,8 +62,7 @@ export default function Q4_4() {
           ［表示を初期化］ボタンの開始タグを閉じる > より前に onClick を追加してください。
           クリック時に社員データの更新用関数（setEmployees）に空配列 [] を渡す、
           引数のないアロー関数を指定してください。
-          APIへのリクエストは送信しません。
-          解説: 画面上の配列だけを空にします。APIの社員データは残るため、もう一度取得できます。
+          解説: employees を空配列に戻すと、取得件数が0件になり、社員の行が消えます。
        */}
       <button type="button" className="btn btn-secondary me-2 mb-3" onClick={() => setEmployees([])}>
         表示を初期化

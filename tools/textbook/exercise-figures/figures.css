@@ -313,11 +313,3 @@ body { margin: 0; background: #fff; }
 .api-console-result { padding: 3px 4px; }
 .api-console-result > pre { margin: 4px 0; }
 .api-console-result > p:last-child { border-top: 1px solid #dee2e6; padding-top: 3px; }
-.api-network-fields {
-  display: grid;
-  gap: 3px;
-  margin: 0;
-  padding: 3px 5px;
-}
-.api-network-fields dt { font-weight: 700; }
-.api-network-fields dd { margin: 0 0 6px; }

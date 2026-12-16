@@ -25,11 +25,11 @@ export default function Q4_4() {
       関数の定義は変更しないでください。
    */
   async function loadEmployees() {
-    /* d. GETリクエストの送信先の確認（Q4_4.tsx）
-        axios.get() の第1引数に '/api/employees' を指定してGETリクエストを送信していることを確認してください。
+    /* d. 社員一覧の取得先の確認（Q4_4.tsx）
+        axios.get() の第1引数に '/api/employees' が指定されていることを確認してください。
      */
-    /* e. レスポンスの受け取りの確認（Q4_4.tsx）
-        await で受け取ったレスポンスを定数 response に格納していることを確認してください。
+    /* e. 取得結果の受け取りの確認（Q4_4.tsx）
+        axios.get() の結果を await で受け取り、定数 response に格納していることを確認してください。
      */
     const response = await axios.get<Employee[]>('/api/employees')
     /* f. 社員データの更新処理の確認（Q4_4.tsx）
@@ -51,7 +51,6 @@ export default function Q4_4() {
           ［表示を初期化］ボタンの開始タグを閉じる > より前に onClick を追加してください。
           クリック時に社員データの更新用関数（setEmployees）に空配列 [] を渡す、
           引数のないアロー関数を指定してください。
-          APIへのリクエストは送信しません。
        */}
       <button type="button" className="btn btn-secondary me-2 mb-3">
         表示を初期化

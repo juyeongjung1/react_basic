@@ -73,13 +73,6 @@ function fetchScreen(loaded) {
 const employeeJson = employees.map(({ id, name, department, isAtDesk }) =>
   `  {"id": ${id}, "name": ${JSON.stringify(name)},\n   "department": ${JSON.stringify(department)},\n   "isAtDesk": ${isAtDesk}}`).join(',\n');
 
-const network = tool('ネットワーク（Network）', `
-  <dl class="api-network-fields changed">
-    <dt>Request URL</dt><dd>Reactの <code>Local</code> のURL + <code>${apiPath}</code></dd>
-    <dt>Request Method</dt><dd><code>GET</code></dd>
-    <dt>Status Code</dt><dd><code>200</code></dd>
-  </dl>`, 'api-network');
-
 function apiView() {
   const before = `<div class="api-operation">
     ${apiTerminal('<p>起動前</p>')}
@@ -140,12 +133,10 @@ module.exports = {
     ${panel('1. 自動取得後', employeeList(4, { loaded: true, resetPressed: true }))}
     ${arrow()}
     ${panel('2. 表示の初期化後', employeeList(4, { pressed: true, mark: true }),
-      '一覧を空にします。APIへの通信は発生しません。')}
+      '取得件数が0件になり、表の見出しだけが残ります。')}
   </div>
-  <div class="api-repeat">${arrow('［再取得］をクリック')}</div>
-  <div class="comparison">
-    ${panel('再取得時の通信', network)}
-    ${arrow('', true)}
+  <div class="api-repeat">
+    ${arrow('［再取得］をクリック')}
     ${panel('3. 再取得後', employeeList(4, { loaded: true, mark: true }))}
   </div>`, `${excerpt}<br>自動取得後、［表示を初期化］をクリック。続けて［再取得］をクリック。`),
   'ex04-45-comparison': diagram(comparison(
