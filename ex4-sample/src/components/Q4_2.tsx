@@ -1,14 +1,14 @@
 /* 演習 4.2. Axiosで社員一覧を取得する */
 
 /* a. Axiosの読み込み（Q4_2.tsx）
-    ファイルの先頭のコメント a の直後に、パッケージ axios から axios をインポートしてください。
+    この下に、'axios' から axios をインポートする文を書いてください。
     解説: Axiosを読み込むことでaxios.get()を呼び出せます。
  */
 import axios from 'axios'
 
 export default function Q4_2() {
   /* b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx）
-      関数コンポーネント内のコメント b の直後に、引数のない非同期関数（handleGetEmployees）を作成してください。
+      この下に、引数のない非同期関数（handleGetEmployees）を作成してください。
       async を使用し、次の処理を関数内に記述してください。
       1. axios.get() の第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。
          ホスト名やポート番号は付けません。

@@ -22,15 +22,14 @@ type Employee = {
 
 export default function Q4_3() {
   /* d. 社員データを管理するstateの定義（Q4_3.tsx）
-      コメント d の直後の空欄に、useState を使って、
-      APIから取得した社員データの配列（employees）を管理するstateを定義してください。
+      この下に、APIから取得した社員データの配列（employees）を管理するstateを useState で定義してください。
       useState の型引数に配列の型を指定してください。
       定義後、<tbody> 内の employees.map() を囲むコメントの開始行と終了行だけを削除してください。
       詳細は、演習ガイドの演習4.3（手順 d）のstateの定義表を参照してください。
    */
 
   /* e. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）
-      コメント e の直後に、引数のない非同期関数（handleGetEmployees）を作成してください。
+      この下に、引数のない非同期関数（handleGetEmployees）を作成してください。
       1. axios.get() の型引数に社員データの配列の型（Employee[]）、
          第1引数にURLのパス '/api/employees' を指定し、GETリクエストを送信してください。
          await で受け取ったレスポンスを定数 response に格納してください。

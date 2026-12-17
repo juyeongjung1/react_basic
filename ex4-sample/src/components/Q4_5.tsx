@@ -71,8 +71,7 @@ export default function Q4_5() {
     <main className="container mt-4">
       <h1>社員一覧</h1>
       {/* h. エラーメッセージの表示（Q4_5.tsx）
-          return 内のコメント h の直後、<h1> の終了タグと［再取得］ボタンの間に、
-          エラーメッセージ（errorMessage）が空文字列 '' ではない場合だけ表示する <p> 要素を追加してください。
+          この下に、エラーメッセージ（errorMessage）が '' でないときだけ表示する <p> を追加してください。
           論理AND演算子（&&）を使用し、<p> の内容には errorMessage の値をJSXの式で表示してください。
           className に 'alert alert-danger'、role に 'alert' を指定してください。
           解説: 空文字列でないときだけ警告を表示します。alert-dangerはBootstrapの警告用クラスです。

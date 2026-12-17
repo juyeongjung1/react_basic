@@ -20,13 +20,12 @@ export default function AppRoutes() {
   return (
     <Routes>
       {/* d. ホーム画面のルート設定（AppRoutes.tsx）
-          <Routes> 内のコメント d の直後に、ホーム画面の Route を追加してください。
+          この下に、ホーム画面の Route を追加してください。
           path に空文字列 ''、element にホーム画面（HomePage）のReact要素を指定してください。
         */}
 
       {/* e. 社員一覧・ご利用案内のルート設定（AppRoutes.tsx）
-          コメント e の直後、ホーム画面の Route と既存の path="*" の Route の間に、
-          社員一覧、ご利用案内の順で Route を1つずつ追加してください。
+          この下に、社員一覧、ご利用案内の順で Route を1つずつ追加してください。
           各 Route の path にパスを、element に対応する画面コンポーネントのReact要素を指定してください。
           詳細は、演習ガイドの演習3.2（手順 e）の表を参照してください。
           演習の入口 /exercise-3-2 は設定済みです。

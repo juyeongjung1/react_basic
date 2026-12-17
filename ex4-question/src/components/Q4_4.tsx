@@ -39,7 +39,7 @@ export default function Q4_4() {
   }
 
   /* g. 画面表示時の自動取得（Q4_4.tsx）
-      非同期関数（loadEmployees）の定義の後、return の前にあるコメント g の直後に useEffect を記述してください。
+      この下に useEffect を記述してください。
       第1引数には、社員一覧を取得する関数（loadEmployees）を呼び出す引数のないアロー関数を指定してください。
       第2引数には空配列 [] を指定してください。
    */

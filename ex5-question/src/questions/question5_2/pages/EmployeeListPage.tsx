@@ -17,15 +17,14 @@ export default function EmployeeListPage() {
   async function loadEmployees() {
     try {
       /* b. 社員一覧の取得（EmployeeListPage.tsx）
-         非同期関数（loadEmployees）の try ブロック内、コメント b の直後で、
-         axios.get() を使ってGETリクエストを送信してください。
+         この下に、axios.get() でGETリクエストを送信する処理を書いてください。
          型引数には社員情報の配列の型（Employee[]）、第1引数には '/api/employees' を指定し、
          await で受け取ったレスポンスを定数 response に格納してください。
        */
 
       /* g. 社員一覧の更新（EmployeeListPage.tsx）
-         loadEmployees のコメント g の直後で、手順 f でAPIが返した社員情報の配列
-         （response.data）を更新用関数（setEmployees）に渡してください。
+         この下に、手順 f でAPIが返した社員情報の配列（response.data）を
+         更新用関数（setEmployees）に渡す処理を書いてください。
        */
 
     } catch (error) {

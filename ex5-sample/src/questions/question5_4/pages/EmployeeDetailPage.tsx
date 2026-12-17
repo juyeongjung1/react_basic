@@ -30,8 +30,7 @@ export default function EmployeeDetailPage() {
     setErrorMessage('')
     try {
       /* e. 社員1名分の情報の取得（EmployeeDetailPage.tsx）
-         loadEmployee の try ブロック内、コメント e の直後で、
-         axios.get() を使ってGETリクエストを送信してください。
+         この下に、axios.get() でGETリクエストを送信する処理を書いてください。
          型引数には社員1名分の型（EmployeeDetail）を指定してください。
          第1引数には、'/api/employees/' の末尾に社員番号（employeeId）を付けたパスを指定します。
          テンプレートリテラルを使ってください。
@@ -41,8 +40,8 @@ export default function EmployeeDetailPage() {
        */
       const response = await axios.get<EmployeeDetail>(`/api/employees/${employeeId}`)
       /* l. 詳細画面の更新（EmployeeDetailPage.tsx）
-         loadEmployee のコメント l の直後で、
-         手順 k でAPIが返した社員情報（response.data）を更新用関数（setEmployee）に渡してください。
+         この下に、手順 k でAPIが返した社員情報（response.data）を
+         更新用関数（setEmployee）に渡す処理を書いてください。
          解説: employee に社員情報が格納されると、employee が null でない場合の詳細欄が表示されます。
        */
       setEmployee(response.data)
@@ -53,8 +52,7 @@ export default function EmployeeDetailPage() {
   }
 
   /* d. 社員番号に応じた詳細検索の実行（EmployeeDetailPage.tsx）
-     非同期関数（loadEmployee）の定義の後、return の前にあるコメント d の直後に
-     useEffect を記述してください。
+     この下に useEffect を記述してください。
      1. 第1引数には引数のないアロー関数を指定し、社員番号（id）が undefined でない場合に限り、
         loadEmployee に id を渡して呼び出してください。
      2. 第2引数には、id を要素とする配列を指定してください。

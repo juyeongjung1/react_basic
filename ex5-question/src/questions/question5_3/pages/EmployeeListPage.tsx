@@ -39,8 +39,7 @@ export default function EmployeeListPage() {
   }
 
   /* j. 全社員を再表示する関数（handleShowAll）の作成（EmployeeListPage.tsx）
-     loadEmployees の定義の後、コメント j の直後に、
-     検索条件を解除して全社員を表示する引数のない関数（handleShowAll）を作成してください。
+     この下に、検索条件を解除して全社員を表示する引数のない関数（handleShowAll）を作成してください。
      1. 更新用関数（setKeyword）に空文字列 '' を渡し、［氏名］欄を空にしてください。
      2. 続けて、検索を行う関数（loadEmployees）に空文字列 '' を直接渡し、全件を検索してください。
    */

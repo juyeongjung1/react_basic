@@ -17,16 +17,15 @@ export default function EmployeeListPage() {
   async function loadEmployees() {
     try {
       /* b. 社員一覧の取得（EmployeeListPage.tsx）
-         非同期関数（loadEmployees）の try ブロック内、コメント b の直後で、
-         axios.get() を使ってGETリクエストを送信してください。
+         この下に、axios.get() でGETリクエストを送信する処理を書いてください。
          型引数には社員情報の配列の型（Employee[]）、第1引数には '/api/employees' を指定し、
          await で受け取ったレスポンスを定数 response に格納してください。
          解説: 全件検索の結果は配列です。Viteが /api で始まるリクエストを演習用のAPIに転送します。
        */
       const response = await axios.get<Employee[]>('/api/employees')
       /* g. 社員一覧の更新（EmployeeListPage.tsx）
-         loadEmployees のコメント g の直後で、手順 f でAPIが返した社員情報の配列
-         （response.data）を更新用関数（setEmployees）に渡してください。
+         この下に、手順 f でAPIが返した社員情報の配列（response.data）を
+         更新用関数（setEmployees）に渡す処理を書いてください。
          解説: 取得した配列で employees を更新すると、件数と表の行が更新されます。
        */
       setEmployees(response.data)
