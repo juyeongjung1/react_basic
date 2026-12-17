@@ -144,7 +144,7 @@ Axiosと、`/api` から始まるリクエストを練習用REST APIへ転送す
 :::
 
 ::: {#ex04-setup-note .paragraph}
-各演習の「参考サンプル」はメインテキストの講義用ファイルです。問題文と同じ記号（a.、b.、c. …）のコメントに沿って、`ex4-question` を編集してください。前の演習のファイルをコピーする必要はありません。
+各演習の「参考サンプル」はメインテキストの講義用ファイルです。問題文と同じ記号（a.、b.、c. …）のコメントに沿って、`ex4-question` を編集してください。前の演習のファイルをコピーする必要はありません。見出しの行番号は、配布時の問題版で指示コメントが始まる行を示します。
 :::
 
 ::::
@@ -284,12 +284,12 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-42-step-a .paragraph keep-lines="true"}
-**a. Axiosの読み込み（Q4_2.tsx）**<br>
+**a. Axiosの読み込み（Q4_2.tsx 3行目付近）**<br>
 ファイルの先頭のコメント a の直後に、パッケージ `axios` から `axios` をインポートしてください。
 :::
 
 ::: {#ex04-42-step-b .paragraph keep-lines="true"}
-**b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx）**<br>
+**b. 社員情報を取得する関数（handleGetEmployees）の作成（Q4_2.tsx 8行目付近）**<br>
 関数コンポーネント内のコメント b の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。`async` を使用し、次の処理を関数内に記述してください。<br>
 1. `axios.get()` の第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。ホスト名やポート番号は付けません。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. `console.log()` で社員データの配列（`response.data`）を出力してください。<br>
@@ -297,7 +297,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-42-step-c .paragraph keep-lines="true"}
-**c. ボタンのイベント設定（Q4_2.tsx）**<br>
+**c. ボタンのイベント設定（Q4_2.tsx 23行目付近）**<br>
 ［社員一覧を取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員情報を取得する関数（`handleGetEmployees`）が実行されるようにしてください。
 :::
 
@@ -359,17 +359,17 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-a .paragraph keep-lines="true"}
-**a. useStateのインポートの確認（Q4_3.tsx）**<br>
+**a. useStateのインポートの確認（Q4_3.tsx 3行目付近）**<br>
 `'react'` から `useState` を読み込んでいることを確認してください。
 :::
 
 ::: {#ex04-43-step-b .paragraph keep-lines="true"}
-**b. Axiosのインポートの確認（Q4_3.tsx）**<br>
+**b. Axiosのインポートの確認（Q4_3.tsx 7行目付近）**<br>
 `'axios'` から `axios` を読み込んでいることを確認してください。
 :::
 
 ::: {#ex04-43-step-c .paragraph keep-lines="true" keep-next="1"}
-**c. 社員情報の型の確認（Q4_3.tsx）**<br>
+**c. 社員情報の型の確認（Q4_3.tsx 12行目付近）**<br>
 社員1名分の型（`Employee`）の各プロパティが、APIから取得する社員情報に対応していることを確認してください。
 :::
 
@@ -383,7 +383,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-d .paragraph keep-lines="true" keep-next="1"}
-**d. 社員データを管理するstateの定義（Q4_3.tsx）**<br>
+**d. 社員データを管理するstateの定義（Q4_3.tsx 24行目付近）**<br>
 コメント d の直後の空欄に、`useState` を使って、APIから取得した社員データの配列（`employees`）を管理するstateを定義してください。`useState` の型引数に配列の型を指定してください。<br>
 定義後、`<tbody>` 内の `employees.map()` を囲むコメントの開始行と終了行だけを削除してください。
 :::
@@ -395,24 +395,24 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-e .paragraph keep-lines="true" punctuation-font="inherit"}
-**e. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成（Q4_3.tsx）**<br>
+**e. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成<br>（Q4_3.tsx 31行目付近）**<br>
 コメント e の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。<br>
 1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）、第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. レスポンスに含まれる社員データ（`response.data`）を更新用関数（`setEmployees`）に渡してください。
 :::
 
 ::: {#ex04-43-step-f .paragraph keep-lines="true"}
-**f. ボタンのイベント設定（Q4_3.tsx）**<br>
+**f. ボタンのイベント設定（Q4_3.tsx 42行目付近）**<br>
 ［社員一覧を取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員データを取得する関数（`handleGetEmployees`）が実行されるようにしてください。
 :::
 
 ::: {#ex04-43-step-g .paragraph keep-lines="true"}
-**g. 取得件数の表示（Q4_3.tsx）**<br>
+**g. 取得件数の表示（Q4_3.tsx 49行目付近）**<br>
 取得件数を表示する `<p>` の開始タグを閉じる `>` と `</p>` の間にある仮の文字列 `'未設定'` を、社員データの配列（`employees`）の要素数（`employees.length`）を表示するJSXの式と単位「件」に置き換えてください。
 :::
 
 ::: {#ex04-43-step-h .paragraph keep-lines="true"}
-**h. 社員一覧の表示処理の確認（Q4_3.tsx）**<br>
+**h. 社員一覧の表示処理の確認（Q4_3.tsx 64行目付近）**<br>
 手順 e でAPIから取得した社員データ（`response.data`）が、`setEmployees` を通じて `employees.map()` の **`employees`** に反映されることを確認してください。
 :::
 
@@ -467,49 +467,49 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-44-step-a .paragraph keep-lines="true"}
-**a. useEffectの読み込み（Q4_4.tsx）**<br>
+**a. useEffectの読み込み（Q4_4.tsx 3行目付近）**<br>
 ファイルの先頭にある `react` からの既存のインポート文に `useEffect` を追加してください。すでに読み込んでいる `useState` はそのまま残してください。
 :::
 
 ::: {#ex04-44-step-b .paragraph keep-lines="true"}
-**b. 社員データを管理するstateの確認（Q4_4.tsx）**<br>
+**b. 社員データを管理するstateの確認（Q4_4.tsx 18行目付近）**<br>
 社員データの配列（`employees`）を管理するstateを確認してください。
 :::
 
 ::: {#ex04-44-step-c .paragraph keep-lines="true"}
-**c. 社員一覧を取得する関数の確認（Q4_4.tsx）**<br>
+**c. 社員一覧を取得する関数の確認（Q4_4.tsx 23行目付近）**<br>
 社員一覧を取得する非同期関数（`loadEmployees`）の定義を確認してください。<br>
 関数の定義は変更しないでください。
 :::
 
 ::: {#ex04-44-step-d .paragraph keep-lines="true"}
-**d. 社員一覧の取得先の確認（Q4_4.tsx）**<br>
+**d. 社員一覧の取得先の確認（Q4_4.tsx 28行目付近）**<br>
 `axios.get()` の第1引数に `'/api/employees'` が指定されていることを確認してください。
 :::
 
 ::: {#ex04-44-step-e .paragraph keep-lines="true"}
-**e. 取得結果の受け取りの確認（Q4_4.tsx）**<br>
+**e. 取得結果の受け取りの確認（Q4_4.tsx 31行目付近）**<br>
 `axios.get()` の結果を `await` で受け取り、定数 `response` に格納していることを確認してください。
 :::
 
 ::: {#ex04-44-step-f .paragraph keep-lines="true"}
-**f. 社員データの更新処理の確認（Q4_4.tsx）**<br>
+**f. 社員データの更新処理の確認（Q4_4.tsx 35行目付近）**<br>
 取得した社員データ（`response.data`）を更新用関数（`setEmployees`）に渡していることを確認してください。
 :::
 
 ::: {#ex04-44-step-g .paragraph keep-lines="true"}
-**g. 画面表示時の自動取得（Q4_4.tsx）**<br>
+**g. 画面表示時の自動取得（Q4_4.tsx 41行目付近）**<br>
 非同期関数（`loadEmployees`）の定義の後、`return` の前にあるコメント g の直後に `useEffect` を記述してください。第1引数には、社員一覧を取得する関数（`loadEmployees`）を呼び出す引数のないアロー関数を指定してください。第2引数には空配列 `[]` を指定してください。
 :::
 
 ::: {#ex04-44-step-h .paragraph keep-lines="true"}
-**h. 表示を初期化するボタンの設定（Q4_4.tsx）**<br>
+**h. 表示を初期化するボタンの設定（Q4_4.tsx 50行目付近）**<br>
 ［表示を初期化］ボタンの開始タグを閉じる `>` より前に `onClick` を追加してください。<br>
 クリック時に社員データの更新用関数（`setEmployees`）に空配列 `[]` を渡す、引数のないアロー関数を指定してください。
 :::
 
 ::: {#ex04-44-step-i .paragraph keep-lines="true"}
-**i. 再取得ボタンの設定（Q4_4.tsx）**<br>
+**i. 再取得ボタンの設定（Q4_4.tsx 58行目付近）**<br>
 ［再取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員一覧を取得する関数（`loadEmployees`）が実行されるようにしてください。
 :::
 
@@ -568,17 +568,17 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 :::
 
 ::: {#ex04-45-step-a .paragraph keep-lines="true"}
-**a. 社員データを管理するstateの確認（Q4_5.tsx）**<br>
+**a. 社員データを管理するstateの確認（Q4_5.tsx 14行目付近）**<br>
 社員データの配列（`employees`）を管理するstateを確認してください。
 :::
 
 ::: {#ex04-45-step-b .paragraph keep-lines="true"}
-**b. エラーメッセージの初期値の確認（Q4_5.tsx）**<br>
+**b. エラーメッセージの初期値の確認（Q4_5.tsx 19行目付近）**<br>
 エラーメッセージ（`errorMessage`）の初期値が空文字列 `''` であることを確認してください。
 :::
 
 ::: {#ex04-45-step-c .paragraph keep-lines="true" keep-next="1"}
-**c. エラーメッセージの更新用関数の確認（Q4_5.tsx）**<br>
+**c. エラーメッセージの更新用関数の確認（Q4_5.tsx 22行目付近）**<br>
 エラーメッセージの更新用関数が `setErrorMessage` であることを確認してください。
 :::
 
@@ -590,17 +590,17 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 :::
 
 ::: {#ex04-45-step-d .paragraph keep-lines="true"}
-**d. 通信処理をtryとcatchで囲む（Q4_5.tsx）**<br>
+**d. 通信処理をtryとcatchで囲む（Q4_5.tsx 28行目付近）**<br>
 社員一覧を取得する非同期関数（`loadEmployees`）の中で、既存のGETリクエストと社員データの更新処理を `try` ブロックの中に移動してください。`axios.get()` の第1引数は `'/api/employees'` のままにします。続けて `catch` ブロックを記述し、例外情報を変数 `error` で受け取ってください。
 :::
 
 ::: {#ex04-45-step-e .paragraph keep-lines="true"}
-**e. 通信が成功したときの処理（Q4_5.tsx）**<br>
+**e. 通信が成功したときの処理（Q4_5.tsx 36行目付近）**<br>
 `try` ブロック内で、社員データ（`response.data`）を `setEmployees` に渡す処理の直後に、エラーメッセージ（`errorMessage`）を空文字列 `''` に戻す処理を追加してください。
 :::
 
 ::: {#ex04-45-step-f .paragraph keep-lines="true"}
-**f. 通信に失敗したときの処理（Q4_5.tsx）**<br>
+**f. 通信に失敗したときの処理（Q4_5.tsx 40行目付近）**<br>
 `catch` ブロック内で次の3つの処理を記述してください。<br>
 1. `console.error()` に例外情報（`error`）を渡して、ブラウザーのコンソールに出力してください。<br>
 2. 社員データの配列（`employees`）を空配列 `[]` に更新してください。<br>
@@ -608,17 +608,17 @@ tryとcatchによる例外処理、console.errorによる開発者向けの出�
 :::
 
 ::: {#ex04-45-step-g .paragraph keep-lines="true"}
-**g. 画面表示時の自動取得の確認（Q4_5.tsx）**<br>
+**g. 画面表示時の自動取得の確認（Q4_5.tsx 48行目付近）**<br>
 `useEffect` が、画面を表示したときに社員一覧を取得する非同期関数（`loadEmployees`）を呼び出していることを確認してください。
 :::
 
 ::: {#ex04-45-step-h .paragraph keep-lines="true"}
-**h. エラーメッセージの表示（Q4_5.tsx）**<br>
+**h. エラーメッセージの表示（Q4_5.tsx 59行目付近）**<br>
 `return` 内のコメント h の直後、`<h1>` の終了タグと［再取得］ボタンの間に、エラーメッセージ（`errorMessage`）が空文字列 `''` ではない場合だけ表示する `<p>` 要素を追加してください。論理AND演算子（`&&`）を使用し、`<p>` の内容には `errorMessage` の値をJSXの式で表示してください。`className` に `'alert alert-danger'`、`role` に `'alert'` を指定してください。
 :::
 
 ::: {#ex04-45-step-i .paragraph keep-lines="true"}
-**i. 再取得ボタンの確認（Q4_5.tsx）**<br>
+**i. 再取得ボタンの確認（Q4_5.tsx 64行目付近）**<br>
 ［再取得］ボタンの `onClick` に、社員一覧を取得する非同期関数（`loadEmployees`）が指定されていることを確認してください。
 :::
 

@@ -115,7 +115,7 @@ APIはnodemonで起動します。`.cjs` ファイルを保存すると自動的
 :::
 
 ::: {#ex05-setup-steps .paragraph}
-各演習には必要なファイルを用意しています。前の演習のファイルをコピーする必要はありません。演習5.2以降は、データの流れに沿ってReact側とAPI側のファイルを行き来します。フォルダー名と演習番号を確かめ、各手順と同じ記号（a.、b.、c. …）のコメントを探してください。
+各演習には必要なファイルを用意しています。前の演習のファイルをコピーする必要はありません。演習5.2以降は、データの流れに沿ってReact側とAPI側のファイルを行き来します。フォルダー名と演習番号を確かめ、各手順と同じ記号（a.、b.、c. …）のコメントを探してください。見出しの行番号は、配布時の問題版で指示コメントが始まる行を示します。
 :::
 
 ::::
@@ -190,27 +190,27 @@ React側では `import` を使います。今回のAPI側ではCommonJS形式の
 :::
 
 ::: {#ex05-51-step-a .paragraph keep-lines="true"}
-**a. Expressの読み込み（server.cjs）**<br>
+**a. Expressの読み込み（server.cjs 3行目付近）**<br>
 コメント a の直後で、`require()` を使ってパッケージ `'express'` を読み込み、戻り値を定数 `express` に格納してください。
 :::
 
 ::: {#ex05-51-step-b .paragraph keep-lines="true"}
-**b. DatabaseSyncの読み込み（server.cjs）**<br>
+**b. DatabaseSyncの読み込み（server.cjs 7行目付近）**<br>
 コメント b の直後で、`require()` を使ってNode.jsの標準モジュール `'node:sqlite'` を読み込んでください。分割代入を使い、データベースを操作するクラス（`DatabaseSync`）を同名の定数として取り出してください。
 :::
 
 ::: {#ex05-51-step-c .paragraph keep-lines="true"}
-**c. アプリケーションの作成（server.cjs）**<br>
+**c. アプリケーションの作成（server.cjs 12行目付近）**<br>
 コメント c の直後で、手順 a で読み込んだ関数（`express`）を引数なしで呼び出し、戻り値を定数 `app` に格納してください。
 :::
 
 ::: {#ex05-51-step-d .paragraph keep-lines="true"}
-**d. 社員データベースへの接続（server.cjs）**<br>
+**d. 社員データベースへの接続（server.cjs 16行目付近）**<br>
 コメント d の直後で、`new` を使って `DatabaseSync` のインスタンスを作成し、定数 `db` に格納してください。第1引数には、社員情報を保存したファイルのパス `'./db/employees.db'` を指定してください。
 :::
 
 ::: {#ex05-51-step-e .paragraph keep-lines="true"}
-**e. サーバーの起動設定（server.cjs）**<br>
+**e. サーバーの起動設定（server.cjs 21行目付近）**<br>
 コメント e の下で、`app.listen()` を囲むブロックコメントの開始行と終了行だけを削除してください。ポート番号 `3001` とホスト名 `'127.0.0.1'` はそのまま使います。
 :::
 
@@ -291,42 +291,42 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 :::
 
 ::: {#ex05-52-step-a .paragraph keep-lines="true"}
-**a. 画面表示時の処理の確認（EmployeeListPage.tsx）**<br>
+**a. 画面表示時の処理の確認（EmployeeListPage.tsx 37行目付近）**<br>
 社員一覧画面を開くと、`useEffect` から社員一覧を取得する関数（`loadEmployees`）が呼び出されることを確認してください。
 :::
 
 ::: {#ex05-52-step-b .paragraph keep-lines="true"}
-**b. 社員一覧の取得（EmployeeListPage.tsx）**<br>
+**b. 社員一覧の取得（EmployeeListPage.tsx 19行目付近）**<br>
 非同期関数（`loadEmployees`）の `try` ブロック内、コメント b の直後で、`axios.get()` を使ってGETリクエストを送信してください。型引数には社員情報の配列の型（`Employee[]`）、第1引数には `'/api/employees'` を指定し、`await` で受け取ったレスポンスを定数 `response` に格納してください。
 :::
 
 ::: {#ex05-52-step-c .paragraph keep-lines="true"}
-**c. リクエストを受け付けるパスの確認（server5_2.cjs）**<br>
+**c. リクエストを受け付けるパスの確認（server5_2.cjs 9行目付近）**<br>
 `app.get()` の第1引数が、手順 b の送信先と同じ `'/api/employees'` であることを確認してください。
 :::
 
 ::: {#ex05-52-step-d .paragraph keep-lines="true"}
-**d. 全件を検索するSQL文の作成（server5_2.cjs）**<br>
+**d. 全件を検索するSQL文の作成（server5_2.cjs 14行目付近）**<br>
 定数 `sql` に代入している空文字列 `''` を、`employees` テーブルから全社員の社員番号（`id`）、氏名（`name`）、部署（`department`）、在席状況（`isAtDesk`）の4列を取得するSQL文に置き換えてください。`ORDER BY` を使って社員番号の昇順に並べてください。内線番号は詳細画面で取得します。
 :::
 
 ::: {#ex05-52-step-e .paragraph keep-lines="true"}
-**e. 検索結果の取得（server5_2.cjs）**<br>
+**e. 検索結果の取得（server5_2.cjs 21行目付近）**<br>
 定数 `rows` に代入している空配列 `[]` を、手順 d のSQL文を実行して全行を取得する処理に置き換えてください。`db.prepare()` に `sql` を渡し、戻り値の `all()` を引数なしで呼び出してください。
 :::
 
 ::: {#ex05-52-step-f .paragraph keep-lines="true"}
-**f. 検索結果の返却（server5_2.cjs）**<br>
+**f. 検索結果の返却（server5_2.cjs 27行目付近）**<br>
 `res.json()` の引数の空配列 `[]` を、手順 e で取得した社員情報の配列（`rows`）に置き換えてください。
 :::
 
 ::: {#ex05-52-step-g .paragraph keep-lines="true"}
-**g. 社員一覧の更新（EmployeeListPage.tsx）**<br>
+**g. 社員一覧の更新（EmployeeListPage.tsx 25行目付近）**<br>
 `loadEmployees` のコメント g の直後で、手順 f でAPIが返した社員情報の配列（`response.data`）を更新用関数（`setEmployees`）に渡してください。
 :::
 
 ::: {#ex05-52-step-h .paragraph keep-lines="true"}
-**h. 表に表示するデータの確認（EmployeeListPage.tsx）**<br>
+**h. 表に表示するデータの確認（EmployeeListPage.tsx 62行目付近）**<br>
 手順 g で更新した社員情報の配列（`employees`）を、`<tbody>` 内の `employees.map()` で1名ずつ表示していることを確認してください。
 :::
 
@@ -401,59 +401,59 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 :::
 
 ::: {#ex05-53-step-a .paragraph keep-lines="true"}
-**a. 検索条件の確認（EmployeeListPage.tsx）**<br>
+**a. 検索条件の確認（EmployeeListPage.tsx 57行目付近）**<br>
 ［氏名］欄の入力内容が、キーワードを管理するstate（`keyword`）に反映されることを確認してください。
 :::
 
 ::: {#ex05-53-step-b .paragraph keep-lines="true"}
-**b. 検索ボタンの設定（EmployeeListPage.tsx）**<br>
+**b. 検索ボタンの設定（EmployeeListPage.tsx 63行目付近）**<br>
 ［検索］ボタンの開始タグを閉じる `>` より前に `onClick` を追加してください。引数のないアロー関数を指定し、クリックしたときに社員を検索する関数（`loadEmployees`）に入力値（`keyword`）を渡してください。
 :::
 
 ::: {#ex05-53-step-c .paragraph keep-lines="true"}
-**c. キーワードの送信（EmployeeListPage.tsx）**<br>
+**c. キーワードの送信（EmployeeListPage.tsx 21行目付近）**<br>
 `loadEmployees` 内の `axios.get()` に第2引数を追加してください。第1引数は `'/api/employees'` のままにし、GETリクエストのクエリパラメータとして検索条件を送信します。第2引数には、`params` プロパティを持つオブジェクトを指定してください。`params` の中で、`keyword` に関数の引数（`searchKeyword`）の値を設定してください。
 :::
 
 ::: {#ex05-53-step-d .paragraph keep-lines="true"}
-**d. キーワードの受け取り（server5_3.cjs）**<br>
+**d. キーワードの受け取り（server5_3.cjs 11行目付近）**<br>
 定数 `keyword` に代入している空文字列 `''` を、`req.query` からクエリパラメータ `keyword` の値を取得する式に置き換えてください。`||` を使い、キーワードが指定されていない場合は空文字列 `''` を使ってください。
 :::
 
 ::: {#ex05-53-step-e .paragraph keep-lines="true"}
-**e. 全件を検索する条件の確認（server5_3.cjs）**<br>
+**e. 全件を検索する条件の確認（server5_3.cjs 18行目付近）**<br>
 `keyword` が空文字列 `''` の場合に、演習5.2と同じ全件検索を行うことを確認してください。
 :::
 
 ::: {#ex05-53-step-f .paragraph keep-lines="true"}
-**f. 氏名で絞り込むSQL文の作成（server5_3.cjs）**<br>
+**f. 氏名で絞り込むSQL文の作成（server5_3.cjs 25行目付近）**<br>
 `else` ブロック内のSQL文に、氏名（`name`）がキーワードを含む行を検索する条件を追加してください。`ORDER BY` の前に `WHERE` 句を追加し、`LIKE` とプレースホルダー `?` を使ってください。取得する列と並び順は変えません。
 :::
 
 ::: {#ex05-53-step-g .paragraph keep-lines="true"}
-**g. 部分一致での検索（server5_3.cjs）**<br>
+**g. 部分一致での検索（server5_3.cjs 31行目付近）**<br>
 `else` ブロック内の `all()` の引数に、キーワード（`keyword`）の前後に文字列 `'%'` を付けた値を指定してください。検索結果は既存の変数 `rows` に代入します。
 :::
 
 ::: {#ex05-53-step-h .paragraph keep-lines="true"}
-**h. 検索結果の返却の確認（server5_3.cjs）**<br>
+**h. 検索結果の返却の確認（server5_3.cjs 38行目付近）**<br>
 どちらの分岐でも、検索結果を格納した配列（`rows`）を分岐の後で `res.json()` に渡していることを確認してください。
 :::
 
 ::: {#ex05-53-step-i .paragraph keep-lines="true"}
-**i. 検索結果の反映の確認（EmployeeListPage.tsx）**<br>
+**i. 検索結果の反映の確認（EmployeeListPage.tsx 29行目付近）**<br>
 `loadEmployees` 内で、APIから受け取った検索結果（`response.data`）を `setEmployees` に渡していることを確認してください。
 :::
 
 ::: {#ex05-53-step-j .paragraph keep-lines="true"}
-**j. 全社員を再表示する関数（handleShowAll）の作成（EmployeeListPage.tsx）**<br>
+**j. 全社員を再表示する関数（handleShowAll）の作成<br>（EmployeeListPage.tsx 41行目付近）**<br>
 `loadEmployees` の定義の後、コメント j の直後に、検索条件を解除して全社員を表示する引数のない関数（`handleShowAll`）を作成してください。<br>
 1. 更新用関数（`setKeyword`）に空文字列 `''` を渡し、［氏名］欄を空にしてください。<br>
 2. 続けて、検索を行う関数（`loadEmployees`）に空文字列 `''` を直接渡し、全件を検索してください。
 :::
 
 ::: {#ex05-53-step-k .paragraph keep-lines="true"}
-**k. すべて表示ボタンの設定（EmployeeListPage.tsx）**<br>
+**k. すべて表示ボタンの設定（EmployeeListPage.tsx 71行目付近）**<br>
 ［すべて表示］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、手順 j の関数（`handleShowAll`）を指定してください。
 :::
 
@@ -545,71 +545,71 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 :::
 
 ::: {#ex05-54-step-a .paragraph keep-lines="true"}
-**a. 詳細画面へのリンクの確認（EmployeeListPage.tsx）**<br>
+**a. 詳細画面へのリンクの確認（EmployeeListPage.tsx 83行目付近）**<br>
 ［詳細］の `Link` の `to` に、選択した社員の番号（`employee.id`）を含むパスが指定されていることを確認してください。社員番号104の場合は `'/exercise-5-4/employees/104'` です。
 :::
 
 ::: {#ex05-54-step-b .paragraph keep-lines="true"}
-**b. 画面のURLから取得する社員番号の確認（EmployeeDetailPage.tsx）**<br>
+**b. 画面のURLから取得する社員番号の確認（EmployeeDetailPage.tsx 16行目付近）**<br>
 `useParams()` の戻り値から、URLパラメータの社員番号（`id`）を取り出していることを確認してください。
 :::
 
 ::: {#ex05-54-step-c .paragraph keep-lines="true"}
-**c. 社員1名分の情報を管理するstateの確認（EmployeeDetailPage.tsx）**<br>
+**c. 社員1名分の情報を管理するstateの確認（EmployeeDetailPage.tsx 20行目付近）**<br>
 社員情報を取得する前の `employee` の初期値が `null` であることを確認してください。
 :::
 
 ::: {#ex05-54-step-d .paragraph keep-lines="true"}
-**d. 社員番号に応じた詳細検索の実行（EmployeeDetailPage.tsx）**<br>
+**d. 社員番号に応じた詳細検索の実行（EmployeeDetailPage.tsx 50行目付近）**<br>
 非同期関数（`loadEmployee`）の定義の後、`return` の前にあるコメント d の直後に `useEffect` を記述してください。<br>
 1. 第1引数には引数のないアロー関数を指定し、社員番号（`id`）が `undefined` でない場合に限り、`loadEmployee` に `id` を渡して呼び出してください。<br>
 2. 第2引数には、`id` を要素とする配列を指定してください。
 :::
 
 ::: {#ex05-54-step-e .paragraph keep-lines="true"}
-**e. 社員1名分の情報の取得（EmployeeDetailPage.tsx）**<br>
+**e. 社員1名分の情報の取得（EmployeeDetailPage.tsx 30行目付近）**<br>
 `loadEmployee` の `try` ブロック内、コメント e の直後で、`axios.get()` を使ってGETリクエストを送信してください。型引数には社員1名分の型（`EmployeeDetail`）を指定してください。<br>
 第1引数には、`'/api/employees/'` の末尾に社員番号（`employeeId`）を付けたパスを指定します。テンプレートリテラルを使ってください。社員番号104なら `'/api/employees/104'` です。<br>
 `await` で受け取ったレスポンスを定数 `response` に格納してください。
 :::
 
 ::: {#ex05-54-step-f .paragraph keep-lines="true"}
-**f. 詳細検索の受付先の確認（server5_4.cjs）**<br>
+**f. 詳細検索の受付先の確認（server5_4.cjs 27行目付近）**<br>
 2つ目の `app.get()` の第1引数が `'/api/employees/:id'` であることを確認してください。以降のAPI側の作業は、この詳細検索の処理内で行います。
 :::
 
 ::: {#ex05-54-step-g .paragraph keep-lines="true"}
-**g. パスパラメータの取得（server5_4.cjs）**<br>
+**g. パスパラメータの取得（server5_4.cjs 33行目付近）**<br>
 定数 `id` に代入している空文字列 `''` を、`req.params` からパスパラメータ `id` の値を取得する式に置き換えてください。
 :::
 
 ::: {#ex05-54-step-h .paragraph keep-lines="true"}
-**h. 社員番号を指定するSQL文の作成（server5_4.cjs）**<br>
+**h. 社員番号を指定するSQL文の作成（server5_4.cjs 38行目付近）**<br>
 定数 `sql` に代入しているSQL文に、社員番号（`id`）が指定された値と等しい行だけを取得する `WHERE` 句を追加してください。検索値にはプレースホルダー `?` を使い、内線番号を含む全列を取得してください。
 :::
 
 ::: {#ex05-54-step-i .paragraph keep-lines="true"}
-**i. 社員1名分の検索結果の取得（server5_4.cjs）**<br>
+**i. 社員1名分の検索結果の取得（server5_4.cjs 44行目付近）**<br>
 定数 `row` に代入している `undefined` を、手順 h のSQL文を実行して1行を取得する処理に置き換えてください。`db.prepare()` に `sql` を渡し、戻り値の `get()` に手順 g の社員番号（`id`）を渡してください。
 :::
 
 ::: {#ex05-54-step-j .paragraph keep-lines="true"}
-**j. 該当する社員がいない場合の処理の確認（server5_4.cjs）**<br>
+**j. 該当する社員がいない場合の処理の確認（server5_4.cjs 50行目付近）**<br>
 検索結果（`row`）が `undefined` の場合は、社員が見つからなかったことを伝える応答を返し、`return` で処理を終了していることを確認してください。
 :::
 
 ::: {#ex05-54-step-k .paragraph keep-lines="true"}
-**k. 社員1名分の情報の返却（server5_4.cjs）**<br>
+**k. 社員1名分の情報の返却（server5_4.cjs 58行目付近）**<br>
 手順 j の `if` 文の後にある `res.json()` の引数を、仮の値 `null` から手順 i で取得した社員情報（`row`）に置き換えてください。
 :::
 
 ::: {#ex05-54-step-l .paragraph keep-lines="true"}
-**l. 詳細画面の更新（EmployeeDetailPage.tsx）**<br>
+**l. 詳細画面の更新（EmployeeDetailPage.tsx 39行目付近）**<br>
 `loadEmployee` のコメント l の直後で、手順 k でAPIが返した社員情報（`response.data`）を更新用関数（`setEmployee`）に渡してください。
 :::
 
 ::: {#ex05-54-step-m .paragraph keep-lines="true"}
-**m. 内線番号の表示（EmployeeDetailPage.tsx）**<br>
+**m. 内線番号の表示（EmployeeDetailPage.tsx 79行目付近）**<br>
 「内線番号」の直後にある `<dd>` 要素の仮の文字列 `'未設定'` を、取得した社員の内線番号（`employee.extension`）を表示するJSXの式に置き換えてください。
 :::
 
