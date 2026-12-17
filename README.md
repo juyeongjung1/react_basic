@@ -48,7 +48,7 @@
 
 研修開始時に `react-basic.code-workspace` を開きます。第1章の演習では、登録済みの空フォルダー `ex01` に `npm create vite@8.0.0 . -- --template react-ts` でひな形を作り、その直下でライブラリの導入、起動、表示の変更を行います。[第1章の原稿](docs/textbook/chapters/ex01/chapter.md)
 
-第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。第4章は練習用REST APIから社員情報を取得し、一覧表示、画面表示時の自動取得、通信エラーからの再取得を実装します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。
+第2章は社員管理システムの表示と入力を、第3章は社員カードと画面遷移を実装します。第4章は練習用REST APIから社員情報を取得し、一覧表示、画面表示時の自動取得、通信エラーからの再取得を実装します。第5章はSQLiteの社員データを全件検索し、氏名の一部で絞り込んだ後、社員詳細画面で内線番号を確認します。問題版はメインテキストの講義コードを参照し、原稿と同じ記号のコメントに沿って編集します。
 
 演習ガイドは本編の確認演習より一段階だけ難しく設定します。各節までに学習した構文を組み合わせ、定数の定義、関数の作成、イベントの設定などを受講者が一まとまりで実装します。未学習の処理は演習の成立に必要な場合だけ用意し、役割と使用するデータを示します。その節の学習目的に不要な処理は演習の構成から外します。第4章以降にもこの方針を適用します。
 
@@ -57,14 +57,26 @@
 | 第2章 | [ex2-question](ex2-question/) | [ex2-sample](ex2-sample/) | [第2章](docs/textbook/chapters/ex02/chapter.md) |
 | 第3章 | [ex3-question](ex3-question/) | [ex3-sample](ex3-sample/) | [第3章](docs/textbook/chapters/ex03/chapter.md) |
 | 第4章 | [ex4-question](ex4-question/) | [ex4-sample](ex4-sample/) | [第4章](docs/textbook/chapters/ex04/chapter.md) |
+| 第5章 | [ex5-api-question](ex5-api-question/)・[ex5-question](ex5-question/) | [ex5-api-sample](ex5-api-sample/)・[ex5-sample](ex5-sample/) | [第5章](docs/textbook/chapters/ex05/chapter.md) |
 
-初回は、起動するプロジェクトの `package.json` があるフォルダーで `npm install` を実行します。第1章はひな形を生成した `ex01` で実行します。VS Codeの［Npm スクリプト］で対象プロジェクトの `dev` の［▷］をクリックし、ターミナルの `Local` に表示されたURLを開きます。同じ起動処理をターミナルで行う場合は、同じフォルダーで `npm run dev` を実行します。
+初回は、起動するプロジェクトの `package.json` があるフォルダーで `npm install` を実行します。第1章はひな形を生成した `ex01` で実行します。Reactの開発サーバーは、VS Codeの［Npm スクリプト］で対象プロジェクトの `dev` の［▷］をクリックし、ターミナルの `Local` に表示されたURLを開きます。同じ起動処理をターミナルで行う場合は、同じフォルダーで `npm run dev` を実行します。
 
 第4章では、起動中の講義用APIを停止し、[ex4-api](ex4-api/) の `package.json` があるフォルダーで初回に `npm install`、続けて `npm start` を実行します。nodemon が練習用REST APIをポート3001で起動し、`server.cjs` を保存すると自動で再起動します。[社員一覧のURL](http://127.0.0.1:3001/api/employees) をブラウザーで開き、4件の社員情報を確認します。
 
 別のターミナルで `ex4-question` または `ex4-sample` を開き、各フォルダーで初回に `npm install` を実行し、対象の `dev` を起動します。演習画面は `Local` に表示されたURLから開きます。
 
-前付と各章を合冊するには、次のコマンドを実行します。第1〜4章版のPDFは `output/pdf/textbook/exercise/chapter-01-04-exercise-guide.pdf` に出力されます。
+### 第5章の起動と停止
+
+1. Node.js 24系を使用します。問題版は `ex5-api-question` と `ex5-question`、解答版は `ex5-api-sample` と `ex5-sample` の組み合わせです。使用する2つのフォルダーをそれぞれ右クリックして［統合ターミナルで開く］を選び、初回のみ各フォルダーで `npm install` を実行します。
+2. 第4章や講義用のAPIが起動していれば、対象のターミナルで［ターミナルの強制終了］をクリックします。第5章のAPIはすべてポート3001を使うため、演習や版を切り替えるときも先に前のAPIを停止します。
+3. VS Codeの［Npm スクリプト］でAPI側の `package.json` を展開し、演習に対応する `dev:5.1`、`dev:5.2`、`dev:5.3`、`dev:5.4` のいずれか1つの［▷］をクリックします。起動できない場合は、API側のターミナルで `npm run dev:5.2` のように実行します。5.1の問題版は起動設定を有効にするまで起動メッセージが表示されません。
+4. 演習5.2でReact側の `dev` の［▷］をクリックし、Viteの `Local` に表示されたURLを開きます。Reactは5.4まで起動したままにします。終了時はAPIとReactの両方のターミナルで［ターミナルの強制終了］をクリックします。
+
+各APIには独立した `db/employees.db` があり、社員4名のデータが登録済みです。演習中に `db/employees.sql` を実行する必要はありません。
+
+### 演習ガイドの合冊
+
+前付と各章を合冊するには、次のコマンドを実行します。第1〜5章版のPDFは `output/pdf/textbook/exercise/chapter-01-05-exercise-guide.pdf` に出力されます。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/build_all.py --collection exercise --mode flow
@@ -79,7 +91,7 @@
 
 ### 配布用ZIPの作成
 
-リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版・解答版・練習用REST APIを `output/exercise/chapter-01-04-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーも収録します。
+リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版・解答版・練習用REST APIを `output/exercise/chapter-01-05-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーと第5章の両版の社員DB・SQLファイルも収録します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/package_exercises.py
@@ -89,7 +101,7 @@
 
 HTMLの共通部品、CSS、各章の表示内容を `tools/textbook/exercise-figures/` に置いています。第4章以降は `ex03.cjs` を参照して、章ごとのファイルに図版IDをキーとするHTMLを用意します。比較部品に修正前後の画面を渡し、複数の状態を確認する演習では操作順も記載します。章原稿の「動作確認」で同じ図版IDとファイル名を参照し、代替テキストにキャプションを記述します。キャプションを独立して記述する場合は、図のすぐあとに図版IDへ `-caption` を付けた `.caption` ブロックを置きます。合冊する章は `docs/textbook/collections.json` に追加し、前付の目次から新しい演習の見出しを参照します。
 
-Microsoft Edgeを使い、リポジトリのルートから以下を実行します。生成先は各章の `assets/`、確認用HTMLの出力先は `output/html/textbook/exercise-figures/` です。1章だけ生成する場合は、コマンドの末尾に `ex01` などの章IDを指定します。
+Microsoft Edgeを使い、リポジトリのルートから以下を実行します。生成先は各章の `assets/`、確認用HTMLの出力先は `output/html/textbook/exercise-figures/` です。第5章の6図だけを再生成する場合は `node tools/textbook/exercise-figures/render.cjs ex05` を実行します。
 
 ```powershell
 npm.cmd ci --prefix tools/textbook

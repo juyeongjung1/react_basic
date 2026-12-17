@@ -2,8 +2,9 @@
   "title": "React 開発入門 演習ガイド",
   "chapter": "ex-front",
   "first_page": 1,
-  "last_page": 3,
+  "last_page": 4,
   "cover_mode": "course",
   "no_running_header_pages": [2, 3],
-  "no_footer_pages": [2]
+  "no_footer_pages": [2],
+  "running_titles": {"4": "目次"}
 }

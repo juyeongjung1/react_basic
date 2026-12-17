@@ -1,0 +1,4 @@
+node_modules/
+db/employees.db-journal
+db/employees.db-wal
+db/employees.db-shm

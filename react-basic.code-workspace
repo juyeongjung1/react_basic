@@ -71,6 +71,18 @@
 		},
 		{
 			"path": "ex4-question"
+		},
+		{
+			"path": "ex5-api-question"
+		},
+		{
+			"path": "ex5-question"
+		},
+		{
+			"path": "ex5-api-sample"
+		},
+		{
+			"path": "ex5-sample"
 		}
 	],
 	"settings": {

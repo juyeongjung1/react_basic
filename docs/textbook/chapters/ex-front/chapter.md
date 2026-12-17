@@ -5,7 +5,7 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-cover-number .paragraph}
-第1〜4章版
+第1〜5章版
 :::
 
 ::: {#ex-front-cover-subtitle .paragraph}
@@ -124,6 +124,10 @@ React 開発入門 演習ガイド
 演習 3.6. 登録ボタンから社員一覧へ移動する
 :::
 
+::::
+
+:::: {#page-4 .source-page}
+
 ::: {#ex-front-contents-ex04 .contents-entry target="ex04"}
 第4章 REST APIとの連携
 :::
@@ -146,6 +150,26 @@ React 開発入門 演習ガイド
 
 ::: {#ex-front-contents-ex04-45 .contents-entry target="ex04:ex04-45-title"}
 演習 4.5. 通信エラーを表示し、再取得できるようにする
+:::
+
+::: {#ex-front-contents-ex05 .contents-entry target="ex05"}
+第5章 REST API連携による検索機能の実装
+:::
+
+::: {#ex-front-contents-ex05-51 .contents-entry target="ex05:ex05-51-title"}
+演習 5.1. 社員データベースに接続する
+:::
+
+::: {#ex-front-contents-ex05-52 .contents-entry target="ex05:ex05-52-title"}
+演習 5.2. 社員を全件検索する
+:::
+
+::: {#ex-front-contents-ex05-53 .contents-entry target="ex05:ex05-53-title"}
+演習 5.3. 氏名の一部で社員を検索する
+:::
+
+::: {#ex-front-contents-ex05-54 .contents-entry target="ex05:ex05-54-title"}
+演習 5.4. 選択した社員の詳細を表示する
 :::
 
 ::::

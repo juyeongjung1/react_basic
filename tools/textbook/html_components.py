@@ -293,6 +293,10 @@ def table_html(folder, layout, ident, node):
     info = layout.get('tables', {}).get(ident)
     paint = table_paint(folder, layout, info, node['rows']) if info else None
     headings = [re.sub(r'\s+', '', value) for value in node['rows'][0]] if node['has_header'] else []
+    # 5列以上の「項目名（識別子）」の表では、識別子を2行目にそろえる。
+    field_headers = len(headings) >= 5 and not paint and all(
+        re.fullmatch(r'[^（）]+（[a-zA-Z_]\w*）', h) for h in headings
+    )
     alignments = table_column_alignments(node)
     rows = []
     for i, row in enumerate(node['rows']):
@@ -305,6 +309,8 @@ def table_html(folder, layout, ident, node):
             # 制約の併記や入力エラーの複数メッセージは行の対応を保つ。
             preserve = not header_cell and (headings and (headings[j] == '制約' or '出力メッセージ' in headings))
             body = table_cell_html(parts, layout, header_cell, preserve)
+            if header_cell and field_headers:
+                body = body.replace('（', '<br>（')
             align = 'center' if header_cell else alignments[j]
             declarations = [f'text-align:{align}']
             if (node.get('attrs', {}).get('highlight-row') == str(i + 1 - int(node['has_header']))
