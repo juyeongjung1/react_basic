@@ -1,0 +1,50 @@
+﻿ページ,図番号,演習,図題,元画像パス,幅px,高さpx,掲載幅pt,掲載高pt,実効解像度dpi（小さい方）,PDF内の画像,確認内容と補足
+7,E1.3.1,1.3,プロジェクトを作成する前と作成した後のフォルダー構成,docs/textbook/chapters/ex01/assets/ex01-13-comparison.png,2160,729,426.67,144.0,364.5,一致,図題の状態と表示内容を照合
+9,E1.4.1,1.4,ライブラリを導入する前と導入した後のフォルダー構成およびpackage.json,docs/textbook/chapters/ex01/assets/ex01-14-comparison.png,2160,1206,426.67,238.23,364.5,一致,図題の状態と表示内容を照合
+11,E1.5.1,1.5,ボタンをクリックしたときとApp.tsxを編集して保存したときの表示の変化,docs/textbook/chapters/ex01/assets/ex01-15-comparison.png,2160,666,426.67,131.56,364.5,一致,図題の状態と表示内容を照合
+17,E2.1.1,2.1,トップ画面の修正前と修正後,docs/textbook/chapters/ex02/assets/ex02-21-comparison.png,2160,573,426.67,113.19,364.5,一致,図題の状態と表示内容を照合
+19,E2.2.1,2.2,社員情報画面の修正前と修正後,docs/textbook/chapters/ex02/assets/ex02-22-comparison.png,2160,1323,426.67,261.34,364.5,一致,図題の状態と表示内容を照合
+22,E2.3.1,2.3,同じ［オフィス］操作を行ったときの修正前後,docs/textbook/chapters/ex02/assets/ex02-23-comparison.png,2160,1596,426.67,315.26,364.5,一致,図題の状態と表示内容を照合
+23,E2.3.2,2.3,初期表示と勤務先を切り替えた直後の社員情報画面,docs/textbook/chapters/ex02/assets/ex02-23-states.png,2160,3171,426.67,626.38,364.5,一致,図題の状態と表示内容を照合
+25,E2.4.1,2.4,田中 太郎の［選択］を押したときの修正前後,docs/textbook/chapters/ex02/assets/ex02-24-comparison.png,2160,1107,426.67,218.67,364.5,一致,図題の状態と表示内容を照合
+26,E2.4.2,2.4,2名を選択してから解除するまでの画面,docs/textbook/chapters/ex02/assets/ex02-24-states.png,2160,2064,426.67,407.71,364.5,一致,図題の状態と表示内容を照合
+29,E2.5.1,2.5,［離席する］を押したときの修正前後,docs/textbook/chapters/ex02/assets/ex02-25-comparison.png,2160,915,426.67,180.74,364.5,一致,図題の状態と表示内容を照合
+30,E2.5.2,2.5,離席・復席を繰り返したときの画面と離席回数,docs/textbook/chapters/ex02/assets/ex02-25-states.png,2160,1812,426.67,357.93,364.5,一致,図題の状態と表示内容を照合
+33,E2.6.1,2.6,社員一覧の実装前後,docs/textbook/chapters/ex02/assets/ex02-26-comparison.png,2160,1875,426.67,370.38,364.5,一致,図題の状態と表示内容を照合
+34,E2.6.2,2.6,社員一覧の各行の選択ボタンによる表示の変化,docs/textbook/chapters/ex02/assets/ex02-26-states.png,2160,3276,426.67,647.12,364.5,一致,図題の状態と表示内容を照合
+38,E2.7.1,2.7,同じ入力を行ったときの修正前後,docs/textbook/chapters/ex02/assets/ex02-27-comparison.png,2160,1833,426.67,362.08,364.5,一致,図題の状態と表示内容を照合
+39,E2.7.2,2.7,フォームの入力・勤務先の切り替え・クリアによる表示の変化,docs/textbook/chapters/ex02/assets/ex02-27-states.png,2160,3273,426.67,646.53,364.5,一致,選択を手動で初期値に戻した後にクリアする例
+46,E3.1.1,3.1,社員カードの表示前後,docs/textbook/chapters/ex03/assets/ex03-31-compare.png,2160,1083,426.67,213.93,364.5,一致,カード列数は画面幅で変化
+48,E3.2.1,3.2,同じURLを開いたときの修正前後,docs/textbook/chapters/ex03/assets/ex03-32-compare.png,2160,1173,426.67,231.71,364.5,一致,図題の状態と表示内容を照合
+49,E3.2.2,3.2,URLと表示画面の対応,docs/textbook/chapters/ex03/assets/ex03-32-states.png,2160,1380,426.67,272.6,364.5,一致,図題の状態と表示内容を照合
+51,E3.3.1,3.3,共通レイアウトの適用前後,docs/textbook/chapters/ex03/assets/ex03-33-compare.png,2160,1491,426.67,294.52,364.5,一致,図題の状態と表示内容を照合
+52,E3.3.2,3.3,共通レイアウト内で切り替わる画面,docs/textbook/chapters/ex03/assets/ex03-33-states.png,2160,2049,426.67,404.75,364.5,一致,通常3パス。未設定パスの見え方は対象外
+54,E3.4.1,3.4,社員一覧を選択したときの修正前後,docs/textbook/chapters/ex03/assets/ex03-34-compare.png,2160,1509,426.67,298.08,364.5,一致,図題の状態と表示内容を照合
+55,E3.4.2,3.4,メニューと選択状態の変化,docs/textbook/chapters/ex03/assets/ex03-34-states.png,2160,2100,426.67,414.82,364.5,一致,ヘッダーのクリック位置は文章のみ
+58,E3.5.1,3.5,同じ詳細操作の修正前後,docs/textbook/chapters/ex03/assets/ex03-35-compare.png,2160,1896,426.67,374.52,364.5,一致,図題の状態と表示内容を照合
+59,E3.5.2,3.5,異なる社員番号の詳細画面,docs/textbook/chapters/ex03/assets/ex03-35-states.png,2160,3237,426.67,639.42,364.5,一致,図題の状態と表示内容を照合
+62,E3.6.1,3.6,登録ボタンのアラートを閉じた後の修正前後,docs/textbook/chapters/ex03/assets/ex03-36-compare.png,2160,2040,426.67,402.97,364.5,一致,図題の状態と表示内容を照合
+63,E3.6.2,3.6,登録時のアラートとキャンセルによる画面遷移,docs/textbook/chapters/ex03/assets/ex03-36-states.png,2160,2934,426.67,579.56,364.5,一致,図題の状態と表示内容を照合
+71,E4.1.1,4.1,REST APIを起動する前と起動した後の接続結果,docs/textbook/chapters/ex04/assets/ex04-41-comparison.png,2160,1953,426.67,385.78,364.5,一致,起動前の接続失敗は概念図
+73,E4.2.1,4.2,同じボタン操作によるコンソールの修正前と修正後,docs/textbook/chapters/ex04/assets/ex04-42-comparison.png,2160,2142,426.67,423.12,364.5,一致,展開した配列と件数。ページ本体は同じ
+76,E4.3.1,4.3,［社員一覧を取得］をクリックしたときの修正前と修正後,docs/textbook/chapters/ex04/assets/ex04-43-comparison.png,2160,1374,426.67,271.41,364.5,一致,図題の状態と表示内容を照合
+77,E4.3.2,4.3,完成後の初期状態と社員一覧取得後の画面,docs/textbook/chapters/ex04/assets/ex04-43-states.png,2160,2658,426.67,525.04,364.5,一致,図題の状態と表示内容を照合
+79,E4.4.1,4.4,同じ画面を開いたときの修正前と修正後,docs/textbook/chapters/ex04/assets/ex04-44-comparison.png,2160,1374,426.67,271.41,364.5,一致,画面を開いた直後。自動取得の有無
+80,E4.4.2,4.4,自動取得後、表示を初期化した後、再取得した後の社員一覧,docs/textbook/chapters/ex04/assets/ex04-44-states.png,2160,2658,426.67,525.04,364.5,一致,取得4件から0件、再取得で4件
+83,E4.5.1,4.5,REST API停止後に［再取得］をクリックしたときの修正前と修正後,docs/textbook/chapters/ex04/assets/ex04-45-comparison.png,2160,1596,426.67,315.26,364.5,一致,図題の状態と表示内容を照合
+84,E4.5.2,4.5,REST API停止時のエラー表示と再起動後の再取得,docs/textbook/chapters/ex04/assets/ex04-45-states.png,2160,2934,426.67,579.56,364.5,一致,図題の状態と表示内容を照合
+90,E5.1.1,5.1,起動設定を有効にする前と有効にした後のターミナル,docs/textbook/chapters/ex05/assets/ex05-51-comparison.png,2160,837,426.67,165.34,364.5,一致,起動メッセージ。DB接続の成否は判定不可
+93,E5.2.1,5.2,社員一覧画面を開いたときの表示件数と社員情報,docs/textbook/chapters/ex05/assets/ex05-52-comparison.png,2160,1344,426.67,265.48,364.5,一致,図題の状態と表示内容を照合
+96,E5.3.1,5.3,「藤」と入力して［検索］をクリックした結果,docs/textbook/chapters/ex05/assets/ex05-53-comparison.png,2160,1458,426.67,288.0,364.5,一致,図題の状態と表示内容を照合
+97,E5.3.2,5.3,検索結果が1件、0件になった後に全社員を再表示する操作,docs/textbook/chapters/ex05/assets/ex05-53-states.png,2160,2412,426.67,476.45,364.5,一致,図題の状態と表示内容を照合
+101,E5.4.1,5.4,伊藤 美咲さんの［詳細］をクリックしたときの社員詳細画面,docs/textbook/chapters/ex05/assets/ex05-54-comparison.png,2160,1443,426.67,285.04,364.5,一致,図題の状態と表示内容を照合
+102,E5.4.2,5.4,社員一覧に戻り、別の社員を選択したときの表示,docs/textbook/chapters/ex05/assets/ex05-54-states.png,2160,1389,426.67,274.37,364.5,一致,図題の状態と表示内容を照合
+109,E6.1.1,6.1,同じ社員情報を入力して［登録］をクリックしたときの違い,docs/textbook/chapters/ex06/assets/ex06-61-comparison.png,2160,1782,426.67,352.0,364.5,一致,図題の状態と表示内容を照合
+110,E6.1.2,6.1,登録した社員を一覧で探し、社員詳細画面で内線番号を確認する操作,docs/textbook/chapters/ex06/assets/ex06-61-states.png,2160,1599,426.67,315.86,364.5,一致,図題の状態と表示内容を照合
+114,E6.2.1,6.2,同じ社員の編集画面を開いたときの入力欄と選択欄,docs/textbook/chapters/ex06/assets/ex06-62-comparison.png,2160,1875,426.67,370.38,364.5,一致,初期表示と選択項目
+115,E6.2.2,6.2,変更内容を保存して同じ社員の詳細画面に戻る操作,docs/textbook/chapters/ex06/assets/ex06-62-states.png,2160,1875,426.67,370.38,364.5,一致,図題の状態と表示内容を照合
+116,E6.2.3,6.2,一覧で更新結果を確認し、別の社員の情報が変わっていないことを確かめる操作,docs/textbook/chapters/ex06/assets/ex06-62-other.png,2160,1719,426.67,339.56,364.5,一致,図題の状態と表示内容を照合
+119,E6.3.1,6.3,［削除］をクリックしたときの確認メッセージ,docs/textbook/chapters/ex06/assets/ex06-63-comparison.png,2160,1578,426.67,311.71,364.5,一致,6.2で変更後の例
+120,E6.3.2,6.3,削除をキャンセルし、再読み込みしても社員情報が残ることを確認する操作,docs/textbook/chapters/ex06/assets/ex06-63-cancel.png,2160,1578,426.67,311.71,364.5,一致,キャンセル後の再読み込み
+121,E6.3.3,6.3,削除を確定し、社員一覧で対象の社員が消えたことを確認する操作,docs/textbook/chapters/ex06/assets/ex06-63-states.png,2160,1599,426.67,315.86,364.5,一致,控えた番号の削除後
+122,E6.3.4,6.3,削除後に氏名で検索し、［すべて表示］で一覧に戻す操作,docs/textbook/chapters/ex06/assets/ex06-63-search.png,2160,1599,426.67,315.86,364.5,一致,同姓なしの例
