@@ -83,6 +83,18 @@
 		},
 		{
 			"path": "ex5-sample"
+		},
+		{
+			"path": "ex6-api-question"
+		},
+		{
+			"path": "ex6-question"
+		},
+		{
+			"path": "ex6-api-sample"
+		},
+		{
+			"path": "ex6-sample"
 		}
 	],
 	"settings": {

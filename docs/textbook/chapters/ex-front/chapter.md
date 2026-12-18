@@ -5,7 +5,7 @@ React 開発入門 演習ガイド
 :::
 
 ::: {#ex-front-cover-number .paragraph}
-第1〜5章版
+第1〜6章版
 :::
 
 ::: {#ex-front-cover-subtitle .paragraph}
@@ -170,6 +170,22 @@ React 開発入門 演習ガイド
 
 ::: {#ex-front-contents-ex05-54 .contents-entry target="ex05:ex05-54-title"}
 演習 5.4. 選択した社員の詳細を表示する
+:::
+
+::: {#ex-front-contents-ex06 .contents-entry target="ex06"}
+第6章 REST API連携による登録・更新・削除機能の実装
+:::
+
+::: {#ex-front-contents-ex06-61 .contents-entry target="ex06:ex06-61-title"}
+演習 6.1. 社員を登録する
+:::
+
+::: {#ex-front-contents-ex06-62 .contents-entry target="ex06:ex06-62-title"}
+演習 6.2. 社員情報を更新する
+:::
+
+::: {#ex-front-contents-ex06-63 .contents-entry target="ex06:ex06-63-title"}
+演習 6.3. 登録した社員を削除する
 :::
 
 ::::
