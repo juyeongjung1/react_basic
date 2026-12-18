@@ -24,7 +24,8 @@ export default function Q4_3() {
   /* d. 社員データを管理するstateの定義（Q4_3.tsx）
       この下に、APIから取得した社員データの配列（employees）を管理するstateを useState で定義してください。
       useState の型引数に配列の型を指定してください。
-      定義後、<tbody> 内の employees.map() を囲むコメントの開始行と終了行だけを削除してください。
+      次に、手順 h の直下にある <tbody> 内で、employees.map() を囲む
+      コメントの開始行と終了行だけを削除してください。
       詳細は、演習ガイドの演習4.3（手順 d）のstateの定義表を参照してください。
    */
 

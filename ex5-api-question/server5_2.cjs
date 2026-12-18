@@ -19,8 +19,8 @@ app.get('/api/employees', (req, res) => {
      */
     const sql = ''
     /* e. 検索結果の取得（server5_2.cjs）
-       定数 rows に代入している空配列 [] を、手順 d のSQL文を実行して全行を取得
-       する処理に置き換えてください。
+       定数 rows に代入している空配列 [] を、
+       手順 d のSQL文を実行して全行を取得する処理に置き換えてください。
        db.prepare() に sql を渡し、戻り値の all() を引数なしで呼び出してください。
      */
     const rows = []

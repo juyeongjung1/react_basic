@@ -204,7 +204,7 @@ def assemble_markdown(out, collection):
             bookmarks.append([1,chapter['title'],chapter['bookmark_page']])
             for node,_ in entries:
                 target=node['attrs']['target']
-                if target.startswith(chapter['chapter']+':') and re.match(r'\d+\.\d+\.?\s',node['text']):
+                if target.startswith(chapter['chapter']+':') and re.match(r'(?:演習\s*)?\d+\.\d+\.?\s',node['text']):
                     bookmarks.append([2,node['text'],destinations[target]])
         if collection.get('index'):
             if print_layout:

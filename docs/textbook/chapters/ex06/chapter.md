@@ -256,7 +256,7 @@ APIの `.cjs` ファイルを保存すると、nodemonがAPIを再起動しま�
 
 ::: {#ex06-61-step-k .paragraph keep-lines="true"}
 **k. INSERT文の作成（server6_1.cjs 70行目付近）**<br>
-定数 `sql` に代入している空文字列 `''` を、`employees` テーブルに1名分の社員情報を登録するINSERT文に置き換えてください。列は `name`、`department`、`isAtDesk`、`extension` の順に指定し、値の部分にはプレースホルダー `?` を4つ使ってください。
+定数 `sql` に代入している空文字列 `''` を、`employees` テーブルに1名分の社員情報を登録するINSERT文に置き換えてください。列は `name, department, isAtDesk, extension` の順に指定し、値の部分にはプレースホルダー `?` を4つ使ってください。
 :::
 
 ::: {#ex06-61-step-l .paragraph keep-lines="true"}
@@ -409,7 +409,7 @@ APIの `.cjs` ファイルを保存すると、nodemonがAPIを再起動しま�
 
 ::: {#ex06-62-step-f .paragraph keep-lines="true"}
 **f. 保存時に実行する関数の確認（EmployeeEditPage.tsx 111行目付近）**<br>
-編集フォームの `onSubmit` に更新用の関数（`handleUpdate`）が指定されていることを確認してください。
+編集フォームの `onSubmit` に更新用関数（`handleUpdate`）が指定されていることを確認してください。
 :::
 
 ::: {#ex06-62-step-g .paragraph keep-lines="true"}
@@ -439,7 +439,7 @@ APIの `.cjs` ファイルを保存すると、nodemonがAPIを再起動しま�
 
 ::: {#ex06-62-step-l .paragraph keep-lines="true"}
 **l. UPDATE文の作成（server6_2.cjs 93行目付近）**<br>
-定数 `sql` に代入している空文字列 `''` を、`employees` テーブルの `name`、`department`、`isAtDesk`、`extension` をこの順で更新するUPDATE文に置き換えてください。`WHERE` 句で社員番号（`id`）が一致する1名に限定してください。更新する4つの値と検索条件の社員番号には、それぞれ `?` を使います。
+定数 `sql` に代入している空文字列 `''` を、`employees` テーブルの `name, department, isAtDesk, extension` の順に各列の値を更新するUPDATE文に置き換えてください。`WHERE` 句で社員番号（`id`）が一致する1名に限定してください。4列の代入式と検索条件の社員番号には、それぞれ `?` を使います。
 :::
 
 ::: {#ex06-62-step-m .paragraph keep-lines="true"}
@@ -466,6 +466,10 @@ APIの `.cjs` ファイルを保存すると、nodemonがAPIを再起動しま�
 
 ::: {#ex06-62-check-title .heading level="minor" keep-next="1"}
 動作確認
+:::
+
+::: {#ex06-62-check-code .paragraph keep-next="1"}
+手順 o の更新成功時の応答で、ステータスに `204` を指定し、`end()` に引数を渡していないことをコードで確認してください。
 :::
 
 ::: {#ex06-62-check .paragraph keep-next="1"}
@@ -548,11 +552,12 @@ APIの `.cjs` ファイルを保存すると、nodemonがAPIを再起動しま�
 :::
 
 ::: {#ex06-63-select .paragraph}
-自分が登録した社員番号の行で［詳細］をクリックしてください。演習6.3から始める場合や、控えた番号が不明な場合は、この演習の［社員登録］から演習6.1の「演習の準備」と同じ内容で1名登録してください。登録時に表示された番号の社員だけを操作します。
+演習6.1で控えた社員番号が分かる場合は、一覧でその番号を探してください。演習6.3から始める場合や番号が分からない場合は、まずこの演習の［社員登録］から演習6.1の「演習の準備」と同じ内容で1名登録し、表示された番号を控えてください。<br>
+一覧で、控えた番号の行の［詳細］をクリックしてください。
 :::
 
 ::: {#ex06-63-before .paragraph}
-**社員番号101〜104の初期データは削除しないでください。** 社員詳細画面で社員番号が控えた番号と一致することを確認し、［削除］をクリックしてください。修正前は確認メッセージが表示されず、社員情報が残ります。
+**社員番号101〜104の初期データは削除しないでください。** 図は演習6.2で更新した例です。部署や内線番号が図と異なる場合も、社員詳細画面で社員番号が控えた番号と一致することを確認し、［削除］をクリックしてください。修正前は確認メッセージが表示されず、社員情報が残ります。
 :::
 
 ::: {#ex06-63-steps-title .heading level="minor" keep-next="1"}

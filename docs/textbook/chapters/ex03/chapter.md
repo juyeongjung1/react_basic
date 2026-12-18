@@ -45,7 +45,7 @@
 :::
 
 ::: {#ex03-overview .paragraph}
-第2章に引き続き、社員管理システムを作成します。第3章では、社員一覧を氏名・部署・社員番号を表示するカード形式にし、複数の画面を持つSPAへ発展させます。
+第2章に引き続き、社員管理システムを作成します。第3章では、社員ごとに氏名・部署・社員番号をカードに表示し、複数の画面を持つSPAへ発展させます。
 :::
 
 ::: {#ex03-overview-1 .paragraph}
@@ -106,8 +106,8 @@
 
 ::: {#ex03-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
 ```text
-ex3-question/
-├─ package.json        ← このフォルダーで npm install
+ex3-question/          ← このフォルダーで npm install
+├─ package.json
 ├─ package-lock.json
 ├─ index.html
 └─ src/
@@ -169,7 +169,7 @@ npm install
 ::: {#ex03-31-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.1節（166〜176ページ）
+テキスト3.1節（155〜166ページ）
 
 `ch03-basic/src/components/ProductCard.tsx`
 
@@ -202,16 +202,16 @@ Propsの型定義と受け取り方、親コンポーネントから配列の値
 
 ::: {#ex03-31-step-c .paragraph keep-lines="true"}
 **c. 社員カードの表示（EmployeeCard.tsx 18行目付近）**<br>
-氏名（`name`）、部署（`department`）、社員番号（`id`）の3項目を、それぞれ仮の文字列 `'未設定'` に代えてJSXの式で表示してください。
+カード内の3か所の `'未設定'` を、上から順に氏名（`name`）、部署（`department`）、社員番号（`id`）を表示するJSXの式に置き換えてください。
 :::
 
 ::: {#ex03-31-step-d .paragraph keep-lines="true"}
-**d. 子コンポーネントの読み込みの確認（EmployeeListPage.tsx 4行目付近）**<br>
-社員ごとにカードを表示できるよう、社員カード（`EmployeeCard`）を `components` フォルダーから読み込んでいます。ファイルの先頭にあるインポートを確認してください。
+**d. 子コンポーネントのインポート（EmployeeListPage.tsx 4行目付近）**<br>
+社員ごとにカードを表示するため、コメント d の直後で `'../components/EmployeeCard'` から社員カード（`EmployeeCard`）をデフォルトインポートしてください。
 :::
 
 ::: {#ex03-31-step-e .paragraph keep-lines="true" keep-next="1"}
-**e. 社員データの確認（EmployeeListPage.tsx 10行目付近）**<br>
+**e. 社員データの確認（EmployeeListPage.tsx 9行目付近）**<br>
 カードに渡す4名分の社員データ（`employees`）は配列で用意してあります。各要素の社員番号（`id`）、氏名（`name`）、部署（`department`）を確認してください。
 :::
 
@@ -225,7 +225,7 @@ Propsの型定義と受け取り方、親コンポーネントから配列の値
 :::
 
 ::: {#ex03-31-step-f .paragraph keep-lines="true"}
-**f. 社員カードの配置（EmployeeListPage.tsx 27行目付近）**<br>
+**f. 社員カードの配置（EmployeeListPage.tsx 26行目付近）**<br>
 `map()` を使用し、社員データ（`employees`）の各要素に対して `EmployeeCard` を1つずつ配置してください。1件分の社員情報を受け取る変数名は `employee` とします。社員番号（`employee.id`）をProps `id`、氏名（`employee.name`）をProps `name`、部署（`employee.department`）をProps `department` に渡してください。`key` にも社員番号（`employee.id`）を指定してください。
 :::
 
@@ -264,11 +264,11 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 ::: {#ex03-32-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.2節（186〜193ページ）
+テキスト3.2節（176〜183ページ）
 
 `ch03-basic/src/samples/sample3_2/routes/AppRoutes.tsx`
 
-画面コンポーネントをインポートし、`Route` の `path` と `element` でURLと画面を対応付ける方法を確認してください。
+`Routes` と `Route` を読み込み、`path` と `element` でURLと画面を対応付ける方法を確認してください。
 :::
 
 ::: {#ex03-32-steps-title .heading level="minor"}
@@ -276,40 +276,47 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-step-a .paragraph keep-lines="true"}
-**a. ホーム画面のインポートの確認（AppRoutes.tsx 5行目付近）**<br>
+**a. ルーティング用コンポーネントのインポート（AppRoutes.tsx 4行目付近）**<br>
+URLに応じて画面を切り替えるため、コメント a の直後で `'react-router'` から `Routes` と `Route` を名前付きインポートしてください。
+:::
+
+::: {#ex03-32-step-b .paragraph keep-lines="true"}
+**b. ホーム画面のインポートの確認（AppRoutes.tsx 9行目付近）**<br>
 各ルートの `element` で使う画面を `pages` フォルダーから読み込んでいます。<br>
 ホーム画面（`HomePage`）のインポートを確認してください。
 :::
 
-::: {#ex03-32-step-b .paragraph keep-lines="true"}
-**b. 社員一覧画面のインポートの確認（AppRoutes.tsx 10行目付近）**<br>
+::: {#ex03-32-step-c .paragraph keep-lines="true"}
+**c. 社員一覧画面のインポートの確認（AppRoutes.tsx 14行目付近）**<br>
 社員一覧画面（`EmployeeListPage`）のインポートを確認してください。
 :::
 
-::: {#ex03-32-step-c .paragraph keep-lines="true"}
-**c. ご利用案内画面のインポートの確認（AppRoutes.tsx 14行目付近）**<br>
+::: {#ex03-32-step-d .paragraph keep-lines="true"}
+**d. ご利用案内画面のインポートの確認（AppRoutes.tsx 18行目付近）**<br>
 ご利用案内画面（`GuidePage`）のインポートを確認してください。
 :::
 
-::: {#ex03-32-step-d .paragraph keep-lines="true"}
-**d. ホーム画面のルート設定（AppRoutes.tsx 22行目付近）**<br>
-`<Routes>` 内のコメント d の直後に、ホーム画面の `Route` を追加してください。`path` に空文字列 `''`、`element` にホーム画面（`HomePage`）のReact要素を指定してください。
+::: {#ex03-32-step-e .paragraph keep-lines="true"}
+**e. ルート設定の有効化（AppRoutes.tsx 24行目付近）**<br>
+コメント e の下にある `return <main` で始まる仮表示の1行を削除してください。<br>
+続いて、`// return (` から最後の `// )` までを選択し、［Ctrl］＋［/］で行コメントを解除してください。`path="*"` の `Route` は案内文も含めて残してください。
 :::
 
-::: {#ex03-32-step-e .paragraph keep-lines="true" keep-next="1"}
-**e. 社員一覧・ご利用案内のルート設定（AppRoutes.tsx 27行目付近）**<br>
-コメント e の直後、ホーム画面の `Route` と既存の `path="*"` の `Route` の間に、社員一覧、ご利用案内の順で `Route` を1つずつ追加してください。次の表に従い、各 `Route` の `path` にパスを、`element` に対応する画面コンポーネントのReact要素を指定してください。
+::: {#ex03-32-step-f .paragraph keep-lines="true"}
+**f. ホーム画面のルート設定（AppRoutes.tsx 33行目付近）**<br>
+`<Routes>` 内のコメント f の直後に、ホーム画面の `Route` を追加してください。`path` に空文字列 `''`、`element` にホーム画面（`HomePage`）のReact要素を指定してください。
 :::
 
-::: {#ex03-32-step-e-table .table}
+::: {#ex03-32-step-g .paragraph keep-lines="true" keep-next="1"}
+**g. 社員一覧・ご利用案内のルート設定（AppRoutes.tsx 38行目付近）**<br>
+コメント g の直後に、社員一覧、ご利用案内の順で `Route` を1つずつ追加してください。各 `Route` の `path` と `element` は次の表のとおりです。**既存の `path="*"` の `Route` と案内文は `</Routes>` の直前に残してください。**
+:::
+
+::: {#ex03-32-step-g-table .table}
 | `path` の値 | 意味 | `element` に指定するコンポーネント |
 | --- | --- | --- |
 | `'employees'` | 社員一覧画面 | `EmployeeListPage` |
 | `'guide'` | ご利用案内画面 | `GuidePage` |
-:::
-
-::: {#ex03-32-step-e-note .paragraph}
-`path="*"` の `Route` は、未設定のURLに案内を表示します。`</Routes>` の直前に、中のメッセージも含めてそのまま残してください。演習の入口 `/exercise-3-2` は設定済みです。
 :::
 
 ::: {#ex03-32-check-title .heading level="minor"}
@@ -317,7 +324,7 @@ React Routerを使用して、ホーム、社員一覧、ご利用案内の各�
 :::
 
 ::: {#ex03-32-check .paragraph}
-ブラウザーの演習選択メニューで［3.2］を選択してください。アドレスバーで次の表の各パスを開き、表示を確認してください。ホスト名とポート番号は、穴埋め問題の開発サーバーに表示されたものを使用します。
+演習の入口 `/exercise-3-2` は設定済みです。メニューで［3.2］を選択し、アドレスバーで次の表の各パスを開いてください。ホスト名とポート番号は `ex3-question` の `Local` に表示されたものを使用します。
 :::
 
 ::: {#ex03-32-check-table .table}
@@ -364,7 +371,7 @@ URLと表示画面の対応
 ::: {#ex03-33-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.3節（197〜210ページ）
+テキスト3.3節（189〜197ページ）
 
 `ch03-basic/src/samples/sample3_3/layouts/MainLayout.tsx`
 
@@ -394,7 +401,7 @@ URLと表示画面の対応
 
 ::: {#ex03-33-step-d .paragraph keep-lines="true"}
 **d. 親ルートの設定（AppRoutes.tsx 17行目付近）**<br>
-`Route` の `element` に共通レイアウト（`MainLayout`）のReact要素を指定してください。親ルートには `path` を指定しません。
+コメント d の直後に、開始タグと終了タグを持つ親の `Route` を1つ追加してください。`path` は指定せず、`element` に共通レイアウト（`MainLayout`）のReact要素を指定してください。
 :::
 
 ::: {#ex03-33-step-e .paragraph keep-lines="true"}
@@ -406,14 +413,20 @@ URLと表示画面の対応
 動作確認
 :::
 
-::: {#ex03-33-check .paragraph}
-ブラウザーの演習選択メニューで［3.3］を選択し、アドレスバーから `/exercise-3-3`、`/exercise-3-3/employees`、`/exercise-3-3/guide` を順に開いてください。どの画面にも「社員管理システム」のヘッダー、3つのメニュー項目、フッターが表示され、URLによって中央の画面内容だけが変わることを確認してください。この演習ではまだメニューをリンクに変更しないため、アドレスバーから移動します。
+::: {#ex03-33-check .paragraph keep-lines="true"}
+メニューで［3.3］を選択し、アドレスバーで次の3つのパスを順に開いてください。<br>
+`/exercise-3-3`、`/exercise-3-3/employees`、`/exercise-3-3/guide`<br>
+ヘッダー、3つのメニュー項目、フッターが残り、中央の画面だけが切り替わることを確認してください。この演習ではメニューはまだリンクになっていません。
 :::
 
 ![共通レイアウトの適用前後](assets/ex03-33-compare.png){#ex03-33-compare}
 
 ::: {#ex03-33-compare-caption .caption}
 共通レイアウトの適用前後
+:::
+
+::: {#ex03-33-unknown .paragraph keep-next="1"}
+続けて `/exercise-3-3/unknown` を開いてください。ヘッダー、メニュー、フッターが残り、中央に「対象の画面はまだ設定されていません。」と表示されることを確認してください。
 :::
 
 ![共通レイアウト内で切り替わる画面](assets/ex03-33-states.png){#ex03-33-states}
@@ -443,7 +456,7 @@ URLと表示画面の対応
 ::: {#ex03-34-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.4節（211〜223ページ）
+テキスト3.4節（202〜210ページ）
 
 `ch03-basic/src/samples/sample3_4/layouts/MainLayout.tsx`
 
@@ -527,7 +540,7 @@ URLと表示画面の対応
 ::: {#ex03-35-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.5節（224〜239ページ）
+テキスト3.5節（216〜226ページ）
 
 `ch03-basic/src/samples/sample3_5/routes/AppRoutes.tsx`
 
@@ -617,17 +630,13 @@ URLと表示画面の対応
 ::: {#ex03-36-target .exercise-target}
 **修正対象ファイル**
 
-`ex3-question/src/questions/question3_6/routes/AppRoutes.tsx`
-
-`ex3-question/src/questions/question3_6/pages/EmployeeListPage.tsx`
-
 `ex3-question/src/questions/question3_6/pages/EmployeeRegisterPage.tsx`
 :::
 
 ::: {#ex03-36-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト3.6節（240〜254ページ）
+テキスト3.6節（232〜241ページ）
 
 `ch03-basic/src/samples/sample3_6/routes/AppRoutes.tsx`
 
@@ -636,6 +645,12 @@ URLと表示画面の対応
 `ch03-basic/src/samples/sample3_6/pages/ProductRegisterPage.tsx`
 
 登録画面のルート、一覧画面の登録リンク、`useNavigate()` を使ったイベント処理、キャンセル用の `Link` を確認してください。
+:::
+
+::: {#ex03-36-check-files .paragraph keep-lines="true"}
+手順 a〜c では次の2ファイルを開いて確認します。変更は不要です。<br>
+`ex3-question/src/questions/question3_6/routes/AppRoutes.tsx`<br>
+`ex3-question/src/questions/question3_6/pages/EmployeeListPage.tsx`
 :::
 
 ::: {#ex03-36-steps-title .heading level="minor"}

@@ -109,8 +109,7 @@ export default function EmployeeEditPage() {
         <>
           <p>社員番号：{id}</p>
           {/* f. 保存時に実行する関数の確認（EmployeeEditPage.tsx）
-              編集フォームの onSubmit に更新用の関数（handleUpdate）が指定されていることを確認
-              してください。
+              編集フォームの onSubmit に更新用関数（handleUpdate）が指定されていることを確認してください。
            */}
           <form className="card p-4" style={{ maxWidth: '520px' }} onSubmit={handleUpdate}>
             <div className="mb-3">

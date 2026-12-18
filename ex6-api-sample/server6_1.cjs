@@ -75,7 +75,7 @@ app.post('/api/employees', (req, res) => {
     /* k. INSERT文の作成（server6_1.cjs）
        定数 sql に代入している空文字列 '' を、
        employees テーブルに1名分の社員情報を登録するINSERT文に置き換えてください。
-       列は name、department、isAtDesk、extension の順に指定し、
+       列は name, department, isAtDesk, extension の順に指定し、
        値の部分にはプレースホルダー ? を4つ使ってください。
        解説: id 列を省略すると、SQLiteが社員番号を割り当てます。
      */

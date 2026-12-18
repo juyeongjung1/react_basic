@@ -1,13 +1,13 @@
 /* 演習 2.5. 在席状況に応じて表示と操作を切り替える */
 
-/* a. Hookの読み込み
-   Reactから useState をインポートしてください。
+/* a. Hookの読み込み（Q2_5.tsx）
+   画面の状態を管理するため、この下に 'react' から useState を名前付きインポートしてください。
    解説: 在席状況と離席回数をstateで管理するために読み込みます。
  */
 import { useState } from 'react'
 
 export default function Q2_5() {
-  /* b. 在席状況と離席回数の定義
+  /* b. 在席状況と離席回数の定義（Q2_5.tsx）
      在席状況と本日の離席回数を管理する2つのstateを定義してください。
      詳細は、演習ガイドの演習2.5（手順 b）の表を参照してください。
      解説: 真偽値のstateで在席状況を、数値のstateで離席回数を保持します。
@@ -15,7 +15,7 @@ export default function Q2_5() {
   const [isAtDesk, setIsAtDesk] = useState(true)
   const [awayCount, setAwayCount] = useState(0)
 
-  /* c. 離席中に切り替えて離席回数を増やす関数（markAway）の作成
+  /* c. 離席中に切り替えて離席回数を増やす関数（markAway）の作成（Q2_5.tsx）
      引数なしの関数を作成してください。
      if文で在席状況（isAtDesk）を判定し、true（在席中）の場合だけ、同じif文の中で次の2つを行ってください。
      1. 在席状況の更新用関数（setIsAtDesk）に false を渡してください。
@@ -29,7 +29,7 @@ export default function Q2_5() {
     }
   }
 
-  /* d. 在席中に戻す関数（returnToDesk）の作成
+  /* d. 在席中に戻す関数（returnToDesk）の作成（Q2_5.tsx）
      引数なしの関数を作成し、在席状況の更新用関数（setIsAtDesk）に true を渡してください。
      本日の離席回数（awayCount）はそれまでの回数を保持してください。
      解説: 復席時に変更するのは在席状況だけで、累積回数は保持します。
@@ -41,7 +41,7 @@ export default function Q2_5() {
   return (
     <main className="container mt-4">
       <h1>社員の在席状況</h1>
-      {/* e. 在席状況の表示と文字色の設定
+      {/* e. 在席状況の表示と文字色の設定（Q2_5.tsx）
           在席状況を表示する <p> 要素で、
           在席状況（isAtDesk）を条件にした三項演算子を使用し、次の2つを切り替えてください。
           1. 仮の文字列 '未設定' を、true の場合は '在席中'、
@@ -51,14 +51,14 @@ export default function Q2_5() {
           解説: 同じ真偽値をもとに、文字列と文字色の両方を決定します。
       */}
       <p className={isAtDesk ? 'text-success fw-bold' : 'text-danger fw-bold'}>在席状況：{isAtDesk ? '在席中' : '離席中'}</p>
-      {/* f. 離席回数の表示
+      {/* f. 離席回数の表示（Q2_5.tsx）
           本日の離席回数の仮の文字列 '未設定' を、離席回数（awayCount）の値を表示するJSXの式に置き換え、
           その後ろに単位 '回' を表示してください。
           解説: 数値stateをJSXに表示すると離席操作のたびに更新されます。
       */}
       <p>本日の離席回数：{awayCount}回</p>
 
-      {/* g. 離席中の案内の表示
+      {/* g. 離席中の案内の表示（Q2_5.tsx）
           離席回数欄の <p> 要素の直後、操作ボタンの前に、論理AND演算子（&&）を使用して、
           在席状況（isAtDesk）が false の場合だけ表示する <p> 要素を追加してください。
           表示する文字列は '緊急の連絡は電話でお願いします。'、className は 'text-danger' とします。
@@ -68,16 +68,16 @@ export default function Q2_5() {
         <p className="text-danger">緊急の連絡は電話でお願いします。</p>
       )}
 
-      {/* h. ボタンから呼び出す関数の設定
+      {/* h. ボタンから呼び出す関数の設定（Q2_5.tsx）
           各ボタンの onClick に、クリック時に実行する関数を指定してください。
           1. ［離席する］には、離席中に切り替えて離席回数を増やす関数（markAway）を指定してください。
           2. ［在席に戻る］には、在席中に戻す関数（returnToDesk）を指定してください。
           解説: 関数そのものを渡すことでクリック時に実行します。
       */}
-      {/* i. ボタンの有効・無効の切り替え
-          在席状況（isAtDesk）の値を使い、disabled 属性に真偽値を指定してください。
-          ［離席する］は false（離席中）のとき、
-          ［在席に戻る］は true（在席中）のときに無効になるようにしてください。
+      {/* i. ボタンの有効・無効の切り替え（Q2_5.tsx）
+          各ボタンの disabled 属性に、無効にする条件を指定してください。
+          在席状況（isAtDesk）が false のときは［離席する］を、
+          true のときは［在席に戻る］を無効にしてください。
           解説: ボタンの有効・無効は表示時にstateから決定します。
                 関数内のif文による処理の制御とは役割が異なります。
       */}

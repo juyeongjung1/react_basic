@@ -218,8 +218,12 @@ React側では `import` を使います。今回のAPI側ではCommonJS形式の
 動作確認
 :::
 
+::: {#ex05-51-check-code .paragraph keep-next="1"}
+手順 d で `DatabaseSync` に渡したパスが `'./db/employees.db'` で、作成したインスタンスを `db` に格納していることを確認してください。
+:::
+
 ::: {#ex05-51-check .paragraph keep-next="1"}
-`server.cjs` を保存し、［Npm スクリプト］で `ex5-api-question` の **`dev:5.1`** の［▷］をクリックしてください。ターミナルに次のメッセージが表示されることを確認してください。
+`server.cjs` を保存し、［Npm スクリプト］で `ex5-api-question` の **`dev:5.1`** の［▷］をクリックしてください。ターミナルに次のメッセージが表示されることを確認してください。このメッセージはサーバーの起動を示します。
 :::
 
 ::: {#ex05-51-output .code example="true"}
@@ -292,7 +296,7 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 
 ::: {#ex05-52-step-a .paragraph keep-lines="true"}
 **a. 画面表示時の処理の確認（EmployeeListPage.tsx 37行目付近）**<br>
-社員一覧画面を開くと、`useEffect` から社員一覧を取得する関数（`loadEmployees`）が呼び出されることを確認してください。
+画面表示時に、`useEffect` から社員一覧を取得する関数（`loadEmployees`）を呼び出すことを確認してください。
 :::
 
 ::: {#ex05-52-step-b .paragraph keep-lines="true"}
@@ -326,7 +330,7 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 :::
 
 ::: {#ex05-52-step-h .paragraph keep-lines="true"}
-**h. 表に表示するデータの確認（EmployeeListPage.tsx 62行目付近）**<br>
+**h. 表に表示するデータの確認（EmployeeListPage.tsx 61行目付近）**<br>
 手順 g で更新した社員情報の配列（`employees`）を、`<tbody>` 内の `employees.map()` で1名ずつ表示していることを確認してください。
 :::
 
@@ -482,6 +486,10 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 
 ![検索結果が1件、0件になった後に全社員を再表示する操作](assets/ex05-53-states.png){#ex05-53-states}
 
+::: {#ex05-53-no-query .paragraph keep-lines="true"}
+最後に、演習5.3のAPIを起動したまま、別のタブで `http://127.0.0.1:3001/api/employees` を開いてください。検索条件（`keyword`）をURLに付けない場合も、4名分の社員情報が返ることを確認してください。
+:::
+
 ::::
 
 :::: {#page-6 .source-page}
@@ -615,6 +623,10 @@ Viteは、パスが `/api` で始まるリクエストを演習用REST APIに転
 
 ::: {#ex05-54-check-title .heading level="minor" keep-next="1"}
 動作確認
+:::
+
+::: {#ex05-54-check-code .paragraph keep-next="1"}
+手順 d の `useEffect` の第2引数が、社員番号（`id`）を要素とする配列になっていることをコードで確認してください。
 :::
 
 ::: {#ex05-54-check .paragraph keep-next="1"}

@@ -41,7 +41,7 @@
 :::
 
 ::: {#ex02-overview-profile .paragraph}
-● トップ画面と社員情報画面でデータを表示し、画像や文字色などの属性を設定する。
+● トップ画面と社員情報画面にデータを表示し、画像のパスや文字色を指定する。
 :::
 
 ::: {#ex02-overview-interactions .paragraph}
@@ -98,8 +98,8 @@
 
 ::: {#ex02-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
 ```text
-ex2-question/
-├─ package.json        ← このフォルダーで npm install
+ex2-question/          ← このフォルダーで npm install
+├─ package.json
 ├─ package-lock.json
 ├─ index.html
 └─ src/
@@ -155,7 +155,7 @@ npm install
 ::: {#ex02-21-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.1節（66〜69ページ）
+テキスト2.1節（58〜61ページ）
 
 `ch01-setup/src/App.tsx`
 
@@ -219,7 +219,7 @@ npm install
 ::: {#ex02-22-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.2節（76〜83ページ）
+テキスト2.2節（67〜74ページ）
 
 `ch02-basic/src/components/Sample2_2.tsx`
 
@@ -293,13 +293,13 @@ npm install
 ::: {#ex02-23-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.3節（87〜95ページ）
+テキスト2.3節（78〜85ページ）
 
 `ch02-basic/src/components/Sample2_3.tsx`
 
 `ch02-basic/src/components/Sample2_2.tsx`
 
-商品の数量をstateで保持し、更新用の関数で値を変更する方法を確認してください。2.2節（76〜83ページ）の画像・文字色の属性設定も参考にしてください。
+商品の数量をstateで保持し、更新用の関数で値を変更する方法を確認してください。2.2節（67〜74ページ）の画像・文字色の属性設定も参考にしてください。
 :::
 
 ::: {#ex02-23-steps-title .heading level="minor"}
@@ -308,7 +308,7 @@ npm install
 
 ::: {#ex02-23-step-a .paragraph keep-lines="true"}
 **a. Hookの読み込み（Q2_3.tsx 3行目付近）**<br>
-Reactから `useState` をインポートしてください。
+画面の状態を管理するため、`'react'` から `useState` を名前付きインポートしてください。
 :::
 
 ::: {#ex02-23-step-b .paragraph keep-lines="true"}
@@ -390,7 +390,7 @@ Reactから `useState` をインポートしてください。
 ::: {#ex02-24-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.4節（100〜107ページ）
+テキスト2.4節（91〜99ページ）
 
 `ch02-basic/src/components/Sample2_4.tsx`
 
@@ -403,7 +403,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-24-step-a .paragraph keep-lines="true"}
 **a. Hookの読み込み（Q2_4.tsx 3行目付近）**<br>
-Reactから `useState` をインポートしてください。
+画面の状態を管理するため、`'react'` から `useState` を名前付きインポートしてください。
 :::
 
 ::: {#ex02-24-step-b .paragraph keep-lines="true"}
@@ -478,7 +478,7 @@ Reactから `useState` をインポートしてください。
 ::: {#ex02-25-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.5節（112〜124ページ）
+テキスト2.5節（103〜111ページ）
 
 `ch02-basic/src/components/Sample2_5.tsx`
 
@@ -491,7 +491,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-25-step-a .paragraph keep-lines="true"}
 **a. Hookの読み込み（Q2_5.tsx 3行目付近）**<br>
-Reactから `useState` をインポートしてください。
+画面の状態を管理するため、`'react'` から `useState` を名前付きインポートしてください。
 :::
 
 ::: {#ex02-25-step-b .paragraph keep-lines="true"}
@@ -544,7 +544,7 @@ Reactから `useState` をインポートしてください。
 
 ::: {#ex02-25-step-i .paragraph keep-lines="true"}
 **i. ボタンの有効・無効の切り替え（Q2_5.tsx 54行目付近）**<br>
-在席状況（`isAtDesk`）の値を使い、`disabled` 属性に真偽値を指定してください。［離席する］は `false`（離席中）のとき、［在席に戻る］は `true`（在席中）のときに無効になるようにしてください。
+各ボタンの `disabled` 属性に、無効にする条件を指定してください。在席状況（`isAtDesk`）が `false` のときは［離席する］を、`true` のときは［在席に戻る］を無効にしてください。
 :::
 
 ::: {#ex02-25-check-title .heading level="minor"}
@@ -580,7 +580,7 @@ Reactから `useState` をインポートしてください。
 ::: {#ex02-26-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.6節（126〜135ページ）
+テキスト2.6節（117〜125ページ）
 
 `ch02-basic/src/components/Sample2_6.tsx`
 
@@ -690,11 +690,11 @@ Reactから `useState` をインポートしてください。
 ::: {#ex02-27-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト2.7節（139〜155ページ）
+テキスト2.7節（130〜144ページ）
 
 `ch02-basic/src/components/Sample2_7.tsx`
 
-テキスト入力欄・セレクトボックス・チェックボックスのstateとの連動、クリア処理を確認してください。勤務先の選択では2.7節の補足「ラジオボタンの場合」（154〜155ページ）も参考にしてください。
+テキスト入力欄・セレクトボックス・チェックボックスのstateとの連動、クリア処理を確認してください。勤務先の選択では2.7節の補足「ラジオボタンの場合」（143〜144ページ）も参考にしてください。
 :::
 
 ::: {#ex02-27-steps-title .heading level="minor"}
@@ -794,10 +794,18 @@ Reactの経験の有無（`hasReactExperience`）の初期値と更新用関数�
 :::
 
 ::: {#ex02-27-check .paragraph}
-ブラウザーで［2.7 社員登録フォームと入力内容の確認欄を作る］を選択してください。氏名に「高橋 直人」、部署に「営業部」、勤務先に「在宅勤務」を指定し、［Reactの経験あり］にチェックを付けてください。確認欄に対応する内容が表示され、勤務先が赤色の太字になることを確認してください。勤務先を「新宿オフィス」に変更し、チェックを外して表示を確認します。最後に［入力をクリア］を押し、フォームと確認欄の両方が初期状態に戻ることを確認してください。
+ブラウザーで［2.7 社員登録フォームと入力内容の確認欄を作る］を選択してください。氏名に「高橋 直人」、部署に「営業部」、勤務先に「在宅勤務」を指定し、［Reactの経験あり］にチェックを付けます。確認欄に入力内容が表示され、勤務先が赤色の太字になることを確認してください。
 :::
 
 ![同じ入力を行ったときの修正前後](assets/ex02-27-comparison.png){#ex02-27-comparison}
+
+::: {#ex02-27-switch .paragraph}
+勤務先を「新宿オフィス」に変更し、チェックを外します。確認欄の勤務先が青色の太字になり、「Reactの経験：なし」と表示されることを確認してください。［入力をクリア］を押し、フォームと確認欄が初期状態に戻ることを確認してください。
+:::
+
+::: {#ex02-27-reset .paragraph}
+もう一度「在宅勤務」を選び、［Reactの経験あり］にチェックを付けたまま［入力をクリア］を押してください。勤務先が「新宿オフィス」に戻り、チェックが外れ、確認欄にも「新宿オフィス」「Reactの経験：なし」と表示されることを確認してください。
+:::
 
 ![フォームの入力・勤務先の切り替え・クリアによる表示の変化](assets/ex02-27-states.png){#ex02-27-states}
 

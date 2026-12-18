@@ -1,7 +1,7 @@
 /* 演習 2.3. 出勤場所に応じてプロフィールを切り替える */
 
 /* a. Hookの読み込み（Q2_3.tsx）
-   Reactから useState をインポートしてください。
+   画面の状態を管理するため、この下に 'react' から useState を名前付きインポートしてください。
  */
 
 export default function Q2_3() {

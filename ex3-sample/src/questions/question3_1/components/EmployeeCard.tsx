@@ -23,8 +23,8 @@ export default function EmployeeCard({ id, name, department }: EmployeeCardProps
       <div className="card h-100">
         <div className="card-body">
           {/* c. 社員カードの表示（EmployeeCard.tsx）
-              氏名（name）、部署（department）、社員番号（id）の3項目を、
-              それぞれ仮の文字列 '未設定' に代えてJSXの式で表示してください。
+              カード内の3か所の '未設定' を、上から順に氏名（name）、部署（department）、
+              社員番号（id）を表示するJSXの式に置き換えてください。
               解説: 1枚のカードが親から受け取った社員の値を表示します。
           */}
           <h2 className="h5 card-title">{name}</h2>

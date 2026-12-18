@@ -94,8 +94,8 @@ app.put('/api/employees/:id', (req, res) => {
     }
 
     /* l. UPDATE文の作成（server6_2.cjs）
-       定数 sql に代入している空文字列 '' を、employees テーブルの name、department、
-       isAtDesk、extension をこの順で更新するUPDATE文に置き換えてください。
+       定数 sql に代入している空文字列 '' を、employees テーブルの
+       name, department, isAtDesk, extension をこの順で更新するUPDATE文に置き換えてください。
        WHERE 句で社員番号（id）が一致する1名に限定してください。
        更新する4つの値と検索条件の社員番号には、それぞれ ? を使います。
        解説: WHERE句がないと全社員の情報が書き換わります。

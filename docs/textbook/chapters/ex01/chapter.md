@@ -90,7 +90,7 @@ npm -v
 ::: {#ex01-13-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト1.3節（34〜43ページ）
+テキスト1.3節（32〜36ページ）
 
 ひな形作成コマンドのドット（現在のフォルダー）と `--template react-ts` の指定方法を確認してください。
 :::
@@ -150,7 +150,7 @@ npm create vite@8.0.0 . -- --template react-ts
 ::: {#ex01-14-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト1.4節（44〜49ページ）
+テキスト1.4節（41〜43ページ）
 
 `ch01-setup/package.json`
 
@@ -216,7 +216,7 @@ VS Codeのエクスプローラーと `package.json` を開き、インストー
 ::: {#ex01-15-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト1.5節（50〜60ページ）
+テキスト1.5節（45〜53ページ）
 
 `ch01-setup/src/App.tsx`
 
@@ -235,7 +235,7 @@ VS Codeのエクスプローラーと `package.json` を開き、インストー
 
 ::: {#ex01-15-dev .code}
 ```powershell
-# 同じ起動処理をターミナルから実行する場合（ex01）
+# ［▷］で起動できない場合のみ、ex01 で実行してください。
 npm run dev
 ```
 :::

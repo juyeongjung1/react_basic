@@ -12,6 +12,7 @@ const employees = [
 const pages = {
   home: { suffix: '', title: 'ホーム', body: '社員管理システムへようこそ。' },
   list: { suffix: '/employees', title: '社員一覧' },
+  unknown: { suffix: '/unknown', title: '未設定のURL', body: '対象の画面はまだ設定されていません。' },
   guide: { suffix: '/guide', title: 'ご利用案内', body: 'このシステムでは社員情報を確認できます。' },
   fallback: { suffix: '/employees', title: '', body: '対象の画面はまだ設定されていません。' },
   detail: { suffix: '/employees/', title: '社員詳細' },
@@ -31,7 +32,7 @@ function layout(active, { linked, showLinkColor, markLayout, action }) {
     return `<span class="${classes.filter(Boolean).join(' ')}">${pages[view].title}</span>`;
   }).join('');
   return {
-    header: `<div class="route-header${outlined}">社員管理システム</div><div class="route-menu${outlined}">${nav}</div>`,
+    header: `<div class="route-header${outlined}"><span${action === 'header' ? ' class="changed"' : ''}>社員管理システム</span></div><div class="route-menu${outlined}">${nav}</div>`,
     footer: `<div class="route-footer${outlined}">社員管理システム</div>`,
   };
 }
@@ -58,6 +59,9 @@ function screen(n, view, {
     body = `<p class="route-alert">${registrationNotice}</p>
       <div class="button-row">${button('登録', 'primary', { pressed: action === 'save' })}${button('キャンセル', 'secondary')}</div>`;
   }
+  if (view === 'unknown') {
+    return browser('', `<p class="changed">${data.body}</p>`, '', { address, ...Chrome });
+  }
   return browser(data.title, body, markTitle ? 'changed top-title' : '', { address: address + markedId, ...Chrome });
 }
 
@@ -66,8 +70,10 @@ function compare(before, after, note = '', callouts = {}) {
 }
 
 function direct(n, action) {
+  const views = ['home', 'list', 'guide'];
+  if (n === 3) views.push('unknown');
   return `<div class="route-exercises"><p class="figure-note">${excerpt}<br>${action}</p>
-    <div class="route-direct">${['home', 'list', 'guide'].map(view => panel(pages[view].title,
+    <div class="route-direct">${views.map(view => panel(pages[view].title,
       screen(n, view, { markAddress: true, markTitle: true }))).join('')}</div></div>`;
 }
 
@@ -100,11 +106,11 @@ module.exports = {
     screen(4, 'list', { markAddress: true, markTitle: true }), '両方でホームからメニューの［社員一覧］をクリックした結果', {
       beforeCallout: '［社員一覧］を押した後も、URLと表示はホームのままです。',
     }),
-  'ex03-34-states': `<div class="route-exercises"><p class="figure-note">${excerpt}<br>完成後の操作順</p>
+  'ex03-34-states': `<div class="route-exercises"><p class="figure-note">${excerpt}<br>完成後の操作順（赤枠は次にクリックする箇所）</p>
     <div class="route-direct">
-      ${panel('ホーム（操作前・戻った後）', screen(4, 'home'))}
-      ${panel('［社員一覧］をクリック', screen(4, 'list'))}
-      ${panel('次に［ご利用案内］をクリック', screen(4, 'guide'))}
+      ${panel('ホーム（操作前・戻った後）', screen(4, 'home', { action: 'list' }))}
+      ${panel('［社員一覧］をクリック', screen(4, 'list', { action: 'guide' }))}
+      ${panel('次に［ご利用案内］をクリック', screen(4, 'guide', { action: 'header' }))}
     </div>
     <div class="route-return">${arrow('ホームに戻る　ヘッダーの［社員管理システム］をクリック', true)}</div>
   </div>`,

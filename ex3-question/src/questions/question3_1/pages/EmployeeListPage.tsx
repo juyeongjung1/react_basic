@@ -1,11 +1,10 @@
 // 演習 3.1. 社員カードをコンポーネントに分割する
 // 社員データをカード形式で並べる画面
 
-/* d. 子コンポーネントの読み込みの確認（EmployeeListPage.tsx）
-   社員ごとにカードを表示できるよう、社員カード（EmployeeCard）を components フォルダーから読み込んでいます。
-   ファイルの先頭にあるインポートを確認してください。
+/* d. 子コンポーネントのインポート（EmployeeListPage.tsx）
+   社員ごとにカードを表示するため、この下に '../components/EmployeeCard' から
+   社員カード（EmployeeCard）をデフォルトインポートしてください。
  */
-import EmployeeCard from '../components/EmployeeCard'
 
 /* e. 社員データの確認（EmployeeListPage.tsx）
    カードに渡す4名分の社員データ（employees）は配列で用意してあります。

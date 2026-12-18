@@ -1,7 +1,7 @@
 /* 演習 4.2. Axiosで社員一覧を取得する */
 
 /* a. Axiosの読み込み（Q4_2.tsx）
-    この下に、'axios' から axios をインポートする文を書いてください。
+    社員一覧を取得するため、この下に 'axios' から axios をデフォルトインポートしてください。
  */
 
 export default function Q4_2() {

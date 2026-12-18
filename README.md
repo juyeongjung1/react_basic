@@ -103,7 +103,7 @@
 
 ### 配布用ZIPの作成
 
-リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版・解答版・練習用REST APIを `output/exercise/chapter-01-06-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーと第5章・第6章の両版の社員DB・SQLファイルも収録します。
+リポジトリのルートで次のコマンドを実行すると、コミット済みの教材、ワークスペース、問題版・解答版・練習用REST APIを `output/exercise/chapter-01-06-projects.zip` にまとめます。ZIPには空の `ex01` フォルダーと第5章・第6章の両版の社員DB・SQLファイルも収録します。ZIP内の `README.md` には[受講者用の案内](docs/textbook/exercise-readme.md)を使用します。
 
 ```powershell
 .\.venv\Scripts\python.exe tools/textbook/package_exercises.py

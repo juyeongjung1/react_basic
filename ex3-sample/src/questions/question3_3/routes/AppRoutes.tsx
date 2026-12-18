@@ -16,8 +16,8 @@ export default function AppRoutes() {
   return (
     <Routes>
       {/* d. 親ルートの設定（AppRoutes.tsx）
-          Route の element に共通レイアウト（MainLayout）のReact要素を指定してください。
-          親ルートには path を指定しません。
+          この下に、開始タグと終了タグを持つ親の Route を1つ追加してください。
+          path は指定せず、element に共通レイアウト（MainLayout）のReact要素を指定してください。
           解説: パスを持たない親ルートは、URLを変えずに子画面へ共通レイアウトを適用します。
       */}
       <Route element={<MainLayout />}>

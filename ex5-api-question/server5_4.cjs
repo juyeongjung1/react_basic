@@ -42,8 +42,8 @@ app.get('/api/employees/:id', (req, res) => {
      */
     const sql = 'SELECT * FROM employees'
     /* i. 社員1名分の検索結果の取得（server5_4.cjs）
-       定数 row に代入している undefined を、手順 h のSQL文を実行して1行を取得
-       する処理に置き換えてください。
+       定数 row に代入している undefined を、
+       手順 h のSQL文を実行して1行を取得する処理に置き換えてください。
        db.prepare() に sql を渡し、戻り値の get() に手順 g の社員番号（id）を渡してください。
      */
     const row = undefined

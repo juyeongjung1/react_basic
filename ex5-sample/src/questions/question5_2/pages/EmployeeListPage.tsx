@@ -37,8 +37,7 @@ export default function EmployeeListPage() {
   }
 
   /* a. 画面表示時の処理の確認（EmployeeListPage.tsx）
-     社員一覧画面を開くと、useEffect から社員一覧を取得
-     する関数（loadEmployees）が呼び出されることを確認してください。
+     画面表示時に、useEffect から社員一覧を取得する関数（loadEmployees）を呼び出すことを確認してください。
      解説: 画面を開いただけで検索が始まるように、依存配列には空配列を指定しています。
    */
   useEffect(() => {

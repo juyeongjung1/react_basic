@@ -256,7 +256,7 @@ body { margin: 0; background: #fff; }
 }
 .route-alert-box .button-row { justify-content: flex-end; margin-top: 10px; }
 .route-direct { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.route-direct > :nth-child(2) { grid-row: span 2; }
+.route-direct > :nth-child(2):nth-last-child(2) { grid-row: span 2; }
 .route-turn { width: calc((100% - 112px) / 2); margin-left: auto; padding: 4px; color: var(--accent); text-align: center; font-weight: 600; font-size: 17px; }
 .route-return { display: flex; justify-content: center; padding-top: 8px; }
 .route-return .connector { flex-direction: row; gap: 8px; }

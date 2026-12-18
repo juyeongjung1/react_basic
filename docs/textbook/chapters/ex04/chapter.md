@@ -101,7 +101,7 @@
 :::
 
 ::: {#ex04-setup-flow .paragraph}
-演習4.1ではREST APIを起動します。演習4.1が終わったら、次の手順でReactの開発サーバーを起動してください。
+演習4.1でREST APIを起動します。4.1が終わったら、APIを停止せず、次の手順でReactの開発サーバーも起動してください。React側は4.5の終了まで使います。
 :::
 
 ::: {#ex04-setup-tree .code code-label="演習用プロジェクトの構成" example="true"}
@@ -156,13 +156,13 @@ Axiosと、`/api` から始まるリクエストを練習用REST APIへ転送す
 :::
 
 ::: {#ex04-41-task .paragraph}
-テキスト4.1節（259〜264ページ）で学習したREST APIの考え方を、社員管理システムに当てはめます。練習用REST APIを起動し、ブラウザーから社員一覧のデータを取得しましょう。
+テキスト4.1節（249〜254ページ）で学習したREST APIの考え方を、社員管理システムに当てはめます。練習用REST APIを起動し、ブラウザーから社員一覧のデータを取得しましょう。
 :::
 
 ::: {#ex04-41-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト4.1節（259〜264ページ）、4.2節の練習用REST APIの起動手順
+テキスト4.1節（249〜254ページ）、4.2節の練習用REST APIの起動手順
 
 `ch04-api/server.cjs`
 
@@ -272,7 +272,7 @@ Axiosを使って練習用REST APIから社員情報を取得し、取得した�
 ::: {#ex04-42-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト4.2節（265〜274ページ）
+テキスト4.2節（256〜263ページ）
 
 `ch04-basic/src/components/Sample4_2.tsx`
 
@@ -285,7 +285,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-42-step-a .paragraph keep-lines="true"}
 **a. Axiosの読み込み（Q4_2.tsx 3行目付近）**<br>
-ファイルの先頭のコメント a の直後に、パッケージ `axios` から `axios` をインポートしてください。
+社員一覧を取得するため、ファイルの先頭のコメント a の直後で `'axios'` から `axios` をデフォルトインポートしてください。
 :::
 
 ::: {#ex04-42-step-b .paragraph keep-lines="true"}
@@ -306,22 +306,23 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-42-check-servers .paragraph keep-lines="true"}
-演習4.1で nodemon が起動したAPIサーバー（`ex4-api`）は停止しないでください。<br>
-**別のターミナルで ex4-question のReact開発サーバー（Vite）も起動してください。**<br>
-初回のみ、`ex4-question` の統合ターミナルで `npm install` を実行してください。
+**演習4.1のAPIサーバー（`ex4-api`）は停止しないでください。別のターミナルで `ex4-question` のReact開発サーバー（Vite）も起動していることを確認してください。**<br>
+`ex4-question` の `Local` にURLが表示されていれば、手順2へ進みます。
 :::
 
 ::: {#ex04-42-check .paragraph keep-lines="true"}
-1．Viteがまだ起動していない場合は、VS Codeの［Npm スクリプト］で `ex4-question` の `package.json` を展開し、`dev` の実行ボタン［▷］をクリックしてください。<br>
+1．未起動の場合は、初回のみ `ex4-question` で `npm install` を実行します。VS Codeの［Npm スクリプト］で `ex4-question` の `package.json` を展開し、`dev` の［▷］をクリックします。<br>
 ※［▷］で起動できない場合のみ、`ex4-question` で `npm run dev` を実行します。<br>
-2．ブラウザーで `http://127.0.0.1:3001/api/employees` を開き、4名分の社員情報がJSON形式で表示されることを確認してください。<br>
-3．別のタブでViteの `Local` に表示されたURLを開き、［4.2 Axiosで社員一覧を取得する］を選択します。［F12］で開発者ツールの［コンソール］を開き、クリアしてから［社員一覧を取得］を1回クリックします。
+2．ブラウザーで `http://127.0.0.1:3001/api/employees` を開き、4名分のJSONを確認します。<br>
+3．別のタブで `Local` のURLを開き、［4.2 Axiosで社員一覧を取得する］を選びます。<br>
+［F12］で開発者ツールを開き、［コンソール］の出力をクリアします。<br>
+［社員一覧を取得］を1回クリックします。
 :::
 
 ![同じボタン操作によるコンソールの修正前と修正後](assets/ex04-42-comparison.png){#ex04-42-comparison}
 
 ::: {#ex04-42-check-result .paragraph}
-コンソールに4件分の社員情報の配列と取得件数4が出力されていることを確認してください。配列を展開すると社員番号（`id`）が101〜104であることが確認できます。画面の表示内容は変わりません。通信に失敗した場合の処理は4.5で学習します。
+コンソールで取得件数が4、配列を展開して社員番号（`id`）が101〜104であることを確認してください。画面は変わりません。通信失敗時の処理は4.5で学習します。
 :::
 
 ::::
@@ -345,7 +346,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ::: {#ex04-43-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト4.3節（275〜281ページ）、2.6節（125〜137ページ）
+テキスト4.3節（266〜270ページ）、2.6節（117〜125ページ）
 
 `ch04-basic/src/components/Sample4_3.tsx`
 
@@ -385,7 +386,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ::: {#ex04-43-step-d .paragraph keep-lines="true" keep-next="1"}
 **d. 社員データを管理するstateの定義（Q4_3.tsx 24行目付近）**<br>
 コメント d の直後の空欄に、`useState` を使って、APIから取得した社員データの配列（`employees`）を管理するstateを定義してください。`useState` の型引数に配列の型を指定してください。<br>
-定義後、`<tbody>` 内の `employees.map()` を囲むコメントの開始行と終了行だけを削除してください。
+次に、手順 h の直下の `<tbody>` 内で、`employees.map()` を囲む `{/*` と `*/}` の2行だけを削除してください。
 :::
 
 ::: {#ex04-43-step-d-table .table}
@@ -395,24 +396,24 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 :::
 
 ::: {#ex04-43-step-e .paragraph keep-lines="true" punctuation-font="inherit"}
-**e. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成<br>（Q4_3.tsx 31行目付近）**<br>
+**e. 社員データを取得してstateを更新する関数（handleGetEmployees）の作成<br>（Q4_3.tsx 32行目付近）**<br>
 コメント e の直後に、引数のない非同期関数（`handleGetEmployees`）を作成してください。<br>
 1. `axios.get()` の型引数に社員データの配列の型（`Employee[]`）、第1引数にURLのパス `'/api/employees'` を指定し、GETリクエストを送信してください。`await` で受け取ったレスポンスを定数 `response` に格納してください。<br>
 2. レスポンスに含まれる社員データ（`response.data`）を更新用関数（`setEmployees`）に渡してください。
 :::
 
 ::: {#ex04-43-step-f .paragraph keep-lines="true"}
-**f. ボタンのイベント設定（Q4_3.tsx 42行目付近）**<br>
+**f. ボタンのイベント設定（Q4_3.tsx 43行目付近）**<br>
 ［社員一覧を取得］ボタンの開始タグを閉じる `>` より前に `onClick` を追加し、クリック時に社員データを取得する関数（`handleGetEmployees`）が実行されるようにしてください。
 :::
 
 ::: {#ex04-43-step-g .paragraph keep-lines="true"}
-**g. 取得件数の表示（Q4_3.tsx 49行目付近）**<br>
+**g. 取得件数の表示（Q4_3.tsx 50行目付近）**<br>
 取得件数を表示する `<p>` の開始タグを閉じる `>` と `</p>` の間にある仮の文字列 `'未設定'` を、社員データの配列（`employees`）の要素数（`employees.length`）を表示するJSXの式と単位「件」に置き換えてください。
 :::
 
 ::: {#ex04-43-step-h .paragraph keep-lines="true"}
-**h. 社員一覧の表示処理の確認（Q4_3.tsx 64行目付近）**<br>
+**h. 社員一覧の表示処理の確認（Q4_3.tsx 65行目付近）**<br>
 手順 e でAPIから取得した社員データ（`response.data`）が、`setEmployees` を通じて `employees.map()` の **`employees`** に反映されることを確認してください。
 :::
 
@@ -453,7 +454,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 ::: {#ex04-44-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト4.4節（282〜289ページ）、2.4節（98〜110ページ）
+テキスト4.4節（273〜277ページ）、2.4節（91〜99ページ）
 
 `ch04-basic/src/components/Sample4_4.tsx`
 
@@ -468,7 +469,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-44-step-a .paragraph keep-lines="true"}
 **a. useEffectの読み込み（Q4_4.tsx 3行目付近）**<br>
-ファイルの先頭にある `react` からの既存のインポート文に `useEffect` を追加してください。すでに読み込んでいる `useState` はそのまま残してください。
+画面を開いたときに社員一覧を取得するため、`'react'` の既存の名前付きインポートに `useEffect` を追加してください。`useState` はそのまま残してください。
 :::
 
 ::: {#ex04-44-step-b .paragraph keep-lines="true"}
@@ -499,7 +500,7 @@ Axiosのインポート、非同期関数、awaitでレスポンスを取得す�
 
 ::: {#ex04-44-step-g .paragraph keep-lines="true"}
 **g. 画面表示時の自動取得（Q4_4.tsx 41行目付近）**<br>
-非同期関数（`loadEmployees`）の定義の後、`return` の前にあるコメント g の直後に `useEffect` を記述してください。第1引数には、社員一覧を取得する関数（`loadEmployees`）を呼び出す引数のないアロー関数を指定してください。第2引数には空配列 `[]` を指定してください。
+非同期関数（`loadEmployees`）の定義の後、`return` の前にあるコメント g の直後に `useEffect` を記述してください。第1引数には引数のないアロー関数を指定してください。関数の本体を `{ }` で囲み、その中で `loadEmployees()` を呼び出してください。アロー関数からは値を返しません。`useEffect` の第2引数には空配列 `[]` を指定してください。
 :::
 
 ::: {#ex04-44-step-h .paragraph keep-lines="true"}
@@ -554,7 +555,7 @@ REST APIとの通信に失敗した場合は、社員一覧を空にし、エラ
 ::: {#ex04-45-sample .exercise-sample}
 **参考サンプル（メインテキスト）**
 
-テキスト4.5節（290〜297ページ）、2.5節（111〜124ページ）
+テキスト4.5節（281〜285ページ）、2.5節（103〜111ページ）
 
 `ch04-basic/src/components/Sample4_5.tsx`
 

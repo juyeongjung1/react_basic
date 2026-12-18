@@ -1,23 +1,23 @@
 /* 演習 2.4. 社員の選択ボタンで社員情報を表示する */
 
-/* a. Hookの読み込み
-   Reactから useState をインポートしてください。
+/* a. Hookの読み込み（Q2_4.tsx）
+   画面の状態を管理するため、この下に 'react' から useState を名前付きインポートしてください。
  */
 
 export default function Q2_4() {
-  /* b. 選択中の社員情報の定義
+  /* b. 選択中の社員情報の定義（Q2_4.tsx）
      選択中の社員の氏名と部署を管理する2つのstateを定義してください。
      詳細は、演習ガイドの演習2.4（手順 b）の表を参照してください。
    */
 
-  /* c. 選択用の関数の作成
+  /* c. 選択用の関数の作成（Q2_4.tsx）
      選択した社員の氏名と部署をstateに反映する関数（selectEmployee）を作成してください。
      氏名（name）と部署（department）を、この順に文字列型の引数として受け取ってください。
      氏名（name）で選択中の氏名（selectedName）を、
      部署（department）で選択中の部署（selectedDepartment）を更新してください。
    */
 
-  /* d. 選択解除用の関数の作成
+  /* d. 選択解除用の関数の作成（Q2_4.tsx）
      社員の選択を解除する関数（clearSelection）を引数なしで作成してください。
      選択中の氏名（selectedName）を '未選択'、選択中の部署（selectedDepartment）を '未設定' に戻してください。
    */
@@ -25,7 +25,7 @@ export default function Q2_4() {
   return (
     <main className="container mt-4">
       <h1>社員の選択</h1>
-      {/* e. 選択中の社員情報の表示
+      {/* e. 選択中の社員情報の表示（Q2_4.tsx）
           選択中の社員名の仮の文字列 '未選択' を、
           選択中の氏名（selectedName）の値を表示するJSXの式に置き換えてください。
           部署欄の仮の文字列 '未設定' も、
@@ -43,7 +43,7 @@ export default function Q2_4() {
             <th scope="col">操作</th>
           </tr>
         </thead>
-        {/* f. 各社員の選択ボタンの設定
+        {/* f. 各社員の選択ボタンの設定（Q2_4.tsx）
             各行の［選択］ボタンの onClick に、
             クリック時に selectEmployee を実行するアロー関数を指定してください。
             引数は氏名（name）、部署（department）の順に、次の値を渡してください。
@@ -77,7 +77,7 @@ export default function Q2_4() {
           </tr>
         </tbody>
       </table>
-      {/* g. 選択解除ボタンの設定
+      {/* g. 選択解除ボタンの設定（Q2_4.tsx）
           ［選択を解除］をクリックすると clearSelection が実行されるよう、onClick に関数を指定してください。
       */}
       <button

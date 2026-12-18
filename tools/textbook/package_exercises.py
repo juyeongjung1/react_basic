@@ -18,12 +18,14 @@ def git(*args):
 def package(ref, output):
     workspace = json.loads(git('show', f'{ref}:{WORKSPACE}'))
     folders = [entry['path'] for entry in workspace['folders'] if entry['path'] != 'ex01']
-    archive = git('archive', '--format=zip', ref, '--', WORKSPACE, 'README.md', *folders)
+    readme = git('show', f'{ref}:docs/textbook/exercise-readme.md')
+    archive = git('archive', '--format=zip', ref, '--', WORKSPACE, *folders)
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(io.BytesIO(archive)) as tracked, ZipFile(output, 'x', compression=ZIP_DEFLATED) as package_zip:
         for entry in tracked.infolist():
             package_zip.writestr(entry, tracked.read(entry))
         package_zip.mkdir('ex01/')
+        package_zip.writestr('README.md', readme)
     print(output)
 
 
