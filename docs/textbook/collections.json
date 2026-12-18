@@ -12,7 +12,8 @@
     "title": "React 開発入門 演習ガイド",
     "flow_filename": "chapter-01-06-exercise-guide.pdf",
     "print_layout": {
-      "chapter_start": "odd"
+      "chapter_start": "odd",
+      "colophon": "docs/textbook/exercise-colophon.typ"
     },
     "parts": ["ex-front", "ex01", "ex02", "ex03", "ex04", "ex05", "ex06"]
   }
